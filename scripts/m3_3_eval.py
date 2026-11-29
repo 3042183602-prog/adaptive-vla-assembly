@@ -58,6 +58,12 @@ ap.add_argument("--image-size", type=int, default=256)
 ap.add_argument("--max-steps", type=int, default=200)
 ap.add_argument("--instruction", default="Insert the peg into the hole.")
 ap.add_argument("--action-clip-sigma", type=float, default=3.0)
+ap.add_argument("--probe-expert", action="store_true",
+                help="M3.5: also record the frozen PPO expert action at every state the "
+                     "VLA policy actually visits (same obs, official player).")
+ap.add_argument("--takeover-at", type=int, default=-1,
+                help="M3.5: after this many steps hand control to the frozen PPO expert for the "
+                     "rest of the episode (teacher-recovery test). -1 disables.")
 ap.add_argument("--adapter", default="",
                 help="M3.4: innovation-driven residual adapter checkpoint; "
                      "a_final = gain * a_base + gate * delta_a (frozen base policy)")
@@ -437,6 +443,16 @@ for name in POLICIES:
 
 
 # ------------------------------------------------------------------ episode loop
+_TEACHER = {}
+
+
+def teacher():
+    """Cached frozen PPO player (created inside the Isaac process, as M3.1 does)."""
+    if "ppo" not in _TEACHER:
+        _TEACHER["ppo"] = PpoPolicy()
+    return _TEACHER["ppo"]
+
+
 def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
     pol = policies[policy_name]
     if hasattr(pol, "gain_xy"):
@@ -450,7 +466,11 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
     obs_policy = policy_obs_tensor(obs)
     rows = {k: [] for k in ("step", "action", "proprio", "reward", "success_step", "terminated",
                             "truncated", "latency_s", "innovation_norm", "gate", "context_change",
-                            "action_magnitude", "action_delta_norm", "privileged")}
+                            "action_magnitude", "action_delta_norm", "privileged", "expert_action",
+                            "is_takeover")}
+    teach = teacher() if (a.probe_expert or a.takeover_at >= 0) else None
+    if teach is not None:
+        teach.reset()
     success_any = False
     steps = 0
     prev_action = None
@@ -459,11 +479,20 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
         rgb = read_rgb()
         proprio = proprio_from_state(obs_policy)
         action, diag, _ = pol.act(obs_policy, proprio, rgb)
+        expert_a = None
+        if teach is not None:
+            expert_act, _, _ = teach.act(obs_policy, proprio, rgb)
+            expert_a = expert_act[0].detach().cpu().numpy().astype(np.float32)
+        takeover = bool(a.takeover_at >= 0 and t >= a.takeover_at)
+        if takeover:
+            action = torch.as_tensor(expert_a, device=a.device).reshape(1, 6)
         act_np = action[0].detach().cpu().numpy().astype(np.float32)
         rows["step"].append(t)
         rows["action"].append(act_np)
         rows["proprio"].append(proprio)
         rows["privileged"].append(privileged_from_state(obs_policy))
+        rows["expert_action"].append(expert_a if expert_a is not None else np.full(6, np.nan, np.float32))
+        rows["is_takeover"].append(float(takeover))
         rows["latency_s"].append(diag["latency_s"])
         rows["innovation_norm"].append(diag["innovation_norm"])
         rows["gate"].append(diag["gate"])
@@ -485,7 +514,9 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
         if term or trunc:
             break
     wall = time.time() - t_start
-    ep_dir = OUT / policy_name / ("xy%02dmm_tilt%02ddeg" % (int(xy_mm), int(tilt_deg))) / (
+    # include the run tag: without it two runs of the same (policy, group, seed) overwrite
+    # each other (this actually happened in the M3.5 pilot and destroyed the probe records)
+    ep_dir = OUT / a.tag / policy_name / ("xy%02dmm_tilt%02ddeg" % (int(xy_mm), int(tilt_deg))) / (
         "seed_%d" % seed if gain_xy == 1.0 else "seed_%d_gain%.2f" % (seed, gain_xy))
     ep_dir.mkdir(parents=True, exist_ok=True)
     arrays = {k: np.asarray(v) for k, v in rows.items()}
@@ -510,7 +541,8 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
         "gate_mean": (float(np.nanmean(rows["gate"])) if np.any(np.isfinite(rows["gate"])) else None),
         "context_change_mean": (float(np.nanmean(rows["context_change"]))
                                 if np.any(np.isfinite(rows["context_change"])) else None),
-        "instruction": a.instruction,
+        "instruction": a.instruction, "takeover_at": int(a.takeover_at),
+        "probe_expert": bool(a.probe_expert),
         "privileged_used_as_input": False,
     }
     (ep_dir / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
