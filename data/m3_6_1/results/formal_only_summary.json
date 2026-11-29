@@ -1,0 +1,180 @@
+{
+ "episodes": 40,
+ "formal_only": true,
+ "pilot_excluded": true,
+ "stats": {
+  "xy00mm_tilt00deg/control": {
+   "n": 10,
+   "success": 5,
+   "rate": 0.5,
+   "ci95": [
+    0.2366,
+    0.7634
+   ],
+   "mean_reward": 220.8,
+   "l1_triggered": 9,
+   "ppo_steps_full15": 0,
+   "ppo_steps_lt15": 9
+  },
+  "xy00mm_tilt00deg/treatment": {
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "ci95": [
+    0.7225,
+    1.0
+   ],
+   "mean_reward": 356.1,
+   "l1_triggered": 10,
+   "ppo_steps_full15": 10,
+   "ppo_steps_lt15": 0
+  },
+  "xy03mm_tilt03deg/control": {
+   "n": 10,
+   "success": 2,
+   "rate": 0.2,
+   "ci95": [
+    0.0567,
+    0.5098
+   ],
+   "mean_reward": 174.7,
+   "l1_triggered": 10,
+   "ppo_steps_full15": 0,
+   "ppo_steps_lt15": 10
+  },
+  "xy03mm_tilt03deg/treatment": {
+   "n": 10,
+   "success": 6,
+   "rate": 0.6,
+   "ci95": [
+    0.3127,
+    0.8318
+   ],
+   "mean_reward": 296.0,
+   "l1_triggered": 9,
+   "ppo_steps_full15": 9,
+   "ppo_steps_lt15": 0
+  }
+ },
+ "tests": {
+  "xy00mm_tilt00deg": {
+   "treatment": "10/10",
+   "control": "5/10",
+   "diff_pp": 50.0,
+   "diff_ci95_pp": [
+    11.7,
+    76.3
+   ],
+   "fisher_two_sided_p": 0.0325,
+   "fisher_one_sided_p": 0.0163,
+   "test_used_in_report": "two-sided Fisher (no pre-registered one-sided hypothesis)",
+   "design": "independent samples, disjoint seeds, no pairing"
+  },
+  "xy03mm_tilt03deg": {
+   "treatment": "6/10",
+   "control": "2/10",
+   "diff_pp": 40.0,
+   "diff_ci95_pp": [
+    -2.3,
+    67.3
+   ],
+   "fisher_two_sided_p": 0.1698,
+   "fisher_one_sided_p": 0.0849,
+   "test_used_in_report": "two-sided Fisher (no pre-registered one-sided hypothesis)",
+   "design": "independent samples, disjoint seeds, no pairing"
+  }
+ },
+ "process": {
+  "xy00mm_tilt00deg/control": {
+   "xy_median_+0": 1.64,
+   "z_median_+0": 30.08,
+   "n_valid_+0": 9,
+   "xy_median_+5": 1.87,
+   "z_median_+5": 30.08,
+   "n_valid_+5": 9,
+   "xy_median_+10": 1.75,
+   "z_median_+10": 18.76,
+   "n_valid_+10": 9,
+   "xy_median_+15": 1.8,
+   "z_median_+15": 9.23,
+   "n_valid_+15": 9,
+   "sat_at_l1_median": 0.167,
+   "act_mag_at_l1_median": 1.601,
+   "bc_ppo_raw_diff_median": NaN,
+   "hidden_updated_all": true
+  },
+  "xy00mm_tilt00deg/treatment": {
+   "xy_median_+0": 1.15,
+   "z_median_+0": 32.0,
+   "n_valid_+0": 10,
+   "xy_median_+5": 0.91,
+   "z_median_+5": 25.61,
+   "n_valid_+5": 10,
+   "xy_median_+10": 1.17,
+   "z_median_+10": 9.47,
+   "n_valid_+10": 10,
+   "xy_median_+15": 1.22,
+   "z_median_+15": 7.76,
+   "n_valid_+15": 10,
+   "sat_at_l1_median": 0.5,
+   "act_mag_at_l1_median": 1.883,
+   "bc_ppo_raw_diff_median": 0.883,
+   "hidden_updated_all": true
+  },
+  "xy03mm_tilt03deg/control": {
+   "xy_median_+0": 1.95,
+   "z_median_+0": 30.75,
+   "n_valid_+0": 10,
+   "xy_median_+5": 1.67,
+   "z_median_+5": 29.64,
+   "n_valid_+5": 10,
+   "xy_median_+10": 1.76,
+   "z_median_+10": 28.63,
+   "n_valid_+10": 10,
+   "xy_median_+15": 1.93,
+   "z_median_+15": 28.62,
+   "n_valid_+15": 10,
+   "sat_at_l1_median": 0.167,
+   "act_mag_at_l1_median": 1.502,
+   "bc_ppo_raw_diff_median": NaN,
+   "hidden_updated_all": true
+  },
+  "xy03mm_tilt03deg/treatment": {
+   "xy_median_+0": 2.18,
+   "z_median_+0": 32.48,
+   "n_valid_+0": 9,
+   "xy_median_+5": 1.78,
+   "z_median_+5": 25.89,
+   "n_valid_+5": 9,
+   "xy_median_+10": 1.97,
+   "z_median_+10": 16.11,
+   "n_valid_+10": 9,
+   "xy_median_+15": 1.36,
+   "z_median_+15": 12.67,
+   "n_valid_+15": 9,
+   "sat_at_l1_median": 0.5,
+   "act_mag_at_l1_median": 2.006,
+   "bc_ppo_raw_diff_median": 0.989,
+   "hidden_updated_all": true
+  }
+ },
+ "failure_modes_exploratory": {
+  "xy00mm_tilt00deg/control": {
+   "alignment_failed": 1,
+   "not_triggered": 1,
+   "z_advance_insufficient": 2,
+   "overshoot_or_pushthrough": 1
+  },
+  "xy03mm_tilt03deg/control": {
+   "alignment_failed": 3,
+   "other": 4,
+   "overshoot_or_pushthrough": 1
+  },
+  "xy03mm_tilt03deg/treatment": {
+   "not_triggered": 1,
+   "other": 3
+  }
+ },
+ "seed_overlap_control_treatment": 10,
+ "statistics_note": "controls and treatments use disjoint seed sets, so all tests are independent-sample; no paired test is legitimate. Fisher p-values are two-sided because no directional hypothesis was pre-registered."
+}

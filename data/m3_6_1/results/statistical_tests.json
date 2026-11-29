@@ -1,0 +1,84 @@
+{
+ "tests": {
+  "xy00mm_tilt00deg": {
+   "treatment": "10/10",
+   "control": "5/10",
+   "diff_pp": 50.0,
+   "diff_ci95_pp": [
+    11.7,
+    76.3
+   ],
+   "fisher_two_sided_p": 0.0325,
+   "fisher_one_sided_p": 0.0163,
+   "test_used_in_report": "two-sided Fisher (no pre-registered one-sided hypothesis)",
+   "design": "independent samples, disjoint seeds, no pairing"
+  },
+  "xy03mm_tilt03deg": {
+   "treatment": "6/10",
+   "control": "2/10",
+   "diff_pp": 40.0,
+   "diff_ci95_pp": [
+    -2.3,
+    67.3
+   ],
+   "fisher_two_sided_p": 0.1698,
+   "fisher_one_sided_p": 0.0849,
+   "test_used_in_report": "two-sided Fisher (no pre-registered one-sided hypothesis)",
+   "design": "independent samples, disjoint seeds, no pairing"
+  }
+ },
+ "stats": {
+  "xy00mm_tilt00deg/control": {
+   "n": 10,
+   "success": 5,
+   "rate": 0.5,
+   "ci95": [
+    0.2366,
+    0.7634
+   ],
+   "mean_reward": 220.8,
+   "l1_triggered": 9,
+   "ppo_steps_full15": 0,
+   "ppo_steps_lt15": 9
+  },
+  "xy00mm_tilt00deg/treatment": {
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "ci95": [
+    0.7225,
+    1.0
+   ],
+   "mean_reward": 356.1,
+   "l1_triggered": 10,
+   "ppo_steps_full15": 10,
+   "ppo_steps_lt15": 0
+  },
+  "xy03mm_tilt03deg/control": {
+   "n": 10,
+   "success": 2,
+   "rate": 0.2,
+   "ci95": [
+    0.0567,
+    0.5098
+   ],
+   "mean_reward": 174.7,
+   "l1_triggered": 10,
+   "ppo_steps_full15": 0,
+   "ppo_steps_lt15": 10
+  },
+  "xy03mm_tilt03deg/treatment": {
+   "n": 10,
+   "success": 6,
+   "rate": 0.6,
+   "ci95": [
+    0.3127,
+    0.8318
+   ],
+   "mean_reward": 296.0,
+   "l1_triggered": 9,
+   "ppo_steps_full15": 9,
+   "ppo_steps_lt15": 0
+  }
+ }
+}
