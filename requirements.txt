@@ -1,0 +1,10 @@
+# Python-side dependencies of the code in this repository.
+# Isaac Lab / Isaac Sim and rl_games are NOT pip-installable here: install them from
+# https://isaac-sim.github.io/IsaacLab/ (tested with Isaac Lab 3.0.0, Python 3.12).
+torch>=2.4                # tested with 2.11.0+cu128
+numpy>=1.26               # tested with 2.4.4
+pillow>=10.0              # RGB frame IO / GIF tooling
+pyyaml>=6.0               # experiment configs
+matplotlib>=3.8           # ablation plots (headless, Agg backend)
+transformers>=4.57        # frozen Qwen3-VL-4B backbone (vision feature cache + closed loop)
+accelerate>=0.30          # low_cpu_mem_usage loading of the frozen backbone
