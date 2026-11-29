@@ -21,6 +21,17 @@ Isaac Lab Factory (8 mm peg, micron clearance)
 VLA-BC  vs  Adaptive VLA (innovation-gated context)  vs  PPO -- closed-loop success rate
 ```
 
+### Two real rollouts from the same expert policy
+
+| 0 mm offset, 0° tilt — success | 0 mm offset, 5° tilt — failure |
+|---|---|
+| ![success](docs/assets/episode_success.gif) | ![failure](docs/assets/episode_fail_tilt5.gif) |
+
+Same 8 mm peg, same policy, same nominal geometry: a 5° hole tilt is enough to turn
+a 100% insertion into a jam. The 19-D proprio observation contains **no hole orientation**,
+so the policy cannot perceive the disturbance it has to compensate — which is exactly the
+motivation for the visual/adaptive part of this project.
+
 ### Results that are already settled
 
 | Milestone | Question | Answer (measured) |
