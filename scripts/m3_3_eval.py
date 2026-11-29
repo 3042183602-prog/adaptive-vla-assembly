@@ -285,11 +285,13 @@ class VlaPolicy:
         self.backbone = backbone
         self.sha = sha256_short(ckpt_path)
         st = ckpt["stats"]
+        self.proprio_ext = ckpt.get("proprio_ext", "none")   # M3.3.1: 'rel_pos' -> 33-D input
         self.a_mean = torch.tensor(st["action_mean"], dtype=torch.float32, device=a.device)
         self.a_std = torch.tensor(st["action_std"], dtype=torch.float32, device=a.device)
         self.clip = float(a.action_clip_sigma)
         self.meta = {"kind": "vla_policy", "ckpt": str(ckpt_path), "sha256_16": self.sha,
                      "mode": ckpt["mode"], "params": ckpt["history"]["params"],
+                     "proprio_ext": self.proprio_ext,
                      "best_val_action_rmse": ckpt["history"]["best_val_action_rmse"],
                      "best_epoch": ckpt["history"]["best_epoch"]}
 
@@ -302,6 +304,10 @@ class VlaPolicy:
         t0 = time.perf_counter()
         feats = self.backbone([__import__("PIL.Image").Image.fromarray(rgb)], a.instruction)
         vis = feats.visual_tokens.float()                       # (1, 64, 2560)
+        if self.proprio_ext == "rel_pos":
+            # append the official current-step peg-hole relative position (obs_policy[0:3])
+            rel = obs_policy[0, 0:3].detach().cpu().numpy().astype(np.float32)
+            proprio = np.concatenate([proprio, rel], axis=0)
         prop = torch.tensor(proprio, dtype=torch.float32, device=a.device).unsqueeze(0)
         innov = None
         innov_norm = float("nan")

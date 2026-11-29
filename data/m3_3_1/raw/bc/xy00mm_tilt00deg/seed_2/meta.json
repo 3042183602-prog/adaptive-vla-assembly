@@ -1,0 +1,77 @@
+{
+ "policy": "bc",
+ "policy_meta": {
+  "kind": "vla_policy",
+  "ckpt": "models/m3_3_1/bc/ckpt.pt",
+  "sha256_16": "0e786590542e0730",
+  "mode": "bc",
+  "params": {
+   "total": 1218566,
+   "visual_enc": 485376,
+   "proprio_enc": 74496,
+   "gru": 493056,
+   "actor": 165638
+  },
+  "proprio_ext": "rel_pos",
+  "best_val_action_rmse": 0.35179303284992347,
+  "best_epoch": 25,
+  "predictor_sha256_16": "0d8c5382832423cb"
+ },
+ "perturbation": {
+  "offset_mm": 0.0,
+  "offset_vec_m": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tilt_deg": 0.0,
+  "tilt_axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "direction_rad": 0.0,
+  "hole_pos_before": [
+   0.5925447940826416,
+   0.033054377883672714,
+   0.0337015837430954
+  ],
+  "hole_pos_after": [
+   0.5925447940826416,
+   0.033054377883672714,
+   0.0337015837430954
+  ],
+  "hole_quat_after_xyzw": [
+   0.0,
+   0.0,
+   0.8561556935310364,
+   0.5167179703712463
+  ],
+  "fingertip_pos_rel_fixed_after": [
+   -0.01294553279876709,
+   -0.021103274077177048,
+   0.056221574544906616
+  ]
+ },
+ "seed": 2,
+ "xy_mm": 0.0,
+ "tilt_deg": 0.0,
+ "steps": 149,
+ "success": false,
+ "success_definition": "any step with logs_rew_curr_success > 0",
+ "reward_sum": 60.33113852143288,
+ "reward_mean": 0.4049069699425025,
+ "terminated": 1.0,
+ "truncated": 1.0,
+ "wall_time_s": 47.52,
+ "step_dt": 0.06666666666666667,
+ "latency_mean_s": 0.08730144484434277,
+ "latency_p95_s": 0.100646903924644,
+ "action_magnitude_mean": 1.5573821699859312,
+ "action_delta_norm_mean": 0.2496347485372684,
+ "innovation_norm_mean": null,
+ "gate_mean": null,
+ "context_change_mean": 0.0,
+ "instruction": "Insert the peg into the hole.",
+ "privileged_used_as_input": false
+}

@@ -49,6 +49,9 @@ ap.add_argument("--freeze-dir", default=str(ROOT / "data" / "m3_2_4"))
 ap.add_argument("--out", default=str(ROOT / "models" / "m3_3"))
 ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
 ap.add_argument("--limit-episodes", type=int, default=0, help="smoke test only")
+ap.add_argument("--proprio-ext", default="none", choices=["none", "rel_pos"],
+                help="M3.3.1: append fingertip_pos_rel_fixed[3] from the OFFICIAL 19-D policy "
+                     "observation (obs_policy[0:3]) to the 30-D proprio -> 33-D input")
 a = ap.parse_args()
 
 torch.manual_seed(a.seed)
@@ -82,13 +85,21 @@ def load_episode(episode_id: str, with_visual: bool = True):
     with np.load(ep_dir / "arrays.npz") as z:
         proprio = np.asarray(z["proprio"], dtype=np.float32)
         action = np.asarray(z["action"], dtype=np.float32)
+        obs_policy = np.asarray(z["obs_policy"], dtype=np.float32)
+    proprio_raw = proprio.copy()   # the 30-D contract vector used by the innovation predictor
+    if a.proprio_ext == "rel_pos":
+        # obs_policy[0:3] is the official policy observation of the peg-hole relative
+        # position. It is NOT part of the 24-D privileged array we exclude, it is an
+        # ordinary (current-step) observation, and it is what the PPO expert consumes.
+        proprio = np.concatenate([proprio, obs_policy[:, 0:3]], axis=1).astype(np.float32)
     visual = None
     if with_visual:
         with np.load(Path(a.feat_root) / (episode_id + ".npz")) as zf:
             visual = torch.from_numpy(np.asarray(zf["visual"], dtype=np.float16))
         if visual.shape[0] != proprio.shape[0]:
             raise RuntimeError("visual/proprio length mismatch for %s" % episode_id)
-    return {"id": episode_id, "proprio": proprio, "action": action, "visual": visual}
+    return {"id": episode_id, "proprio": proprio, "proprio_raw": proprio_raw,
+            "action": action, "visual": visual}
 
 
 train_eps = [load_episode(e) for e in train_ids]
@@ -117,9 +128,9 @@ log("PREDICTOR arm=%s predictor_sha=%s" % (
 @torch.no_grad()
 def innovation_for(ep, device):
     """(T,23) innovation: zeros at t=0, else alpha_{t-1->t} - pred(s_{t-1}, a_{t-1})."""
-    proprio = torch.tensor(ep["proprio"], dtype=torch.float32, device=device)
+    proprio = torch.tensor(ep["proprio_raw"], dtype=torch.float32, device=device)   # 30-D contract
     action = torch.tensor(ep["action"], dtype=torch.float32, device=device)
-    targets = torch.tensor(build_delta_targets(ep["proprio"]), dtype=torch.float32, device=device)
+    targets = torch.tensor(build_delta_targets(ep["proprio_raw"]), dtype=torch.float32, device=device)
     pred = predictor((proprio[:-1] - P_MEAN) / P_STD,
                      (action[:-1] - A_MEAN) / A_STD, None)["delta"]
     pred_raw = pred * T_STD + T_MEAN
@@ -157,7 +168,7 @@ log("STATS samples=%d action_std_range=[%.3f, %.3f]" % (
     stats["samples"], min(stats["action_std"]), max(stats["action_std"])))
 
 # ------------------------------------------------------------------------ model
-cfg = PolicyConfig.for_mode(a.mode)
+cfg = PolicyConfig.for_mode(a.mode, proprio_dim=int(train_eps[0]["proprio"].shape[1]))
 model = build_policy(cfg).to(a.device)
 model.set_stats(**{k: torch.tensor(v, dtype=torch.float32, device=a.device)
                    for k, v in stats.items() if k.endswith(("_mean", "_std")) and k != "samples"})
@@ -263,6 +274,7 @@ torch.save({
     "history": history,
     "predictor_path": str(a.predictor),
     "predictor_arm": pred_ckpt["arm"],
+    "proprio_ext": a.proprio_ext,
     "train_episodes": train_ids,
     "val_episodes": val_ids,
     "args": vars(a),
