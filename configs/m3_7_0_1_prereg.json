@@ -3,9 +3,10 @@
  "title": "Constant-Bias Null Baseline",
  "purpose": "Decide whether the M3.6.1 success improvement over the frozen VLA-BC can be explained by a constant Z action bias of +0.153 applied for 15 control steps at the L1 trigger.",
  "status": "pre-registered BEFORE any pilot or formal episode was run",
- "revision": 2,
+ "revision": 3,
  "revision_history": ["1: initial pre-registration (three arms A/B/C, separate-process pairing assumed)",
-                      "2: added the A2 noise-reference role and changed the pairing mechanism to pre-L1 action replay, after the direction probe showed the frozen VLA pipeline is not reproducible across processes; no threshold, seed, scene, metric or decision rule was changed"],
+                      "2: added the A2 noise-reference role and changed the pairing mechanism to pre-L1 action replay, after the direction probe showed the frozen VLA pipeline is not reproducible across processes; no threshold, seed, scene, metric or decision rule was changed",
+                      "3: every episode now begins with a full simulation reset (sim.reset() before env.reset()), applied identically to all four roles, because env.reset() alone does not erase the previous episode's physical state: after a deep successful insertion the next episode of the same process starts contaminated and its prefix replay diverges by up to 9.7 mm. Verified that this is a start-state contamination and not a replay bug (the same block replayed exactly when it was the first episode of a process). No threshold, seed, scene, metric or decision rule was changed; the M3.6.1 pilot episode set that had already been collected is superseded and kept for the audit trail."],
  "frozen_assets": {
   "vla_bc": {
    "path": "models/m3_3_2/final_policy/ckpt.pt",

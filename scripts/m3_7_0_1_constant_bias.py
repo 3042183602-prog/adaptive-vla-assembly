@@ -45,7 +45,7 @@ PREREG = ROOT / "configs" / "m3_7_0_1_prereg.json"
 
 VLA_BC_SHA256 = "0e786590542e0730aca76bf04b1f6aff15dbed270fce26cff0e7f4f492a77d51"
 PPO_SHA256 = "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124"
-PREREG_SHA256 = "c14d49050ae327cc0aaf313a39fe14f141f70a87bfc1a8f93b4a5d01a5e08d5b"
+PREREG_SHA256 = "3b1da51fb9175e754d59e907138ab6fc6e5b8e60d162abf9a70515ef79b21146"
 
 # role -> (evaluator --arm, writes the prefix, reads the prefix)
 ROLES = [("A", "control", True, False),
@@ -80,6 +80,9 @@ ap.add_argument("--agent-cfg", default="~/IsaacLab/source/isaaclab_tasks/isaacla
 ap.add_argument("--tag-prefix", default="")
 ap.add_argument("--dry-run", action="store_true")
 ap.add_argument("--allow-existing", action="store_true")
+ap.add_argument("--resume", action="store_true",
+                help="skip a role whose episodes are all already on disk (used by the overnight "
+                     "chain script so an interrupted run can be continued)")
 args = ap.parse_args()
 
 
@@ -141,6 +144,7 @@ def build_cmd(arm_flag, scenes, seeds, tag, write_prefix="", prefix_dir=""):
            "--vlm", os.path.expanduser(args.vlm),
            "--agent-cfg", os.path.expanduser(args.agent_cfg),
            "--ppo-ckpt", os.path.expanduser(args.ppo_ckpt),
+           "--sim-reset",
            "--z-bias", "0.153"]
     if write_prefix:
         cmd += ["--write-prefix", str(write_prefix)]
@@ -151,6 +155,11 @@ def build_cmd(arm_flag, scenes, seeds, tag, write_prefix="", prefix_dir=""):
 
 def run_role(role, arm_flag, scenes, seeds, tag_prefix, prefix_root):
     tag = "%s_%s" % (tag_prefix, role)
+    complete = all((ep_dir(tag, s["key"], seed, args.gain) / "arrays.npz").exists()
+                   for s in scenes for seed in seeds)
+    if args.resume and complete:
+        log("SKIP role %s (all %d episodes already present)" % (role, len(scenes) * len(seeds)))
+        return tag
     if not args.allow_existing:
         existing = [str(ep_dir(tag, s["key"], seed, args.gain)) for s in scenes for seed in seeds
                     if (ep_dir(tag, s["key"], seed, args.gain) / "arrays.npz").exists()]
@@ -177,6 +186,9 @@ def run_role(role, arm_flag, scenes, seeds, tag_prefix, prefix_root):
                          % (role, proc.returncode, logfile))
     txt = logfile.read_text(encoding="utf-8", errors="ignore")
     n_rep = txt.count("REPLAY ")
+    bad = [ln for ln in txt.splitlines() if "does not reproduce" in ln]
+    if bad:
+        raise SystemExit("role %s produced a non-exact prefix replay: %s" % (role, bad[:2]))
     log("   role %s ok, replay lines=%d" % (role, n_rep))
     return tag
 
