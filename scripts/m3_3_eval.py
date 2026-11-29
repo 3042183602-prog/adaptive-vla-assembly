@@ -68,6 +68,9 @@ ap.add_argument("--stag-xy-mm", type=float, default=2.0)
 ap.add_argument("--stag-patience", type=int, default=15)
 ap.add_argument("--stag-z-tol-mm", type=float, default=0.5)
 ap.add_argument("--stag-min-step", type=int, default=20)
+ap.add_argument("--dump-visual", action="store_true",
+                help="M3.5: store the 64x2560 visual tokens of every step so the GRU hidden state "
+                     "can be reconstructed offline and compared between probe and takeover.")
 ap.add_argument("--stag-xy-max-mm", type=float, default=5.0,
                 help="M3.5 v2: only take over while the XY error is still small enough for the teacher")
 ap.add_argument("--stag-z-min-mm", type=float, default=8.0,
@@ -335,6 +338,7 @@ class VlaPolicy:
         self.h = torch.zeros(1, self.model.cfg.gru_hidden, device=a.device)
         self.prev_proprio = None
         self.prev_action = None
+        self.visual_log = []
 
     def act(self, obs_policy, proprio, rgb):
         t0 = time.perf_counter()
@@ -357,6 +361,8 @@ class VlaPolicy:
                 actual = self.actual_delta(self.prev_proprio, prop[0])
                 innov = actual - pred_raw
                 innov_norm = float(innov.norm())
+        if a.dump_visual:
+            self.visual_log.append(vis[0].detach().to(torch.float16).cpu().numpy())
         out = self.model.act_step(vis, prop, self.h, innov)
         action = out["action"]
         action = torch.clamp(action, self.a_mean - self.clip * self.a_std,
@@ -551,6 +557,9 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
     ep_dir.mkdir(parents=True, exist_ok=True)
     arrays = {k: np.asarray(v) for k, v in rows.items()}
     np.savez_compressed(ep_dir / "arrays.npz", **arrays)
+    if a.dump_visual and getattr(pol, "visual_log", None):
+        np.savez_compressed(ep_dir / "visual.npz",
+                            visual=np.stack(pol.visual_log).astype(np.float16))
     meta = {
         "policy": policy_name, "policy_meta": pol.meta, "gain_xy": float(gain_xy),
         "perturbation": pert, "seed": seed,
