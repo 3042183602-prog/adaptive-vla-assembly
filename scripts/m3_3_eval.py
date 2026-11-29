@@ -339,6 +339,8 @@ class VlaPolicy:
         self.prev_proprio = None
         self.prev_action = None
         self.visual_log = []
+        self.hidden_log = []
+        self.raw_log = []
 
     def act(self, obs_policy, proprio, rgb):
         t0 = time.perf_counter()
@@ -365,6 +367,7 @@ class VlaPolicy:
             self.visual_log.append(vis[0].detach().to(torch.float16).cpu().numpy())
         out = self.model.act_step(vis, prop, self.h, innov)
         action = out["action"]
+        self.raw_log.append(action[0].detach().float().cpu().numpy().copy())  # pre-clip, pre-gain
         action = torch.clamp(action, self.a_mean - self.clip * self.a_std,
                              self.a_mean + self.clip * self.a_std)
         if self.gain_xy != 1.0:
@@ -381,6 +384,7 @@ class VlaPolicy:
             gate_val = float(gate.mean())
             delta_val = float(delta.abs().mean())
         self.h = out["hidden"]
+        self.hidden_log.append(self.h[0].detach().float().cpu().numpy())
         self.prev_proprio = prop[0].clone()
         self.prev_action = action[0].clone()
         dt = time.perf_counter() - t0
@@ -485,12 +489,14 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
     rows = {k: [] for k in ("step", "action", "proprio", "reward", "success_step", "terminated",
                             "truncated", "latency_s", "innovation_norm", "gate", "context_change",
                             "action_magnitude", "action_delta_norm", "privileged", "expert_action",
-                            "is_takeover")}
+                            "is_takeover", "hidden", "wall_ts", "action_raw")}
     teach = teacher() if (a.probe_expert or a.takeover_at >= 0 or a.takeover_stagnation) else None
     stag_best_z = 1e9
     stag_count = 0
     takeover_step = -1
     trigger_info = {}
+    l1_count = 0
+    l1_step = -1
     if teach is not None:
         teach.reset()
     success_any = False
@@ -514,6 +520,13 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
         elif t >= a.stag_min_step and xy_err_m * 1000.0 > a.stag_xy_mm:
             stag_count += 1
         teacher_ok = (xy_err_m * 1000.0 < a.stag_xy_max_mm and z_now * 1000.0 > a.stag_z_min_mm)
+        # L1 near-stagnation (diagnostic only, never mixed with the L2 gate)
+        if z_now < stag_best_z - a.stag_z_tol_mm / 1000.0:
+            l1_count = 0
+        elif teacher_ok:
+            l1_count += 1
+        if l1_step < 0 and l1_count >= 8:
+            l1_step = t
         if (a.takeover_stagnation and takeover_step < 0 and stag_count >= a.stag_patience
                 and teacher_ok):
             takeover_step = t
@@ -529,6 +542,10 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
         rows["privileged"].append(privileged_from_state(obs_policy))
         rows["expert_action"].append(expert_a if expert_a is not None else np.full(6, np.nan, np.float32))
         rows["is_takeover"].append(float(takeover))
+        rows["action_raw"].append(getattr(pol, "raw_log", [np.zeros(6, np.float32)])[-1])
+        if a.dump_visual and getattr(pol, "hidden_log", None):
+            rows["hidden"].append(pol.hidden_log[-1])
+            rows["wall_ts"].append(float(time.perf_counter()))
         rows["latency_s"].append(diag["latency_s"])
         rows["innovation_norm"].append(diag["innovation_norm"])
         rows["gate"].append(diag["gate"])
@@ -583,7 +600,7 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
         "instruction": a.instruction, "takeover_at": int(a.takeover_at),
         "takeover_stagnation": bool(a.takeover_stagnation),
         "takeover_step": int(takeover_step),
-        "trigger_info": trigger_info,
+        "trigger_info": trigger_info, "l1_step": int(l1_step),
         "contact_state": "unknown (this Factory task exposes no contact sensor; not inferred)",
         "stag_params": {"xy_mm": a.stag_xy_mm, "patience": a.stag_patience,
                         "z_tol_mm": a.stag_z_tol_mm, "min_step": a.stag_min_step},

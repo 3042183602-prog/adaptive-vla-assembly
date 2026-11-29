@@ -56,6 +56,7 @@ def load(tag):
         with np.load(d / "arrays.npz") as z:
             proprio = np.asarray(z["proprio"], dtype=np.float32)
             priv = np.asarray(z["privileged"], dtype=np.float32)
+            online_h = np.asarray(z["hidden"], dtype=np.float32) if "hidden" in z else None
         vis_path = d / "visual.npz"
         vis = None
         if vis_path.is_file():
