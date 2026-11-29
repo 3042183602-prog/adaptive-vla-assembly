@@ -61,6 +61,13 @@ ap.add_argument("--action-clip-sigma", type=float, default=3.0)
 ap.add_argument("--probe-expert", action="store_true",
                 help="M3.5: also record the frozen PPO expert action at every state the "
                      "VLA policy actually visits (same obs, official player).")
+ap.add_argument("--takeover-stagnation", action="store_true",
+                help="M3.5: hand control to the frozen expert when a stagnation condition is met "
+                     "(XY error above stag-xy-mm, no downward Z progress for stag-patience steps).")
+ap.add_argument("--stag-xy-mm", type=float, default=2.0)
+ap.add_argument("--stag-patience", type=int, default=15)
+ap.add_argument("--stag-z-tol-mm", type=float, default=0.5)
+ap.add_argument("--stag-min-step", type=int, default=20)
 ap.add_argument("--takeover-at", type=int, default=-1,
                 help="M3.5: after this many steps hand control to the frozen PPO expert for the "
                      "rest of the episode (teacher-recovery test). -1 disables.")
@@ -468,7 +475,10 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
                             "truncated", "latency_s", "innovation_norm", "gate", "context_change",
                             "action_magnitude", "action_delta_norm", "privileged", "expert_action",
                             "is_takeover")}
-    teach = teacher() if (a.probe_expert or a.takeover_at >= 0) else None
+    teach = teacher() if (a.probe_expert or a.takeover_at >= 0 or a.takeover_stagnation) else None
+    stag_best_z = 1e9
+    stag_count = 0
+    takeover_step = -1
     if teach is not None:
         teach.reset()
     success_any = False
@@ -483,7 +493,17 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
         if teach is not None:
             expert_act, _, _ = teach.act(obs_policy, proprio, rgb)
             expert_a = expert_act[0].detach().cpu().numpy().astype(np.float32)
-        takeover = bool(a.takeover_at >= 0 and t >= a.takeover_at)
+        rel_xyz = obs_policy[0, 0:3].detach().cpu().numpy()
+        xy_err_m = float((rel_xyz[0] ** 2 + rel_xyz[1] ** 2) ** 0.5)
+        z_now = float(rel_xyz[2])
+        if z_now < stag_best_z - a.stag_z_tol_mm / 1000.0:
+            stag_best_z = z_now
+            stag_count = 0
+        elif t >= a.stag_min_step and xy_err_m * 1000.0 > a.stag_xy_mm:
+            stag_count += 1
+        if a.takeover_stagnation and takeover_step < 0 and stag_count >= a.stag_patience:
+            takeover_step = t
+        takeover = bool((a.takeover_at >= 0 and t >= a.takeover_at) or takeover_step == t)
         if takeover:
             action = torch.as_tensor(expert_a, device=a.device).reshape(1, 6)
         act_np = action[0].detach().cpu().numpy().astype(np.float32)
@@ -542,6 +562,10 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
         "context_change_mean": (float(np.nanmean(rows["context_change"]))
                                 if np.any(np.isfinite(rows["context_change"])) else None),
         "instruction": a.instruction, "takeover_at": int(a.takeover_at),
+        "takeover_stagnation": bool(a.takeover_stagnation),
+        "takeover_step": int(takeover_step),
+        "stag_params": {"xy_mm": a.stag_xy_mm, "patience": a.stag_patience,
+                        "z_tol_mm": a.stag_z_tol_mm, "min_step": a.stag_min_step},
         "probe_expert": bool(a.probe_expert),
         "privileged_used_as_input": False,
     }
