@@ -4,7 +4,7 @@ import argparse, json, math, os, sys
 os.environ.setdefault("OMNI_KIT_ACCEPT_EULA", "YES")
 os.environ.setdefault("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD", "1")
 ap = argparse.ArgumentParser()
-ap.add_argument("--ckpt", required=True); ap.add_argument("--out", default="/home/student4/m3_2_3")
+ap.add_argument("--ckpt", required=True); ap.add_argument("--out", default="<home>/m3_2_3")
 ap.add_argument("--xy-mm", type=float, default=0.0); ap.add_argument("--tilt-deg", type=float, default=0.0)
 ap.add_argument("--episodes", type=int, default=2); ap.add_argument("--seed", type=int, default=1234)
 ap.add_argument("--tag", default="pilot"); ap.add_argument("--max-steps", type=int, default=220)
@@ -22,7 +22,7 @@ from rl_games.common import env_configurations, vecenv
 from rl_games.torch_runner import Runner
 
 TASK = "IsaacContrib-Factory-PegInsert-Direct"
-CFG = "/home/student4/IsaacLab/source/isaaclab_tasks/isaaclab_tasks/contrib/factory/agents/rl_games_ppo_cfg.yaml"
+CFG = "<home>/IsaacLab/source/isaaclab_tasks/isaaclab_tasks/contrib/factory/agents/rl_games_ppo_cfg.yaml"
 dev = "cuda:1"
 env_cfg = parse_env_cfg(TASK, device=dev, num_envs=1)
 env = gym.make(TASK, cfg=env_cfg)

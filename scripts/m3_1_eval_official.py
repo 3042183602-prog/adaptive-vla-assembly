@@ -6,7 +6,7 @@ os.environ.setdefault("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD", "1")
 ap = argparse.ArgumentParser()
 ap.add_argument("--episodes", type=int, default=20)
 ap.add_argument("--ckpt", required=True)
-ap.add_argument("--out", default="/home/student4/m3_1_eval")
+ap.add_argument("--out", default="<home>/m3_1_eval")
 ap.add_argument("--video", default="")
 a = ap.parse_args()
 from isaaclab.app import AppLauncher
@@ -20,7 +20,7 @@ from rl_games.common import env_configurations, vecenv
 from rl_games.torch_runner import Runner
 
 TASK = "IsaacContrib-Factory-PegInsert-Direct"
-CFG = "/home/student4/IsaacLab/source/isaaclab_tasks/isaaclab_tasks/contrib/factory/agents/rl_games_ppo_cfg.yaml"
+CFG = "<home>/IsaacLab/source/isaaclab_tasks/isaaclab_tasks/contrib/factory/agents/rl_games_ppo_cfg.yaml"
 os.makedirs(a.out, exist_ok=True)
 env_cfg = parse_env_cfg(TASK, device="cuda:0", num_envs=1)
 env = gym.make(TASK, cfg=env_cfg)

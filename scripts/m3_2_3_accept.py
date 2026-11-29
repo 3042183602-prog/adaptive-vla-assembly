@@ -16,9 +16,9 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT_DEFAULT = "/home/student4/m3_2_3_r5"
-VIEW_DEFAULT = "/home/student4/m3_2_3_r5_view"
-PROJECT_MODELS = "/home/student4/adaptive_vla_assembly/models"
+ROOT_DEFAULT = "<home>/m3_2_3_r5"
+VIEW_DEFAULT = "<home>/m3_2_3_r5_view"
+PROJECT_MODELS = "<home>/adaptive_vla_assembly/models"
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--root", default=ROOT_DEFAULT)

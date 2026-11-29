@@ -1,6 +1,6 @@
 # AGENT2 视觉数据采集状态审计（M3.1 / M3.2 前置）
 
-日期：2026-11-27 · 工作区：`/srv/drone/Desktop/零次方/adaptive_vla_assembly`
+日期：2026-11-27 · 工作区：`<workspace>/adaptive_vla_assembly`
 范围：只做审计与契约设计。**本文不含任何伪造的相机数据，不声称已跑通 Isaac Lab RGB 采集，未修改任何模型文件。**
 
 ---
@@ -14,7 +14,7 @@
 | 已直接存储的 64×64 数据集 | **0**（全盘无 64×64 图像文件；64 仅出现在模型/合成 smoke 配置） |
 | 本机能否跑 Isaac Lab 采集 | **不能**（无 NVIDIA 驱动、无 isaaclab/isaacsim、无 GPU） |
 | 现有采集脚本是否保存图像 | **否**（collector 与 eval 都没有任何取图代码） |
-| 目标数据当前所在地 | 远端 GPU 服务器（脚本默认 `/home/student4/...`），本机不可达 |
+| 目标数据当前所在地 | 远端 GPU 服务器（脚本默认 `<home>/...`），本机不可达 |
 
 任务状态：**BLOCKED**。视觉数据采集在本机范围内不可执行；下方第 5 节给出解除条件，第 6 节给出下一轮（在 GPU 服务器上）可直接执行的最小采集契约。
 
@@ -135,7 +135,7 @@
 
 - `scripts/check_task.py`：`enable_cameras=True` 但同样不保存图像；任务名为 `Isaac-Factory-PegInsert-Direct-v0`。
 - **任务名不一致（需先确认）**：`check_task.py` / `train_ppo.sh` / `eval_policy.sh` 用 `Isaac-Factory-PegInsert-Direct-v0`，而 `m3_1_collect.py` / `m3_1_eval.py` 用 `IsaacContrib-Factory-PegInsert-Direct`（M3.0 报告确认后者可训练）。采集前必须统一并记录实际注册名。
-- `m3_1_eval.py` 的 `CFG` 是绝对路径 `/home/student4/IsaacLab/...`，collector 是相对路径 —— 两处不可移植，采集契约要求参数化。
+- `m3_1_eval.py` 的 `CFG` 是绝对路径 `<home>/IsaacLab/...`，collector 是相对路径 —— 两处不可移植，采集契约要求参数化。
 
 ---
 

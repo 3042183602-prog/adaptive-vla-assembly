@@ -1,7 +1,7 @@
 # Agent 1 — PPO training/evaluation status audit
 
 **Snapshot:** 2026-11-27T20:18+08:00  
-**Host:** `newyi-Victus-by-HP-Gaming-Laptop-15-fa2xxx` (local laptop, not the GPU training host)  
+**Host:** `user-Victus-by-HP-Gaming-Laptop-15-fa2xxx` (local laptop, not the GPU training host)  
 **Task status:** **BLOCKED** — no PPO log/checkpoint is accessible, and this machine has no usable NVIDIA driver or Isaac Lab. No new training run was started.
 
 ## Bottom line: requested metrics
@@ -20,7 +20,7 @@ The only numeric PPO results available locally are statements inside prior repor
 
 ### Project state
 
-- Project: `/srv/drone/Desktop/零次方/adaptive_vla_assembly`
+- Project: `<workspace>/adaptive_vla_assembly`
 - No `logs/` directory exists in the project.
 - No `.git` repository; cannot use commit history as provenance.
 - Project contents at snapshot are code/docs plus one local checkpoint:
@@ -58,7 +58,7 @@ The only numeric PPO results available locally are statements inside prior repor
 - Missing local paths checked explicitly: `~/ppo_smoke.log`, `~/m3_1_eval`, `~/m3_1_data`, `~/IsaacLab`, and `~/logs`.
 - **DSH SSH access:** `ssh_list` returns `{"hosts": []}`. No remote host is configured for the SSH tool, so no remote read-only check was performed.
 - `~/.ssh/config` contains only two unrelated LAN entries, both user `orangepi`: `192.168.50.20` and `192.168.8.189`. No GPU/Isaac Lab host is configured there.
-- Concurrently, at 20:16:37 a *different* local process (PIDs 176227/176230) attempted an ad hoc password SSH to `student4@10.8.12.110` to run `~/run_eval.sh` and inspect `~/m3_1_eval.log`. This is not a DSH-configured host, its result is not part of this audit, and this agent did not use its credentials or process. It does not make any remote PPO artifact accessible to this audit.
+- Concurrently, at 20:16:37 a *different* local process (PIDs 176227/176230) attempted an ad hoc password SSH to `user@lab-gpu-server` to run `~/run_eval.sh` and inspect `~/m3_1_eval.log`. This is not a DSH-configured host, its result is not part of this audit, and this agent did not use its credentials or process. It does not make any remote PPO artifact accessible to this audit.
 
 ## Prior prose claims (recorded, but **not verified**)
 
@@ -96,7 +96,7 @@ ls -ld "$HOME/IsaacLab" "$HOME/isaacsim" "$HOME/isaac-sim" /opt/isaac*
 ls -la "$HOME/ppo_smoke.log" "$HOME/m3_1_eval" "$HOME/m3_1_data" "$HOME/logs"
 ps -eo pid,ppid,etime,stat,pcpu,pmem,args --sort=-pcpu | grep -Ei 'ppo|rl_games|isaac|train.py|m3_1'
 sha256sum models/ckpt_smoke.pt models/smoke_metrics.json docs/M3.0_REPORT.md docs/M3.1_REPORT.md
-/srv/drone/Desktop/零次方/zerith_h1_mujoco/.venv/bin/python - <<'PY'
+<workspace>/zerith_h1_mujoco/.venv/bin/python - <<'PY'
 import torch
 d = torch.load('models/ckpt_smoke.pt', map_location='cpu', weights_only=False)
 print(sorted(d.keys()))
@@ -125,7 +125,7 @@ DSH tool queries (read-only): `ssh_list({})` → `{"hosts": []}`; `glob` searche
 
 ## Missing access/data
 
-1. A configured SSH host (or an approved direct shell) for the GPU machine that holds `~/IsaacLab` and the PPO run directory. `ssh_list` is empty; the ad hoc `student4@10.8.12.110` process observed above is not an accessible DSH host and was not used.
+1. A configured SSH host (or an approved direct shell) for the GPU machine that holds `~/IsaacLab` and the PPO run directory. `ssh_list` is empty; the ad hoc `user@lab-gpu-server` process observed above is not an accessible DSH host and was not used.
 2. The claimed checkpoint `~/IsaacLab/logs/rl_games/Factory/2026-11-27_18-51-43/nn/Factory.pth`, plus its training stdout/log and TensorBoard events.
 3. The claimed 512-env run directory, command line, log, and latest checkpoint.
 4. `~/m3_1_eval/eval.json` / episode-level evaluation records and the corresponding `~/m3_1_eval.log`.

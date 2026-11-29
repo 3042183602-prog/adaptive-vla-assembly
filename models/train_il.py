@@ -7,7 +7,7 @@ writes a machine-readable metrics JSON file.
 
 Reproducible smoke command (run from this directory):
 
-    /srv/drone/Desktop/零次方/zerith_h1_mujoco/.venv/bin/python train_il.py \
+    <workspace>/zerith_h1_mujoco/.venv/bin/python train_il.py \
         --smoke --seed 0 --steps 50 --batch-size 8 --device cpu
 """
 

@@ -30,7 +30,7 @@ input:
     normalisation: train-split mean/std only
     rule: "the real recorded action is always used; never zeros"
   vision:
-    backbone: /home/student4/models/Qwen3-VL-4B-Instruct (frozen, bf16, 4.44 B params, 0 trainable)
+    backbone: <home>/models/Qwen3-VL-4B-Instruct (frozen, bf16, 4.44 B params, 0 trainable)
     cache: data/m3_2_4/feat/<episode_id>.npz
     tokens: 64                     # 8x8 adaptive-pooled visual tokens, NO global mean pooling
     feature_dim: 2560

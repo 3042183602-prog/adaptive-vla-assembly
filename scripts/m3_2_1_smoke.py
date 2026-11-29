@@ -2,15 +2,15 @@
 """Smoke: load frozen Qwen3-VL-4B, forward a real 256x256 frame, fuse 30-D proprio,
 run GRU + innovation predictor + 6-D action head, print real numbers."""
 import sys, os, json, glob, time
-sys.path.insert(0, "/home/student4/adaptive_vla_assembly/models")
+sys.path.insert(0, "<home>/adaptive_vla_assembly/models")
 import torch, numpy as np
 from PIL import Image
 
 from adaptive_vla import AdaptiveVLA
 
-VL = "/home/student4/models/Qwen3-VL-4B-Instruct"
-DATA = "/home/student4/adaptive_vla_assembly/data/real_rgb_5ep"
-OUT = "/home/student4/m3_2_1"
+VL = "<home>/models/Qwen3-VL-4B-Instruct"
+DATA = "<home>/adaptive_vla_assembly/data/real_rgb_5ep"
+OUT = "<home>/m3_2_1"
 os.makedirs(OUT, exist_ok=True)
 dev = "cuda:1" if torch.cuda.is_available() and torch.cuda.device_count() > 1 else ("cuda:0" if torch.cuda.is_available() else "cpu")
 free = torch.cuda.mem_get_info(torch.device(dev))[0] / 1e9 if dev != "cpu" else 0

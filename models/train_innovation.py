@@ -16,8 +16,8 @@ import numpy as np, torch, torch.nn as nn
 from innovation_predictor import InnovationPredictor
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--cache", default="/home/student4/m3_2_2/feat_cache")
-ap.add_argument("--out", default="/home/student4/m3_2_2/innov")
+ap.add_argument("--cache", default="<home>/m3_2_2/feat_cache")
+ap.add_argument("--out", default="<home>/m3_2_2/innov")
 ap.add_argument("--epochs", type=int, default=40)
 ap.add_argument("--lr", type=float, default=1e-3)
 ap.add_argument("--batch", type=int, default=32)

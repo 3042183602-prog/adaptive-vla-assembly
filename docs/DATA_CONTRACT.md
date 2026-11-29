@@ -315,7 +315,7 @@ the 30-D derived proprio order, image-array input, and single-episode roots.
 Run with the project environment:
 
 ```bash
-/srv/drone/Desktop/零次方/zerith_h1_mujoco/.venv/bin/python models/test_real_dataset.py
+<workspace>/zerith_h1_mujoco/.venv/bin/python models/test_real_dataset.py
 ```
 
 These tests are the only data artifacts created by this work.  They are not a

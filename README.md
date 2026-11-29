@@ -1,82 +1,97 @@
-# adaptive_vla_assembly
+# Adaptive VLA for Precision Assembly
 
-**面向精密装配的自适应 VLA：视觉-语言-动作策略 + 动作条件创新预测 + 闭环验证**
+**Closed-loop vision-language-action policies for sub-millimetre peg-in-hole assembly in NVIDIA Isaac Lab, with an action-conditioned innovation predictor and strictly ablated baselines.**
 
-仿真环境：NVIDIA Isaac Lab 官方 **Factory Peg-Insertion**（Franka Panda）。
-与本仓库隔离的 Zerith-H1 MuJoCo 工程见冻结说明 `zerith_h1_mujoco/docs/FREEZE_ZERITH_H1.md`。
-
-研究链条（自底向上，每一层都先有可复现的真实数据，再谈模型）：
-
-```
-真实仿真 -> 官方 PPO 专家 -> 真实多扰动轨迹 -> 动作条件创新预测器 -> 视觉 VLA 闭环
-   M3.0        M3.1              M3.2.3              M3.2.4              M3.3
-```
+[![Isaac Lab](https://img.shields.io/badge/Isaac%20Lab-3.0-76B900)](https://isaac-sim.github.io/IsaacLab/) [![PyTorch](https://img.shields.io/badge/PyTorch-2.11-EE4C2C)](https://pytorch.org/) [![Qwen3-VL](https://img.shields.io/badge/Qwen3--VL--4B-frozen%20backbone-6A5ACD)](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct)
 
 ---
 
-## 里程碑与结论速览
+## What this repository demonstrates
 
-| 阶段 | 内容 | 关键结果 | 报告 |
-|---|---|---|---|
-| M3.0 | 环境探针 + 官方 rl_games PPO 复现 | obs 19/43-D，action Box(6)，官方 success 键 `logs_rew_curr_success` | [M3.0](docs/M3.0_REPORT.md) |
-| M3.1 | 正式 PPO 基线（512 env，1500 iters）+ 真实 RGB 轨迹 | 20 集评测 **95%** 成功率，mean reward 368.6，mean steps 149 | [M3.1](docs/M3.1_REPORT.md) |
-| M3.2.1–2 | Adaptive VLA 骨架 + 创新预测器初版 | 审计发现 5 个缺陷（action 置零、视觉均值池化等） | [DEBUG](docs/M3.2.3_DEBUG_REPORT.md) |
-| M3.2.3 | 多扰动真实轨迹采集（3×3×10） | **90 集 / 13,410 帧 / 50 成功（55.6%）**，完整性 90/90 通过 | [M3.2.3](docs/M3.2.3_REPORT.md) |
-| M3.2.4 | 创新预测器修正 + A/M/B/C/D/E 严格消融 | **动作条件显著有效**（C vs B：−0.000732，CI[−0.001025,−0.000440]）；**视觉不显著**（D vs C 的 CI 跨 0） | [M3.2.4](docs/M3.2.4_REPORT.md) |
-| M3.3 | VLA-BC / Adaptive VLA 闭环对照 | 进行中 | [M3.3](docs/M3.3_REPORT.md) |
-
-## 三个已被数据回答的问题
-
-1. **倾斜是主导失效因素**：官方 PPO 在 `tilt=0` 时 0/3/6 mm 偏移全 10/10 成功，`tilt=5°` 掉到 0.1–0.2。
-2. **动作条件改善动力学预测**：C（本体+动作）相对 B（仅本体）在**动力学分量**上提升 15.5%，`d_ee_angvel` 提升 34.9%；位置/姿态分量本来就能被 `速度×dt` 免费解释。
-3. **视觉（当前形态）没有带来预测增益**：8×8 池化的 Qwen3-VL token 在 3°/5° 上既不优于 C，也不优于时序打乱对照 E。
-
-## 仓库结构
+An end-to-end research chain where **every layer is validated by real simulation rollouts before the next layer is built** — no layer is justified by training loss alone:
 
 ```
-configs/      实验配置（含 M3.2.4 完整消融配置）
-models/       策略 / 预测器 / 数据接口（纯 PyTorch + numpy）
-scripts/      采集、训练、评估、验收、绘图脚本
-docs/         每阶段正式报告与调试记录
-coordination/ 项目状态、阶段状态、实验台账
-data/         仅提交小体积 JSON/CSV/PNG 结果；大数据与权重见 .gitignore
+Isaac Lab Factory (8 mm peg, micron clearance)
+        |  official rl_games PPO  -> 20-episode eval: 95% success
+        v
+90 real perturbed expert episodes (3x3 design: 0/3/6 mm offset x 0/3/5 deg tilt)
+        |  13,410 RGB frames - 30-D proprio - 6-D actions - 24-D privileged (never a policy input)
+        +--------------> action-conditioned innovation predictor  (A/M/B/C/D/E ablation)
+        v
+VLA-BC  vs  Adaptive VLA (innovation-gated context)  vs  PPO -- closed-loop success rate
 ```
 
-## 复现（GPU 服务器，Isaac Lab 3.0 + Python 3.12）
+### Results that are already settled
+
+| Milestone | Question | Answer (measured) |
+|---|---|---|
+| Perturbation study | What actually breaks peg-in-hole? | **Tilt dominates.** `tilt=0`: 10/10 success at 0, 3 and 6 mm offset. `tilt=5 deg`: 0.1-0.2 success. |
+| Innovation predictor (M3.2.4) | Does action conditioning help? | **Yes, significantly.** C (proprio+action) beats B (proprio only): dRMSE **-0.000732**, 95% CI [-0.001025, -0.000440], 86.7% of episodes improved. The gain concentrates on *dynamic* channels (`d_ee_angvel` -34.9%). |
+| Innovation predictor (M3.2.4) | Does vision help on top of that? | **No, not in this form.** D vs C: +0.000288, CI crosses 0; a time-scrambled visual control (E) is statistically indistinguishable from D. Reported as a negative result. |
+| VLA closed loop (M3.3) | Does an innovation-gated policy beat plain BC? | See [docs/M3.3_REPORT.md](docs/M3.3_REPORT.md) |
+
+### Engineering highlights
+
+- **Reproducible data contract**: 30-D proprio / 24-D privileged / official 6-D action semantics (x0.02 m, x0.097 rad, EMA alpha=0.2) frozen and audited; SHA-256 manifest over 90 episodes (arrays + meta + every RGB frame).
+- **Temporal audit before training**: 13,320 transitions, exactly one terminal transition per episode, no cross-episode pairs, and `prev_actions` proven to be an EMA identity (fitted alpha = 0.2000, residual 7e-8) — so it is excluded from the prediction target instead of silently inflating scores.
+- **Kinematic-shortcut control**: shows that `d_position ~= velocity x dt` already reaches the kinematic ceiling, so only the velocity-change channels can demonstrate real dynamics learning.
+- **Fault-tolerant long runs**: a server-side watcher survives a Kit crash mid-run (auto-restart, resumable, no duplicated episodes), plus a 2-step field gate before any 90-episode collection.
+- **Honest statistics**: episode (not frame) as the unit, Student-t intervals with the correct small-sample quantile, capacity-matched control arms, and explicit corrections when an earlier claim turned out to be an artefact of the wrong quantile.
+
+## Repository layout
+
+```
+configs/       experiment configs (incl. the full M3.2.4 ablation spec)
+models/        policies, predictors, data interfaces (pure PyTorch + numpy)
+scripts/       collection, freezing/audit, feature extraction, ablation, training, closed-loop eval
+docs/          per-milestone reports + debugging post-mortem
+coordination/  project state and milestone status ledgers
+data/          only small JSON/CSV/PNG results are committed (see .gitignore)
+```
+
+## Reproduce
 
 ```bash
-# M3.1 PPO 基线
+# M3.1 official PPO baseline
 bash scripts/train_ppo.sh
 
-# M3.2.3 多扰动采集（单实例串行、可断点续采、自动验收）
-./env_isaaclab/bin/python scripts/m3_2_3_collect_r5.py --mode verify  --ckpt <PPO.pth> --out ~/m3_2_3_r5
-./env_isaaclab/bin/python scripts/m3_2_3_collect_r5.py --mode collect --ckpt <PPO.pth> --out ~/m3_2_3_r5
-./env_isaaclab/bin/python scripts/m3_2_3_accept.py
+# M3.2.3 perturbed expert collection (single instance, resumable, auto-verified)
+python scripts/m3_2_3_collect_r5.py --mode verify  --ckpt <PPO.pth> --out ~/m3_2_3_r5
+python scripts/m3_2_3_collect_r5.py --mode collect --ckpt <PPO.pth> --out ~/m3_2_3_r5
+python scripts/m3_2_3_accept.py
 
-# M3.2.4 预测器消融
-python3 scripts/m3_2_4_freeze.py && python3 scripts/m3_2_4_audit.py
-python3 scripts/m3_2_4_extract_vision.py          # 3.2 GB 视觉特征缓存
-python3 scripts/run_ablation.py --arms A,M,B,C,D,E --seeds 0,1,2 --epochs 60
+# M3.2.4 predictor ablation
+python scripts/m3_2_4_freeze.py && python scripts/m3_2_4_audit.py
+python scripts/m3_2_4_extract_vision.py          # 3.2 GB Qwen3-VL feature cache
+python scripts/run_ablation.py --arms A,M,B,C,D,E --seeds 0,1,2 --epochs 60
 
-# M3.3 闭环对照
-python3 scripts/m3_3_train.py --mode bc --seed 0 --epochs 80
-python3 scripts/m3_3_train.py --mode adaptive --seed 0 --epochs 80
-./env_isaaclab/bin/python scripts/m3_3_eval.py --policies ppo,bc,adaptive \
+# M3.3 training + closed-loop evaluation
+python scripts/m3_3_train.py --mode bc       --seed 0 --epochs 80
+python scripts/m3_3_train.py --mode adaptive --seed 0 --epochs 80
+python scripts/m3_3_eval.py --policies ppo,bc,adaptive \
     --groups 0:0,3:3,3:5 --seeds 0,1,2,3,4 --tag round1
 ```
 
-## 数据契约（冻结，勿改）
+## Data contract (frozen)
 
-- 30-D proprio：`joint_pos[7], joint_vel[7], fingertip_quat[4](xyzw), ee_linvel[3], ee_angvel[3], prev_actions[6]`
-- 24-D privileged：`fixed_pos[3], fixed_quat[4], held_pos[3], held_quat[4], fingertip_midpoint_pos[3], fingertip_midpoint_quat[4], fingertip_pos_rel_fixed[3]`
-- 动作语义：`action[0:3]×0.02 m`、`action[3:6]×0.097 rad`（轴角），环境侧 EMA α=0.2，位置目标裁剪 ±0.05 m
-- 成功判据：官方 `logs_rew_curr_success`，**reward 从不当作成功标签**
-- 四元数约定：**(x, y, z, w)**
+- 30-D proprio: `joint_pos[7], joint_vel[7], fingertip_quat[4] (xyzw), ee_linvel[3], ee_angvel[3], prev_actions[6]`
+- 24-D privileged: `fixed_pos[3], fixed_quat[4], held_pos[3], held_quat[4], fingertip_midpoint_pos[3], fingertip_midpoint_quat[4], fingertip_pos_rel_fixed[3]` — **never** a policy input
+- Action semantics: `action[0:3] x 0.02 m`, `action[3:6] x 0.097 rad` (axis-angle); env-side EMA alpha = 0.2, position target clipped to +/-0.05 m
+- Success: the official `info["logs_rew_curr_success"]` signal — reward is never used as a success label
+- Quaternion convention: **(x, y, z, w)**
 
-## 不在本仓库的资产（见 .gitignore）
+## Not in this repository
 
-| 资产 | 体积 | 原因 / 重建方式 |
+| Asset | Size | Why / how to rebuild |
 |---|---|---|
-| `data/m3_2_3_perturb/` | 249 MB | 90 条真实扰动轨迹，保留在实验服务器；`scripts/m3_2_3_collect_r5.py` 可重采 |
-| `data/m3_2_4/feat/` | 3.2 GB | Qwen3-VL 特征缓存；`scripts/m3_2_4_extract_vision.py` 可重建（约 12 分钟/90 集） |
-| 所有 `*.pt` | ~40 MB | 权重；配置 + 固定种子 + 训练脚本即可复现 |
+| `data/m3_2_3_perturb/` | 249 MB | 90 real perturbed episodes, kept on the lab server; regenerate with the collector |
+| `data/m3_2_4/feat/` | 3.2 GB | Qwen3-VL feature cache; `scripts/m3_2_4_extract_vision.py` rebuilds it in ~12 min |
+| `*.pt` weights | ~40 MB | configs + fixed seeds + training scripts fully determine them |
+
+## Notes on third-party components
+
+Isaac Lab, Isaac Sim, rl_games and Qwen3-VL are used under their own licences and are **not** vendored here; only my own code, configs and measurement outputs are committed.
+
+---
+
+<sub>Author: newyi - 3042183602@qq.com - built with NVIDIA Isaac Lab 3.0 + PyTorch 2.11 + a frozen Qwen3-VL-4B backbone</sub>

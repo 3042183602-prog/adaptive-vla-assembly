@@ -16,9 +16,9 @@ from PIL import Image
 from qwen3vl_backbone import Qwen3VLBackbone
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--data", default="/home/student4/adaptive_vla_assembly/data/real_rgb_5ep")
-ap.add_argument("--out", default="/home/student4/m3_2_2/feat_cache")
-ap.add_argument("--vlm", default="/home/student4/models/Qwen3-VL-4B-Instruct")
+ap.add_argument("--data", default="<home>/adaptive_vla_assembly/data/real_rgb_5ep")
+ap.add_argument("--out", default="<home>/m3_2_2/feat_cache")
+ap.add_argument("--vlm", default="<home>/models/Qwen3-VL-4B-Instruct")
 ap.add_argument("--device", default="cuda:1")
 ap.add_argument("--batch", type=int, default=8)
 ap.add_argument("--limit", type=int, default=0)

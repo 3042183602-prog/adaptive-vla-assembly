@@ -10,7 +10,7 @@ os.environ.setdefault("OMNI_KIT_ACCEPT_EULA", "YES")
 os.environ.setdefault("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD", "1")
 ap = argparse.ArgumentParser()
 ap.add_argument("--ckpt", required=True)
-ap.add_argument("--out", default="/home/student4/m3_2_3")
+ap.add_argument("--out", default="<home>/m3_2_3")
 ap.add_argument("--xy-mm", type=float, required=True)
 ap.add_argument("--tilt-deg", type=float, required=True)
 ap.add_argument("--episodes", type=int, default=10)
@@ -35,7 +35,7 @@ from isaaclab.sim import PinholeCameraCfg
 from isaaclab.utils import configclass
 
 TASK = "IsaacContrib-Factory-PegInsert-Direct"
-CFG = "/home/student4/IsaacLab/source/isaaclab_tasks/isaaclab_tasks/contrib/factory/agents/rl_games_ppo_cfg.yaml"
+CFG = "<home>/IsaacLab/source/isaaclab_tasks/isaaclab_tasks/contrib/factory/agents/rl_games_ppo_cfg.yaml"
 dev = "cuda:1"
 env_cfg = parse_env_cfg(TASK, device=dev, num_envs=1)
 cams = getattr(env_cfg, "tiled_camera", None)

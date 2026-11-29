@@ -13,12 +13,12 @@ Scope: adaptive_vla_assembly (Factory PegInsert visual behavior cloning)
 
 ## Remote GPU server (verified live)
 
-- Host: 10.8.12.110
+- Host: lab-gpu-server
 - SSH port: 22
-- User: student4
+- User: user
 - Authentication: managed out-of-band by the main operator; credentials are NOT stored in this repository or this file.
-- Isaac Lab: /home/student4/IsaacLab
-- Python: /home/student4/IsaacLab/env_isaaclab/bin/python
+- Isaac Lab: <home>/IsaacLab
+- Python: <home>/IsaacLab/env_isaaclab/bin/python
 - Isaac Lab version: 3.0.0
 - Task: IsaacContrib-Factory-PegInsert-Direct
 - GPU: 2 x NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB each
@@ -37,18 +37,18 @@ Completed at 2026-11-28 11:51 +08:00, checked at 16:03:
 - GPU0 is now used by another student's job; our eval uses spare memory only.
 - Throughput: approximately 1,700-2,100 fps total (varies with GPU contention)
 - Do not start a second formal PPO run.
-- Formal run dir: /home/student4/IsaacLab/logs/rl_games/Factory/2026-11-27_19-38-27
+- Formal run dir: <home>/IsaacLab/logs/rl_games/Factory/2026-11-27_19-38-27
 - Latest best checkpoint: .../nn/Factory.pth (212,885,999 bytes, 2026-11-27 20:41)
 - Periodic checkpoint: .../nn/last_Factory_ep_100_rew_370.70557.pth
 - TensorBoard events: .../summaries/
-- Smoke checkpoint (separate, 16-env 100-iteration run): /home/student4/IsaacLab/logs/rl_games/Factory/2026-11-27_18-51-43/nn/Factory.pth
-- Formal log: /home/student4/ppo_formal.log
+- Smoke checkpoint (separate, 16-env 100-iteration run): <home>/IsaacLab/logs/rl_games/Factory/2026-11-27_18-51-43/nn/Factory.pth
+- Formal log: <home>/ppo_formal.log
 
 ## Independent PPO evaluation
 
 The old eval script was blocked by a missing rl_games RNN-state initialization and
 only produced a traceback. scripts/m3_1_eval.py was corrected with player.reset()
-and uploaded to /home/student4/m3_1_eval.py.
+and uploaded to <home>/m3_1_eval.py.
 
 Verified one-episode evaluation of the formal checkpoint (Factory.pth):
 - loaded: true
@@ -56,7 +56,7 @@ Verified one-episode evaluation of the formal checkpoint (Factory.pth):
 - reward: 363.518626
 - success_any_step: true
 - success_final_step: true
-- output: /home/student4/m3_1_eval_formal/eval.json
+- output: <home>/m3_1_eval_formal/eval.json
 
 Evaluation batches currently verified:
 - 10 episodes on the 20:41 checkpoint: 10/10 success (9 from the first 20-episode
@@ -73,9 +73,9 @@ Evaluation batches currently verified:
 
 ## Remote data state
 
-- /home/student4/m3_1_data: five old episodes from the zero_action_debug collector;
+- <home>/m3_1_data: five old episodes from the zero_action_debug collector;
   arrays.npz ~2.2 KB each, no RGB, not expert trajectories.
-- First real PPO RGB episode: /home/student4/m3_1_real_rgb/ep_000
+- First real PPO RGB episode: <home>/m3_1_real_rgb/ep_000
   - 149 frames, 256x256 JPEG quality 95 (subsampling 0)
   - single-episode success=true; success_step sum=123
   - arrays.npz: action [149,6], obs_policy [149,19], proprio [149,30],
@@ -87,13 +87,13 @@ Evaluation batches currently verified:
   - loader validation: validate_episode ok, RealTrajectoryDataset len=149,
     image uint8 [3,256,256], proprio [30], action [6],
     proprio[:,24:30] == obs_policy[:,13:19], proprio[:,14:18] == obs_policy[:,3:7]
-- Five real PPO RGB episodes: /home/student4/m3_1_real_rgb_5
+- Five real PPO RGB episodes: <home>/m3_1_real_rgb_5
   - 5/5 successful, 745 frames, 256x256 JPEG quality 95
   - all five have success=true and the same 30-D proprio contract
 - scripts/m3_1_collect_real.py is the new collector (not the old no-camera
   m3_1_collect.py). It uses CameraCfg at 256x256, JPEG q95/4:4:4, player.reset(),
   a real checkpoint only, and fails loudly on missing camera/fields.
-- The old /home/student4/m3_1_data is NOT target data and must not be used.
+- The old <home>/m3_1_data is NOT target data and must not be used.
 
 ## Current blockers
 
