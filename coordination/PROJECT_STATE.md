@@ -1,126 +1,153 @@
-# PROJECT_STATE
+# PROJECT_STATE — adaptive_vla_assembly（权威状态记录）
 
-Updated: 2026-11-28 16:04 +08:00
-Scope: adaptive_vla_assembly (Factory PegInsert visual behavior cloning)
+本文件为**项目权威进度记录**。此前任何与本记录冲突的实验结论，以本记录为准。
+最后一次人工同步：2026-11-29（项目负责人提供）
 
-## Live status page (read-only, no credentials)
+---
 
-- Public URL: https://circus-authors-direct-prospect.trycloudflare.com
-- JSON: https://circus-authors-direct-prospect.trycloudflare.com/status.json
-- Auto-refresh: 30 s
-- Tailscale IP of server: 100.82.76.22 (http://100.82.76.22:8099 also works on the tailnet)
-- The quick tunnel URL changes if the cloudflared process restarts.
+## 一、最终研究目标
 
-## Remote GPU server (verified live)
+**Innovation-Driven Adaptive Vision-Language-Action Policy for Precision Assembly**
+（面向精密装配的创新驱动自适应视觉语言动作策略）
 
-- Host: lab-gpu-server
-- SSH port: 22
-- User: user
-- Authentication: managed out-of-band by the main operator; credentials are NOT stored in this repository or this file.
-- Isaac Lab: <home>/IsaacLab
-- Python: <home>/IsaacLab/env_isaaclab/bin/python
-- Isaac Lab version: 3.0.0
-- Task: IsaacContrib-Factory-PegInsert-Direct
-- GPU: 2 x NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB each
-- GPU allocation: formal PPO on GPU 0. GPU 1 is occupied by another user's Strata services; do not use or kill those processes.
-- Disk: / has 41G available (99% used at last check); monitor before large collection.
+目标不是普通行为克隆，也不是单纯提高世界模型预测精度，而是：
 
-## Verified live training state
+> 让机器人预测自身动作的物理后果，根据"实际观测 vs 预测"的差异更新内部环境认知，
+> 并通过深度强化学习优化后续行为，从而在**未知装配条件**下自主适应。
 
-Completed at 2026-11-28 11:51 +08:00, checked at 16:03:
+核心机制：
 
-- Formal PPO: **1500/1500 epochs, completed normally** (MAX EPOCHS NUM, no crash)
-- Total: 98,238,464 frames, 20.41 h, final log reward 378.9169
-- Best checkpoint reward: **383.17807** (Factory.pth, 05:25)
-- Final periodic checkpoint: last_Factory_ep_1500_rew_378.9169.pth
-- Do not start another formal PPO run unless explicitly requested.
-- GPU0 is now used by another student's job; our eval uses spare memory only.
-- Throughput: approximately 1,700-2,100 fps total (varies with GPU contention)
-- Do not start a second formal PPO run.
-- Formal run dir: <home>/IsaacLab/logs/rl_games/Factory/2026-11-27_19-38-27
-- Latest best checkpoint: .../nn/Factory.pth (212,885,999 bytes, 2026-11-27 20:41)
-- Periodic checkpoint: .../nn/last_Factory_ep_100_rew_370.70557.pth
-- TensorBoard events: .../summaries/
-- Smoke checkpoint (separate, 16-env 100-iteration run): <home>/IsaacLab/logs/rl_games/Factory/2026-11-27_18-51-43/nn/Factory.pth
-- Formal log: <home>/ppo_formal.log
+```
+Observation -> Action -> Prediction -> Innovation -> Context Update -> Adaptive Action
+```
 
-## Independent PPO evaluation
+最终希望策略具备**主动辨识未知环境条件**的能力。
 
-The old eval script was blocked by a missing rl_games RNN-state initialization and
-only produced a traceback. scripts/m3_1_eval.py was corrected with player.reset()
-and uploaded to <home>/m3_1_eval.py.
+## 二、实验平台
 
-Verified one-episode evaluation of the formal checkpoint (Factory.pth):
-- loaded: true
-- steps: 149
-- reward: 363.518626
-- success_any_step: true
-- success_final_step: true
-- output: <home>/m3_1_eval_formal/eval.json
+| 项 | 内容 |
+|---|---|
+| 路线 | 原 ZERITH-H1 MuJoCo 路线因腕关节控制精度与接触装配问题**暂时冻结**；当前主平台为 Isaac Lab 3.0 |
+| 任务 | `IsaacContrib-Factory-PegInsert-Direct`（Peg-in-Hole 精密装配，Franka） |
+| 专家 | 官方 PPO / rl_games，SHA-256 `6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124` |
+| 硬件 | 2 × RTX PRO 6000 Blackwell（各 ~96 GB）；**与他人共享，使用前必须检查占用** |
+| 边界 | **Factory 仿真结果不得冒充 ZERITH-H1 实机结果** |
+| 目录 | `adaptive_vla_assembly/` |
+| 执行者 | DeepSeek V4.1 Flash + Harness |
 
-Evaluation batches currently verified:
-- 10 episodes on the 20:41 checkpoint: 10/10 success (9 from the first 20-episode
-  batch log plus the separate 1-episode run).
-- 11-episode continuation on the 21:07 checkpoint: **11/11 successful**
-  (eval.json written; mean reward 377.731852, mean steps 149).
-- Therefore the 20-episode evaluation target is exceeded: **21/21 successful
-  episodes** across two adjacent checkpoints (10 at 20:41 + 11 at 21:07).
-  This is not a single-checkpoint 20-episode run; the checkpoint revision is
-  reported explicitly.
-- The **final best checkpoint (383.17807)** is now being evaluated for 20
-  independent episodes in ~/m3_1_eval_final_20. Its result is not yet available
-  and must not be conflated with the 21/21 result above.
+## 三、已完成阶段（权威结论）
 
-## Remote data state
+### M3.1 PPO 专家基线（已冻结，不再重训）
+1500 epochs 官方 PPO；独立评估 **19/20 = 95%**，mean reward **368.587**，mean steps **149**。
+产出 5 条成功视觉轨迹、745 帧真实仿真 RGB、成功装配视频。
 
-- <home>/m3_1_data: five old episodes from the zero_action_debug collector;
-  arrays.npz ~2.2 KB each, no RGB, not expert trajectories.
-- First real PPO RGB episode: <home>/m3_1_real_rgb/ep_000
-  - 149 frames, 256x256 JPEG quality 95 (subsampling 0)
-  - single-episode success=true; success_step sum=123
-  - arrays.npz: action [149,6], obs_policy [149,19], proprio [149,30],
-    privileged_state [149,24], success_step, reward, terminated/truncated
-  - meta.json: success=true (label added after first collection), camera pose,
-    proprio layout, prev_actions source, privileged layout
-  - local validation copy: coordination/real_sample_ep_000; first frame:
-    coordination/first_real_rgb_256.jpg
-  - loader validation: validate_episode ok, RealTrajectoryDataset len=149,
-    image uint8 [3,256,256], proprio [30], action [6],
-    proprio[:,24:30] == obs_policy[:,13:19], proprio[:,14:18] == obs_policy[:,3:7]
-- Five real PPO RGB episodes: <home>/m3_1_real_rgb_5
-  - 5/5 successful, 745 frames, 256x256 JPEG quality 95
-  - all five have success=true and the same 30-D proprio contract
-- scripts/m3_1_collect_real.py is the new collector (not the old no-camera
-  m3_1_collect.py). It uses CameraCfg at 256x256, JPEG q95/4:4:4, player.reset(),
-  a real checkpoint only, and fails loudly on missing camera/fields.
-- The old <home>/m3_1_data is NOT target data and must not be used.
+### M3.2.1 VLA 模型集成
+Qwen3-VL-4B-Instruct 已就绪（`<home>/models/Qwen3-VL-4B-Instruct`）。
+冻结骨干 ~4.44 B 参数；策略头 ~6.99 M 可训练；64 个空间视觉 Token（每个 2560 维）；
+30-D 本体编码；GRU 历史；Innovation Predictor + Gate；6-D Actor/Critic。
+**注意：前向跑通 ≠ 具备装配能力。**
 
-## Current blockers
+### M3.2.3 多扰动数据集
+90 条真实 Episode / 13,410 帧 RGB / 成功 50 / 失败 40 / 总成功率 **55.56%** / 249 MB /
+完整性验收 90/90 通过。
 
-- 20-episode independent PPO evaluation is still running; do not generalize the
-  current partial successes to a final rate.
-- Only one real expert episode exists; the 5-episode batch has not finished.
-- Disk headroom is 41G; monitor before bulk capture.
-- GPU 1 is occupied by another user; keep all work on GPU 0.
+| XY 偏移 | 0° | 3° | 5° |
+|---|---:|---:|---:|
+| 0 mm | 100% | 70% | 10% |
+| 3 mm | 100% | 50% | 10% |
+| 6 mm | 100% | 40% | 20% |
 
-## Local project
+按倾角汇总：**0° 100% / 3° 53.3% / 5° 13.3%**。
+结论：**倾斜是主要失效因素**；但不能宣称 XY 偏移完全无害，也不能把小样本观察当作确定因果。
 
-- Contract: docs/DATA_CONTRACT.md (30-D proprio, episode-level splits, train-only stats)
-- Dataset: models/real_dataset.py
-- Model/preprocessing: models/vision_policy.py, models/preprocessing.py
-- Training: models/train_real.py
-- Deployment: models/isaac_deploy.py
-- Ablations: models/run_visual_ablation.py
-- 30-D proprio order:
-  joint_pos[7], joint_vel[7], fingertip_quat[4], ee_linvel[3], ee_angvel[3], prev_actions[6]
-- Excluded privileged observation: fingertip_pos_rel_fixed (policy obs[0:3])
-- Image policy: store native >=256 RGB; resize only online at train/deploy.
+### M3.2.4 Innovation Predictor 消融（统计已完成）
+一步 `d_proprio` RMSE：A 0.016795 / B 0.006780 / **C 0.006047** / D 0.006336 / E 0.006318。
 
-## Agent dependencies
+- 已证实：**动作条件相对仅本体有统计显著改善**（C vs B），增益集中在速度变化，尤其末端角速度。
+- 未证实：当前 Qwen3-VL 空间 Token 能改善动力学预测（D vs C 不显著，视觉打乱对照 E 与 D 无显著差异）。
+- 决策：Innovation Predictor **优先用 C**，不强制视觉参与动力学预测；视觉仍保留在 VLA 策略输入中。
 
-- Agent 1: read-only monitor of formal PPO on the remote host; must not start a duplicate run.
-- Agent 2: remote RGB collector and first real episode; main operator handles SSH/auth and uploads scripts.
-- Agent 3: dataset interface frozen; assist only with real-data ingestion.
-- Agent 4: integrate first real trajectory into existing training; no new synthetic training.
-- Agent 5: research complete; no new literature task this round.
-- Agent 6: acceptance after real PPO eval and real RGB episode exist.
+### M3.3 首次完整闭环对照（45 个匹配 Episode）
+PPO **9/15 = 60%** / VLA-BC **0/15** / Adaptive VLA **0/15**。
+基础 VLA 失败 → 自适应机制**未得到有效验证**。Adaptive gate 均值 ≈ 0.52、context_change 过大，需重新设计。
+当前策略：**先修基础策略，不动 Adaptive**。
+
+### M3.3.1 根因定位与最小修复
+根因：原 30-D proprio 缺少 PPO 使用的 `obs_policy[0:3]`（末端相对孔位）→ 补到 **33-D**。
+
+| 指标 | 修复前 | 修复后 |
+|---|---:|---:|
+| test 首步动作 L2 误差 | 1.496 | **0.715** |
+| 0mm/0° 闭环成功 | 0/5 | **3/5** |
+| mean reward | 46.3 | 248.28 |
+| 同条件 PPO | 5/5 | 5/5 |
+
+模型 `models/m3_3_1/bc/ckpt.pt`，commit `47b3b25`。
+两个失败 Episode 停在最后几毫米对准，**未进入插入阶段** → 问题在动作生成与闭环收敛，
+不是已入孔后的接触卡滞。**"动作幅值不足是否为直接原因"当时仍需干预实验验证**（见第四节）。
+
+**重要纠正（永久生效）**：M3.3 报告中"动作幅值 1.75 → 0.60 塌陷"属**统计口径错误**，已作废。
+统一 L2 口径：PPO 1.898 / BC 1.672 / Adaptive 2.273。**不存在三倍塌陷。**
+
+## 四、当前技术架构
+
+```
+RGB + Language -> Frozen Qwen3-VL (64 spatial tokens, 2560-D)
+33-D Robot State -> Proprio Encoder
+           视觉语言特征 + 本体特征 -> GRU Context
+Action-conditioned Predictor (M3.2.4 arm C) -> Innovation
+Innovation -> Context Adaptation / Action Correction
+                     -> Actor -> 6-D Action -> Isaac Lab
+未来：DRL 优化 Actor 与自适应机制
+```
+
+**科研边界（必须遵守的表述）**：33-D 中新增的 3 维由官方仿真观测提供，
+因此现阶段是**几何状态辅助 VLA**，**不是纯视觉自主定位策略**；
+真实机器人上需由视觉定位 / 手眼标定 / 状态估计提供等价信息。
+
+## 五、M3.3.2 与本记录之后的最新进展（Harness 于 2026-11-29 完成）
+
+> 负责人记录将 M3.3.2 标为"正在推进"，实际已于 2026-11-29 完成并验收通过，证据如下。
+
+1. **动作诊断（在专家自身状态上按 XY 距离分档，避免分岔轨迹误判）**
+   - 留出数据、XY 0–2 mm：XY 动作余弦 **0.670**、幅值比 **0.764**；
+     Z 余弦 **1.000**、旋转余弦 **0.920** → **Z 下降与旋转已被复现，XY 是唯一瓶颈（方向 + 幅值）**。
+2. **最小干预实验（回答"幅值不足是否为直接原因"）：是，但不是全部。**
+   XY 增益扫描（开发 seed 10–14，同一 Isaac 会话）：1.00 → 5/5、**1.15 → 5/5（reward 更高）**、1.30 → **3/5（过冲）**。
+3. **闭环验收（全新 seed 5–9，孔块落点 max_diff 0.0 m）**
+   - PPO **5/5**（mean reward 362.78）
+   - **VLA-BC（33-D + XY gain 1.15）4/5 = 80%**（mean reward 297.1）
+   - 唯一失败 seed 8 为**顶穿/过冲**（最终 z −46.7 mm），失效模式已从"悬停"变为"过冲"。
+4. **门槛达成（≥4/5）**，基础策略冻结：`models/m3_3_2/final_policy/`
+   （`ckpt.pt` SHA-256 `0e786590542e0730…`、`gain_xy=1.15`、`gain_z=1.0`、`gain_rot=1.0`）。
+5. **未执行（按最小改动原则，记录在报告）**：加权损失、action chunking、DAgger 纠错微调。
+6. **必须携带的告警**：同一 checkpoints 在 seed 0–4 为 3/5、10–14 为 5/5、5–9 为 4/5（合计 12/15 ≈ 80%），
+   **种子方差大**，不得宣称稳定 80%；正式统计需 ≥30 episodes。
+7. 报告：`docs/M3.3.2_REPORT.md`；commit `1ad7b92`。
+
+## 六、后续主线：M3.4 Innovation-driven Adaptive VLA + DRL
+
+- 使用已训练的**动作条件预测器（arm C）**。
+- 对创新量做**合理标准化**。
+- 创新量转化为**受约束的上下文更新或动作修正**，**禁止覆盖整个 GRU 历史状态**。
+- 用 PPO 优化自适应 Actor。
+- **匹配闭环对照：关闭创新机制 vs 启用创新机制**。
+- 重点验证 **3° 与 5° 倾斜**条件下的成功率（PPO 在 5° 仅 ~20%，这是自适应机制该赢的战场）。
+- 进一步研究**主动辨识动作**。
+
+**最终核心指标是真实仿真装配成功率与未知扰动下的适应能力**，
+而不是预测 loss、参数量或接口测试数量。
+
+## 七、项目管理纪律
+
+1. 时间紧迫，不重复证明已有基础设施，优先复用已验证代码。
+2. 复杂任务最多两个职责明确的子代理；**不要让子代理做长时间轮询**；短任务主代理直接执行。
+3. **保留真实负面实验结果**。
+4. **禁止**修改成功判据、挑选测试 seed、虚构科研成果。
+5. 每阶段的**匹配条件**（同 seed、同扰动、同增益、同初始位姿）必须显式校验并记录（`MATCHING ok`）。
+6. 数据/特征/权重不进 git（`.gitignore`）；仓库只放代码、配置、报告与小体积结果。
+
+## 八、关键路径与凭据（不写入仓库）
+
+- 服务器与工具链细节、GPU 检查命令、SSH 用法：见 `coordination/` 下的运维记录（**不含密码**）。
+- 密码类信息**永不落盘**。
