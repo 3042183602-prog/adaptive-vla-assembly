@@ -1,0 +1,172 @@
+{
+ "milestone": "M3.7.0.1",
+ "title": "Constant-Bias Null Baseline",
+ "purpose": "Decide whether the M3.6.1 success improvement over the frozen VLA-BC can be explained by a constant Z action bias of +0.153 applied for 15 control steps at the L1 trigger.",
+ "status": "pre-registered BEFORE any pilot or formal episode was run",
+ "revision": 2,
+ "revision_history": ["1: initial pre-registration (three arms A/B/C, separate-process pairing assumed)",
+                      "2: added the A2 noise-reference role and changed the pairing mechanism to pre-L1 action replay, after the direction probe showed the frozen VLA pipeline is not reproducible across processes; no threshold, seed, scene, metric or decision rule was changed"],
+ "frozen_assets": {
+  "vla_bc": {
+   "path": "models/m3_3_2/final_policy/ckpt.pt",
+   "sha256": "0e786590542e0730aca76bf04b1f6aff15dbed270fce26cff0e7f4f492a77d51",
+   "note": "byte-identical to models/m3_3_1/bc/ckpt.pt"
+  },
+  "ppo_player": {
+   "path": "~/IsaacLab/logs/rl_games/Factory/2026-11-27_19-38-27/nn/Factory.pth",
+   "sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124"
+  },
+  "innovation_predictor": {
+   "path": "models/innovation/m3_2_4/armC_seed2/ckpt.pt",
+   "sha256_16": "0d8c5382832423cb",
+   "note": "frozen; NOT loaded by any arm of this milestone"
+  }
+ },
+ "arms": {
+  "A": {
+   "arm_flag": "control",
+   "controller": "frozen VLA-BC (M3.3.2)",
+   "action_transform": "clip(raw, mean +- 3 sigma) then XY *= 1.15",
+   "l1_behaviour": "no intervention, BC continues"
+  },
+  "B": {
+   "arm_flag": "bias",
+   "controller": "frozen VLA-BC (M3.3.2), same transform as A",
+   "l1_behaviour": "for 15 control steps the executed action is a_bc_exec with action[2] += 0.153; XY and rotation channels untouched; BC resumes at t+15",
+   "z_bias": 0.153
+  },
+  "C": {
+   "arm_flag": "treatment",
+   "controller": "official rl_games PPO player (frozen)",
+   "l1_behaviour": "for 15 control steps the executed action is the raw player output (no BC gain applied); BC resumes at t+15",
+   "note": "identical code path as the M3.6.1 treatment arm"
+  },
+  "A2": {
+   "arm_flag": "control",
+   "controller": "frozen VLA-BC (M3.3.2), same transform as A",
+   "l1_behaviour": "no intervention; replay of the same prefix record as B and C, then a live BC continuation",
+   "purpose": "run-to-run noise reference: A2 starts from the very same branch point as A, so the difference between A and A2 measures pipeline noise. It is NEVER used in a primary test (H1/H2/H3 use A, B and C only).",
+   "added_in": "prereg revision 2 (before any episode of the new design was run)"
+  }
+ },
+ "mounting_note": "Roles A/A2/B/C are separate evaluator process invocations; the matched block is created by replaying the recorded pre-L1 action sequence, not by re-running the policy, because the frozen VLA pipeline is not reproducible across processes (measured: identical state, action[0] differs by up to 0.89).",
+ "l1_trigger": {
+  "source": "the M3.6.1 implementation, reused verbatim (scripts/m3_3_eval.py)",
+  "xy_mm_below": 5,
+  "z_mm_above": 8,
+  "patience_steps": 8,
+  "z_progress_tol_mm": 0.5,
+  "note": "fired on the first state where the counter reaches 8; the counter resets whenever the peg advances more than 0.5 mm downward"
+ },
+ "window": {
+  "steps": 15,
+  "interval": "[t, t+15) in control-step indices; BC resumes at t+15",
+  "reconstruction_rule": "if the episode terminates or truncates inside the window the armed step count is recorded as-is and the window is marked incomplete"
+ },
+ "scenes": [
+  {
+   "xy_mm": 0,
+   "tilt_deg": 0,
+   "key": "xy00mm_tilt00deg"
+  },
+  {
+   "xy_mm": 3,
+   "tilt_deg": 3,
+   "key": "xy03mm_tilt03deg"
+  }
+ ],
+ "seeds": {
+  "formal": [
+   400,
+   401,
+   402,
+   403,
+   404,
+   405,
+   406,
+   407,
+   408,
+   409
+  ],
+  "pilot": [
+   410,
+   411
+  ],
+  "pilot_note": "both pilot seeds are run in both scenes (4 pilot blocks, 16 episodes); the pilot is a mechanism gate and never enters any statistic",
+  "pilot_legacy_map": {
+   "xy00mm_tilt00deg": 410,
+   "xy03mm_tilt03deg": 411
+  },
+  "replacement_pool_in_order": [
+   415,
+   416,
+   417,
+   418,
+   419,
+   420,
+   421,
+   422,
+   423,
+   424
+  ],
+  "probe_only_excluded_from_all_statistics": [
+   425
+  ],
+  "note": "one seed produces one matched block: the same seed is run for A, B and C in the same scene"
+ },
+ "pairing_requirement": {
+  "definition": "a matched block is valid only if the complete pre-L1 state AND the BC control history are identical across A, B and C for that seed",
+  "compared_fields": [
+   "l1_ref_step (integer equality)",
+   "joint_pos (7)",
+   "joint_vel (7)",
+   "fingertip_midpoint_pos (3)",
+   "fingertip_midpoint_quat (4)",
+   "held_pos (3)",
+   "held_quat (4)",
+   "fixed_pos (3)",
+   "fixed_quat (4)",
+   "obs_policy (19) reconstructed from proprio+rel_xyz",
+   "30-D proprio",
+   "BC GRU hidden (512)",
+   "executed action history [0, l1_ref_step)"
+  ],
+  "tolerances_max_abs_diff": {
+   "l1_ref_step": 0,
+   "positions_m": 0.000001,
+   "quaternions": 0.000001,
+   "joint_pos_rad": 0.000001,
+   "joint_vel": 0.0001,
+   "vel_obs": 0.0001,
+   "obs_policy": 0.000001,
+   "proprio_30": 0.0001,
+   "hidden_512": 0.0001,
+   "action_history": 0.000001
+  },
+  "action": "if any field of any arm exceeds its tolerance the whole block is invalid: all three episodes of that block are excluded, retained on disk and reported, and the block is re-run with the next seed of replacement_pool_in_order. No episode may be dropped for any other reason."
+ },
+ "statistics": {
+  "unit": "matched block (episode), never the control step",
+  "success_ci": "Wilson score 95% interval per arm per scene",
+  "paired_difference_ci": "Newcombe method 10 for paired proportions",
+  "paired_test": "McNemar exact, two-sided",
+  "continuous": "paired per-block differences, bootstrap 95% percentile interval, 10000 resamples, seed 7",
+  "curves": "z, XY and tilt error versus window index k in [-5, +20] with k=0 at the L1 state",
+  "reported_uncertainty": "n=10 blocks per scene; the exact McNemar test cannot reach p<0.05 unless the discordant split is at least 6-0, so this milestone is descriptive unless the effect is large"
+ },
+ "decision_rules": {
+  "H1_constant_bias_explains_teacher": "B - A >= +30 pp with McNemar p < 0.05 AND |C - B| <= 20 pp",
+  "H2_state_conditioned_teacher": "C - B >= +30 pp with McNemar p < 0.05",
+  "H3_bias_cannot_fix_geometry": "in the 3mm/3deg scene the B arm advances Z by >= 5 mm more than A while its success gain stays below 20 pp",
+  "equivalence_disclaimer": "a non-significant C - B difference is NOT evidence that B and C are equivalent; with n=10 the interval is wide and this will be reported explicitly"
+ },
+ "forbidden": [
+  "training or fine-tuning any model",
+  "modifying any frozen checkpoint",
+  "modifying the L1 thresholds, the success criterion or the M3.6.1 artefacts",
+  "flipping the sign of the bias if the direction probe disagrees with the code reading",
+  "dropping an episode because its outcome is inconvenient",
+  "describing simulation results as real-robot results",
+  "describing privileged simulator geometry as pure visual perception"
+ ]
+}

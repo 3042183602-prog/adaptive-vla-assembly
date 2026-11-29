@@ -79,13 +79,54 @@ ap.add_argument("--stag-z-min-mm", type=float, default=8.0,
 ap.add_argument("--takeover-at", type=int, default=-1,
                 help="M3.5: after this many steps hand control to the frozen PPO expert for the "
                      "rest of the episode (teacher-recovery test). -1 disables.")
-ap.add_argument("--arm", default="control", choices=["control", "treatment"],
+ap.add_argument("--arm", default="control", choices=["control", "treatment", "bias", "probe"],
                 help="M3.6.1: control = frozen VLA-BC only. treatment = frozen VLA-BC plus a "
                      "fixed-length frozen-PPO intervention that starts on the step where the "
-                     "existing L1 near-stagnation condition (unchanged thresholds) first fires.")
+                     "existing L1 near-stagnation condition (unchanged thresholds) first fires. "
+                     "M3.7.0.1: bias = frozen VLA-BC plus a constant Z offset added to the BC "
+                     "action for the same fixed-length window (no expert involved).")
 ap.add_argument("--l1-takeover-steps", type=int, default=15,
                 help="M3.6.1: number of consecutive control steps executed by the frozen expert "
                      "after the L1 trigger (only used with --arm treatment).")
+ap.add_argument("--z-bias", type=float, default=0.153,
+                help="M3.7.0.1: constant offset added to the Z component (index 2) of the BC "
+                     "action inside the L1 window, i.e. after the +-3 sigma clip and after the XY "
+                     "gain, and before the official env position clip. Only index 2 is touched.")
+ap.add_argument("--stop-after-window", action="store_true",
+                help="M3.7.0.1: stop the episode right after the L1 window ends. Used only by the "
+                     "open-loop direction probe; such runs are never part of any statistic.")
+ap.add_argument("--probe-hold-steps", type=int, default=10,
+                help="M3.7.0.1 kinematic probe: number of zero-action hold steps before the scripted "
+                     "Z-only action is applied (--arm probe only).")
+ap.add_argument("--probe-delta", type=float, default=0.0,
+                help="M3.7.0.1 kinematic probe: constant value written into action[2] after the hold "
+                     "(no policy is queried at all; --arm probe only).")
+ap.add_argument("--write-prefix", default="",
+                help="M3.7.0.1: when the L1 condition first fires, store the complete pre-L1 record "
+                     "(executed actions, every per-step row, and the policy state that produced the "
+                     "next action) under this directory, so the other arms can replay it exactly.")
+ap.add_argument("--prefix-dir", default="",
+                help="M3.7.0.1: replay the stored pre-L1 record from this directory instead of "
+                     "querying the policy for the first K steps. The environment is deterministic "
+                     "given the action sequence, so every arm then starts from a bit-identical "
+                     "state even across separate processes.")
+ap.add_argument("--sim-reset", action="store_true",
+                help="M3.7.0.1: call sim.reset() before the env reset of every episode. Needed "
+                     "because env.reset() alone does not erase the previous episode's physical "
+                     "state: after a deep insertion the next episode of the same process starts "
+                     "from a contaminated state (measured: the prefix replay of that episode then "
+                     "diverges by 9.7 mm).")
+ap.add_argument("--render-settle", type=int, default=0,
+                help="M3.7.0.1: number of extra render passes per step before the camera frame is "
+                     "read (0 = the historical behaviour, which is known to return stale frames).")
+ap.add_argument("--render-settle-mode", default="render", choices=["render", "update"],
+                help="M3.7.0.1: 'render' repeats sim.render(), 'update' calls app.update() first.")
+ap.add_argument("--repeat", type=int, default=1,
+                help="M3.7.0.1 determinism check: run every (policy, group, seed) this many times "
+                     "inside ONE process and store the repeats in numbered directories.")
+ap.add_argument("--probe-z-delta", default="",
+                help="M3.7.0.1: not used by the policy loop; carried through to meta.json so the "
+                     "probe tag records which Z offset an episode belongs to.")
 ap.add_argument("--adapter", default="",
                 help="M3.4: innovation-driven residual adapter checkpoint; "
                      "a_final = gain * a_base + gate * delta_a (frozen base policy)")
@@ -162,6 +203,16 @@ log("ENV_READY step_dt=%.6f max_episode_length=%d cameras=%s" % (
 # ------------------------------------------------------------------ M3.1 helpers
 def read_rgb():
     raw.sim.render()
+    # M3.7.0.1 note: two identical rollouts of the same seed inside ONE process do not agree from
+    # control step 0 (action[0] differs by up to 0.9 even though the recorded state is identical),
+    # which means the frame the policy reads is not a deterministic function of the physics state.
+    # Extra render passes were tried (--render-settle) and did NOT remove it, so the historical
+    # behaviour is kept unchanged and the matched-block design instead replays the recorded pre-L1
+    # action sequence, which the physics engine does reproduce bit-exactly.
+    for _ in range(max(0, int(a.render_settle))):
+        if a.render_settle_mode == "update":
+            app.update()
+        raw.sim.render()
     rgb = camera.data.output["rgb"]
     if rgb is None or rgb.ndim != 4 or rgb.shape[0] < 1:
         raise RuntimeError("bad camera output")
@@ -500,13 +551,39 @@ def teacher():
     return _TEACHER["ppo"]
 
 
-def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
+def save_prefix(path: Path, rows, K, h, prev_proprio, prev_action, stag_best_z, stag_count,
+                l1_count, l1_step, prev_rel_xyz):
+    """M3.7.0.1: freeze the complete pre-L1 record so the other arms can start from it."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"m__K": np.int32(K), "m__stag_best_z": np.float64(stag_best_z),
+               "m__stag_count": np.int32(stag_count), "m__l1_count": np.int32(l1_count),
+               "m__l1_step": np.int32(l1_step),
+               "m__prev_rel_xyz": np.asarray(prev_rel_xyz, dtype=np.float32)}
+    for name, val in (("h", h), ("prev_proprio", prev_proprio), ("prev_action", prev_action)):
+        payload["m__" + name] = (val.detach().float().cpu().numpy() if val is not None
+                                 else np.zeros(1, dtype=np.float32))
+    for key, val in rows.items():
+        payload["r__" + key] = np.asarray(val[:K + 1])
+    np.savez_compressed(path, **payload)
+    return path
+
+
+def load_prefix(path: Path):
+    with np.load(path) as zp:
+        meta = {k[3:]: zp[k] for k in zp.files if k.startswith("m__")}
+        rows = {k[3:]: [np.array(x) for x in zp[k]] for k in zp.files if k.startswith("r__")}
+    return meta, rows
+
+
+def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0, rep: int = 0):
     pol = policies[policy_name]
     if hasattr(pol, "gain_xy"):
         pol.gain_xy = float(gain_xy)
     torch.manual_seed(seed)
     np.random.seed(seed)
     pol.reset()
+    if a.sim_reset:
+        raw.sim.reset()          # full simulation reset: erase the previous episode completely
     obs = env.reset()[0]
     rng = np.random.default_rng(seed)
     obs, pert = perturb_fixed_asset(xy_mm, tilt_deg, rng)
@@ -518,7 +595,9 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
                             # ---- M3.6.1 intervention records (all per executed control step) ----
                             "actor", "action_bc_raw", "action_bc_clip_gain", "action_expert_raw",
                             "rel_xyz", "d_rel_xyz", "tilt_err_deg", "l1_count", "action_saturated",
-                            "finite_ok")}
+                            "finite_ok",
+                            # ---- M3.7.0.1 constant-bias records ----
+                            "in_window", "z_bias")}
     teach = teacher() if (a.probe_expert or a.takeover_at >= 0 or a.takeover_stagnation
                           or a.arm == "treatment") else None
     stag_best_z = 1e9
@@ -537,19 +616,100 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
         A_STD_NP = np.asarray(pol.a_std.detach().cpu().numpy(), dtype=np.float32)
     success_any = False
     steps = 0
+    stopped_early = False
     prev_action = None
     # M3.6.1 bookkeeping
     l1_ref_step = -1      # index of the state where L1 first fired (identical definition as before)
     l1_win_start = -1     # first control step executed by the frozen expert (treatment only)
     l1_pre = None         # trigger snapshot  -> XY(t)
     l1_post = None        # snapshot at t+15 -> XY(t+15)
+    capture_prefix_at = -1
     ppo_steps = 0
+    bias_steps = 0
     prev_rel_xyz = None
+    # ---------------- M3.7.0.1: replay a stored pre-L1 record ----------------
+    # The environment is deterministic given the action sequence (verified: two independent
+    # processes holding the same zero action produce bit-identical states), while the frozen VLA
+    # policy is not deterministic across processes (its camera frame is read asynchronously).
+    # Replaying the recorded pre-L1 action sequence therefore reproduces the pre-intervention
+    # state exactly, which is what the matched-block design requires.
+    start_t = 0
+    replay_report = None
+    prefix_meta_out = None
+    if a.prefix_dir:
+        scene_key_ = "xy%02dmm_tilt%02ddeg" % (int(xy_mm), int(tilt_deg))
+        ppath = Path(a.prefix_dir) / scene_key_ / ("seed_%d_gain%.2f.npz" % (seed, gain_xy))
+        if not ppath.exists():
+            # no L1 trigger was recorded for this (scene, seed): there is nothing to replay and
+            # the arm is identical to plain frozen-BC control. Recorded, never silently dropped.
+            log("REPLAY_MISSING %s -> running without a prefix (no L1 trigger recorded)" % ppath)
+            replay_report = {"prefix": str(ppath), "missing": True}
+            ppath = None
+    if a.prefix_dir and ppath is not None:
+        pmeta, prows = load_prefix(ppath)
+        Kpre = int(pmeta["K"])
+        if Kpre <= 0:
+            raise SystemExit("prefix record has no usable L1 trigger: %s" % ppath)
+        pre_act = np.asarray(prows["action"], dtype=np.float32)
+        for i in range(Kpre):
+            read_rgb()   # keep the render history identical to a live rollout, then discard it
+            obs, reward, terminated, truncated, info = env.step(
+                torch.as_tensor(pre_act[i], device=a.device).reshape(1, 6))
+        obs_policy = policy_obs_tensor(obs)
+        cur_prop = proprio_from_state(obs_policy)
+        cur_priv = privileged_from_state(obs_policy)
+        diff = {"rel_xyz": float(np.abs(cur_priv[21:24]
+                                        - np.asarray(prows["rel_xyz"][Kpre], np.float32)).max()),
+                "proprio": float(np.abs(cur_prop
+                                       - np.asarray(prows["proprio"][Kpre], np.float32)).max()),
+                "privileged": float(np.abs(cur_priv
+                                          - np.asarray(prows["privileged"][Kpre],
+                                                       np.float32)).max())}
+        replay_report = {"prefix": str(ppath), "K": int(Kpre), "max_abs_diff": diff}
+        log("REPLAY %s K=%d max_abs_diff=%s" % (ppath.name, Kpre, json.dumps(diff)))
+        if max(diff.values()) > 1e-9:
+            raise SystemExit("prefix replay does not reproduce the recorded pre-L1 state "
+                             "(%.3e): refusing to call the block paired" % max(diff.values()))
+        rows = {k: list(v)[:Kpre] for k, v in prows.items()}
+        stag_best_z = float(pmeta["stag_best_z"])
+        stag_count = int(pmeta["stag_count"])
+        l1_count = int(pmeta["l1_count"])
+        prev_rel_xyz = np.asarray(pmeta["prev_rel_xyz"], dtype=np.float32)
+        prev_action = (np.asarray(prows["action"][Kpre - 1], dtype=np.float32) if Kpre > 0
+                       else None)
+        if isinstance(pol, VlaPolicy):
+            h_np = np.asarray(pmeta["h"], dtype=np.float32)
+            if h_np.size > 1:
+                pol.h = torch.as_tensor(h_np, device=a.device).reshape(1, -1)
+            pp_np = np.asarray(pmeta["prev_proprio"], dtype=np.float32)
+            if pp_np.size > 1:
+                pol.prev_proprio = torch.as_tensor(pp_np, device=a.device)
+            pa_np = np.asarray(pmeta["prev_action"], dtype=np.float32)
+            if pa_np.size > 1:
+                pol.prev_action = torch.as_tensor(pa_np, device=a.device)
+        start_t = Kpre
     t_start = time.time()
-    for t in range(a.max_steps):
+    for t in range(start_t, a.max_steps):
         rgb = read_rgb()
         proprio = proprio_from_state(obs_policy)
-        action, diag, _ = pol.act(obs_policy, proprio, rgb)
+        # state that the L1 branch point needs: the policy state BEFORE this step's action and the
+        # detector counters BEFORE they are updated, so a replay can reproduce them exactly
+        h_before = pol.h.clone() if isinstance(pol, VlaPolicy) else None
+        pp_before = pol.prev_proprio if isinstance(pol, VlaPolicy) else None
+        pa_before = pol.prev_action if isinstance(pol, VlaPolicy) else None
+        det_before = (stag_best_z, stag_count, l1_count)
+        if a.arm == "probe":
+            # M3.7.0.1 pure-kinematic direction probe: no policy is queried, the action is a
+            # scripted constant on the Z channel only, applied after a zero-action hold. Used
+            # exclusively to establish the sign of the action -> physical motion mapping.
+            probe_a = np.zeros(6, dtype=np.float32)
+            if t >= a.probe_hold_steps:
+                probe_a[2] = float(a.probe_delta)
+            action = torch.as_tensor(probe_a, device=a.device).reshape(1, 6)
+            diag = {"latency_s": 0.0, "innovation_norm": float("nan"), "gate": float("nan"),
+                    "context_change": 0.0, "delta_a_abs": float("nan")}
+        else:
+            action, diag, _ = pol.act(obs_policy, proprio, rgb)
         bc_action_np = action[0].detach().float().cpu().numpy().astype(np.float32)
         bc_raw_np = np.asarray(getattr(pol, "raw_log", [])[-1] if getattr(pol, "raw_log", None)
                                else bc_action_np, dtype=np.float32)
@@ -587,24 +747,36 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
             l1_ref_step = l1_step
             l1_pre = {"step": int(l1_step), "xy_mm": xy_err_m * 1000.0, "z_mm": z_now * 1000.0,
                       "tilt_deg": tilt_now}
-            if a.arm == "treatment":
+            if a.arm in ("treatment", "bias"):
                 l1_win_start = l1_step
                 trigger_info.update({"trigger_xy_mm": xy_err_m * 1000.0,
                                      "trigger_z_mm": z_now * 1000.0,
                                      "trigger_tilt_deg": tilt_now, "trigger_step": t})
+            capture_prefix_at = t
         if l1_post is None and l1_ref_step >= 0 and t == l1_ref_step + a.l1_takeover_steps:
             # protocol index t+15: the state reached after exactly N control steps from t
             l1_post = {"step": int(t), "xy_mm": xy_err_m * 1000.0, "z_mm": z_now * 1000.0,
                        "tilt_deg": tilt_now}
-        in_window = bool(a.arm == "treatment" and l1_win_start >= 0
+        in_window = bool(a.arm in ("treatment", "bias") and l1_win_start >= 0
                          and l1_win_start <= t < l1_win_start + a.l1_takeover_steps)
         takeover = bool((a.takeover_at >= 0 and t >= a.takeover_at) or takeover_step == t
-                        or in_window)
+                        or (a.arm == "treatment" and in_window))
         if takeover:
             if expert_a is None:
                 raise RuntimeError("takeover requested but no frozen expert action was computed")
             action = torch.as_tensor(expert_a, device=a.device).reshape(1, 6)
             ppo_steps += 1
+        # ---------------- M3.7.0.1: constant Z bias arm ----------------
+        # bc_exec has already been through clip(+-3 sigma) and the XY gain inside VlaPolicy.act();
+        # the only change here is a constant offset on the Z component (index 2). XY and the three
+        # rotation channels are untouched, and the official env position clip (pos_action_bounds)
+        # still applies downstream inside Isaac Lab. No second gain, no rescaling of the offset.
+        z_bias_applied = 0.0
+        if a.arm == "bias" and in_window:
+            action = action.clone()
+            action[0, 2] = action[0, 2] + float(a.z_bias)
+            z_bias_applied = float(a.z_bias)
+            bias_steps += 1
         act_np = action[0].detach().cpu().numpy().astype(np.float32)
         rel_np = np.asarray(rel_xyz, dtype=np.float32)
         d_rel = (rel_np - prev_rel_xyz) if prev_rel_xyz is not None else np.zeros(3, np.float32)
@@ -620,7 +792,9 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
         rows["is_takeover"].append(float(takeover))
         rows["action_raw"].append(bc_raw_np)
         rows["wall_ts"].append(float(time.perf_counter()))
-        if a.dump_visual and getattr(pol, "hidden_log", None):
+        # the GRU hidden state is needed to prove that A/B/C share the same BC history at L1,
+        # so it is always recorded (512 floats per step); the visual tokens stay optional.
+        if getattr(pol, "hidden_log", None) and isinstance(pol, VlaPolicy):
             rows["hidden"].append(pol.hidden_log[-1])
         rows["actor"].append(float(takeover))
         rows["action_bc_raw"].append(bc_raw_np)
@@ -632,8 +806,19 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
         rows["tilt_err_deg"].append(float(tilt_now))
         rows["l1_count"].append(int(l1_count))
         rows["action_saturated"].append(sat)
+        rows["in_window"].append(float(in_window))
+        rows["z_bias"].append(float(z_bias_applied))
         rows["finite_ok"].append(float(bool(np.isfinite(act_np).all() and np.isfinite(proprio).all()
                                             and np.isfinite(bc_raw_np).all())))
+        if a.write_prefix and capture_prefix_at == t and prefix_meta_out is None:
+            scene_key_ = "xy%02dmm_tilt%02ddeg" % (int(xy_mm), int(tilt_deg))
+            ppath_out = (Path(a.write_prefix) / scene_key_
+                         / (("seed_%d_gain%.2f" % (seed, gain_xy))
+                            + ("" if rep == 0 else "_r%d" % rep) + ".npz"))
+            save_prefix(ppath_out, rows, t, h_before, pp_before, pa_before,
+                        det_before[0], det_before[1], det_before[2], t, rel_np)
+            prefix_meta_out = {"path": str(ppath_out), "K": int(t)}
+            log("PREFIX_WRITTEN %s K=%d" % (ppath_out, t))
         rows["latency_s"].append(diag["latency_s"])
         rows["innovation_norm"].append(diag["innovation_norm"])
         rows["gate"].append(diag["gate"])
@@ -659,11 +844,18 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
         steps += 1
         if term or trunc:
             break
+        # stop after the post-window state t+15 has been recorded: the window itself occupies
+        # control steps [t, t+15) and the state at t+15 is the one M3.6.1 reports as "plus 15".
+        if (a.stop_after_window and a.arm in ("bias", "treatment") and l1_win_start >= 0
+                and t >= l1_win_start + a.l1_takeover_steps):
+            stopped_early = True
+            break
     wall = time.time() - t_start
     # include the run tag: without it two runs of the same (policy, group, seed) overwrite
     # each other (this actually happened in the M3.5 pilot and destroyed the probe records)
     ep_dir = OUT / a.tag / policy_name / ("xy%02dmm_tilt%02ddeg" % (int(xy_mm), int(tilt_deg))) / (
-        "seed_%d" % seed if gain_xy == 1.0 else "seed_%d_gain%.2f" % (seed, gain_xy))
+        ("seed_%d" % seed if gain_xy == 1.0 else "seed_%d_gain%.2f" % (seed, gain_xy))
+        + ("" if rep == 0 else "_r%d" % rep))
     ep_dir.mkdir(parents=True, exist_ok=True)
     arrays = {k: np.asarray(v) for k, v in rows.items()}
     np.savez_compressed(ep_dir / "arrays.npz", **arrays)
@@ -707,6 +899,14 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
         "l1_window_end_exclusive": (int(l1_win_start + a.l1_takeover_steps)
                                     if l1_win_start >= 0 else -1),
         "ppo_steps_executed": int(ppo_steps),
+        "z_bias": float(a.z_bias),
+        "bias_steps_executed": int(bias_steps),
+        "stop_after_window": bool(a.stop_after_window),
+        "stopped_early": bool(stopped_early),
+        "probe_z_delta": a.probe_z_delta,
+        "repeat_index": int(rep),
+        "prefix_written": prefix_meta_out,
+        "prefix_replay": replay_report,
         "l1_trigger": l1_pre,
         "l1_plus15": l1_post,
         "delta_xy_15_mm": ((l1_post["xy_mm"] - l1_pre["xy_mm"])
@@ -747,7 +947,8 @@ for policy_name in POLICIES:
     for gain in gains:
         for (xy_mm, tilt_deg) in GROUPS:
             for seed in SEEDS:
-                results.append(run_episode(policy_name, xy_mm, tilt_deg, seed, gain))
+                for rep in range(max(1, int(a.repeat))):
+                    results.append(run_episode(policy_name, xy_mm, tilt_deg, seed, gain, rep))
 
 # ------------------------------------------------------------------ summary
 summary = {"tag": a.tag, "policies": POLICIES, "groups": GROUPS, "seeds": SEEDS,
