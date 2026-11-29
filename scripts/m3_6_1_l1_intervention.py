@@ -36,7 +36,11 @@ EVAL = ROOT / "scripts" / "m3_3_eval.py"
 OUT = ROOT / "data" / "m3_6_1"
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--mode", default="all", choices=["pilot", "formal", "all", "analyze"])
+ap.add_argument("--mode", default="all",
+                choices=["pilot", "gate", "formal", "all", "analyze"],
+                help="pilot = run the 4 mechanism episodes; gate = re-evaluate the 9 pilot "
+                     "checks on existing pilot output only; formal = 40 episodes; all = pilot "
+                     "then formal; analyze = statistics on existing output")
 ap.add_argument("--python", default=sys.executable, help="interpreter that has Isaac Lab")
 ap.add_argument("--ckpt-dir", default=str(ROOT / "models" / "m3_3_2"))
 ap.add_argument("--gain-sweep", default="1.15")
@@ -76,16 +80,16 @@ def verify_assets():
     ckpt = Path(args.ckpt_dir) / "final_policy" / "ckpt.pt"
     if not ckpt.exists():
         raise SystemExit("frozen VLA-BC checkpoint not found: %s" % ckpt)
-    got = sha256(ckpt)
-    out["vla_bc"] = {"path": str(ckpt), "sha256": got, "expected": VLA_BC_SHA256,
-                     "ok": got == VLA_BC_SHA256}
+    vla_sha = sha256(ckpt)
+    out["vla_bc"] = {"path": str(ckpt), "sha256": vla_sha, "expected": VLA_BC_SHA256,
+                     "ok": vla_sha == VLA_BC_SHA256}
     if args.ppo_ckpt:
         p = Path(os.path.expanduser(args.ppo_ckpt))
         if not p.exists():
             raise SystemExit("frozen PPO checkpoint not found: %s" % p)
-        got = sha256(p)
-        out["ppo"] = {"path": str(p), "sha256": got, "expected": PPO_SHA256,
-                      "ok": got == PPO_SHA256}
+        ppo_sha = sha256(p)
+        out["ppo"] = {"path": str(p), "sha256": ppo_sha, "expected": PPO_SHA256,
+                      "ok": ppo_sha == PPO_SHA256}
         out["ppo"]["ok"] = bool(out["ppo"]["ok"])
     else:
         out["ppo"] = {"path": None, "ok": None,
@@ -93,8 +97,8 @@ def verify_assets():
     twin = Path(args.ckpt_dir).parent / "m3_3_1" / "bc" / "ckpt.pt"
     if twin.exists():
         tsha = sha256(twin)
-        out["vla_bc_twin"] = {"path": str(twin), "sha256": tsha, "expected": got,
-                              "ok": tsha == got,
+        out["vla_bc_twin"] = {"path": str(twin), "sha256": tsha, "expected": vla_sha,
+                              "ok": tsha == vla_sha,
                               "note": "models/m3_3_1/bc/ckpt.pt must be byte-identical to the frozen "
                                       "final_policy copy; the evaluator's <dir>/bc/ckpt.pt layout "
                                       "resolves to it as well"}
@@ -223,6 +227,16 @@ def load_episodes(raw_root, tag, seed_map, keep_arrays=True):
                 meta["_scene"] = skey
                 eps.append(meta)
     return eps
+
+
+def pilot_seed_map(assign):
+    """Only the first assigned seed of each arm per scene: the 4-episode mechanism pilot."""
+    out = {"assignment_seed": assign["assignment_seed"], "rule": "pilot: first seed of each arm per scene",
+           "scenes": {}}
+    for skey, info in assign["scenes"].items():
+        out["scenes"][skey] = {"xy_mm": info["xy_mm"], "tilt_deg": info["tilt_deg"],
+                               "control": info["control"][:1], "treatment": info["treatment"][:1]}
+    return out
 
 
 # ------------------------------------------------------------------ pilot gate
@@ -423,7 +437,7 @@ def main():
                     "%s_%s_%s_s%d" % (pilot_tag, arm, skey, seed))
         if args.dry_run:
             return 0
-        eps = load_episodes(raw_root, pilot_tag, assign)
+        eps = load_episodes(raw_root, pilot_tag, pilot_seed_map(assign))
         pilot = pilot_checks(eps)
         (OUT / "pilot_check.json").write_text(json.dumps(pilot, indent=1, default=str),
                                               encoding="utf-8")
@@ -433,20 +447,34 @@ def main():
             log("PILOT FAILED -> formal run not started (designed stop)")
             return 2
 
+    if args.mode == "gate":
+        eps = load_episodes(raw_root, pilot_tag, pilot_seed_map(assign))
+        pilot = pilot_checks(eps)
+        (OUT / "pilot_check.json").write_text(json.dumps(pilot, indent=1, default=str),
+                                              encoding="utf-8")
+        log("PILOT " + json.dumps({k: v.get("ok") if isinstance(v, dict) else v
+                                   for k, v in pilot.items()}, default=str))
+        return 0 if pilot["PASS"] else 2
+
     if args.mode in ("formal", "all"):
         if (raw_root / formal_tag).exists():
             raise SystemExit("formal output already exists (%s); refusing to overwrite history"
                              % (raw_root / formal_tag))
+        # The seed -> arm assignment is PER SCENE, so each arm runs one scene at a time;
+        # taking the union of the two scenes' seed lists would put a seed into an arm it was
+        # not assigned to in the other scene.
         for arm in ("control", "treatment"):
-            scene_list = scenes()
-            seeds = sorted({s for (xy, tilt) in scene_list
-                            for s in assign["scenes"][scene_key(xy, tilt)][arm]})
-            run(eval_cmd(arm, scene_list, seeds, formal_tag), "%s_%s" % (formal_tag, arm))
+            for (xy, tilt) in scenes():
+                skey = scene_key(xy, tilt)
+                seeds = sorted(assign["scenes"][skey][arm])
+                run(eval_cmd(arm, [(xy, tilt)], seeds, formal_tag),
+                    "%s_%s_%s" % (formal_tag, arm, skey))
         if args.dry_run:
             return 0
 
     tag = formal_tag if (raw_root / formal_tag).exists() else pilot_tag
-    eps = load_episodes(raw_root, tag, assign, keep_arrays=False)
+    seed_map = assign if tag == formal_tag else pilot_seed_map(assign)
+    eps = load_episodes(raw_root, tag, seed_map, keep_arrays=False)
     summary = summarise(eps)
     summary["source_tag"] = tag
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1, default=str), encoding="utf-8")
