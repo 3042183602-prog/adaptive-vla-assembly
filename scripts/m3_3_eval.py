@@ -525,6 +525,6 @@ log("SUMMARY " + json.dumps({p: {k: per_policy[p][k] for k in ("episodes", "succ
                                                                "mean_reward", "mean_latency_s")}
                              for p in POLICIES}))
 log("MATCHING ok=%s max_diff=%s" % (summary["matching_ok"], summary["matching_hole_pose_max_abs_diff_m"]))
+log("M3_3_EVAL_DONE %s" % a.tag)   # BEFORE shutdown: Kit can swallow logs during app.close()
 env.close()
 app.close()
-log("M3_3_EVAL_DONE %s" % a.tag)

@@ -39,7 +39,7 @@ motivation for the visual/adaptive part of this project.
 | Perturbation study | What actually breaks peg-in-hole? | **Tilt dominates.** `tilt=0`: 10/10 success at 0, 3 and 6 mm offset. `tilt=5 deg`: 0.1-0.2 success. |
 | Innovation predictor (M3.2.4) | Does action conditioning help? | **Yes, significantly.** C (proprio+action) beats B (proprio only): dRMSE **-0.000732**, 95% CI [-0.001025, -0.000440], 86.7% of episodes improved. The gain concentrates on *dynamic* channels (`d_ee_angvel` -34.9%). |
 | Innovation predictor (M3.2.4) | Does vision help on top of that? | **No, not in this form.** D vs C: +0.000288, CI crosses 0; a time-scrambled visual control (E) is statistically indistinguishable from D. Reported as a negative result. |
-| VLA closed loop (M3.3) | Does an innovation-gated policy beat plain BC? | See [docs/M3.3_REPORT.md](docs/M3.3_REPORT.md) |
+| VLA closed loop (M3.3) | Do the VLA policies execute the task? | **No, not yet.** PPO **9/15 (60%)**; VLA-BC **0/15**; Adaptive VLA **0/15** under identical initial states (`MATCHING max_diff = 0.0 m`). Adaptive does not beat BC; the failure is diagnosed (action-timing regression R²≈0.55, first-step deviation L2 1.0–1.9) — see [docs/M3.3_REPORT.md](docs/M3.3_REPORT.md). |
 
 ### Engineering highlights
 
