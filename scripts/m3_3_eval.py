@@ -68,6 +68,11 @@ ap.add_argument("--stag-xy-mm", type=float, default=2.0)
 ap.add_argument("--stag-patience", type=int, default=15)
 ap.add_argument("--stag-z-tol-mm", type=float, default=0.5)
 ap.add_argument("--stag-min-step", type=int, default=20)
+ap.add_argument("--stag-xy-max-mm", type=float, default=5.0,
+                help="M3.5 v2: only take over while the XY error is still small enough for the teacher")
+ap.add_argument("--stag-z-min-mm", type=float, default=8.0,
+                help="M3.5 v2: only take over while the peg is still above the hole tip frame "
+                     "(obs_policy[2] = fingertip minus hole-tip frame, so > 0 means outside the hole)")
 ap.add_argument("--takeover-at", type=int, default=-1,
                 help="M3.5: after this many steps hand control to the frozen PPO expert for the "
                      "rest of the episode (teacher-recovery test). -1 disables.")
@@ -479,6 +484,7 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
     stag_best_z = 1e9
     stag_count = 0
     takeover_step = -1
+    trigger_info = {}
     if teach is not None:
         teach.reset()
     success_any = False
@@ -501,8 +507,12 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
             stag_count = 0
         elif t >= a.stag_min_step and xy_err_m * 1000.0 > a.stag_xy_mm:
             stag_count += 1
-        if a.takeover_stagnation and takeover_step < 0 and stag_count >= a.stag_patience:
+        teacher_ok = (xy_err_m * 1000.0 < a.stag_xy_max_mm and z_now * 1000.0 > a.stag_z_min_mm)
+        if (a.takeover_stagnation and takeover_step < 0 and stag_count >= a.stag_patience
+                and teacher_ok):
             takeover_step = t
+            trigger_info.update({"trigger_xy_mm": xy_err_m * 1000.0, "trigger_z_mm": z_now * 1000.0,
+                                 "trigger_step": t})
         takeover = bool((a.takeover_at >= 0 and t >= a.takeover_at) or takeover_step == t)
         if takeover:
             action = torch.as_tensor(expert_a, device=a.device).reshape(1, 6)
@@ -564,6 +574,8 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
         "instruction": a.instruction, "takeover_at": int(a.takeover_at),
         "takeover_stagnation": bool(a.takeover_stagnation),
         "takeover_step": int(takeover_step),
+        "trigger_info": trigger_info,
+        "contact_state": "unknown (this Factory task exposes no contact sensor; not inferred)",
         "stag_params": {"xy_mm": a.stag_xy_mm, "patience": a.stag_patience,
                         "z_tol_mm": a.stag_z_tol_mm, "min_step": a.stag_min_step},
         "probe_expert": bool(a.probe_expert),
