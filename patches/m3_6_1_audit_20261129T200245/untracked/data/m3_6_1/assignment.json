@@ -1,0 +1,82 @@
+{
+ "assets": {
+  "vla_bc": {
+   "path": "/srv/drone/Desktop/\u96f6\u6b21\u65b9/adaptive_vla_assembly/models/m3_3_2/final_policy/ckpt.pt",
+   "sha256": "0e786590542e0730aca76bf04b1f6aff15dbed270fce26cff0e7f4f492a77d51",
+   "expected": "0e786590542e0730aca76bf04b1f6aff15dbed270fce26cff0e7f4f492a77d51",
+   "ok": true
+  },
+  "ppo": {
+   "path": null,
+   "ok": null,
+   "note": "not given on the command line; the evaluator uses its default"
+  },
+  "vla_bc_twin": {
+   "path": "/srv/drone/Desktop/\u96f6\u6b21\u65b9/adaptive_vla_assembly/models/m3_3_1/bc/ckpt.pt",
+   "sha256": "0e786590542e0730aca76bf04b1f6aff15dbed270fce26cff0e7f4f492a77d51",
+   "expected": "0e786590542e0730aca76bf04b1f6aff15dbed270fce26cff0e7f4f492a77d51",
+   "ok": true,
+   "note": "models/m3_3_1/bc/ckpt.pt must be byte-identical to the frozen final_policy copy; the evaluator's <dir>/bc/ckpt.pt layout resolves to it as well"
+  }
+ },
+ "assignment_seed": 20261129,
+ "rule": "per scene: 300-319 shuffled once with the recorded seed; the first 10 seeds become control, the next 10 become treatment",
+ "scenes": {
+  "xy00mm_tilt00deg": {
+   "xy_mm": 0,
+   "tilt_deg": 0,
+   "control": [
+    305,
+    308,
+    301,
+    302,
+    312,
+    316,
+    310,
+    306,
+    314,
+    315
+   ],
+   "treatment": [
+    300,
+    319,
+    309,
+    304,
+    317,
+    311,
+    303,
+    307,
+    318,
+    313
+   ]
+  },
+  "xy03mm_tilt03deg": {
+   "xy_mm": 3,
+   "tilt_deg": 3,
+   "control": [
+    311,
+    317,
+    318,
+    316,
+    306,
+    314,
+    300,
+    315,
+    307,
+    308
+   ],
+   "treatment": [
+    319,
+    310,
+    302,
+    304,
+    312,
+    303,
+    305,
+    313,
+    309,
+    301
+   ]
+  }
+ }
+}
