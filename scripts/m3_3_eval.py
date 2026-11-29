@@ -58,6 +58,10 @@ ap.add_argument("--image-size", type=int, default=256)
 ap.add_argument("--max-steps", type=int, default=200)
 ap.add_argument("--instruction", default="Insert the peg into the hole.")
 ap.add_argument("--action-clip-sigma", type=float, default=3.0)
+ap.add_argument("--gain-sweep", default="",
+                help="M3.3.2: comma separated XY action gains applied to VLA policies "
+                     "(e.g. 1.0,1.15,1.30). The gain scales the policy's XY displacement "
+                     "command before the official env semantics; no double scaling.")
 a, _unknown = ap.parse_known_args()
 
 from isaaclab.app import AppLauncher
@@ -289,6 +293,7 @@ class VlaPolicy:
         self.a_mean = torch.tensor(st["action_mean"], dtype=torch.float32, device=a.device)
         self.a_std = torch.tensor(st["action_std"], dtype=torch.float32, device=a.device)
         self.clip = float(a.action_clip_sigma)
+        self.gain_xy = 1.0
         self.meta = {"kind": "vla_policy", "ckpt": str(ckpt_path), "sha256_16": self.sha,
                      "mode": ckpt["mode"], "params": ckpt["history"]["params"],
                      "proprio_ext": self.proprio_ext,
@@ -325,6 +330,9 @@ class VlaPolicy:
         action = out["action"]
         action = torch.clamp(action, self.a_mean - self.clip * self.a_std,
                              self.a_mean + self.clip * self.a_std)
+        if self.gain_xy != 1.0:
+            action = action.clone()
+            action[:, 0:3] = action[:, 0:3] * self.gain_xy
         self.h = out["hidden"]
         self.prev_proprio = prop[0].clone()
         self.prev_action = action[0].clone()
@@ -401,8 +409,10 @@ for name in POLICIES:
 
 
 # ------------------------------------------------------------------ episode loop
-def run_episode(policy_name, xy_mm, tilt_deg, seed):
+def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
     pol = policies[policy_name]
+    if hasattr(pol, "gain_xy"):
+        pol.gain_xy = float(gain_xy)
     torch.manual_seed(seed)
     np.random.seed(seed)
     pol.reset()
@@ -447,12 +457,13 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed):
         if term or trunc:
             break
     wall = time.time() - t_start
-    ep_dir = OUT / policy_name / ("xy%02dmm_tilt%02ddeg" % (int(xy_mm), int(tilt_deg))) / ("seed_%d" % seed)
+    ep_dir = OUT / policy_name / ("xy%02dmm_tilt%02ddeg" % (int(xy_mm), int(tilt_deg))) / (
+        "seed_%d" % seed if gain_xy == 1.0 else "seed_%d_gain%.2f" % (seed, gain_xy))
     ep_dir.mkdir(parents=True, exist_ok=True)
     arrays = {k: np.asarray(v) for k, v in rows.items()}
     np.savez_compressed(ep_dir / "arrays.npz", **arrays)
     meta = {
-        "policy": policy_name, "policy_meta": pol.meta,
+        "policy": policy_name, "policy_meta": pol.meta, "gain_xy": float(gain_xy),
         "perturbation": pert, "seed": seed,
         "xy_mm": float(xy_mm), "tilt_deg": float(tilt_deg),
         "steps": steps, "success": bool(success_any),
@@ -480,11 +491,14 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed):
     return meta
 
 
+GAINS = [float(x) for x in a.gain_sweep.split(",") if x.strip()] or [1.0]
 results = []
 for policy_name in POLICIES:
-    for (xy_mm, tilt_deg) in GROUPS:
-        for seed in SEEDS:
-            results.append(run_episode(policy_name, xy_mm, tilt_deg, seed))
+    gains = GAINS if policy_name != "ppo" else [1.0]
+    for gain in gains:
+        for (xy_mm, tilt_deg) in GROUPS:
+            for seed in SEEDS:
+                results.append(run_episode(policy_name, xy_mm, tilt_deg, seed, gain))
 
 # ------------------------------------------------------------------ summary
 summary = {"tag": a.tag, "policies": POLICIES, "groups": GROUPS, "seeds": SEEDS,

@@ -1,0 +1,26 @@
+{
+ "policy": "VLA-BC (33-D input) with deployment-time XY action gain",
+ "weights_from": "models/m3_3_1/bc/ckpt.pt",
+ "ckpt_sha256": "0e786590542e0730aca76bf04b1f6aff15dbed270fce26cff0e7f4f492a77d51",
+ "ckpt_sha256_16": "0e786590542e0730",
+ "proprio_dim": 33,
+ "proprio_ext": "rel_pos: obs_policy[0:3] appended to the 30-D contract",
+ "gain_xy": 1.15,
+ "gain_z": 1.0,
+ "gain_rot": 1.0,
+ "gain_selected_on": "dev seeds 10-14 (gain 1.00 -> 5/5, 1.15 -> 5/5, 1.30 -> 3/5)",
+ "acceptance_seeds": [
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "acceptance_result": {
+  "ppo": "5/5",
+  "vla_bc_gain1.15": "4/5"
+ },
+ "action_clip_sigma": 3.0,
+ "action_semantics": "official Factory 6-D action: xyz x 0.02 m, axis-angle x 0.097 rad, env EMA alpha=0.2, |a|<=1.0",
+ "note": "the XY gain multiplies the policy XY command before env semantics; no double scaling"
+}
