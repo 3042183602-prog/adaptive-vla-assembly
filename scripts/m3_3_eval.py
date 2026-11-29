@@ -79,6 +79,13 @@ ap.add_argument("--stag-z-min-mm", type=float, default=8.0,
 ap.add_argument("--takeover-at", type=int, default=-1,
                 help="M3.5: after this many steps hand control to the frozen PPO expert for the "
                      "rest of the episode (teacher-recovery test). -1 disables.")
+ap.add_argument("--arm", default="control", choices=["control", "treatment"],
+                help="M3.6.1: control = frozen VLA-BC only. treatment = frozen VLA-BC plus a "
+                     "fixed-length frozen-PPO intervention that starts on the step where the "
+                     "existing L1 near-stagnation condition (unchanged thresholds) first fires.")
+ap.add_argument("--l1-takeover-steps", type=int, default=15,
+                help="M3.6.1: number of consecutive control steps executed by the frozen expert "
+                     "after the L1 trigger (only used with --arm treatment).")
 ap.add_argument("--adapter", default="",
                 help="M3.4: innovation-driven residual adapter checkpoint; "
                      "a_final = gain * a_base + gate * delta_a (frozen base policy)")
@@ -197,6 +204,24 @@ def privileged_from_state(obs_policy):
     return np.concatenate((vec(raw.fixed_pos), vec(raw.fixed_quat), vec(raw.held_pos),
                            vec(raw.held_quat), vec(raw.fingertip_midpoint_pos),
                            vec(raw.fingertip_midpoint_quat), obs[0:3]), 0).astype(np.float32)
+
+
+def quat_angle_deg(q1, q2):
+    """Absolute rotation angle (deg) between two xyzw quaternions (measurement only)."""
+    q1 = np.asarray(q1, dtype=np.float64)
+    q2 = np.asarray(q2, dtype=np.float64)
+    q1 = q1 / (np.linalg.norm(q1) + 1e-12)
+    q2 = q2 / (np.linalg.norm(q2) + 1e-12)
+    w = float(np.clip(abs(float(np.dot(q1, q2))), 0.0, 1.0))
+    return float(np.degrees(2.0 * np.arccos(w)))
+
+
+def tilt_error_deg(priv):
+    """Angle between the held peg frame and the hole frame, from the 24-D privileged vector.
+
+    Measurement only: the privileged vector is never a policy input (see DATA_CONTRACT).
+    """
+    return quat_angle_deg(priv[10:14], priv[3:7])
 
 
 def scalar_bool(value):
@@ -489,8 +514,13 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
     rows = {k: [] for k in ("step", "action", "proprio", "reward", "success_step", "terminated",
                             "truncated", "latency_s", "innovation_norm", "gate", "context_change",
                             "action_magnitude", "action_delta_norm", "privileged", "expert_action",
-                            "is_takeover", "hidden", "wall_ts", "action_raw")}
-    teach = teacher() if (a.probe_expert or a.takeover_at >= 0 or a.takeover_stagnation) else None
+                            "is_takeover", "hidden", "wall_ts", "action_raw",
+                            # ---- M3.6.1 intervention records (all per executed control step) ----
+                            "actor", "action_bc_raw", "action_bc_clip_gain", "action_expert_raw",
+                            "rel_xyz", "d_rel_xyz", "tilt_err_deg", "l1_count", "action_saturated",
+                            "finite_ok")}
+    teach = teacher() if (a.probe_expert or a.takeover_at >= 0 or a.takeover_stagnation
+                          or a.arm == "treatment") else None
     stag_best_z = 1e9
     stag_count = 0
     takeover_step = -1
@@ -499,14 +529,30 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
     l1_step = -1
     if teach is not None:
         teach.reset()
+    # action-clip statistics of the frozen BC policy, used only to audit saturation
+    A_MEAN_NP = A_STD_NP = None
+    A_CLIP = float(getattr(pol, "clip", a.action_clip_sigma))
+    if getattr(pol, "a_mean", None) is not None:
+        A_MEAN_NP = np.asarray(pol.a_mean.detach().cpu().numpy(), dtype=np.float32)
+        A_STD_NP = np.asarray(pol.a_std.detach().cpu().numpy(), dtype=np.float32)
     success_any = False
     steps = 0
     prev_action = None
+    # M3.6.1 bookkeeping
+    l1_ref_step = -1      # index of the state where L1 first fired (identical definition as before)
+    l1_win_start = -1     # first control step executed by the frozen expert (treatment only)
+    l1_pre = None         # trigger snapshot  -> XY(t)
+    l1_post = None        # snapshot at t+15 -> XY(t+15)
+    ppo_steps = 0
+    prev_rel_xyz = None
     t_start = time.time()
     for t in range(a.max_steps):
         rgb = read_rgb()
         proprio = proprio_from_state(obs_policy)
         action, diag, _ = pol.act(obs_policy, proprio, rgb)
+        bc_action_np = action[0].detach().float().cpu().numpy().astype(np.float32)
+        bc_raw_np = np.asarray(getattr(pol, "raw_log", [])[-1] if getattr(pol, "raw_log", None)
+                               else bc_action_np, dtype=np.float32)
         expert_a = None
         if teach is not None:
             expert_act, _, _ = teach.act(obs_policy, proprio, rgb)
@@ -532,20 +578,62 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
             takeover_step = t
             trigger_info.update({"trigger_xy_mm": xy_err_m * 1000.0, "trigger_z_mm": z_now * 1000.0,
                                  "trigger_step": t})
-        takeover = bool((a.takeover_at >= 0 and t >= a.takeover_at) or takeover_step == t)
+        priv = privileged_from_state(obs_policy)
+        tilt_now = tilt_error_deg(priv)
+        # ---------------- M3.6.1: L1-triggered fixed-length expert window ----------------
+        # The L1 condition above is reused verbatim (same thresholds, same counter): nothing
+        # about detection changes here. Only what the episode does with the trigger changes.
+        if l1_step >= 0 and l1_ref_step < 0:
+            l1_ref_step = l1_step
+            l1_pre = {"step": int(l1_step), "xy_mm": xy_err_m * 1000.0, "z_mm": z_now * 1000.0,
+                      "tilt_deg": tilt_now}
+            if a.arm == "treatment":
+                l1_win_start = l1_step
+                trigger_info.update({"trigger_xy_mm": xy_err_m * 1000.0,
+                                     "trigger_z_mm": z_now * 1000.0,
+                                     "trigger_tilt_deg": tilt_now, "trigger_step": t})
+        if l1_post is None and l1_ref_step >= 0 and t == l1_ref_step + a.l1_takeover_steps:
+            # protocol index t+15: the state reached after exactly N control steps from t
+            l1_post = {"step": int(t), "xy_mm": xy_err_m * 1000.0, "z_mm": z_now * 1000.0,
+                       "tilt_deg": tilt_now}
+        in_window = bool(a.arm == "treatment" and l1_win_start >= 0
+                         and l1_win_start <= t < l1_win_start + a.l1_takeover_steps)
+        takeover = bool((a.takeover_at >= 0 and t >= a.takeover_at) or takeover_step == t
+                        or in_window)
         if takeover:
+            if expert_a is None:
+                raise RuntimeError("takeover requested but no frozen expert action was computed")
             action = torch.as_tensor(expert_a, device=a.device).reshape(1, 6)
+            ppo_steps += 1
         act_np = action[0].detach().cpu().numpy().astype(np.float32)
+        rel_np = np.asarray(rel_xyz, dtype=np.float32)
+        d_rel = (rel_np - prev_rel_xyz) if prev_rel_xyz is not None else np.zeros(3, np.float32)
+        prev_rel_xyz = rel_np
+        sat = 0.0
+        if A_MEAN_NP is not None:
+            sat = float(np.any(np.abs(bc_raw_np - A_MEAN_NP) > A_CLIP * A_STD_NP))
         rows["step"].append(t)
         rows["action"].append(act_np)
         rows["proprio"].append(proprio)
-        rows["privileged"].append(privileged_from_state(obs_policy))
+        rows["privileged"].append(priv)
         rows["expert_action"].append(expert_a if expert_a is not None else np.full(6, np.nan, np.float32))
         rows["is_takeover"].append(float(takeover))
-        rows["action_raw"].append(getattr(pol, "raw_log", [np.zeros(6, np.float32)])[-1])
+        rows["action_raw"].append(bc_raw_np)
+        rows["wall_ts"].append(float(time.perf_counter()))
         if a.dump_visual and getattr(pol, "hidden_log", None):
             rows["hidden"].append(pol.hidden_log[-1])
-            rows["wall_ts"].append(float(time.perf_counter()))
+        rows["actor"].append(float(takeover))
+        rows["action_bc_raw"].append(bc_raw_np)
+        rows["action_bc_clip_gain"].append(bc_action_np)
+        rows["action_expert_raw"].append(expert_a if expert_a is not None
+                                         else np.full(6, np.nan, np.float32))
+        rows["rel_xyz"].append(rel_np)
+        rows["d_rel_xyz"].append(d_rel)
+        rows["tilt_err_deg"].append(float(tilt_now))
+        rows["l1_count"].append(int(l1_count))
+        rows["action_saturated"].append(sat)
+        rows["finite_ok"].append(float(bool(np.isfinite(act_np).all() and np.isfinite(proprio).all()
+                                            and np.isfinite(bc_raw_np).all())))
         rows["latency_s"].append(diag["latency_s"])
         rows["innovation_norm"].append(diag["innovation_norm"])
         rows["gate"].append(diag["gate"])
@@ -555,6 +643,11 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
         prev_action = act_np
         obs, reward, terminated, truncated, info = env.step(action)
         obs_policy = policy_obs_tensor(obs)
+        if isinstance(pol, VlaPolicy):
+            # M3.6.1 requirement: the policy's own prev_action must be the action that was
+            # actually executed (during an expert window that is the expert action, not the
+            # frozen BC action that was computed and discarded).
+            pol.prev_action = torch.as_tensor(act_np, device=a.device).clone()
         rows["reward"].append(float(torch.as_tensor(reward).reshape(-1)[0].item()))
         succ = step_success(info)
         success_any = success_any or succ
@@ -606,6 +699,40 @@ def run_episode(policy_name, xy_mm, tilt_deg, seed, gain_xy: float = 1.0):
                         "z_tol_mm": a.stag_z_tol_mm, "min_step": a.stag_min_step},
         "probe_expert": bool(a.probe_expert),
         "privileged_used_as_input": False,
+        # ---------------- M3.6.1 ----------------
+        "arm": a.arm,
+        "l1_takeover_steps": int(a.l1_takeover_steps),
+        "l1_ref_step": int(l1_ref_step),
+        "l1_window_start": int(l1_win_start),
+        "l1_window_end_exclusive": (int(l1_win_start + a.l1_takeover_steps)
+                                    if l1_win_start >= 0 else -1),
+        "ppo_steps_executed": int(ppo_steps),
+        "l1_trigger": l1_pre,
+        "l1_plus15": l1_post,
+        "delta_xy_15_mm": ((l1_post["xy_mm"] - l1_pre["xy_mm"])
+                           if (l1_pre is not None and l1_post is not None) else None),
+        "delta_z_15_mm": ((l1_post["z_mm"] - l1_pre["z_mm"])
+                          if (l1_pre is not None and l1_post is not None) else None),
+        "delta_tilt_15_deg": ((l1_post["tilt_deg"] - l1_pre["tilt_deg"])
+                              if (l1_pre is not None and l1_post is not None) else None),
+        "window_completed": bool(l1_post is not None),
+        "final_rel_xyz_m": ([float(x) for x in np.asarray(rows["rel_xyz"])[-1]]
+                            if rows["rel_xyz"] else None),
+        "final_xy_mm": (float((np.asarray(rows["rel_xyz"])[-1][0] ** 2
+                               + np.asarray(rows["rel_xyz"])[-1][1] ** 2) ** 0.5) * 1000.0
+                        if rows["rel_xyz"] else None),
+        "final_z_mm": (float(np.asarray(rows["rel_xyz"])[-1][2]) * 1000.0
+                       if rows["rel_xyz"] else None),
+        "action_saturation_ratio": (float(np.mean(rows["action_saturated"]))
+                                    if rows["action_saturated"] else None),
+        "all_finite": bool(all(v > 0.0 for v in rows["finite_ok"])) if rows["finite_ok"] else None,
+        "wall_ts_monotonic": (bool(np.all(np.diff(np.asarray(rows["wall_ts"])) > 0.0))
+                              if len(rows["wall_ts"]) > 1 else None),
+        "failure_type": ("success" if success_any else
+                         ("timeout" if float(rows["truncated"][-1]) > 0 else
+                          ("overshoot_or_penetration"
+                           if (float(np.asarray(rows["rel_xyz"])[-1][2]) * 1000.0) < -4.0
+                           else "not_inserted"))),
     }
     (ep_dir / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     log("EPISODE " + json.dumps({k: meta[k] for k in ("policy", "xy_mm", "tilt_deg", "seed", "steps",
