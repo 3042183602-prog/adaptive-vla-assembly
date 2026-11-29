@@ -1,0 +1,123 @@
+{
+ "n_windows": {
+  "treatment": 19,
+  "control": 19
+ },
+ "action_semantics": {
+  "bc_raw": "actor output before clipping and before XY gain",
+  "bc_exec": "clip(+-3 sigma of train action stats) then XY * 1.15",
+  "ppo_exec": "official player output fed to env unchanged (|a|<=1 enforced by env semantics)",
+  "pos_scale_m_per_unit": 0.02,
+  "rot_scale_rad_per_unit": 0.097,
+  "gain_xy": 1.15
+ },
+ "treatment_action": {
+  "diff_z_mean": {
+   "mean": 0.153,
+   "sd": 0.065,
+   "n": 19
+  },
+  "diff_xy_norm_mean": {
+   "mean": 0.69,
+   "sd": 0.325,
+   "n": 19
+  },
+  "diff_norm_mean": {
+   "mean": 0.913,
+   "sd": 0.425,
+   "n": 19
+  },
+  "diff_z_sign_consistency": {
+   "mean": 0.947,
+   "sd": 0.093,
+   "n": 19
+  },
+  "bc_sat_mean": {
+   "mean": 0.309,
+   "sd": 0.075,
+   "n": 19
+  },
+  "ppo_sat_mean": {
+   "mean": 0.52,
+   "sd": 0.074,
+   "n": 19
+  },
+  "action_continuity": {
+   "mean": 0.806,
+   "sd": 0.295,
+   "n": 19
+  }
+ },
+ "treatment_effect": {
+  "dz_window_mm": {
+   "mean": 16.821,
+   "sd": 10.75,
+   "n": 19
+  },
+  "dxy_window_mm": {
+   "mean": 0.034,
+   "sd": 0.833,
+   "n": 19
+  },
+  "d_tilt_window_deg": {
+   "mean": 0.0,
+   "sd": 0.0,
+   "n": 19
+  }
+ },
+ "control_effect": {
+  "dz_window_mm": {
+   "mean": 9.825,
+   "sd": 11.296,
+   "n": 19
+  },
+  "dxy_window_mm": {
+   "mean": -0.123,
+   "sd": 1.015,
+   "n": 19
+  },
+  "d_tilt_window_deg": {
+   "mean": 0.0,
+   "sd": 0.0,
+   "n": 19
+  }
+ },
+ "treatment_success_vs_failure": {
+  "success": {
+   "n": 16,
+   "xy0": 1.581,
+   "z0": 30.3,
+   "tilt0": 1.117,
+   "dz_window_mm": 17.506,
+   "diff_z_mean": 0.162,
+   "diff_norm_mean": 0.883,
+   "bc_sat_mean": 0.319,
+   "ppo_sat_mean": 0.522
+  },
+  "failure": {
+   "n": 3,
+   "xy0": 1.41,
+   "z0": 29.378,
+   "tilt0": 2.995,
+   "dz_window_mm": 13.167,
+   "diff_z_mean": 0.106,
+   "diff_norm_mean": 1.067,
+   "bc_sat_mean": 0.256,
+   "ppo_sat_mean": 0.511
+  }
+ },
+ "learnability": {
+  "n_windows": 19,
+  "target_dim": 6,
+  "leave_one_out_mse": 0.581,
+  "target_variance": 0.0434,
+  "r2_loo": -12.387,
+  "note": "episode-level LOO; one window per episode, no frame leakage"
+ },
+ "pre_l1_signals": {
+  "n": 6,
+  "z_drop_prev15_mean_mm": 6.372,
+  "z_drop_prev15_sd_mm": 9.576,
+  "lin_speed_mean": 0.0803
+ }
+}
