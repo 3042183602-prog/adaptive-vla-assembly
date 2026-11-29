@@ -58,6 +58,9 @@ ap.add_argument("--image-size", type=int, default=256)
 ap.add_argument("--max-steps", type=int, default=200)
 ap.add_argument("--instruction", default="Insert the peg into the hole.")
 ap.add_argument("--action-clip-sigma", type=float, default=3.0)
+ap.add_argument("--adapter", default="",
+                help="M3.4: innovation-driven residual adapter checkpoint; "
+                     "a_final = gain * a_base + gate * delta_a (frozen base policy)")
 ap.add_argument("--gain-sweep", default="",
                 help="M3.3.2: comma separated XY action gains applied to VLA policies "
                      "(e.g. 1.0,1.15,1.30). The gain scales the policy's XY displacement "
@@ -294,6 +297,16 @@ class VlaPolicy:
         self.a_std = torch.tensor(st["action_std"], dtype=torch.float32, device=a.device)
         self.clip = float(a.action_clip_sigma)
         self.gain_xy = 1.0
+        self.adapter = None
+        if a.adapter:
+            import importlib.util as _ilu
+            spec = _ilu.spec_from_file_location("m34adapter", str(Path(__file__).parent / "m3_4_adapter_module.py"))
+            mod = _ilu.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            self.adapter = mod.load_adapter(a.adapter, a.device)
+            self.adapter_meta = {"path": a.adapter,
+                                 "sha256_16": sha256_short(Path(a.adapter)),
+                                 "arm": self.adapter["arm"]}
         self.meta = {"kind": "vla_policy", "ckpt": str(ckpt_path), "sha256_16": self.sha,
                      "mode": ckpt["mode"], "params": ckpt["history"]["params"],
                      "proprio_ext": self.proprio_ext,
@@ -333,13 +346,28 @@ class VlaPolicy:
         if self.gain_xy != 1.0:
             action = action.clone()
             action[:, 0:3] = action[:, 0:3] * self.gain_xy
+        gate_val, delta_val = float("nan"), float("nan")
+        if self.adapter is not None:
+            # a_final = (gain * a_base) + gate * delta_a ; innovation is causal (t-1 -> t)
+            model = self.adapter["model"]
+            z = innov if innov is not None else torch.zeros(1, 23, device=a.device)
+            with torch.no_grad():
+                gate, delta = model(z, action, prop)
+            action = action + gate * delta
+            gate_val = float(gate.mean())
+            delta_val = float(delta.abs().mean())
         self.h = out["hidden"]
         self.prev_proprio = prop[0].clone()
         self.prev_action = action[0].clone()
         dt = time.perf_counter() - t0
+        if self.adapter is not None:
+            action = torch.clamp(action, self.a_mean - self.clip * self.a_std,
+                                 self.a_mean + self.clip * self.a_std)
         return action, {"latency_s": dt, "innovation_norm": innov_norm,
-                        "gate": float(out["gate"][0]) if out["gate"] is not None else float("nan"),
-                        "context_change": float(out["context_change"][0])}, float(innov.norm()) if innov is not None else 0.0
+                        "gate": (gate_val if self.adapter is not None else
+                                 (float(out["gate"][0]) if out["gate"] is not None else float("nan"))),
+                        "context_change": float(out["context_change"][0]),
+                        "delta_a_abs": delta_val}, float(innov.norm()) if innov is not None else 0.0
 
     def actual_delta(self, prev, cur):
         """23-D physical delta between two absolute contract states.
