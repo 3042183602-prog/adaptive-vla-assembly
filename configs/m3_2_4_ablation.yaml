@@ -1,0 +1,101 @@
+# M3.2.4 experiment configuration — Innovation Predictor retraining + strict ablation
+# Every run of scripts/run_ablation.py must be reproducible from this file + the frozen data.
+
+dataset:
+  source: data/m3_2_3_perturb            # 90 real perturbed episodes (M3.2.3)
+  frozen_manifest: data/m3_2_4/frozen_manifest.json
+  dataset_sha256: 8a0563fafe3586202be41e04a527317c2141c8bfac2e95f5447618ed7db6d8eb
+  episodes: 90
+  states_per_episode: 149
+  transitions_per_episode: 148          # t -> t+1 for t in [0, 147]; the final state has no successor
+  transitions_total: 13320
+  frames: 13410
+  success: 50 / 90 (0.5556)
+  split_file: data/m3_2_4/splits.json
+  split_policy: >-
+    episode level, whole perturbation groups held out (NOT re-randomised):
+    train = 7 groups (70 episodes), val = offset_0mm/tilt_5deg (10), test = offset_3mm/tilt_5deg (10)
+  immutability: >-
+    every episode's arrays.npz, meta.json and rgb frame digest is SHA-256 checked before
+    training (scripts/m3_2_4_audit.py); audit result: 90/90 match on the training host
+
+input:
+  proprio:
+    dim: 30
+    layout: "joint_pos[7],joint_vel[7],fingertip_quat[4](xyzw),ee_linvel[3],ee_angvel[3],prev_actions[6]"
+    normalisation: train-split mean/std only
+  action:
+    dim: 6
+    semantics: "raw env action: xyz displacement (x0.02 m) + axis-angle rotation (x0.097 rad), EMA 0.2 in-env"
+    normalisation: train-split mean/std only
+    rule: "the real recorded action is always used; never zeros"
+  vision:
+    backbone: /home/student4/models/Qwen3-VL-4B-Instruct (frozen, bf16, 4.44 B params, 0 trainable)
+    cache: data/m3_2_4/feat/<episode_id>.npz
+    tokens: 64                     # 8x8 adaptive-pooled visual tokens, NO global mean pooling
+    feature_dim: 2560
+    normalisation: train-split per-dim mean/std only
+
+target:
+  dim: 23
+  layout: "d_joint_pos[7],d_joint_vel[7],fingertip_rotvec[3],d_ee_linvel[3],d_ee_angvel[3]"
+  rotation: "relative rotation q_{t+1} * q_t^-1 expressed as a rotation vector (xyzw quats)"
+  excluded: >-
+    prev_actions[6]: the env sets it by an EMA of the issued action
+    (fitted alpha = 0.2000, max residual 7.15e-8 over 13,320 transitions),
+    so it is an algebraic identity, not a dynamics target. Kept as an input only.
+  not_trained:
+    - contact state      # no verifiable label in this dataset
+    - jam / stall risk   # no verifiable label
+    - insertion progress # no verifiable label (only the episode-level success flag exists)
+
+model:
+  trunk_hidden: 256
+  trunk_depth: 2
+  action_encoder: [64, 64]
+  vision_encoder:
+    token_proj: 128
+    transformer_layers: 2
+    heads: 4
+    readout: "learned attention query over the 64 tokens"
+  normalisation: "inputs and targets standardised with train-split statistics"
+
+arms:
+  A: {use_action: false, use_vision: false, note: "zero-delta baseline, no parameters"}
+  B: {use_action: false, use_vision: false, note: "proprio only"}
+  C: {use_action: true,  use_vision: false, note: "proprio + action"}
+  D: {use_action: true,  use_vision: true,  note: "proprio + action + 64 spatial VLM tokens"}
+  E: {use_action: true,  use_vision: true,  note: "supplementary control: D with visual tokens rolled +50 steps inside each episode"}
+
+training:
+  epochs: 60
+  batch_size: 64
+  optimiser: AdamW
+  lr: 0.001
+  weight_decay: 0.0001
+  schedule: cosine to 1% of lr
+  grad_clip: 1.0
+  loss: MSE on standardised 23-D target
+  epoch_selection: "best validation loss (val = held-out perturbation group); test is never used for selection"
+  seeds: [0, 1, 2]
+
+evaluation:
+  splits: [val, test]
+  horizons: [1, 2, 3, 5]
+  horizon_stride: 10
+  statistical_unit: episode
+  metrics:
+    - d_proprio RMSE (23-D physical delta)
+    - d_ee RMSE (9-D: rotvec + d_linvel + d_angvel)
+    - per-component RMSE (d_joint_pos, d_joint_vel, d_rotvec, d_ee_linvel, d_ee_angvel)
+    - multi-step rollout error (delay-free delta RMSE and absolute state error)
+    - paired per-episode differences between arms (B-A, C-B, D-C, D-B, D-E, C-A)
+  confidence: "95% CI over episodes (t-distribution), and per-seed dispersion"
+
+artifacts:
+  checkpoints: models/innovation/m3_2_4/arm<ARM>_seed<S>/ckpt.pt
+  histories: models/innovation/m3_2_4/arm<ARM>_seed<S>/history.json
+  evaluations: models/innovation/m3_2_4/arm<ARM>_seed<S>/eval_<split>.json
+  aggregate: data/m3_2_4/results/ablation_summary.json, metrics.csv, episode_metrics.csv, paired_comparisons.csv
+  plots: data/m3_2_4/plots/*.png
+  report: docs/M3.2.4_REPORT.md

@@ -1,0 +1,36 @@
+{
+  "episode_id": "ep_000",
+  "task": "IsaacContrib-Factory-PegInsert-Direct",
+  "ckpt": "/home/student4/IsaacLab/logs/rl_games/Factory/2026-11-27_19-38-27/nn/Factory.pth",
+  "policy_kind": "rl_games_formal_checkpoint",
+  "seed": 1,
+  "steps": 149,
+  "episode_success": true,
+  "success_definition": "any step with logs_rew_curr_success > 0",
+  "instruction": "Insert the peg into the hole.",
+  "instruction_id": 0,
+  "image_size": 256,
+  "jpeg_quality": 95,
+  "jpeg_subsampling": 0,
+  "camera_name": "tiled_camera",
+  "camera_pos": [
+    0.5,
+    0.0,
+    1.2
+  ],
+  "camera_rot_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "camera_convention": "opengl",
+  "proprio_layout": "joint_pos[7],joint_vel[7],fingertip_quat[4],ee_linvel[3],ee_angvel[3],prev_actions[6]",
+  "obs_policy_layout": "fingertip_pos_rel_fixed[3],fingertip_quat[4],ee_linvel[3],ee_angvel[3],prev_actions[6]",
+  "prev_actions_source": "official policy obs[13:19] == env.prev_actions (EMA)",
+  "privileged_layout": "fixed_pos[3],fixed_quat[4],held_pos[3],held_quat[4],fingertip_pos[3],fingertip_quat[4],fingertip_pos_rel_fixed[3]",
+  "privileged_used_as_model_input": false,
+  "action_layout": "raw env action [6]: xyz displacement, axis-angle rotation",
+  "created_at": "2026-11-27T13:04:06.466649+00:00",
+  "success": true
+}

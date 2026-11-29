@@ -1,0 +1,3812 @@
+{
+ "created_utc": "2026-11-29T02:51:18+00:00",
+ "source_root": "/srv/drone/Desktop/\u96f6\u6b21\u65b9/adaptive_vla_assembly/data/m3_2_3_perturb",
+ "episodes": 90,
+ "total_bytes": 224723577,
+ "total_frames": 13410,
+ "success": 50,
+ "success_rate": 0.5556,
+ "dataset_sha256": "8a0563fafe3586202be41e04a527317c2141c8bfac2e95f5447618ed7db6d8eb",
+ "split_policy": "episode-level, whole perturbation groups held out: val=offset_0mm/tilt_5deg test=offset_3mm/tilt_5deg, train=remaining 7 groups",
+ "split_counts": {
+  "train": 70,
+  "val": 10,
+  "test": 10
+ },
+ "array_keys": [
+  "proprio[T,30]",
+  "action[T,6]",
+  "privileged[T,24]",
+  "reward[T]",
+  "success_step[T]",
+  "terminated[T]",
+  "truncated[T]",
+  "timestamp[T]",
+  "step[T]",
+  "obs_policy[T,19]"
+ ],
+ "proprio_layout": "joint_pos[7],joint_vel[7],fingertip_quat[4],ee_linvel[3],ee_angvel[3],prev_actions[6]",
+ "quat_convention": "xyzw",
+ "episode_list": [
+  {
+   "episode_id": "offset_0mm_tilt_0deg_ep_000",
+   "group": "offset_0mm/tilt_0deg",
+   "relative_path": "offset_0mm/tilt_0deg/ep_000",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2289609,
+   "reward_sum": 386.87323,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.61152577,
+     0.02834764,
+     0.05274303
+    ],
+    "hole_pos_after": [
+     0.61152577,
+     0.02834764,
+     0.05274303
+    ],
+    "seed": 20261228
+   },
+   "sha256": {
+    "arrays.npz": "8d508dc5117418ba4cb7ace35417d0fce72218ca0ba8245f2ae521b671a99ee1",
+    "meta.json": "ceb3f3a20d734caee593b7dd247995b98084ffffb661454102a95638866b3fde",
+    "rgb_frames": "e26399bd9b98939450cb92bd4c28c3be376646630e795ba7bc15f779b95d29f9"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_0deg_ep_001",
+   "group": "offset_0mm/tilt_0deg",
+   "relative_path": "offset_0mm/tilt_0deg/ep_001",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2476134,
+   "reward_sum": 386.595612,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.55435938,
+     -0.02926719,
+     0.02939923
+    ],
+    "hole_pos_after": [
+     0.55435938,
+     -0.02926719,
+     0.02939923
+    ],
+    "seed": 20261229
+   },
+   "sha256": {
+    "arrays.npz": "73776f82b27ff4101ecd1177582ef3378bc42f410699257b2ada1894de94d5fa",
+    "meta.json": "0f2aa3dddb6ed5e84c29e56a9fc340428d4e7b69b64d68f6c7335add685be832",
+    "rgb_frames": "bdf1740eb810d31ef73687eb2bbf802d1cf2e89e23246afbfe81e19b18ad2325"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_0deg_ep_002",
+   "group": "offset_0mm/tilt_0deg",
+   "relative_path": "offset_0mm/tilt_0deg/ep_002",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2486189,
+   "reward_sum": 394.040375,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.64347661,
+     -0.00902841,
+     0.00779133
+    ],
+    "hole_pos_after": [
+     0.64347661,
+     -0.00902841,
+     0.00779133
+    ],
+    "seed": 20261230
+   },
+   "sha256": {
+    "arrays.npz": "369a487b4f6fd2ecea8aecc0290aa3cdc0589720d3f201a266311874bc3ba38a",
+    "meta.json": "2dd9164cc89a04c95224304871d344bab4389f0c2be9dea80295d3a7be489b88",
+    "rgb_frames": "ca1c6b6362b598e9fe5fae789fbe765e870fbab3d0548bc1607c12c1d5d8756b"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_0deg_ep_003",
+   "group": "offset_0mm/tilt_0deg",
+   "relative_path": "offset_0mm/tilt_0deg/ep_003",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2493061,
+   "reward_sum": 383.924438,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.59516519,
+     -0.03776345,
+     0.03941948
+    ],
+    "hole_pos_after": [
+     0.59516519,
+     -0.03776345,
+     0.03941948
+    ],
+    "seed": 20261231
+   },
+   "sha256": {
+    "arrays.npz": "e65dd94458f66621bd534b89840dabb8e2c6241ba13ad60c6eee5921ff8d6b0f",
+    "meta.json": "3bbeb5b7bf7f57f8b8c68d44ff20d0d7907fa29283a4565dfa5643f79e3653f0",
+    "rgb_frames": "abd25e593408b308eac182463f699f2f3348ed1d55c2ba1bf6844e67b041c941"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_0deg_ep_004",
+   "group": "offset_0mm/tilt_0deg",
+   "relative_path": "offset_0mm/tilt_0deg/ep_004",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2496280,
+   "reward_sum": 377.196289,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.55649447,
+     -0.04122831,
+     0.00324921
+    ],
+    "hole_pos_after": [
+     0.55649447,
+     -0.04122831,
+     0.00324921
+    ],
+    "seed": 20261232
+   },
+   "sha256": {
+    "arrays.npz": "c3895d4d5cabe1bef65bfa786a8f6a9c74a6441dd214058bb9a7761274137938",
+    "meta.json": "77315b94b320f64046a5decb6116e96cf0b2af0a061383d751508be1fdc85182",
+    "rgb_frames": "5f0b8a7f5c77423895f677701727c16acc30f512a1b9a5a1e19dbc5e7209a0ba"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_0deg_ep_005",
+   "group": "offset_0mm/tilt_0deg",
+   "relative_path": "offset_0mm/tilt_0deg/ep_005",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2515050,
+   "reward_sum": 351.266083,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.5650757,
+     0.02891271,
+     0.02355387
+    ],
+    "hole_pos_after": [
+     0.5650757,
+     0.02891271,
+     0.02355387
+    ],
+    "seed": 20261233
+   },
+   "sha256": {
+    "arrays.npz": "fb85a3dec36d9c2088eec11c03b32984be79ba8648f096a188883ab0dcf36515",
+    "meta.json": "f20e8111d96e890492666493ee353187c349d697f3890f2fba4ef6ee3ab7abd7",
+    "rgb_frames": "eceba791bfb9a7a78ac4048b5040333da248acb087e439018af568c1475ede72"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_0deg_ep_006",
+   "group": "offset_0mm/tilt_0deg",
+   "relative_path": "offset_0mm/tilt_0deg/ep_006",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2525512,
+   "reward_sum": 392.690125,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.59047699,
+     -0.02248012,
+     0.08108098
+    ],
+    "hole_pos_after": [
+     0.59047699,
+     -0.02248012,
+     0.08108098
+    ],
+    "seed": 20261234
+   },
+   "sha256": {
+    "arrays.npz": "929336b29280dd19a0f105c56e804404dd50eb65e00b08d5dfcd9729331b9999",
+    "meta.json": "0d111b68e8b08763cc91a48fdb2aa4c9a1ce109a850ede24b5367802f1423852",
+    "rgb_frames": "4cf51b99dad22905a90f19e96417eac4463472b0466aec2065e9dd3a10dd8deb"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_0deg_ep_007",
+   "group": "offset_0mm/tilt_0deg",
+   "relative_path": "offset_0mm/tilt_0deg/ep_007",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2470873,
+   "reward_sum": 385.326111,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.64876044,
+     -0.04555094,
+     0.01914413
+    ],
+    "hole_pos_after": [
+     0.64876044,
+     -0.04555094,
+     0.01914413
+    ],
+    "seed": 20261235
+   },
+   "sha256": {
+    "arrays.npz": "d7c5112a33ad57481ba6258b2cbabed889b274c8e57b73dff70a712ab47ab6ec",
+    "meta.json": "c62344add1b5ea0e5cf867d8137bb7a9173eea2091ea63611bd2444552a1902e",
+    "rgb_frames": "198e74538505f03c0218cbb43bad8d96f7864d5e437eb165fd5d509d9181e1aa"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_0deg_ep_008",
+   "group": "offset_0mm/tilt_0deg",
+   "relative_path": "offset_0mm/tilt_0deg/ep_008",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2488042,
+   "reward_sum": 394.918518,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.56909829,
+     0.01835194,
+     0.08723661
+    ],
+    "hole_pos_after": [
+     0.56909829,
+     0.01835194,
+     0.08723661
+    ],
+    "seed": 20261236
+   },
+   "sha256": {
+    "arrays.npz": "c6f40bb048f3331b5649f32f68213b05880002fd23016ebe87680f3ff1a05274",
+    "meta.json": "22a2dcb10e1d6189990d2ec28a2578408687e55e6a41280e66e50cd3a9a424ec",
+    "rgb_frames": "0d074026d1d9a560a46d0748a9ec7de902641065283561e8e75ff47c7bab034b"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_0deg_ep_009",
+   "group": "offset_0mm/tilt_0deg",
+   "relative_path": "offset_0mm/tilt_0deg/ep_009",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2515222,
+   "reward_sum": 401.405884,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.55354393,
+     0.01924698,
+     0.03526577
+    ],
+    "hole_pos_after": [
+     0.55354393,
+     0.01924698,
+     0.03526577
+    ],
+    "seed": 20261237
+   },
+   "sha256": {
+    "arrays.npz": "f4c10236a38c47ef84fe5c7ec576de6df5d1645dd1ef1745ef15ea88e132abd8",
+    "meta.json": "f9a9af1b895964078f980bcc85e6dc2ba72fb1ce7745b317356f9a00bfec7474",
+    "rgb_frames": "a928bb885cf0a74b67b7954ff16998ee7a7f0300dd88e8a521af6439f3c52372"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_3deg_ep_000",
+   "group": "offset_0mm/tilt_3deg",
+   "relative_path": "offset_0mm/tilt_3deg/ep_000",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2524927,
+   "reward_sum": 383.991028,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     -0.3966019,
+     -0.90560305,
+     0.15029985
+    ],
+    "hole_pos_before": [
+     0.56362766,
+     0.0242708,
+     0.01926497
+    ],
+    "hole_pos_after": [
+     0.56362766,
+     0.0242708,
+     0.01926497
+    ],
+    "seed": 20271228
+   },
+   "sha256": {
+    "arrays.npz": "b5f6577a81f55c859531df9825dc15ab7ee0463d0fd0987c0aa77d570ad6f0ee",
+    "meta.json": "9decd4888c9926d664a0c79c725b83591f4f0eb4b918e6172efda0cac93719a9",
+    "rgb_frames": "17e877403ae99b4087b31447f468ae6fc86614f601917178333cd3a558888faf"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_3deg_ep_001",
+   "group": "offset_0mm/tilt_3deg",
+   "relative_path": "offset_0mm/tilt_3deg/ep_001",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2537337,
+   "reward_sum": 259.62149,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     0.19551169,
+     -0.9760937,
+     0.09495403
+    ],
+    "hole_pos_before": [
+     0.59744108,
+     -0.00128453,
+     0.08551282
+    ],
+    "hole_pos_after": [
+     0.59744108,
+     -0.00128453,
+     0.08551282
+    ],
+    "seed": 20271229
+   },
+   "sha256": {
+    "arrays.npz": "fba8c6b590222dc3cb99a7e4e0bcd638afffd25becb8b2d2787975603b5df20a",
+    "meta.json": "7e8daad5ad8f329c3181c991d522a8efb838a8b2a5a0a7bc6238d2e04cb1d305",
+    "rgb_frames": "845e28b7302d4b7606ac4cc27161f392d9c59ab104e50218d27feaebb667a210"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_3deg_ep_002",
+   "group": "offset_0mm/tilt_3deg",
+   "relative_path": "offset_0mm/tilt_3deg/ep_002",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2504048,
+   "reward_sum": 336.934998,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     -0.88663106,
+     0.45532065,
+     0.08104611
+    ],
+    "hole_pos_before": [
+     0.61683881,
+     -0.00560544,
+     0.04892739
+    ],
+    "hole_pos_after": [
+     0.61683881,
+     -0.00560544,
+     0.04892739
+    ],
+    "seed": 20271230
+   },
+   "sha256": {
+    "arrays.npz": "fa28e142ed319d634ebe866fc76e92ffa8270722cdd8dd24d40faac944aa65cc",
+    "meta.json": "eda17f30482094051b7ec46471f36a1162c464964441bc41b517de93e870df1e",
+    "rgb_frames": "8c227e7d42b8b250883667a586105319dac2593b68eb86e6faed89b2fc08110f"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_3deg_ep_003",
+   "group": "offset_0mm/tilt_3deg",
+   "relative_path": "offset_0mm/tilt_3deg/ep_003",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2515158,
+   "reward_sum": 339.122437,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     -0.70894929,
+     0.70458755,
+     -0.03077804
+    ],
+    "hole_pos_before": [
+     0.60953748,
+     0.0454593,
+     0.00649565
+    ],
+    "hole_pos_after": [
+     0.60953748,
+     0.0454593,
+     0.00649565
+    ],
+    "seed": 20271231
+   },
+   "sha256": {
+    "arrays.npz": "8af2f9343bd349a3a06d5b969d947db415089390039ac5702a7d386905cfe252",
+    "meta.json": "ddd553e2432ddc18cae1d216f9bb63cee397d968e818d450bf2b164d526f12f0",
+    "rgb_frames": "6df154d18aeb6b8a2bfe763f4700365a0ac4abaed37ee3bc985451fd1de60a52"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_3deg_ep_004",
+   "group": "offset_0mm/tilt_3deg",
+   "relative_path": "offset_0mm/tilt_3deg/ep_004",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2523751,
+   "reward_sum": 265.399597,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     -0.8581633,
+     0.51280298,
+     -0.02426618
+    ],
+    "hole_pos_before": [
+     0.60411382,
+     -0.02806809,
+     0.09205027
+    ],
+    "hole_pos_after": [
+     0.60411382,
+     -0.02806809,
+     0.09205027
+    ],
+    "seed": 20271232
+   },
+   "sha256": {
+    "arrays.npz": "c298f7e72a6af332f938ba596b35b32b1b6a58f7346f47356e36dabe09ae4ce4",
+    "meta.json": "4ab110418144680be4a3c2fbbbaae210072127e954625e11c91aff13fc854463",
+    "rgb_frames": "044dd0d6bbc5b27d428d11ef93de1e13d55fae90c8ce6d7e14d8d248add6056d"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_3deg_ep_005",
+   "group": "offset_0mm/tilt_3deg",
+   "relative_path": "offset_0mm/tilt_3deg/ep_005",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2526565,
+   "reward_sum": 389.103271,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     0.93867604,
+     0.34096914,
+     0.05125758
+    ],
+    "hole_pos_before": [
+     0.60379219,
+     0.03349866,
+     0.03705005
+    ],
+    "hole_pos_after": [
+     0.60379219,
+     0.03349866,
+     0.03705005
+    ],
+    "seed": 20271233
+   },
+   "sha256": {
+    "arrays.npz": "f601ac5fd844130e6b0aaa3539510f666985bda1b45230597748126f9f193cd0",
+    "meta.json": "d50408f96632dad9655e07741b294bff5c3898840848db2e88c2393774f2ac60",
+    "rgb_frames": "e832697bd679cde3692ce1db9e9b0e8c9c590cf7de2a7f1581e3eaa4ef7e9a0f"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_3deg_ep_006",
+   "group": "offset_0mm/tilt_3deg",
+   "relative_path": "offset_0mm/tilt_3deg/ep_006",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2501150,
+   "reward_sum": 348.459229,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     -0.16568348,
+     0.74401537,
+     -0.64729446
+    ],
+    "hole_pos_before": [
+     0.59943664,
+     0.04531831,
+     0.00021755
+    ],
+    "hole_pos_after": [
+     0.59943664,
+     0.04531831,
+     0.00021755
+    ],
+    "seed": 20271234
+   },
+   "sha256": {
+    "arrays.npz": "1238edc09519ede56ca49bc5796d50e4557bdac9e3f84721ff3068b828ae0c83",
+    "meta.json": "3d7285091386e5be10561a998c064d9b48bfcd046598d72339022ebb908f3a10",
+    "rgb_frames": "5a26ec8f4a181d60ce7211725bfc5a78c0240ac5bf7b63f914328e4dbe703ee4"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_3deg_ep_007",
+   "group": "offset_0mm/tilt_3deg",
+   "relative_path": "offset_0mm/tilt_3deg/ep_007",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2518977,
+   "reward_sum": 360.829071,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     0.59018972,
+     0.80724234,
+     -0.00599177
+    ],
+    "hole_pos_before": [
+     0.61310863,
+     0.03577864,
+     0.05309001
+    ],
+    "hole_pos_after": [
+     0.61310863,
+     0.03577864,
+     0.05309001
+    ],
+    "seed": 20271235
+   },
+   "sha256": {
+    "arrays.npz": "2549b80c6c88f9d0e87223477cea20739a3afd60bf0d6b71c5a993fe0110cbf3",
+    "meta.json": "521dbf83c38e1fb2c7a249d57837354a45319890b21b1db322b3db0b4f3dce61",
+    "rgb_frames": "3727717f0d9f62de7c8572dd56c34b567ebc67ca53bfff9dde0c61a26cc1f262"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_3deg_ep_008",
+   "group": "offset_0mm/tilt_3deg",
+   "relative_path": "offset_0mm/tilt_3deg/ep_008",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2507593,
+   "reward_sum": 365.816711,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     0.71400183,
+     -0.69056447,
+     -0.11542139
+    ],
+    "hole_pos_before": [
+     0.60025585,
+     -0.04698247,
+     0.02469906
+    ],
+    "hole_pos_after": [
+     0.60025585,
+     -0.04698247,
+     0.02469906
+    ],
+    "seed": 20271236
+   },
+   "sha256": {
+    "arrays.npz": "e0b1629038aaf49b8e34fe1783af7cb2020a637e08a55c9820d5f39ef04969af",
+    "meta.json": "609974d121fd7987a7048c2d51e0bb3373b035450bfd3f2dd2ac27c1dcb1c7a2",
+    "rgb_frames": "6e79b4862a0ddee0103fe08ef5982e334c36ab86da2dfa09dd0350b2dd4bb9c3"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_3deg_ep_009",
+   "group": "offset_0mm/tilt_3deg",
+   "relative_path": "offset_0mm/tilt_3deg/ep_009",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2518300,
+   "reward_sum": 257.607544,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     -0.35403792,
+     -0.9305424,
+     0.09353075
+    ],
+    "hole_pos_before": [
+     0.58568203,
+     0.02145755,
+     0.09406522
+    ],
+    "hole_pos_after": [
+     0.58568203,
+     0.02145755,
+     0.09406522
+    ],
+    "seed": 20271237
+   },
+   "sha256": {
+    "arrays.npz": "99fe8fb4ca4381fbdf045769abdeb75760f15ad41c00db056d00af445a3607a3",
+    "meta.json": "28a3632fc9ce1d8002af9a1ab2be763eb5de4a13bdc516518e8952d64d2a34af",
+    "rgb_frames": "effd0dcbe833674446e21c0c6ef66966d601acd1174eb37de137cb31c9e6179d"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_5deg_ep_000",
+   "group": "offset_0mm/tilt_5deg",
+   "relative_path": "offset_0mm/tilt_5deg/ep_000",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2495432,
+   "reward_sum": 385.727966,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     0.10652472,
+     0.53441249,
+     0.83848421
+    ],
+    "hole_pos_before": [
+     0.63497216,
+     -0.00498019,
+     0.02209808
+    ],
+    "hole_pos_after": [
+     0.63497216,
+     -0.00498019,
+     0.02209808
+    ],
+    "seed": 20281228
+   },
+   "sha256": {
+    "arrays.npz": "2b0e2d4e61aaa1332ea9c46a02b08f412d75fe03603ee40d83d7b918ba940b19",
+    "meta.json": "2424ae6684160adfe0e4726c7c1a32552a9c6b94e5fd4e8deb68e03a43cd3835",
+    "rgb_frames": "25c678a8cfa899683d84b479801d5a516c471511a712901aedb6e600e4f7c022"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "val"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_5deg_ep_001",
+   "group": "offset_0mm/tilt_5deg",
+   "relative_path": "offset_0mm/tilt_5deg/ep_001",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2491534,
+   "reward_sum": 221.450958,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     -0.99034409,
+     0.13346085,
+     -0.03750711
+    ],
+    "hole_pos_before": [
+     0.63048679,
+     0.01281244,
+     0.07649794
+    ],
+    "hole_pos_after": [
+     0.63048679,
+     0.01281244,
+     0.07649794
+    ],
+    "seed": 20281229
+   },
+   "sha256": {
+    "arrays.npz": "6515427377ba301a4490e0034e404eca415cd9bf44e7122ee87f283ff907f754",
+    "meta.json": "3702e291b5b1ea9e597b94b21f51d2ce64fd82a73bf5cf682c4a882308965399",
+    "rgb_frames": "3ac28e66ef4cefb2054bb701721074ac541c0779220aa5c91944f85de2f78d26"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "val"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_5deg_ep_002",
+   "group": "offset_0mm/tilt_5deg",
+   "relative_path": "offset_0mm/tilt_5deg/ep_002",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2458566,
+   "reward_sum": 232.483871,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     -0.87629746,
+     -0.47009585,
+     0.10541656
+    ],
+    "hole_pos_before": [
+     0.55279893,
+     -0.03736237,
+     0.09607632
+    ],
+    "hole_pos_after": [
+     0.55279893,
+     -0.03736237,
+     0.09607632
+    ],
+    "seed": 20281230
+   },
+   "sha256": {
+    "arrays.npz": "7c8bc00b0a038951433f5fbd4f73843dc3c34067cc65fe1185acbe0ccdf3ab95",
+    "meta.json": "f3256677daa04898baa00f3ec5f04960c9509cbdff0daa165188b5283a0df600",
+    "rgb_frames": "20a67b02181c6973f9a2830e641c000736d9aa013a28d6c9d09f5268a6a8bfc6"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "val"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_5deg_ep_003",
+   "group": "offset_0mm/tilt_5deg",
+   "relative_path": "offset_0mm/tilt_5deg/ep_003",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2501134,
+   "reward_sum": 223.834595,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     0.46242457,
+     -0.49678726,
+     0.73441537
+    ],
+    "hole_pos_before": [
+     0.55242318,
+     0.04447065,
+     0.04213957
+    ],
+    "hole_pos_after": [
+     0.55242318,
+     0.04447065,
+     0.04213957
+    ],
+    "seed": 20281231
+   },
+   "sha256": {
+    "arrays.npz": "55de21f7bea551ef13678ce024152425a88a1cffaa1fb9be1414e347ab5ecf69",
+    "meta.json": "52443531555ad2a090afcc15263da16a8e276528b1b0087bc5497eaeba5d6c4a",
+    "rgb_frames": "662a9fc821c0b5c1661855629d7ff2a15521c4914487b050091eeda8e623bde6"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "val"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_5deg_ep_004",
+   "group": "offset_0mm/tilt_5deg",
+   "relative_path": "offset_0mm/tilt_5deg/ep_004",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2522737,
+   "reward_sum": 225.907928,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     0.95176474,
+     -0.30001242,
+     -0.06431501
+    ],
+    "hole_pos_before": [
+     0.59096748,
+     0.03168787,
+     0.02568397
+    ],
+    "hole_pos_after": [
+     0.59096748,
+     0.03168787,
+     0.02568397
+    ],
+    "seed": 20281232
+   },
+   "sha256": {
+    "arrays.npz": "a32e23da5712b2fa9eb0d3b9a3b56b0439e0fec72665aece20a0fe18324df9c4",
+    "meta.json": "3db6e3ab97dbef0a7fbee2cd5c931ebf23fea40f23efda0c99069d8d096ef22f",
+    "rgb_frames": "8334c6be7c28cd9af7fb9ed256e86126a1d6d9e6c647f25b95c3da022454c86b"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "val"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_5deg_ep_005",
+   "group": "offset_0mm/tilt_5deg",
+   "relative_path": "offset_0mm/tilt_5deg/ep_005",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2476493,
+   "reward_sum": 242.174408,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     -0.90929239,
+     0.41472215,
+     -0.03453836
+    ],
+    "hole_pos_before": [
+     0.63640618,
+     -0.00076763,
+     0.08046736
+    ],
+    "hole_pos_after": [
+     0.63640618,
+     -0.00076763,
+     0.08046736
+    ],
+    "seed": 20281233
+   },
+   "sha256": {
+    "arrays.npz": "e7e78156073f27bd1fe2325228c962b9d79c4ac7ef9451856420918261785894",
+    "meta.json": "995c8d9f3a7c6f28b04d5a4121d8b6eaf8e5f489bac95e86a4c9a3cc32e7b1cb",
+    "rgb_frames": "6c94b4ba7478cf62959d9c626ffee41b1d259cb6ad7ef9defb9a6f0d5d8dfbb4"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "val"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_5deg_ep_006",
+   "group": "offset_0mm/tilt_5deg",
+   "relative_path": "offset_0mm/tilt_5deg/ep_006",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2504341,
+   "reward_sum": 221.303131,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     0.12317147,
+     0.99131856,
+     -0.04600339
+    ],
+    "hole_pos_before": [
+     0.58614022,
+     0.00360854,
+     0.03003602
+    ],
+    "hole_pos_after": [
+     0.58614022,
+     0.00360854,
+     0.03003602
+    ],
+    "seed": 20281234
+   },
+   "sha256": {
+    "arrays.npz": "6a448b75d6019d93ab02f919999cec02e813dbf893486ee24ceb1c50eec9b64f",
+    "meta.json": "b24e5fdc20966a0fac916828c1c16a68dee75e3a2c2a60d052ca1de98a8f1787",
+    "rgb_frames": "5f52a84c79f41aab06b75b69c22cd1fd397347fc992024fc0e364de53521c92e"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "val"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_5deg_ep_007",
+   "group": "offset_0mm/tilt_5deg",
+   "relative_path": "offset_0mm/tilt_5deg/ep_007",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2519807,
+   "reward_sum": 222.907806,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     0.07915601,
+     -0.9955446,
+     0.05123737
+    ],
+    "hole_pos_before": [
+     0.58585382,
+     0.02309945,
+     0.00873752
+    ],
+    "hole_pos_after": [
+     0.58585382,
+     0.02309945,
+     0.00873752
+    ],
+    "seed": 20281235
+   },
+   "sha256": {
+    "arrays.npz": "c426414c827b42f0c17593c37da8a6c8670779e7044df21d1b8483118f2f2681",
+    "meta.json": "10d4a850e3ebfda29dbf937cfde45158efa82a526fda12a9a379af1a3fedf17c",
+    "rgb_frames": "ddbe2eb8f2ef97023e3fa11e0d01a103ef6c5c0b88baade54de8b72b7c943542"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "val"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_5deg_ep_008",
+   "group": "offset_0mm/tilt_5deg",
+   "relative_path": "offset_0mm/tilt_5deg/ep_008",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2403298,
+   "reward_sum": 235.850067,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     0.93665644,
+     -0.34894909,
+     -0.03015368
+    ],
+    "hole_pos_before": [
+     0.64682758,
+     0.03754896,
+     0.06682371
+    ],
+    "hole_pos_after": [
+     0.64682758,
+     0.03754896,
+     0.06682371
+    ],
+    "seed": 20281236
+   },
+   "sha256": {
+    "arrays.npz": "8015b45a243535f4b13e5f3555d7a01d55fc5f00a5e3f77d03ad5cedf8f4d97c",
+    "meta.json": "d509757c176453cee6d5654c4bc7bde20c9d92afaa1d8ee0beb7bd11fee55c42",
+    "rgb_frames": "7d78ea26c431597b224d352f12ef89d0f520f40ac798fcfd57dcff1f23cc647b"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "val"
+  },
+  {
+   "episode_id": "offset_0mm_tilt_5deg_ep_009",
+   "group": "offset_0mm/tilt_5deg",
+   "relative_path": "offset_0mm/tilt_5deg/ep_009",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2469383,
+   "reward_sum": 240.475525,
+   "perturb": {
+    "offset_mm": 0.0,
+    "offset_vec_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     0.97826229,
+     0.17388083,
+     0.11299716
+    ],
+    "hole_pos_before": [
+     0.5631423,
+     0.00606176,
+     0.05277945
+    ],
+    "hole_pos_after": [
+     0.5631423,
+     0.00606176,
+     0.05277945
+    ],
+    "seed": 20281237
+   },
+   "sha256": {
+    "arrays.npz": "01b94ccc0c2313e7aa23da045d49f76abd5c74e4aa16192f0a6e19b375886197",
+    "meta.json": "2fe115252c6a252590d21d673294ce61eae907edb00ba8b0609c0b874b638141",
+    "rgb_frames": "ff0337b478b136a2014b2a7cb4068016b272c5f8173bc9b3a69921475831082b"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "val"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_0deg_ep_000",
+   "group": "offset_3mm/tilt_0deg",
+   "relative_path": "offset_3mm/tilt_0deg/ep_000",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2506963,
+   "reward_sum": 375.308594,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     -0.00275493,
+     -0.00118759,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.59663445,
+     0.0229152,
+     0.07457681
+    ],
+    "hole_pos_after": [
+     0.59387952,
+     0.0217276,
+     0.07457681
+    ],
+    "seed": 20291228
+   },
+   "sha256": {
+    "arrays.npz": "2ecf3eabda5b56396c82be9e90ff9ae585399876d9ba5f1b40dd5cad1049bccd",
+    "meta.json": "0bb3bea90427d2ab29eb522110688d2973e28397b2d1a8a4f16eb50a8c661857",
+    "rgb_frames": "31c191bf0945ed392c91a11580475833c1f77dab9fee0e49379c668644a41212"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_0deg_ep_001",
+   "group": "offset_3mm/tilt_0deg",
+   "relative_path": "offset_3mm/tilt_0deg/ep_001",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2473055,
+   "reward_sum": 369.237885,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     -0.00299996,
+     1.624e-05,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.63832766,
+     0.01825958,
+     0.0741757
+    ],
+    "hole_pos_after": [
+     0.6353277,
+     0.01827583,
+     0.0741757
+    ],
+    "seed": 20291229
+   },
+   "sha256": {
+    "arrays.npz": "620f1c42b86f804be031f8aaef1ddebc446960966862936925a669eb122b4862",
+    "meta.json": "80662faefdcab83ba92ab8a62e965dd3f55709a25d7144be183aed0aee6516ef",
+    "rgb_frames": "167db1db0382d8544bd64a8aa51e7d0bf5eaf83c0c86893522555a295570f23b"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_0deg_ep_002",
+   "group": "offset_3mm/tilt_0deg",
+   "relative_path": "offset_3mm/tilt_0deg/ep_002",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2501644,
+   "reward_sum": 395.947998,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     0.0001672,
+     -0.00299534,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.63303846,
+     0.03367607,
+     0.00707451
+    ],
+    "hole_pos_after": [
+     0.63320565,
+     0.03068073,
+     0.00707451
+    ],
+    "seed": 20291230
+   },
+   "sha256": {
+    "arrays.npz": "e1360e1d676496ec7b88e9ae40b8caa6fab04535ea85d48c9d3a2c5d81908e80",
+    "meta.json": "686300dfbfecb139fbb1d2a152a1c1e620f0568a3dccaf03d688139c02cd6366",
+    "rgb_frames": "1ffdffda026ab459391a4e5b37b40f62a1004142c56987c231a0d480834e970a"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_0deg_ep_003",
+   "group": "offset_3mm/tilt_0deg",
+   "relative_path": "offset_3mm/tilt_0deg/ep_003",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2478718,
+   "reward_sum": 390.681885,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     0.00022771,
+     0.00299135,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.62945765,
+     0.01223185,
+     0.04425542
+    ],
+    "hole_pos_after": [
+     0.62968534,
+     0.0152232,
+     0.04425542
+    ],
+    "seed": 20291231
+   },
+   "sha256": {
+    "arrays.npz": "81362be0a36e06025ab12cec30a35fa63bb2ca6ce79d948beebe2b7f59f95adf",
+    "meta.json": "bee5da0813c15116a0ce64ef80f1c39ad7e4907e40d218f98f80fead72016c35",
+    "rgb_frames": "1bcb064dbf23bc38b447247567d7cbad25dda526e67eca1e543d4861f544aa6d"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_0deg_ep_004",
+   "group": "offset_3mm/tilt_0deg",
+   "relative_path": "offset_3mm/tilt_0deg/ep_004",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2485632,
+   "reward_sum": 402.12204,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     -0.00109849,
+     -0.00279165,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.62638503,
+     -0.04509987,
+     0.03406094
+    ],
+    "hole_pos_after": [
+     0.62528652,
+     -0.04789152,
+     0.03406094
+    ],
+    "seed": 20291232
+   },
+   "sha256": {
+    "arrays.npz": "d03f3d319cce7f4027a327f65386bafc4784def6420125663301a75b9c6fb7ea",
+    "meta.json": "aa7a291ae3ff0fcc07c816bc6d3ed6119f525debf07baf4afcffafc2d7bafd8f",
+    "rgb_frames": "e066c5f1bab1b24bb1c19b25dc89595c54e680a1ca183993beeab1b3df1efa81"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_0deg_ep_005",
+   "group": "offset_3mm/tilt_0deg",
+   "relative_path": "offset_3mm/tilt_0deg/ep_005",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2515716,
+   "reward_sum": 392.428467,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     -0.00150515,
+     0.0025951,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.60634845,
+     -0.02025711,
+     0.01794806
+    ],
+    "hole_pos_after": [
+     0.60484332,
+     -0.01766201,
+     0.01794806
+    ],
+    "seed": 20291233
+   },
+   "sha256": {
+    "arrays.npz": "9422e08206b79447df225f866623ed21cb3a219a2add99762b8bb129e03eb441",
+    "meta.json": "b55c00f485eef5b787579c6984516f9dd81dac1d81ce28d3fbf8b68880c10ef1",
+    "rgb_frames": "37eee837e36e24cd79824bd8a7d9d06eb9622039da5e905fcebbd0723c42b95c"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_0deg_ep_006",
+   "group": "offset_3mm/tilt_0deg",
+   "relative_path": "offset_3mm/tilt_0deg/ep_006",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2517423,
+   "reward_sum": 389.263733,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     -0.00216187,
+     -0.00207998,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.59069967,
+     0.01507981,
+     0.04934213
+    ],
+    "hole_pos_after": [
+     0.58853781,
+     0.01299983,
+     0.04934213
+    ],
+    "seed": 20291234
+   },
+   "sha256": {
+    "arrays.npz": "f1bc89fe22fc87c6c8b9016d0313f3ddbca6e06a60d2715d42da8b63026082a7",
+    "meta.json": "9bcdf81c59bf72eecc9dda97c72938bc518868885581c2550ca408f1b60e2258",
+    "rgb_frames": "f4ac18bf10f7d71024c388d5626ac4fafbee4fb905953089f611127bcbcf8e80"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_0deg_ep_007",
+   "group": "offset_3mm/tilt_0deg",
+   "relative_path": "offset_3mm/tilt_0deg/ep_007",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2499770,
+   "reward_sum": 387.350342,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     0.00039028,
+     -0.0029745,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.62856936,
+     -0.00648124,
+     0.05939516
+    ],
+    "hole_pos_after": [
+     0.62895966,
+     -0.00945575,
+     0.05939516
+    ],
+    "seed": 20291235
+   },
+   "sha256": {
+    "arrays.npz": "9f5f3795bf0323df4a88957ec7c2f361f3b968182ff24c68deef1d191ea09713",
+    "meta.json": "202597ad7ed30e574b0635584c0a780c3e69fa0f02a21f28c7a97723c33c5d62",
+    "rgb_frames": "9bfc637756579ea1d6071200fb57aba1772e45771cdacfaa425aa2241dd927be"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_0deg_ep_008",
+   "group": "offset_3mm/tilt_0deg",
+   "relative_path": "offset_3mm/tilt_0deg/ep_008",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2526000,
+   "reward_sum": 378.987885,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     -0.00090647,
+     0.00285977,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.5669539,
+     0.01580252,
+     0.01016011
+    ],
+    "hole_pos_after": [
+     0.56604743,
+     0.01866229,
+     0.01016011
+    ],
+    "seed": 20291236
+   },
+   "sha256": {
+    "arrays.npz": "9f25d78a17b127fcc1e00b1b8bb49deb772d1764ca27577e93bb47f68a645de0",
+    "meta.json": "64737824fb2a5595f3ba2bf03bf0d6833275f96a04e61d00330ca45e32c96f48",
+    "rgb_frames": "210269697a7d635757886b8b511e2a9f9acda511be61eff88a044392a26732a7"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_0deg_ep_009",
+   "group": "offset_3mm/tilt_0deg",
+   "relative_path": "offset_3mm/tilt_0deg/ep_009",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2531446,
+   "reward_sum": 393.121887,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     -0.0011833,
+     0.00275677,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.60533345,
+     -0.02102518,
+     0.08636524
+    ],
+    "hole_pos_after": [
+     0.60415018,
+     -0.01826841,
+     0.08636524
+    ],
+    "seed": 20291237
+   },
+   "sha256": {
+    "arrays.npz": "1abcf034954cbe1651beda2d3c05f111ad7dbd24398080c1366852376c95ca66",
+    "meta.json": "cef747580a6e6086651f8083a79e9101f8d990bdd218083c711fcdd7c593d3e0",
+    "rgb_frames": "5269a2d665af6b9440d25cc7737fa8f4a3d89984acec1271279ac4ed1b8d8d31"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_3deg_ep_000",
+   "group": "offset_3mm/tilt_3deg",
+   "relative_path": "offset_3mm/tilt_3deg/ep_000",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2526756,
+   "reward_sum": 239.642548,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     0.00261093,
+     0.00147751,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     0.90982443,
+     -0.35765342,
+     -0.21048407
+    ],
+    "hole_pos_before": [
+     0.5980581,
+     -0.01389175,
+     0.06174919
+    ],
+    "hole_pos_after": [
+     0.60066903,
+     -0.01241424,
+     0.06174918
+    ],
+    "seed": 20301228
+   },
+   "sha256": {
+    "arrays.npz": "59377f6276a806e5ab5960fc9d28325d986b88521db4947b3d4fe956167e4e6b",
+    "meta.json": "e8c74f6764efd46d938cc911052a14be7c9b780913f96daedf4527e6ec3fa81a",
+    "rgb_frames": "921adf9552c40651328f3b3c8da67d649dc0b281d39888ab5cc6f282d94e3cd5"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_3deg_ep_001",
+   "group": "offset_3mm/tilt_3deg",
+   "relative_path": "offset_3mm/tilt_3deg/ep_001",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2528084,
+   "reward_sum": 396.702393,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     0.00186331,
+     -0.00235119,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     -0.70797369,
+     0.59901484,
+     0.37410489
+    ],
+    "hole_pos_before": [
+     0.59375495,
+     -0.04584612,
+     0.07800016
+    ],
+    "hole_pos_after": [
+     0.59561825,
+     -0.04819731,
+     0.07800016
+    ],
+    "seed": 20301229
+   },
+   "sha256": {
+    "arrays.npz": "67f10b2a1823f13c4922761acacb72fad9d0425b61a007af37b1f97ddbf89b6a",
+    "meta.json": "9d4336f2160eb3c2f9c336d18e971e5bbd84d8319ce51813b4af4be91f377321",
+    "rgb_frames": "407cdfb5b0c444adf2a384c0edb72e3c37fc918e442cd52f1487f8bb4d158633"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_3deg_ep_002",
+   "group": "offset_3mm/tilt_3deg",
+   "relative_path": "offset_3mm/tilt_3deg/ep_002",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2465756,
+   "reward_sum": 249.132111,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     -0.00153298,
+     -0.00257876,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     -0.93865855,
+     0.34057512,
+     -0.0541177
+    ],
+    "hole_pos_before": [
+     0.64858788,
+     -0.04317112,
+     0.0765633
+    ],
+    "hole_pos_after": [
+     0.64705491,
+     -0.04574987,
+     0.0765633
+    ],
+    "seed": 20301230
+   },
+   "sha256": {
+    "arrays.npz": "2a70345707a86428be10f98a7af8c3be880514ef2cdfc3d1409e115ee9353e73",
+    "meta.json": "ae8600ae5327513f48b6bf44809a4ceb97bb7c4ba6b5906d5150b3baa19e49cf",
+    "rgb_frames": "7cb141b1ebcdeb888ebff08a923d30569e8b1834e94f941dd93bfb3322253621"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_3deg_ep_003",
+   "group": "offset_3mm/tilt_3deg",
+   "relative_path": "offset_3mm/tilt_3deg/ep_003",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2443874,
+   "reward_sum": 284.122864,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     -0.0023786,
+     0.00182819,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     -0.19379056,
+     -0.9658291,
+     -0.17210277
+    ],
+    "hole_pos_before": [
+     0.6478954,
+     -0.00971117,
+     0.01536825
+    ],
+    "hole_pos_after": [
+     0.64551681,
+     -0.00788298,
+     0.01536825
+    ],
+    "seed": 20301231
+   },
+   "sha256": {
+    "arrays.npz": "d6eaaf2a104f0922fea7a2e517c2c1069d6f9d9ea73e5176be4403e229cc442b",
+    "meta.json": "0409a9b47bb2147f3ecdfc8e041e6517325ac22af846b1ff1d47e9947b252d18",
+    "rgb_frames": "faca90f3d70f1a1674453d2ab6a2c9eab31e9b5db510d0b5bd7fef19d94edcbb"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_3deg_ep_004",
+   "group": "offset_3mm/tilt_3deg",
+   "relative_path": "offset_3mm/tilt_3deg/ep_004",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2479453,
+   "reward_sum": 261.406403,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     0.00205379,
+     0.00218677,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     -0.97559624,
+     -0.20022891,
+     -0.09011308
+    ],
+    "hole_pos_before": [
+     0.59600872,
+     -0.01330977,
+     0.04339846
+    ],
+    "hole_pos_after": [
+     0.59806252,
+     -0.011123,
+     0.04339846
+    ],
+    "seed": 20301232
+   },
+   "sha256": {
+    "arrays.npz": "b1c7b27a76951a2e1fb1e7128c5ace92974ddbde1a5970d697abe3c13a817746",
+    "meta.json": "44704d3e71eb3a7cbb90c09b116344c5cbfa67d4a2dbae787084668c3c506c0b",
+    "rgb_frames": "587b4b766b4c0bc21bc4273aedb02fef9e1af22805315e39802563a93bb2815d"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_3deg_ep_005",
+   "group": "offset_3mm/tilt_3deg",
+   "relative_path": "offset_3mm/tilt_3deg/ep_005",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2517339,
+   "reward_sum": 401.664581,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     -0.00191012,
+     -0.00231331,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     -0.60398233,
+     0.78738421,
+     -0.12341576
+    ],
+    "hole_pos_before": [
+     0.55219048,
+     -0.04035105,
+     0.00665311
+    ],
+    "hole_pos_after": [
+     0.55028033,
+     -0.04266436,
+     0.00665311
+    ],
+    "seed": 20301233
+   },
+   "sha256": {
+    "arrays.npz": "e2f3008c93193bf3d114f51866c308bc828f3eb154da6d2e7ef59999c35f68f3",
+    "meta.json": "29ccda023b568eb2df5e643a1628505ff90ba606d54ea52e964683f964c58472",
+    "rgb_frames": "aada807fab296f856226adeb661ad68da3b43a0c2a8dce3262f26f7db5530309"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_3deg_ep_006",
+   "group": "offset_3mm/tilt_3deg",
+   "relative_path": "offset_3mm/tilt_3deg/ep_006",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2497271,
+   "reward_sum": 379.825439,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     9.17e-06,
+     0.00299999,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     -0.00225189,
+     0.99187358,
+     0.12720745
+    ],
+    "hole_pos_before": [
+     0.63553679,
+     0.00087876,
+     0.04180833
+    ],
+    "hole_pos_after": [
+     0.63554597,
+     0.00387874,
+     0.04180833
+    ],
+    "seed": 20301234
+   },
+   "sha256": {
+    "arrays.npz": "d8101e6915677ef9c02986578ba4f463b645314f21e29477eb43f460c5db94fb",
+    "meta.json": "8df16c704634498ebf5179271e0c10597e64985892ac29fd76c3d61bc4d0d15a",
+    "rgb_frames": "8fd91bc04fe4ad0b38f946d58a5159e476b9b4bc190daab5658f33a183fdf100"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_3deg_ep_007",
+   "group": "offset_3mm/tilt_3deg",
+   "relative_path": "offset_3mm/tilt_3deg/ep_007",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2463102,
+   "reward_sum": 248.047577,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     -0.00264777,
+     -0.00141044,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     0.52306153,
+     -0.8430489,
+     0.12520059
+    ],
+    "hole_pos_before": [
+     0.63676864,
+     0.03429176,
+     0.01887861
+    ],
+    "hole_pos_after": [
+     0.63412088,
+     0.03288132,
+     0.01887861
+    ],
+    "seed": 20301235
+   },
+   "sha256": {
+    "arrays.npz": "99d85d7b64acf9d6c1dbcd7954290d691b45258643d51f8c24384a56e870daff",
+    "meta.json": "4dcc8f47045465cd122e6ce9724e511f11bb830d027ced43e01422bc4b2309f5",
+    "rgb_frames": "e42e1cd2cb967240ff0bea76fd598541d1d2dde78004555c67bf45de81953e75"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_3deg_ep_008",
+   "group": "offset_3mm/tilt_3deg",
+   "relative_path": "offset_3mm/tilt_3deg/ep_008",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2500523,
+   "reward_sum": 383.506561,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     0.00296538,
+     0.00045441,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     -0.53618771,
+     -0.19496742,
+     0.82127367
+    ],
+    "hole_pos_before": [
+     0.58021748,
+     0.04656794,
+     0.02475453
+    ],
+    "hole_pos_after": [
+     0.58318287,
+     0.04702235,
+     0.02475453
+    ],
+    "seed": 20301236
+   },
+   "sha256": {
+    "arrays.npz": "454c927b0a7c51fefc593645ee0d32a9530f6bb9b42c012f130467ed61cafa8b",
+    "meta.json": "08466d91dc6c0cd0b11ec290f873e3e1b10040f2673d915e0f037533cff7c3d4",
+    "rgb_frames": "f50e733839512b9aee3ac89664bc046d55b5ac78c07505ca5e688d36e2fafaf2"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_3deg_ep_009",
+   "group": "offset_3mm/tilt_3deg",
+   "relative_path": "offset_3mm/tilt_3deg/ep_009",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2523287,
+   "reward_sum": 246.307007,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     0.00298736,
+     0.00027512,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     -0.20104677,
+     -0.96071604,
+     -0.19132403
+    ],
+    "hole_pos_before": [
+     0.59567869,
+     -0.0035777,
+     0.05312499
+    ],
+    "hole_pos_after": [
+     0.59866607,
+     -0.00330258,
+     0.05312499
+    ],
+    "seed": 20301237
+   },
+   "sha256": {
+    "arrays.npz": "87f172b53084a4ddd1b4c85bc7e4411985d3a50eee3609259b249aa1bff36341",
+    "meta.json": "73bf7efc07e19061be1dae58f464e0c3d76ac9ed87b8efd335bb8b15c03d8fe4",
+    "rgb_frames": "868f9e01cbf17f527ff400a70197ba4815d25cfab9912cd3d9352cf554fa2588"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_5deg_ep_000",
+   "group": "offset_3mm/tilt_5deg",
+   "relative_path": "offset_3mm/tilt_5deg/ep_000",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2509890,
+   "reward_sum": 387.359253,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     0.00299405,
+     -0.0001888,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     0.05157837,
+     0.9711673,
+     -0.23275253
+    ],
+    "hole_pos_before": [
+     0.61171174,
+     0.00902302,
+     0.04175445
+    ],
+    "hole_pos_after": [
+     0.6147058,
+     0.00883421,
+     0.04175445
+    ],
+    "seed": 20311228
+   },
+   "sha256": {
+    "arrays.npz": "08d5f94aa56d0439ec86a99f36b28e286ee7e0605564a8183b4ef55fa9adfcb7",
+    "meta.json": "462688bc7ba9ee8c7c8c7d38eef6006354e3660de4bd2be3e2b1745a6692abf4",
+    "rgb_frames": "707708a744eac79ef826f98e6be058268a813c9af80d268b937a9a337f1bd65f"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "test"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_5deg_ep_001",
+   "group": "offset_3mm/tilt_5deg",
+   "relative_path": "offset_3mm/tilt_5deg/ep_001",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2505749,
+   "reward_sum": 227.075928,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     -0.00097429,
+     -0.00283739,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     0.22866367,
+     -0.89104063,
+     -0.39212181
+    ],
+    "hole_pos_before": [
+     0.58275628,
+     0.04131693,
+     0.09103769
+    ],
+    "hole_pos_after": [
+     0.58178198,
+     0.03847955,
+     0.09103769
+    ],
+    "seed": 20311229
+   },
+   "sha256": {
+    "arrays.npz": "d0105d5ac14e134a2af378792dbd1284d6bd0c242928f19d182d7a8cfe0f1052",
+    "meta.json": "d165718d7d7cfe77bcf08b71d5ab8aa5af28c9b6973d2cab86cccabd8fbb9e7c",
+    "rgb_frames": "5187c8f752ac4ad8d5f584d6e92b150000122667e0e6769bc429ef75dc922d46"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "test"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_5deg_ep_002",
+   "group": "offset_3mm/tilt_5deg",
+   "relative_path": "offset_3mm/tilt_5deg/ep_002",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2533202,
+   "reward_sum": 217.562622,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     0.00299801,
+     -0.00010913,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     0.96059559,
+     -0.07565901,
+     -0.26745434
+    ],
+    "hole_pos_before": [
+     0.55385125,
+     0.01124643,
+     0.02678213
+    ],
+    "hole_pos_after": [
+     0.55684924,
+     0.0111373,
+     0.02678213
+    ],
+    "seed": 20311230
+   },
+   "sha256": {
+    "arrays.npz": "00b5f4fa0681a186002f69c29a2bd76fa8327b2e1ad04b97ea91acb7cbb3d1a7",
+    "meta.json": "7abc3444acf9bd5810856fc0131d20085a93937caae537d149808828125226b3",
+    "rgb_frames": "0cbd534a6cdc0b5afda32d4c2d6f8cb92b379f95aa3bfd7d61de48078d6d12c6"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "test"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_5deg_ep_003",
+   "group": "offset_3mm/tilt_5deg",
+   "relative_path": "offset_3mm/tilt_5deg/ep_003",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2511030,
+   "reward_sum": 224.260437,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     -0.00023507,
+     -0.00299078,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     0.07969993,
+     -0.9846527,
+     -0.15526421
+    ],
+    "hole_pos_before": [
+     0.6013667,
+     0.01265033,
+     0.08881305
+    ],
+    "hole_pos_after": [
+     0.60113162,
+     0.00965955,
+     0.08881305
+    ],
+    "seed": 20311231
+   },
+   "sha256": {
+    "arrays.npz": "8f8efe3fd5fc7480273ab44286774500fde7597363674b95a054de0968f7434f",
+    "meta.json": "9972e5d62a17cf804bc3dac021caf39dbd6b5947e8c714a0cd0a8b985ce861df",
+    "rgb_frames": "d678bf3504df8628f884e16ae91072a1dc589aefa57cb2a9a03bb1e0ed9c2683"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "test"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_5deg_ep_004",
+   "group": "offset_3mm/tilt_5deg",
+   "relative_path": "offset_3mm/tilt_5deg/ep_004",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2516675,
+   "reward_sum": 237.113953,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     -0.001978,
+     0.00225555,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     -0.6646692,
+     -0.61117925,
+     0.42973804
+    ],
+    "hole_pos_before": [
+     0.56792474,
+     0.00509673,
+     0.04700784
+    ],
+    "hole_pos_after": [
+     0.56594676,
+     0.00735229,
+     0.04700784
+    ],
+    "seed": 20311232
+   },
+   "sha256": {
+    "arrays.npz": "28d17cff70c6c41a4244a6d6b9fbadf34715a9cc89051470b8cc0f396b0f472e",
+    "meta.json": "d7d30755ab8eb23199e00c95b2d05be08f152eb89bb2049bca9d8df29037d8f9",
+    "rgb_frames": "c3c0a1e7dfa8e1293bb5d0e8cccd0d761297b79322ddacef5d73aa6fa3d30d4b"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "test"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_5deg_ep_005",
+   "group": "offset_3mm/tilt_5deg",
+   "relative_path": "offset_3mm/tilt_5deg/ep_005",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2514029,
+   "reward_sum": 240.418198,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     0.00253644,
+     -0.00160202,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     0.96770102,
+     -0.14085333,
+     0.2090815
+    ],
+    "hole_pos_before": [
+     0.60135734,
+     -0.03134481,
+     0.03621618
+    ],
+    "hole_pos_after": [
+     0.60389376,
+     -0.03294683,
+     0.03621618
+    ],
+    "seed": 20311233
+   },
+   "sha256": {
+    "arrays.npz": "82416dffbcfd3894bf925c898a4665bcba1d5e9f9c78244542f863271524cee1",
+    "meta.json": "1d50967aa508046c957c9a92ceb09d6897448c441f456a5c439b154765dfd156",
+    "rgb_frames": "5b50b616bc4fa05eb682fb65a1ea869ad71867a831aae83b1f82e4ff88bcb225"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "test"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_5deg_ep_006",
+   "group": "offset_3mm/tilt_5deg",
+   "relative_path": "offset_3mm/tilt_5deg/ep_006",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2502167,
+   "reward_sum": 238.559967,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     -0.00285719,
+     0.00091459,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     -0.14991551,
+     0.98434581,
+     0.09267502
+    ],
+    "hole_pos_before": [
+     0.58298421,
+     0.00869614,
+     0.07551906
+    ],
+    "hole_pos_after": [
+     0.580127,
+     0.00961072,
+     0.07551906
+    ],
+    "seed": 20311234
+   },
+   "sha256": {
+    "arrays.npz": "a9c12df37bf57f0ae1e21829f9d558107f2d149b6ae7def837d4aebf2d8657e5",
+    "meta.json": "be809b87b4cac0060feb3a60434dcbc2bbd9062c9f62b1427c9bf94a77e8a2b5",
+    "rgb_frames": "42b24fba7cc6bf3e980b9d48ad59fb8c6dcf6692c0206a976d99111c8c63ebb4"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "test"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_5deg_ep_007",
+   "group": "offset_3mm/tilt_5deg",
+   "relative_path": "offset_3mm/tilt_5deg/ep_007",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2502550,
+   "reward_sum": 235.202057,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     -0.00151597,
+     -0.00258879,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     0.9805228,
+     0.16993916,
+     0.09846688
+    ],
+    "hole_pos_before": [
+     0.62693995,
+     0.01338845,
+     0.07744597
+    ],
+    "hole_pos_after": [
+     0.62542397,
+     0.01079966,
+     0.07744597
+    ],
+    "seed": 20311235
+   },
+   "sha256": {
+    "arrays.npz": "d093a940e1d94bff46fdd35dbd75467bb5184e3618339af00e215e759fa199b9",
+    "meta.json": "d42c2ebafecb2ac72b664c10f82c5697a371a37224fa7abd64fa332a476ac783",
+    "rgb_frames": "a303d631084b928a6747c84fd0b841e702eb590f192ada8a55e8c2c23461e3dc"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "test"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_5deg_ep_008",
+   "group": "offset_3mm/tilt_5deg",
+   "relative_path": "offset_3mm/tilt_5deg/ep_008",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2510149,
+   "reward_sum": 225.757492,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     0.00272605,
+     0.00125246,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     -0.96672881,
+     -0.24184279,
+     -0.08335152
+    ],
+    "hole_pos_before": [
+     0.57697707,
+     0.02300122,
+     0.06165504
+    ],
+    "hole_pos_after": [
+     0.57970315,
+     0.02425369,
+     0.06165504
+    ],
+    "seed": 20311236
+   },
+   "sha256": {
+    "arrays.npz": "08465fe3c0fd703669c2cf404a10bac393bf523998ebedf4fbec736cd932f08a",
+    "meta.json": "c19d27d30a3a440db5e65d470618fb566d3434ef261c62600b3f282cec0d45bc",
+    "rgb_frames": "763aa7ca17f46b6f04131e026c30cedfa933730b9fe5891ea97951a473892a6b"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "test"
+  },
+  {
+   "episode_id": "offset_3mm_tilt_5deg_ep_009",
+   "group": "offset_3mm/tilt_5deg",
+   "relative_path": "offset_3mm/tilt_5deg/ep_009",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2506673,
+   "reward_sum": 248.878479,
+   "perturb": {
+    "offset_mm": 3.0,
+    "offset_vec_m": [
+     0.00265149,
+     0.00140343,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     0.94586119,
+     0.16128265,
+     -0.28166384
+    ],
+    "hole_pos_before": [
+     0.57381886,
+     0.03205612,
+     0.09447831
+    ],
+    "hole_pos_after": [
+     0.57647038,
+     0.03345954,
+     0.09447831
+    ],
+    "seed": 20311237
+   },
+   "sha256": {
+    "arrays.npz": "78243e0cb55c7e43d8c60cfd7fe9967677ca741502e50548048d570247e9094e",
+    "meta.json": "d46942b903496f1bf735d1ab164bd9776ce67b46a8df288b421c01213f8deb20",
+    "rgb_frames": "7217cc6d831debd2f095178d97eb18846fb9863f8dc7f0ca9e2868e4bce1043d"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "test"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_0deg_ep_000",
+   "group": "offset_6mm/tilt_0deg",
+   "relative_path": "offset_6mm/tilt_0deg/ep_000",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2503953,
+   "reward_sum": 391.633484,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     -0.00073874,
+     0.00595435,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.62404007,
+     0.01528852,
+     0.0330377
+    ],
+    "hole_pos_after": [
+     0.62330133,
+     0.02124287,
+     0.0330377
+    ],
+    "seed": 20321228
+   },
+   "sha256": {
+    "arrays.npz": "10af44c12771b76eaf2f5880b29f23f2a814f0a577156e0e4ab1837bcf38463b",
+    "meta.json": "c20c19047f344c54f6317dcdf45d130b067f14c99748aee1552743669889b31d",
+    "rgb_frames": "2b291a3c14c2f1c7e97db4645e55ba5cd27fcbc6a739aa2fb7e5d3e952c42929"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_0deg_ep_001",
+   "group": "offset_6mm/tilt_0deg",
+   "relative_path": "offset_6mm/tilt_0deg/ep_001",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2511869,
+   "reward_sum": 392.383423,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     -0.00411559,
+     -0.004366,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.58262932,
+     0.04198704,
+     0.02328257
+    ],
+    "hole_pos_after": [
+     0.57851374,
+     0.03762104,
+     0.02328257
+    ],
+    "seed": 20321229
+   },
+   "sha256": {
+    "arrays.npz": "9f2bb57977ee1bb28ac8c0ff2be1416fe2b837fe88f64f075c9275960a840ff0",
+    "meta.json": "95fb35a6de6d775e393d040731e2320c1f2d19b468f271d315de8df9c8d1ff35",
+    "rgb_frames": "9e1ff7ef428f0b567677beeebb71c334548638021e465a1c13e8ea189a4529e1"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_0deg_ep_002",
+   "group": "offset_6mm/tilt_0deg",
+   "relative_path": "offset_6mm/tilt_0deg/ep_002",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2515231,
+   "reward_sum": 385.154236,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     0.00483241,
+     -0.00355637,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.57801729,
+     -0.00458913,
+     0.08849031
+    ],
+    "hole_pos_after": [
+     0.58284968,
+     -0.0081455,
+     0.08849031
+    ],
+    "seed": 20321230
+   },
+   "sha256": {
+    "arrays.npz": "a09ce7ec574abe6e9033df34351e446e3de5d70ff7cfa0326ab4c75bfa4fba2f",
+    "meta.json": "11f237cbd7898c07aa3568a47599b7990698b38fc17d0fbf0b35cb9d72e3eedc",
+    "rgb_frames": "3016272c4ddbac4ed74dcd661af7ef48d0216ac0a5c16361d2ee030e6515f341"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_0deg_ep_003",
+   "group": "offset_6mm/tilt_0deg",
+   "relative_path": "offset_6mm/tilt_0deg/ep_003",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2513660,
+   "reward_sum": 394.229675,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     -0.00515214,
+     0.00307497,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.62412828,
+     0.02925711,
+     0.04932209
+    ],
+    "hole_pos_after": [
+     0.61897612,
+     0.03233208,
+     0.04932209
+    ],
+    "seed": 20321231
+   },
+   "sha256": {
+    "arrays.npz": "ac88c7f078cbf5b6e74120dec6fe8d3ffe9dc0c0331ce5ee347fb340e62eead9",
+    "meta.json": "23a7ce8f0bfb03187f227e7f2aa3fe10cb47d7c97a628da11786c8f7f32fc1c3",
+    "rgb_frames": "a6a26a67614e2a27822ab10e8e1a6d00798497b9464e33b0e9f2c83d7b5a5312"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_0deg_ep_004",
+   "group": "offset_6mm/tilt_0deg",
+   "relative_path": "offset_6mm/tilt_0deg/ep_004",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2417880,
+   "reward_sum": 389.993958,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     0.00566318,
+     -0.00198202,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.64052188,
+     0.01563777,
+     0.06187886
+    ],
+    "hole_pos_after": [
+     0.64618504,
+     0.01365575,
+     0.06187886
+    ],
+    "seed": 20321232
+   },
+   "sha256": {
+    "arrays.npz": "39359f49e018c463cf589f1b7b15bd8146d420447ccf2fc4c227453b0b7e5ccd",
+    "meta.json": "2f590c9f4b6947a2536acde2db9365769b77d96e91d701427c4912123dbe86b4",
+    "rgb_frames": "6126a04f984eaf22cec49a54903aad2c12efa376a5ec84a19647a7b7fcb1dae6"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_0deg_ep_005",
+   "group": "offset_6mm/tilt_0deg",
+   "relative_path": "offset_6mm/tilt_0deg/ep_005",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2314001,
+   "reward_sum": 389.279175,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     -0.00572956,
+     -0.00178104,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.61152577,
+     0.02834764,
+     0.05274303
+    ],
+    "hole_pos_after": [
+     0.60579622,
+     0.0265666,
+     0.05274303
+    ],
+    "seed": 20321233
+   },
+   "sha256": {
+    "arrays.npz": "e0f3be18707e2a22f56c9e2de8d0bcb39f6c31fcfa80a0a2f76d105da85fe986",
+    "meta.json": "078c941ec93b4833fdcbcc0455ac8fdf61164ddaa55ed19216598dc43aeb17fa",
+    "rgb_frames": "99e8f80a0c2defe62f90839dee30d961466ee82ae8f27b2f817f4c067740e4f2"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_0deg_ep_006",
+   "group": "offset_6mm/tilt_0deg",
+   "relative_path": "offset_6mm/tilt_0deg/ep_006",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2491364,
+   "reward_sum": 393.144958,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     -0.00575982,
+     0.00168063,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.55435938,
+     -0.02926719,
+     0.02939923
+    ],
+    "hole_pos_after": [
+     0.54859954,
+     -0.02758656,
+     0.02939923
+    ],
+    "seed": 20321234
+   },
+   "sha256": {
+    "arrays.npz": "e8df24dff7d76b19ecd6014f05caa74acb289802ef4eb518605ca96d27c1a255",
+    "meta.json": "34eb7b539010661fc835034f85f2e90d822c683a653911457220550368b7954e",
+    "rgb_frames": "f4ef587ab52b6d119eccc7b157e9dcb0c0909953e6efa8150d48ec1ff5e4fe37"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_0deg_ep_007",
+   "group": "offset_6mm/tilt_0deg",
+   "relative_path": "offset_6mm/tilt_0deg/ep_007",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2479019,
+   "reward_sum": 379.716125,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     0.00294385,
+     -0.00522817,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.64347661,
+     -0.00902841,
+     0.00779133
+    ],
+    "hole_pos_after": [
+     0.64642048,
+     -0.01425658,
+     0.00779133
+    ],
+    "seed": 20321235
+   },
+   "sha256": {
+    "arrays.npz": "9056de2dfc4cd100f1f694cb6d657f07daf0175ef5996fa9c191e66a083ba174",
+    "meta.json": "0c9fdaa6420f10b8fc315bf0d647fb3d5669a6ccff5a060195ce324f01c39e80",
+    "rgb_frames": "20749703fa3fb7b996aa8413ff6cd1de889223e85b16436f24e162e7f7fb0b06"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_0deg_ep_008",
+   "group": "offset_6mm/tilt_0deg",
+   "relative_path": "offset_6mm/tilt_0deg/ep_008",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2506728,
+   "reward_sum": 393.766907,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     0.00423248,
+     0.00425278,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.59516519,
+     -0.03776345,
+     0.03941948
+    ],
+    "hole_pos_after": [
+     0.59939766,
+     -0.03351067,
+     0.03941948
+    ],
+    "seed": 20321236
+   },
+   "sha256": {
+    "arrays.npz": "0d6b4dfe254a5e7bd1e9f2a3ecbb58d6f46bce9179c211d6409ef1f111fe3507",
+    "meta.json": "071e6efbf604d60a203a0fb3fa3ce4004ed54295e351bfff76390440d9255bfb",
+    "rgb_frames": "d782c284bbfee670ba0204f05d6cfe4a059a49ffc8c2f8400105af6bfbda742d"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_0deg_ep_009",
+   "group": "offset_6mm/tilt_0deg",
+   "relative_path": "offset_6mm/tilt_0deg/ep_009",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2509397,
+   "reward_sum": 392.768799,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     -0.00575486,
+     -0.00169754,
+     0.0
+    ],
+    "tilt_deg": 0.0,
+    "tilt_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hole_pos_before": [
+     0.55649447,
+     -0.04122831,
+     0.00324921
+    ],
+    "hole_pos_after": [
+     0.55073965,
+     -0.04292585,
+     0.00324921
+    ],
+    "seed": 20321237
+   },
+   "sha256": {
+    "arrays.npz": "5ad8ba5974918acf7e4b731e1e9ce0b79e220e0507b399589afe3f90551e6b46",
+    "meta.json": "a2f8de54cc77a8ebf0c0f56d07481273d3ca9c4887bfa90b4b566a0524a6480f",
+    "rgb_frames": "2246226ec4f1679fa0a7427522a2e8970909156b16bb25ceef074ce705822ee4"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_3deg_ep_000",
+   "group": "offset_6mm/tilt_3deg",
+   "relative_path": "offset_6mm/tilt_3deg/ep_000",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2525318,
+   "reward_sum": 228.953888,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     0.00316542,
+     -0.00509707,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     0.61445949,
+     -0.74025829,
+     -0.27286847
+    ],
+    "hole_pos_before": [
+     0.5650757,
+     0.02891271,
+     0.02355387
+    ],
+    "hole_pos_after": [
+     0.56824112,
+     0.02381564,
+     0.02355387
+    ],
+    "seed": 20331228
+   },
+   "sha256": {
+    "arrays.npz": "7f00e41047e27c44069ab8899520ea7f3143fa9216bced5ba115f28e50342bc6",
+    "meta.json": "d716af52cb787e5114ddfbe4030047f37a6c18fe825b55950619a440222247f6",
+    "rgb_frames": "30048b83b632f405e8aa9bc2999f81df96835dd98fbda2f30574fb2ea69824e6"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_3deg_ep_001",
+   "group": "offset_6mm/tilt_3deg",
+   "relative_path": "offset_6mm/tilt_3deg/ep_001",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2528398,
+   "reward_sum": 367.482849,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     0.00327303,
+     -0.00502864,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     -0.95179086,
+     0.27922758,
+     -0.12698869
+    ],
+    "hole_pos_before": [
+     0.59047699,
+     -0.02248012,
+     0.08108098
+    ],
+    "hole_pos_after": [
+     0.59375,
+     -0.02750877,
+     0.08108098
+    ],
+    "seed": 20331229
+   },
+   "sha256": {
+    "arrays.npz": "0778b9f2875ad2d52aa2160079be992821a48266db037ae74a0d2f455fe4a10c",
+    "meta.json": "fbf8fbbe37e2b48231cc50154cd73d3e99e04178f544720823722762b9241df6",
+    "rgb_frames": "010b2f7d36beb230e1ff767f27ff09ee96885012d47c8b30b4057b81216c721e"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_3deg_ep_002",
+   "group": "offset_6mm/tilt_3deg",
+   "relative_path": "offset_6mm/tilt_3deg/ep_002",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2441690,
+   "reward_sum": 250.116852,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     0.00598253,
+     -0.00045749,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     -0.76685766,
+     -0.62814477,
+     0.13177052
+    ],
+    "hole_pos_before": [
+     0.64876044,
+     -0.04555094,
+     0.01914413
+    ],
+    "hole_pos_after": [
+     0.65474296,
+     -0.04600843,
+     0.01914413
+    ],
+    "seed": 20331230
+   },
+   "sha256": {
+    "arrays.npz": "e16881fb2a3d825bc1325ed8573c7df40041d41731d35c6d9a73c6c93883a52a",
+    "meta.json": "831a2095c2d19131b8cd437cde3eb606b2c25e4d899c3d203b01955b94d107dc",
+    "rgb_frames": "b026c3cbf27725a11ffd77d756382a6a9245eaf7631c8c007390dc1da9e0d247"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_3deg_ep_003",
+   "group": "offset_6mm/tilt_3deg",
+   "relative_path": "offset_6mm/tilt_3deg/ep_003",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2472444,
+   "reward_sum": 383.761475,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     0.00585177,
+     0.00132545,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     0.01188578,
+     0.98113072,
+     0.1929799
+    ],
+    "hole_pos_before": [
+     0.56909829,
+     0.01835194,
+     0.08723661
+    ],
+    "hole_pos_after": [
+     0.57495004,
+     0.01967739,
+     0.08723661
+    ],
+    "seed": 20331231
+   },
+   "sha256": {
+    "arrays.npz": "0c6da0dc27346150fa170ae5ba69852c43f661b4bb3137e225de145d144f9d2e",
+    "meta.json": "c0d3de70e37246c0a09abd5482eec0f5a9f1d9e04d5c7c6487c04e7753d579e9",
+    "rgb_frames": "d49540b4c1633e84c6bdb92960afb2fb6f1cf4cebe37a2f2f32ad5bb93453e66"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_3deg_ep_004",
+   "group": "offset_6mm/tilt_3deg",
+   "relative_path": "offset_6mm/tilt_3deg/ep_004",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2520112,
+   "reward_sum": 263.152588,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     0.00035325,
+     -0.00598959,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     -0.96982734,
+     0.1998578,
+     0.13961298
+    ],
+    "hole_pos_before": [
+     0.55354393,
+     0.01924698,
+     0.03526577
+    ],
+    "hole_pos_after": [
+     0.55389714,
+     0.01325739,
+     0.03526577
+    ],
+    "seed": 20331232
+   },
+   "sha256": {
+    "arrays.npz": "5b0a4ec93cbba1de590eef6d4269967cf5c6bf0228b7ee513aa0bb1390f888ce",
+    "meta.json": "713a4664db8d282f2c5ce2e2ea9f5a1df90cea29f8c7804459b4dd1a7be3e1a0",
+    "rgb_frames": "435f437312d4f9511c6aba5a8d76279cbf2d4b8d0f75fb534b4572413c173ba1"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_3deg_ep_005",
+   "group": "offset_6mm/tilt_3deg",
+   "relative_path": "offset_6mm/tilt_3deg/ep_005",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2518737,
+   "reward_sum": 356.007965,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     -0.00260466,
+     -0.00540516,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     0.74176276,
+     -0.67057843,
+     0.01061023
+    ],
+    "hole_pos_before": [
+     0.56362766,
+     0.0242708,
+     0.01926497
+    ],
+    "hole_pos_after": [
+     0.561023,
+     0.01886564,
+     0.01926497
+    ],
+    "seed": 20331233
+   },
+   "sha256": {
+    "arrays.npz": "9a8e8f2054cf6d202f698739e01ebe129b3719ac8080e3b09d0798b950755efe",
+    "meta.json": "6b9b31b92910e794599519ffb3d2be77e9169dfdd4260d87cb70e1744b14683f",
+    "rgb_frames": "cd0a53e60df52f5b02b760ad6647707ca5d57ecf796f03e2dc5f213639fea9a6"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_3deg_ep_006",
+   "group": "offset_6mm/tilt_3deg",
+   "relative_path": "offset_6mm/tilt_3deg/ep_006",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2524910,
+   "reward_sum": 394.598999,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     -0.00599512,
+     0.00024187,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     0.21025145,
+     0.94993613,
+     0.2311183
+    ],
+    "hole_pos_before": [
+     0.59744108,
+     -0.00128453,
+     0.08551282
+    ],
+    "hole_pos_after": [
+     0.59144598,
+     -0.00104266,
+     0.08551282
+    ],
+    "seed": 20331234
+   },
+   "sha256": {
+    "arrays.npz": "f404ee20437e3720ed0752e73872b4befd0be4f41ae05cbc0795007f14c7cffb",
+    "meta.json": "004b6cabbd945484f9e663382052be2557e999cf9e82507b75d0ceede1839687",
+    "rgb_frames": "39f4a685b19cbd9baa140303e60a518082c6088d916acc0d46d556e8bcab16e1"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_3deg_ep_007",
+   "group": "offset_6mm/tilt_3deg",
+   "relative_path": "offset_6mm/tilt_3deg/ep_007",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2501259,
+   "reward_sum": 242.603638,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     0.00133688,
+     -0.00584917,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     -0.57214154,
+     -0.81621155,
+     0.08032915
+    ],
+    "hole_pos_before": [
+     0.61683881,
+     -0.00560544,
+     0.04892739
+    ],
+    "hole_pos_after": [
+     0.61817569,
+     -0.01145461,
+     0.04892739
+    ],
+    "seed": 20331235
+   },
+   "sha256": {
+    "arrays.npz": "ee2726a35dac78d752cb5763cd8ef9d1f31509813836ef3e89ee479255bb65fe",
+    "meta.json": "f66171b8692bba2df13d3cf57f0cac1fae75e04f079585a2c0aa9214da666126",
+    "rgb_frames": "9e63e45b360d9d1722f838745b4984bd23d119a6e6c4b40c645da7024f8ac383"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_3deg_ep_008",
+   "group": "offset_6mm/tilt_3deg",
+   "relative_path": "offset_6mm/tilt_3deg/ep_008",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2509218,
+   "reward_sum": 255.696472,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     0.00522236,
+     -0.00295414,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     -0.18906419,
+     -0.97390356,
+     0.1255651
+    ],
+    "hole_pos_before": [
+     0.60953748,
+     0.0454593,
+     0.00649565
+    ],
+    "hole_pos_after": [
+     0.61475986,
+     0.04250516,
+     0.00649565
+    ],
+    "seed": 20331236
+   },
+   "sha256": {
+    "arrays.npz": "275a6b748d77974c50fcf3d3c58e9602a375356550f0a84a25247e3f7bfc475c",
+    "meta.json": "bce5247760cbb49f1f3f5aef8bd32707c4805dab29443b76f6089ab7dbfe84c9",
+    "rgb_frames": "a7f99be3b9b1a7059d4db62f78560819b60b94b6ec47a906e2fea79e0e8d6ac4"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_3deg_ep_009",
+   "group": "offset_6mm/tilt_3deg",
+   "relative_path": "offset_6mm/tilt_3deg/ep_009",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2523228,
+   "reward_sum": 255.713623,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     0.00544514,
+     -0.00252002,
+     0.0
+    ],
+    "tilt_deg": 3.0,
+    "tilt_axis": [
+     -0.00175833,
+     -0.9993098,
+     0.03710568
+    ],
+    "hole_pos_before": [
+     0.60411382,
+     -0.02806809,
+     0.09205027
+    ],
+    "hole_pos_after": [
+     0.60955894,
+     -0.03058811,
+     0.09205027
+    ],
+    "seed": 20331237
+   },
+   "sha256": {
+    "arrays.npz": "7b8eab4ed3510a63754f1502c7f7db73c22564cd19c5cfeddcb6437dded4a1b4",
+    "meta.json": "9755e957289551417983face45caa8c23e4967eb27c20c9eadc0ca3eb01793a9",
+    "rgb_frames": "eafc6b5ad35ca7d7f87875d3df562cf82ae03fad75cff4f7cc5c8c8beb063234"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_5deg_ep_000",
+   "group": "offset_6mm/tilt_5deg",
+   "relative_path": "offset_6mm/tilt_5deg/ep_000",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2521695,
+   "reward_sum": 255.268616,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     0.0034281,
+     0.00492424,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     0.15437851,
+     0.94401599,
+     0.29154947
+    ],
+    "hole_pos_before": [
+     0.60379219,
+     0.03349866,
+     0.03705005
+    ],
+    "hole_pos_after": [
+     0.60722029,
+     0.0384229,
+     0.03705005
+    ],
+    "seed": 20341228
+   },
+   "sha256": {
+    "arrays.npz": "38d9b09f077596c6e584777629489d090b8403b62c9c28d29c85f2ad4731d138",
+    "meta.json": "3a125ecf5527465faba2cc9fb8f6cffcd12004044b32fa33e92e199106ee296e",
+    "rgb_frames": "bd63c445487867d209b2050ba959279342539e5ceeadd406b68ad7102a16b47f"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_5deg_ep_001",
+   "group": "offset_6mm/tilt_5deg",
+   "relative_path": "offset_6mm/tilt_5deg/ep_001",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2501422,
+   "reward_sum": 304.83136,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     -0.00445575,
+     0.00401824,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     -0.27031138,
+     -0.48547284,
+     0.83141318
+    ],
+    "hole_pos_before": [
+     0.59943664,
+     0.04531831,
+     0.00021755
+    ],
+    "hole_pos_after": [
+     0.5949809,
+     0.04933655,
+     0.00021755
+    ],
+    "seed": 20341229
+   },
+   "sha256": {
+    "arrays.npz": "53ae48a2fa628195d16bb35b91779b652442a007e72dbf1fbcbb90b691ea0798",
+    "meta.json": "7754906f3a1ab8b730e3de1f5781a7997f3567a532448237167129f9e62c67c0",
+    "rgb_frames": "b798bce06b1ac79358f90b34389f7e5421e956df9b62b75d301e50986df5e280"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_5deg_ep_002",
+   "group": "offset_6mm/tilt_5deg",
+   "relative_path": "offset_6mm/tilt_5deg/ep_002",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2503461,
+   "reward_sum": 249.342102,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     0.0059593,
+     0.00069765,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     0.43120495,
+     0.90076614,
+     -0.05179432
+    ],
+    "hole_pos_before": [
+     0.61310863,
+     0.03577864,
+     0.05309001
+    ],
+    "hole_pos_after": [
+     0.61906791,
+     0.03647629,
+     0.05309001
+    ],
+    "seed": 20341230
+   },
+   "sha256": {
+    "arrays.npz": "404db34ccdcb1f5edb2e0f0b8e848b5f560db0052e3bff5041c69e13129ec943",
+    "meta.json": "04f971b51dac7e3e3cb8144e650979b13a834ba71fd1a8b438f2f113fda748f3",
+    "rgb_frames": "4638711a8f4f1dec043797cda87e34d43314a1d6e2495ec917547b561c801a5c"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_5deg_ep_003",
+   "group": "offset_6mm/tilt_5deg",
+   "relative_path": "offset_6mm/tilt_5deg/ep_003",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2491735,
+   "reward_sum": 232.761993,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     -0.00302177,
+     0.00518352,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     0.67719865,
+     0.73006801,
+     0.0916662
+    ],
+    "hole_pos_before": [
+     0.60025585,
+     -0.04698247,
+     0.02469906
+    ],
+    "hole_pos_after": [
+     0.59723407,
+     -0.04179895,
+     0.02469906
+    ],
+    "seed": 20341231
+   },
+   "sha256": {
+    "arrays.npz": "bba6c7d1b1f830d94f02a8787b464027c4c1faf5dcd7102009ed3ca94fdf178e",
+    "meta.json": "4c8cc637532b746cbedac0e8a992edec15ba082ca239cb1ea1a53ccbfc0562eb",
+    "rgb_frames": "866034c25864532361861de2453a67468dc003fdd73c0db3358cec9ef2cf9ad5"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_5deg_ep_004",
+   "group": "offset_6mm/tilt_5deg",
+   "relative_path": "offset_6mm/tilt_5deg/ep_004",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2492918,
+   "reward_sum": 237.939255,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     -0.00517574,
+     0.00303508,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     -0.96905092,
+     0.24581233,
+     0.02272898
+    ],
+    "hole_pos_before": [
+     0.58568203,
+     0.02145755,
+     0.09406522
+    ],
+    "hole_pos_after": [
+     0.58050632,
+     0.02449263,
+     0.09406522
+    ],
+    "seed": 20341232
+   },
+   "sha256": {
+    "arrays.npz": "7e6f45bb81fdaf9cb2e60aedb7b920b8a870cbbf068ea4dd7891420a1356c8ba",
+    "meta.json": "45e7803d216804a62d34b598b4cf1737afe12209d2ddb2153b3283198c237c0d",
+    "rgb_frames": "fcd5c59d810b99e7920add5d38f33f7ea586c18d3ba13e1a6de31be724f6f31b"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_5deg_ep_005",
+   "group": "offset_6mm/tilt_5deg",
+   "relative_path": "offset_6mm/tilt_5deg/ep_005",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2503264,
+   "reward_sum": 220.612854,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     -0.00467148,
+     0.00376527,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     -0.32386411,
+     -0.93958793,
+     0.11084478
+    ],
+    "hole_pos_before": [
+     0.63497216,
+     -0.00498019,
+     0.02209808
+    ],
+    "hole_pos_after": [
+     0.6303007,
+     -0.00121492,
+     0.02209808
+    ],
+    "seed": 20341233
+   },
+   "sha256": {
+    "arrays.npz": "093562dadd13c854b4902c01aa9df2e8a4d122c5c65c6bb0d145665ec1d9153e",
+    "meta.json": "71df70dc8378d43c348c5cdb77856b16c69c8c139d6c9cf8bd5cf2d3b9fb65dc",
+    "rgb_frames": "b995cbd6178a0748686ab3df8c021eec28fb6e45abe1ed93fd1488fb8df1ae12"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_5deg_ep_006",
+   "group": "offset_6mm/tilt_5deg",
+   "relative_path": "offset_6mm/tilt_5deg/ep_006",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2502689,
+   "reward_sum": 208.357666,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     -0.00557668,
+     0.00221373,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     -0.01407796,
+     -0.9995229,
+     -0.02749158
+    ],
+    "hole_pos_before": [
+     0.63048679,
+     0.01281244,
+     0.07649794
+    ],
+    "hole_pos_after": [
+     0.62491012,
+     0.01502617,
+     0.07649794
+    ],
+    "seed": 20341234
+   },
+   "sha256": {
+    "arrays.npz": "4e07abbd5cdc3dc45ff363f48d59907f9117711d8a980f47851931e37154301a",
+    "meta.json": "be8be483a6f3219efc60abccc606946a0e359c9e028c79df13c38ab04eb09c5c",
+    "rgb_frames": "4b51be4c883b3a6e19bf001335e9cbb42d39164393006babb62c337a53a75fe3"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_5deg_ep_007",
+   "group": "offset_6mm/tilt_5deg",
+   "relative_path": "offset_6mm/tilt_5deg/ep_007",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2457980,
+   "reward_sum": 226.220612,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     0.00599878,
+     0.00012112,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     -0.85356911,
+     0.51740599,
+     -0.06091647
+    ],
+    "hole_pos_before": [
+     0.55279893,
+     -0.03736237,
+     0.09607632
+    ],
+    "hole_pos_after": [
+     0.55879772,
+     -0.03724125,
+     0.09607632
+    ],
+    "seed": 20341235
+   },
+   "sha256": {
+    "arrays.npz": "60ec132d108352654203539519c96628bd544e12506147c8f62fdf55de119503",
+    "meta.json": "b1dc02f206e2cbaa98ee514a5c4963a212bfdb57272fa776fbd1fd06760ef853",
+    "rgb_frames": "2473bdd8d3947de998c64283e66b11e3cffc70e5cb69f7568e922cfbab83254a"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_5deg_ep_008",
+   "group": "offset_6mm/tilt_5deg",
+   "relative_path": "offset_6mm/tilt_5deg/ep_008",
+   "success": true,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2514633,
+   "reward_sum": 367.196777,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     -0.00098446,
+     0.00591868,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     0.12821009,
+     0.99172609,
+     0.00644474
+    ],
+    "hole_pos_before": [
+     0.55242318,
+     0.04447065,
+     0.04213957
+    ],
+    "hole_pos_after": [
+     0.55143869,
+     0.05038933,
+     0.04213957
+    ],
+    "seed": 20341236
+   },
+   "sha256": {
+    "arrays.npz": "f2c568b35f9cd4c0d324de6689ef885afe1d35c78b5c4dd2130530f75917cbf1",
+    "meta.json": "df9bc2dada6547fd29d1bba251473ebf3a6a25a62fd166a8147233a70926e8f3",
+    "rgb_frames": "407ee43b0bd7cda1e878c8109fd2b926b0b149f638809688b0f8c156cfb96684"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  },
+  {
+   "episode_id": "offset_6mm_tilt_5deg_ep_009",
+   "group": "offset_6mm/tilt_5deg",
+   "relative_path": "offset_6mm/tilt_5deg/ep_009",
+   "success": false,
+   "steps": 149,
+   "rgb_frames": 149,
+   "bytes": 2534935,
+   "reward_sum": 221.631165,
+   "perturb": {
+    "offset_mm": 6.0,
+    "offset_vec_m": [
+     0.00599975,
+     -5.46e-05,
+     0.0
+    ],
+    "tilt_deg": 5.0,
+    "tilt_axis": [
+     0.51674586,
+     -0.85588057,
+     0.02102782
+    ],
+    "hole_pos_before": [
+     0.59096748,
+     0.03168787,
+     0.02568397
+    ],
+    "hole_pos_after": [
+     0.59696722,
+     0.03163328,
+     0.02568397
+    ],
+    "seed": 20341237
+   },
+   "sha256": {
+    "arrays.npz": "d9b60fe5bd149a6e9e519c9b6e135498bea035952e29f85c38d9d4fbfb585a71",
+    "meta.json": "b4778cbb9b0bc52ebb3e388b898b94b6f47801673ad0925952b395664e59f9a6",
+    "rgb_frames": "0c690df77653843eb1d9495e9a790eabbd9e5e6177e9dcbcd054e7ab72a11429"
+   },
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "split": "train"
+  }
+ ]
+}

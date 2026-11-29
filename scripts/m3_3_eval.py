@@ -1,0 +1,530 @@
+#!/usr/bin/env python3
+"""M3.3 closed-loop evaluation: PPO vs VLA-BC vs Adaptive VLA in Isaac Lab Factory.
+
+One Isaac Sim instance runs every policy, every perturbation and every seed in a
+single process, so the GPU is never shared with a second simulator.
+
+Reused, verified infrastructure (no re-implementation):
+  * RGB camera injection and read_rgb()          <- M3.1 / M3.2.3 collector
+  * 30-D proprio + 24-D privileged construction  <- M3.1 collector (privileged is
+    only written to the log, never fed to a policy)
+  * official reward / success criterion          <- env itself (logs_rew_curr_success)
+  * official PPO player inference                <- runner.create_player() + get_action
+  * fixed_asset perturbation                     <- M3.2.3 R5 (physical pose + observation
+    frame recomputation)
+
+Matching across policies: for a given (group, seed) the environment RNG is reseeded
+and the hole perturbation uses the same generator, so all three policies face the
+same initial state and the same disturbance; the achieved hole poses are logged and
+asserted equal.
+
+Usage
+  python3 scripts/m3_3_eval.py --policies ppo,bc,adaptive --seeds 0 --tag pilot
+  python3 scripts/m3_3_eval.py --policies ppo,bc,adaptive --seeds 0,1,2,3,4 --tag round1
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+os.environ.setdefault("OMNI_KIT_ACCEPT_EULA", "YES")
+os.environ.setdefault("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD", "1")
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--policies", default="ppo,bc,adaptive")
+ap.add_argument("--groups", default="0:0,3:3,3:5")
+ap.add_argument("--seeds", default="0")
+ap.add_argument("--tag", default="pilot")
+ap.add_argument("--ckpt-dir", default=str(Path(__file__).resolve().parent.parent / "models" / "m3_3"))
+ap.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "data" / "m3_3"))
+ap.add_argument("--ppo-ckpt", default="/home/student4/IsaacLab/logs/rl_games/Factory/2026-11-27_19-38-27/nn/Factory.pth")
+ap.add_argument("--agent-cfg", default="/home/student4/IsaacLab/source/isaaclab_tasks/isaaclab_tasks/contrib/factory/agents/rl_games_ppo_cfg.yaml")
+ap.add_argument("--vlm", default="/home/student4/models/Qwen3-VL-4B-Instruct")
+ap.add_argument("--predictor", default=str(Path(__file__).resolve().parent.parent / "models" / "innovation" / "m3_2_4" / "armC_seed2" / "ckpt.pt"))
+ap.add_argument("--task", default="IsaacContrib-Factory-PegInsert-Direct")
+ap.add_argument("--device", default="cuda:0")
+ap.add_argument("--camera-name", default="tiled_camera")
+ap.add_argument("--camera-pos", type=float, nargs=3, default=(0.5, 0.0, 1.2))
+ap.add_argument("--camera-rot", type=float, nargs=4, default=(0.0, 0.0, 0.0, 1.0))
+ap.add_argument("--image-size", type=int, default=256)
+ap.add_argument("--max-steps", type=int, default=200)
+ap.add_argument("--instruction", default="Insert the peg into the hole.")
+ap.add_argument("--action-clip-sigma", type=float, default=3.0)
+a, _unknown = ap.parse_known_args()
+
+from isaaclab.app import AppLauncher
+
+launcher = AppLauncher({"headless": True, "enable_cameras": True})
+app = launcher.app
+
+import gymnasium as gym  # noqa: E402
+import torch  # noqa: E402
+import yaml  # noqa: E402
+import isaaclab.sim as sim_utils  # noqa: E402
+import isaaclab_tasks  # noqa: E402,F401
+from isaaclab.sensors import CameraCfg  # noqa: E402
+from isaaclab.utils import math as math_utils  # noqa: E402
+from isaaclab_rl.rl_games import RlGamesVecEnvWrapper  # noqa: E402
+from isaaclab_tasks.utils import parse_env_cfg  # noqa: E402
+from rl_games.common import env_configurations, vecenv  # noqa: E402
+from rl_games.torch_runner import Runner  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "models"))
+from innovation_predictor import PredictorConfig, build_predictor  # noqa: E402
+from m3_3_policy import PolicyConfig, build_policy  # noqa: E402
+from qwen3vl_backbone import Qwen3VLBackbone  # noqa: E402
+
+OUT = Path(a.out)
+OUT.mkdir(parents=True, exist_ok=True)
+POLICIES = [p.strip() for p in a.policies.split(",") if p.strip()]
+GROUPS = []
+for chunk in a.groups.split(","):
+    xy, tilt = chunk.split(":")
+    GROUPS.append((int(xy), int(tilt)))
+SEEDS = [int(x) for x in a.seeds.split(",") if x.strip()]
+QUAT_IDENTITY = (0.0, 0.0, 0.0, 1.0)
+CAMERA_PRIM = "/World/envs/env_.*/Camera"
+
+
+def log(*xs):
+    print(*xs, flush=True)
+
+
+def sha256_short(path: Path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()[:16]
+
+
+# ------------------------------------------------------------------ environment
+env_cfg = parse_env_cfg(a.task, device=a.device, num_envs=1)
+camera_cfg = CameraCfg(
+    prim_path=CAMERA_PRIM,
+    offset=CameraCfg.OffsetCfg(pos=tuple(float(x) for x in a.camera_pos),
+                               rot=tuple(float(x) for x in a.camera_rot),
+                               convention="opengl"),
+    data_types=["rgb"], width=int(a.image_size), height=int(a.image_size), update_period=0.0,
+    spawn=sim_utils.PinholeCameraCfg(focal_length=24.0, focus_distance=400.0,
+                                     horizontal_aperture=20.955, clipping_range=(0.1, 20.0)))
+setattr(env_cfg.scene, a.camera_name, camera_cfg)
+env = gym.make(a.task, cfg=env_cfg)
+raw = env.unwrapped
+camera = raw.scene[a.camera_name]
+fixed_asset = raw._fixed_asset
+step_dt = float(getattr(raw, "step_dt", raw.physics_dt * raw.cfg.decimation))
+TIP_LOCAL_Z = float(raw.cfg_task.fixed_asset_cfg.height) + float(raw.cfg_task.fixed_asset_cfg.base_height)
+log("ENV_READY step_dt=%.6f max_episode_length=%d cameras=%s" % (
+    step_dt, int(raw.max_episode_length), list(getattr(raw.scene, "sensors", {}).keys())))
+
+
+# ------------------------------------------------------------------ M3.1 helpers
+def read_rgb():
+    raw.sim.render()
+    rgb = camera.data.output["rgb"]
+    if rgb is None or rgb.ndim != 4 or rgb.shape[0] < 1:
+        raise RuntimeError("bad camera output")
+    arr = rgb[0].detach().cpu().numpy()
+    if arr.shape[-1] == 4:
+        arr = arr[..., :3]
+    if arr.shape[0] != a.image_size or arr.shape[1] != a.image_size:
+        raise RuntimeError("unexpected frame size %s" % (arr.shape[:2],))
+    if arr.dtype != np.uint8:
+        arr = np.clip(arr, 0, 255).astype(np.uint8)
+    return np.ascontiguousarray(arr)
+
+
+def policy_obs_tensor(obs):
+    if isinstance(obs, dict):
+        obs = obs["policy"]
+    if not torch.is_tensor(obs):
+        obs = torch.as_tensor(obs)
+    if obs.ndim != 2 or obs.shape[1] != 19:
+        raise RuntimeError("policy obs must be [N,19], got %s" % (tuple(obs.shape),))
+    return obs
+
+
+def proprio_from_state(obs_policy):
+    joint_pos = raw.joint_pos[0, :7].detach().cpu().numpy().astype(np.float32)
+    joint_vel = raw.joint_vel[0, :7].detach().cpu().numpy().astype(np.float32)
+    obs = obs_policy[0].detach().cpu().numpy().astype(np.float32)
+    if not np.array_equal(obs[13:19], raw.prev_actions[0, :6].detach().cpu().numpy()):
+        raise RuntimeError("obs prev_actions mismatch")
+    proprio = np.concatenate((joint_pos, joint_vel, obs[3:7], obs[7:10], obs[10:13], obs[13:19]), 0)
+    if proprio.shape != (30,):
+        raise RuntimeError("proprio shape %s" % (proprio.shape,))
+    return proprio.astype(np.float32)
+
+
+def privileged_from_state(obs_policy):
+    def vec(v):
+        return v[0].detach().cpu().numpy().astype(np.float32)
+    obs = obs_policy[0].detach().cpu().numpy().astype(np.float32)
+    return np.concatenate((vec(raw.fixed_pos), vec(raw.fixed_quat), vec(raw.held_pos),
+                           vec(raw.held_quat), vec(raw.fingertip_midpoint_pos),
+                           vec(raw.fingertip_midpoint_quat), obs[0:3]), 0).astype(np.float32)
+
+
+def scalar_bool(value):
+    try:
+        return bool(float(torch.as_tensor(value).reshape(-1)[0].item()) > 0.0)
+    except Exception:
+        return False
+
+
+def step_success(info):
+    if not isinstance(info, dict):
+        return False
+    for key in ("logs_rew_curr_success", "success"):
+        if key in info:
+            return scalar_bool(info[key])
+    for container_key in ("log", "episode"):
+        container = info.get(container_key)
+        if isinstance(container, dict):
+            for key in ("logs_rew_curr_success", "Metrics/success_rate"):
+                if key in container:
+                    return scalar_bool(container[key])
+    return False
+
+
+def perturb_fixed_asset(xy_mm, tilt_deg, rng):
+    pos_before = fixed_asset.data.root_pos_w[0].detach().clone()
+    quat_before = fixed_asset.data.root_quat_w[0].detach().clone()
+    radius = float(xy_mm) / 1000.0
+    if radius > 0:
+        ang = float(rng.uniform(0.0, 2.0 * math.pi))
+        offset = np.array([radius * math.cos(ang), radius * math.sin(ang), 0.0])
+    else:
+        ang = 0.0
+        offset = np.zeros(3)
+    angle = math.radians(float(tilt_deg))
+    if angle > 0:
+        axis = rng.normal(size=3)
+        axis[2] *= 0.2
+        axis = axis / (np.linalg.norm(axis) + 1e-12)
+        s = math.sin(0.5 * angle)
+        dquat = np.array([axis[0] * s, axis[1] * s, axis[2] * s, math.cos(0.5 * angle)])
+    else:
+        axis = np.array([0.0, 0.0, 1.0])
+        dquat = np.array(QUAT_IDENTITY)
+    dev, dtype = pos_before.device, pos_before.dtype
+    with torch.no_grad():
+        new_pos = pos_before + torch.as_tensor(offset, device=dev, dtype=dtype)
+        q_new = math_utils.quat_mul(torch.as_tensor(dquat, device=dev, dtype=dtype).unsqueeze(0),
+                                    quat_before.unsqueeze(0))
+        q_new = q_new / torch.linalg.norm(q_new, dim=-1, keepdim=True)
+        fixed_asset.write_root_pose_to_sim(torch.cat([new_pos, q_new[0]], dim=0).unsqueeze(0))
+        fixed_asset.write_root_velocity_to_sim(torch.zeros((1, 6), device=dev, dtype=dtype))
+    raw.step_sim_no_action()
+    tip_local = torch.zeros((1, 3), device=raw.device)
+    tip_local[:, 2] = TIP_LOCAL_Z
+    identity_q = torch.tensor([QUAT_IDENTITY], device=raw.device, dtype=raw.fixed_pos.dtype)
+    tip_pos, _ = math_utils.combine_frame_transforms(raw.fixed_pos, raw.fixed_quat, tip_local, identity_q)
+    raw.fixed_pos_obs_frame[:] = tip_pos
+    obs = raw._get_observations()
+    return obs, {
+        "offset_mm": float(np.linalg.norm(offset) * 1000.0),
+        "offset_vec_m": [float(x) for x in offset],
+        "tilt_deg": float(tilt_deg),
+        "tilt_axis": [float(x) for x in axis],
+        "direction_rad": float(ang),
+        "hole_pos_before": [float(x) for x in pos_before.detach().cpu().numpy()],
+        "hole_pos_after": [float(x) for x in fixed_asset.data.root_pos_w[0].detach().cpu().numpy()],
+        "hole_quat_after_xyzw": [float(x) for x in fixed_asset.data.root_quat_w[0].detach().cpu().numpy()],
+        "fingertip_pos_rel_fixed_after": [float(x) for x in obs["policy"][0, 0:3].detach().cpu().numpy()],
+    }
+
+
+# ------------------------------------------------------------------ policy wrappers
+class PpoPolicy:
+    name = "ppo"
+
+    def __init__(self):
+        wenv = RlGamesVecEnvWrapper(env, a.device, 100.0, 1.0)
+        vecenv.register("IsaacRlgWrapper", lambda *args, **kw: wenv)
+        env_configurations.register("rlgpu", {"vecenv_type": "IsaacRlgWrapper",
+                                              "env_creator": lambda **kw: wenv})
+        agent_cfg = yaml.safe_load(open(a.agent_cfg, encoding="utf-8"))
+        runner = Runner()
+        runner.load(agent_cfg)
+        runner.reset()
+        self.player = runner.create_player()
+        self.player.restore(a.ppo_ckpt)
+        self.player.is_deterministic = True
+        self.sha = sha256_short(Path(a.ppo_ckpt))
+        self.meta = {"kind": "official_rl_games_ppo", "ckpt": a.ppo_ckpt, "sha256_16": self.sha}
+
+    def reset(self):
+        self.player.reset()
+
+    def act(self, obs_policy, proprio, rgb):
+        t0 = time.perf_counter()
+        action = self.player.get_action(obs_policy, is_deterministic=True)
+        if not torch.is_tensor(action):
+            action = torch.as_tensor(action)
+        action = action.reshape(1, 6).to(a.device)
+        dt = time.perf_counter() - t0
+        return action, {"latency_s": dt, "innovation_norm": float("nan"),
+                        "gate": float("nan"), "context_change": float("nan")}, 0.0
+
+
+class VlaPolicy:
+    def __init__(self, name: str, ckpt_path: Path, backbone: Qwen3VLBackbone):
+        self.name = name
+        ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+        self.ckpt = ckpt
+        self.model = build_policy(PolicyConfig(**ckpt["config"]))
+        self.model.load_state_dict(ckpt["state_dict"])
+        self.model.eval().to(a.device)
+        self.backbone = backbone
+        self.sha = sha256_short(ckpt_path)
+        st = ckpt["stats"]
+        self.a_mean = torch.tensor(st["action_mean"], dtype=torch.float32, device=a.device)
+        self.a_std = torch.tensor(st["action_std"], dtype=torch.float32, device=a.device)
+        self.clip = float(a.action_clip_sigma)
+        self.meta = {"kind": "vla_policy", "ckpt": str(ckpt_path), "sha256_16": self.sha,
+                     "mode": ckpt["mode"], "params": ckpt["history"]["params"],
+                     "best_val_action_rmse": ckpt["history"]["best_val_action_rmse"],
+                     "best_epoch": ckpt["history"]["best_epoch"]}
+
+    def reset(self):
+        self.h = torch.zeros(1, self.model.cfg.gru_hidden, device=a.device)
+        self.prev_proprio = None
+        self.prev_action = None
+
+    def act(self, obs_policy, proprio, rgb):
+        t0 = time.perf_counter()
+        feats = self.backbone([__import__("PIL.Image").Image.fromarray(rgb)], a.instruction)
+        vis = feats.visual_tokens.float()                       # (1, 64, 2560)
+        prop = torch.tensor(proprio, dtype=torch.float32, device=a.device).unsqueeze(0)
+        innov = None
+        innov_norm = float("nan")
+        if self.model.use_innovation and self.prev_proprio is not None:
+            with torch.no_grad():
+                s_prev = self.prev_proprio.unsqueeze(0)
+                a_prev = self.prev_action.unsqueeze(0)
+                pred = self.predictor((s_prev - self.P_MEAN) / self.P_STD,
+                                      (a_prev - self.A_MEAN) / self.A_STD, None)["delta"]
+                pred_raw = pred * self.T_STD + self.T_MEAN
+                actual = self.actual_delta(self.prev_proprio, prop[0])
+                innov = actual - pred_raw
+                innov_norm = float(innov.norm())
+        out = self.model.act_step(vis, prop, self.h, innov)
+        action = out["action"]
+        action = torch.clamp(action, self.a_mean - self.clip * self.a_std,
+                             self.a_mean + self.clip * self.a_std)
+        self.h = out["hidden"]
+        self.prev_proprio = prop[0].clone()
+        self.prev_action = action[0].clone()
+        dt = time.perf_counter() - t0
+        return action, {"latency_s": dt, "innovation_norm": innov_norm,
+                        "gate": float(out["gate"][0]) if out["gate"] is not None else float("nan"),
+                        "context_change": float(out["context_change"][0])}, float(innov.norm()) if innov is not None else 0.0
+
+    def actual_delta(self, prev, cur):
+        """23-D physical delta between two absolute contract states.
+
+        Must match the predictor target definition exactly:
+        rotation part = rotation vector of q_cur * conj(q_prev) with xyzw quaternions.
+        """
+        out = torch.zeros(1, 23, device=a.device)
+        out[0, 0:7] = cur[0:7] - prev[0:7]
+        out[0, 7:14] = cur[7:14] - prev[7:14]
+        q_prev = prev[14:18] / prev[14:18].norm().clamp_min(1e-9)
+        q_cur = cur[14:18] / cur[14:18].norm().clamp_min(1e-9)
+        conj = torch.cat([-q_prev[:3], q_prev[3:4]])
+        w1, x1, y1, z1 = q_cur[3], q_cur[0], q_cur[1], q_cur[2]
+        x2, y2, z2, w2 = conj[0], conj[1], conj[2], conj[3]
+        dq = torch.stack([
+            w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2,
+            w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2,
+            w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2,
+            w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2])
+        dq = dq / dq.norm().clamp_min(1e-9)
+        if float(dq[3]) < 0:
+            dq = -dq
+        n = torch.linalg.norm(dq[:3])
+        angle = 2.0 * torch.atan2(n, dq[3])
+        if float(n) > 1e-9:
+            out[0, 14:17] = dq[:3] * (angle / n)
+        out[0, 17:20] = cur[18:21] - prev[18:21]
+        out[0, 20:23] = cur[21:24] - prev[21:24]
+        return out
+
+    def attach_predictor(self, predictor, norm):
+        self.predictor = predictor
+        self.P_MEAN = torch.tensor(norm["proprio_mean"], dtype=torch.float32, device=a.device)
+        self.P_STD = torch.tensor(norm["proprio_std"], dtype=torch.float32, device=a.device)
+        self.A_MEAN = torch.tensor(norm["action_mean"], dtype=torch.float32, device=a.device)
+        self.A_STD = torch.tensor(norm["action_std"], dtype=torch.float32, device=a.device)
+        self.T_MEAN = torch.tensor(norm["target_mean"], dtype=torch.float32, device=a.device)
+        self.T_STD = torch.tensor(norm["target_std"], dtype=torch.float32, device=a.device)
+
+
+# ------------------------------------------------------------------ build policies
+need_backbone = any(p in ("bc", "adaptive", "control") for p in POLICIES)
+backbone = None
+if need_backbone:
+    t0 = time.time()
+    backbone = Qwen3VLBackbone(a.vlm, dtype=torch.bfloat16, grid=8, device=a.device)
+    log("BACKBONE_LOADED %s in %.1fs" % (backbone.param_stats(), time.time() - t0))
+
+policies = {}
+for name in POLICIES:
+    if name == "ppo":
+        policies[name] = PpoPolicy()
+    else:
+        ckpt_path = Path(a.ckpt_dir) / ("adaptive" if name == "adaptive" else name) / "ckpt.pt"
+        pol = VlaPolicy(name, ckpt_path, backbone)
+        pred_ckpt = torch.load(a.predictor, map_location="cpu", weights_only=False)
+        predictor = build_predictor(PredictorConfig(**pred_ckpt["config"]))
+        predictor.load_state_dict(pred_ckpt["state_dict"])
+        predictor.eval().to(a.device)
+        for prm in predictor.parameters():
+            prm.requires_grad_(False)
+        pol.attach_predictor(predictor, pred_ckpt["norm"])
+        pol.meta["predictor_sha256_16"] = sha256_short(Path(a.predictor))
+        policies[name] = pol
+    log("POLICY_READY %s %s" % (name, json.dumps(policies[name].meta)))
+
+
+# ------------------------------------------------------------------ episode loop
+def run_episode(policy_name, xy_mm, tilt_deg, seed):
+    pol = policies[policy_name]
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    pol.reset()
+    obs = env.reset()[0]
+    rng = np.random.default_rng(seed)
+    obs, pert = perturb_fixed_asset(xy_mm, tilt_deg, rng)
+    obs_policy = policy_obs_tensor(obs)
+    rows = {k: [] for k in ("step", "action", "proprio", "reward", "success_step", "terminated",
+                            "truncated", "latency_s", "innovation_norm", "gate", "context_change",
+                            "action_magnitude", "action_delta_norm", "privileged")}
+    success_any = False
+    steps = 0
+    prev_action = None
+    t_start = time.time()
+    for t in range(a.max_steps):
+        rgb = read_rgb()
+        proprio = proprio_from_state(obs_policy)
+        action, diag, _ = pol.act(obs_policy, proprio, rgb)
+        act_np = action[0].detach().cpu().numpy().astype(np.float32)
+        rows["step"].append(t)
+        rows["action"].append(act_np)
+        rows["proprio"].append(proprio)
+        rows["privileged"].append(privileged_from_state(obs_policy))
+        rows["latency_s"].append(diag["latency_s"])
+        rows["innovation_norm"].append(diag["innovation_norm"])
+        rows["gate"].append(diag["gate"])
+        rows["context_change"].append(diag["context_change"])
+        rows["action_magnitude"].append(float(np.linalg.norm(act_np)))
+        rows["action_delta_norm"].append(float(np.linalg.norm(act_np - prev_action)) if prev_action is not None else 0.0)
+        prev_action = act_np
+        obs, reward, terminated, truncated, info = env.step(action)
+        obs_policy = policy_obs_tensor(obs)
+        rows["reward"].append(float(torch.as_tensor(reward).reshape(-1)[0].item()))
+        succ = step_success(info)
+        success_any = success_any or succ
+        rows["success_step"].append(float(succ))
+        term = bool(torch.as_tensor(terminated).reshape(-1)[0].item())
+        trunc = bool(torch.as_tensor(truncated).reshape(-1)[0].item())
+        rows["terminated"].append(float(term))
+        rows["truncated"].append(float(trunc))
+        steps += 1
+        if term or trunc:
+            break
+    wall = time.time() - t_start
+    ep_dir = OUT / policy_name / ("xy%02dmm_tilt%02ddeg" % (int(xy_mm), int(tilt_deg))) / ("seed_%d" % seed)
+    ep_dir.mkdir(parents=True, exist_ok=True)
+    arrays = {k: np.asarray(v) for k, v in rows.items()}
+    np.savez_compressed(ep_dir / "arrays.npz", **arrays)
+    meta = {
+        "policy": policy_name, "policy_meta": pol.meta,
+        "perturbation": pert, "seed": seed,
+        "xy_mm": float(xy_mm), "tilt_deg": float(tilt_deg),
+        "steps": steps, "success": bool(success_any),
+        "success_definition": "any step with logs_rew_curr_success > 0",
+        "reward_sum": float(np.sum(rows["reward"])),
+        "reward_mean": float(np.mean(rows["reward"])),
+        "terminated": float(rows["terminated"][-1]), "truncated": float(rows["truncated"][-1]),
+        "wall_time_s": round(wall, 2),
+        "step_dt": step_dt,
+        "latency_mean_s": float(np.mean(rows["latency_s"])),
+        "latency_p95_s": float(np.percentile(rows["latency_s"], 95)),
+        "action_magnitude_mean": float(np.mean(rows["action_magnitude"])),
+        "action_delta_norm_mean": float(np.mean(rows["action_delta_norm"])),
+        "innovation_norm_mean": (float(np.nanmean(rows["innovation_norm"]))
+                                 if np.any(np.isfinite(rows["innovation_norm"])) else None),
+        "gate_mean": (float(np.nanmean(rows["gate"])) if np.any(np.isfinite(rows["gate"])) else None),
+        "context_change_mean": (float(np.nanmean(rows["context_change"]))
+                                if np.any(np.isfinite(rows["context_change"])) else None),
+        "instruction": a.instruction,
+        "privileged_used_as_input": False,
+    }
+    (ep_dir / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    log("EPISODE " + json.dumps({k: meta[k] for k in ("policy", "xy_mm", "tilt_deg", "seed", "steps",
+                                                     "success", "reward_sum", "latency_mean_s")}))
+    return meta
+
+
+results = []
+for policy_name in POLICIES:
+    for (xy_mm, tilt_deg) in GROUPS:
+        for seed in SEEDS:
+            results.append(run_episode(policy_name, xy_mm, tilt_deg, seed))
+
+# ------------------------------------------------------------------ summary
+summary = {"tag": a.tag, "policies": POLICIES, "groups": GROUPS, "seeds": SEEDS,
+           "instruction": a.instruction, "step_dt": step_dt,
+           "success_definition": "official logs_rew_curr_success", "episodes": results}
+per_policy = {}
+for p in POLICIES:
+    eps = [r for r in results if r["policy"] == p]
+    per_policy[p] = {"episodes": len(eps),
+                     "success": int(sum(bool(r["success"]) for r in eps)),
+                     "success_rate": (sum(bool(r["success"]) for r in eps) / len(eps)) if eps else None,
+                     "mean_reward": float(np.mean([r["reward_sum"] for r in eps])) if eps else None,
+                     "mean_steps": float(np.mean([r["steps"] for r in eps])) if eps else None,
+                     "mean_latency_s": float(np.mean([r["latency_mean_s"] for r in eps])) if eps else None,
+                     "per_group": {}}
+    for (xy_mm, tilt_deg) in GROUPS:
+        key = "xy%02dmm_tilt%02ddeg" % (int(xy_mm), int(tilt_deg))
+        sub = [r for r in eps if r["xy_mm"] == float(xy_mm) and r["tilt_deg"] == float(tilt_deg)]
+        per_policy[p]["per_group"][key] = {
+            "episodes": len(sub), "success": int(sum(bool(r["success"]) for r in sub)),
+            "mean_reward": float(np.mean([r["reward_sum"] for r in sub])) if sub else None,
+            "mean_steps": float(np.mean([r["steps"] for r in sub])) if sub else None}
+summary["per_policy"] = per_policy
+
+# matching check: identical achieved hole poses per (group, seed) across policies
+matching = {}
+for (xy_mm, tilt_deg) in GROUPS:
+    for seed in SEEDS:
+        key = "xy%02dmm_tilt%02ddeg_seed%d" % (int(xy_mm), int(tilt_deg), seed)
+        poses = {}
+        for p in POLICIES:
+            for r in results:
+                if r["policy"] == p and r["seed"] == seed and r["xy_mm"] == float(xy_mm) and r["tilt_deg"] == float(tilt_deg):
+                    poses[p] = r["perturbation"]["hole_pos_after"]
+        if len(poses) > 1:
+            ref = np.array(next(iter(poses.values())))
+            matching[key] = max(float(np.abs(np.array(v) - ref).max()) for v in poses.values())
+summary["matching_hole_pose_max_abs_diff_m"] = matching
+summary["matching_ok"] = all(v < 1e-6 for v in matching.values()) if matching else None
+
+(OUT / "results").mkdir(parents=True, exist_ok=True)
+(OUT / "results" / ("summary_%s.json" % a.tag)).write_text(json.dumps(summary, indent=1), encoding="utf-8")
+log("SUMMARY " + json.dumps({p: {k: per_policy[p][k] for k in ("episodes", "success", "success_rate",
+                                                               "mean_reward", "mean_latency_s")}
+                             for p in POLICIES}))
+log("MATCHING ok=%s max_diff=%s" % (summary["matching_ok"], summary["matching_hole_pose_max_abs_diff_m"]))
+env.close()
+app.close()
+log("M3_3_EVAL_DONE %s" % a.tag)

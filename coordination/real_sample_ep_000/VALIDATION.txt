@@ -1,0 +1,18 @@
+Real PPO episode validation (local copy of remote ep_000)
+
+Source checkpoint: /home/student4/IsaacLab/logs/rl_games/Factory/2026-11-27_19-38-27/nn/Factory.pth
+Remote path: /home/student4/m3_1_real_rgb/ep_000
+Frames: 149 x 256x256 JPEG quality 95 (subsampling 0)
+Actions: 149 x 6 raw env actions
+Policy obs: 149 x 19
+Proprio: 149 x 30 (joint_pos, joint_vel, fingertip_quat, ee_linvel, ee_angvel, prev_actions)
+Privileged state: 149 x 24, stored separately and not returned by the dataset
+Episode success: true; success_step sum 123
+Loader: RealTrajectoryDataset(root, 'train', image_size=256)
+  validate_episode: ok, errors []
+  dataset_len: 149
+  sample image: uint8 [3,256,256]
+  sample proprio: [30]
+  sample action: [6]
+  prev_actions exact vs obs_policy[:,13:19]: true
+  fingertip_quat exact vs obs_policy[:,3:7]: true
