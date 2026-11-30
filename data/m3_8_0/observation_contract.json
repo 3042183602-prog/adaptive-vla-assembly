@@ -1,0 +1,84 @@
+{
+ "milestone": "M3.8.0",
+ "contract": "observation",
+ "version": 1,
+ "definition": "o_t = (s_t_prop, z_t_vision)",
+ "deployable": {
+  "proprio_30": {
+   "columns": {
+    "0:7": "joint_pos [rad]",
+    "7:14": "joint_vel [rad/s]",
+    "14:18": "fingertip_quat xyzw [-]",
+    "18:21": "ee_linvel [m/s]",
+    "21:24": "ee_angvel [rad/s]",
+    "24:30": "prev_actions (EMA, action units)"
+   },
+   "deployable": true,
+   "source": "encoders + official observation; no simulator ground truth"
+  },
+  "obs_policy_3_to_19": {
+   "columns": {
+    "3:7": "fingertip_quat xyzw",
+    "7:10": "ee_linvel",
+    "10:13": "ee_angvel",
+    "13:19": "prev_actions"
+   },
+   "deployable": true
+  },
+  "visual_tokens": {
+   "shape": "[T, 64, 2560] float16",
+   "source": "frozen Qwen3-VL visual encoder, grid 8",
+   "deployable": true,
+   "cache": "data/m3_2_4/feat/*.npz, 90 files, 3.36 GB",
+   "caveat": "the cache exists only for the 90 M3.2.3 episodes; closed-loop runs must encode frames online"
+  },
+  "raw_rgb": {
+   "shape": "[T, 256, 256, 3] uint8 (JPEG q95 on disk)",
+   "source": "data/m3_2_3_perturb/**/rgb/frame_*.jpg",
+   "deployable": true,
+   "coverage": "90/90 M3.2.3 episodes, 149 frames each, 13,410 files; plus data/real_rgb_5ep (5 simulation episodes, 745 files)"
+  },
+  "executed_action_6": {
+   "columns": {
+    "0:2": "translation x,y [0.02 m per unit]",
+    "2": "translation z [0.02 m per unit]",
+    "3:5": "rotation axis-angle [0.097 rad per unit]"
+   },
+   "deployable": true,
+   "sign_convention": "translation is added to the world-frame fingertip target, so action[2] > 0 raises the TCP",
+   "deployment_transform": "VLA-BC output is clipped to mean +- 3 sigma and then multiplied by [1.15, 1.15, 1.15, 1, 1, 1]; Z is amplified too"
+  }
+ },
+ "excluded": {
+  "privileged_24": "hole/peg/fingertip ground-truth poses and rel_xyz",
+  "obs_policy_0_to_3": "fingertip_pos_rel_fixed computed from the ground-truth hole pose; forbidden as an online input, evaluation only",
+  "rel_xyz": "simulator ground truth",
+  "d_rel_xyz": "simulator ground truth",
+  "tilt_err_deg": "computed from ground-truth quaternions, offline evaluation only"
+ },
+ "proprio_audit": {
+  "dim": 30,
+  "every_column_deployable": true,
+  "source": "joint encoders + official observation; no simulator geometry",
+  "prev_actions_verified_as_ema": {
+   "max_err": 7.152557368605983e-08,
+   "ok": true
+  }
+ },
+ "vision": {
+  "frozen_tokens": "mean+std pooled frozen Qwen3-VL tokens (5120-D), ridge classifier",
+  "cache_coverage": 1.0,
+  "frame_array_matches": 90,
+  "raw_rgb_coverage": "90/90 M3.2.3 episodes, 149 frames of 256x256 JPEG each",
+  "identifies_tilt_3class_logo": 0.9555555555555555,
+  "identifies_offset_3class_logo": 0.9222222222222223,
+  "outcome_free_retest_first_20_frames": {
+   "tilt_3class_logo": 0.478,
+   "offset_3class_logo": 0.3,
+   "chance": 0.3333333333333333,
+   "source": "scripts/m3_8_0/identifiability_run2.log: pooling the whole episode inflates the tilt score to 0.956 because successful insertions look different at the end"
+  },
+  "verdict": "NOT yet usable as a belief input: the only readout tried so far (mean+std pooling + ridge) does not identify the hole condition from the first 20 frames"
+ },
+ "gate_1_no_privileged_information": true
+}

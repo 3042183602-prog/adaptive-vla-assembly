@@ -1,0 +1,67 @@
+# M3.8.0 latent contract (Task 2)
+version: 1
+# theta_g = (dx, dy, alpha_x, alpha_y). The perturbation is applied to the HOLE root pose
+# immediately after reset, in the world frame, and recorded verbatim in meta.json["perturbation"].
+static_parameters:
+  theta_g:
+    - name: dx
+      unit: mm
+      gt_source: "meta.perturbation.offset_vec_m[0]"
+      verified_magnitudes_mm: [0.0, 3.0, 6.0]
+      identifiable_online: partial
+    - name: dy
+      unit: mm
+      gt_source: "meta.perturbation.offset_vec_m[1]"
+      verified_magnitudes_mm: [0.0, 3.0, 6.0]
+      identifiable_online: partial
+    - name: alpha_x
+      unit: deg
+      gt_source: "asin(hole z-axis x component)"
+      measured_means_deg: [0.00, 2.90, 4.70]
+      identifiable_online: partial
+    - name: alpha_y
+      unit: deg
+      gt_source: "asin(hole z-axis y component)"
+      measured_means_deg: [0.00, 2.90, 4.70]
+      identifiable_online: partial
+  reference_frame: world (env origins)
+  yaw_free: true
+  note: >
+    The tilt MUST be measured as the hole axis away from vertical. The naive angle between
+    held_quat and fixed_quat includes the yaw difference, which is irrelevant for peg insertion
+    (the task checks rotation only for nut_thread) and produced meaningless 20-120 deg values in
+    the older tilt_err_deg field.
+  reset_randomisation_note: >
+    The reset itself randomises the hole pose by +-50 mm (factory_env_cfg
+    fixed_asset_init_pos_noise), so the ABSOLUTE hole position varies far more than the
+    perturbation. The recorded theta_g is a difference from the reset pose and is therefore NOT
+    observable even in principle; the agent-relevant latent is the hole pose in its own base
+    frame, which must be estimated from vision or from contact.
+  not_modelled:
+    - friction
+    - contact_stiffness
+    - clearance
+    - mass
+  not_modelled_reason: "the evaluator cannot control them; pretending to estimate them would be fabrication"
+dynamic_modes:
+  candidates: [free, contact, sliding, jammed, insertion]
+  status: NOT_LABELLED
+  evidence: >
+    There is no contact sensor and no joint torque in this task. The achieved/commanded
+    displacement ratio is unimodal (90% of steps below 0.1, 1% above 0.3) with no gap that would
+    justify hard labels. The first version therefore uses a probabilistic latent /
+    mixture-of-dynamics, never a supervised mode classifier.
+belief:
+  variable: "b_t(theta_g, m_t)"
+  representation: particle_filter
+  update: "b_{t+1} proportional to L_vision * L_dynamics * sum_m P(m_t|m_{t-1}) b_t"
+  required_records:
+    - prior
+    - posterior
+    - prediction_error
+    - posterior_entropy
+    - theta_estimate
+    - theta_error
+    - confidence_before
+    - confidence_after
+  causality: "only observations and actions up to t may enter b_t"

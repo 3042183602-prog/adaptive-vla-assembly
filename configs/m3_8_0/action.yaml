@@ -1,0 +1,44 @@
+# M3.8.0 action contract (Task 2)
+version: 1
+action_vector:
+  dim: 6
+  layout:
+    - {slice: "0:2", name: translation_xy, unit_per_action_unit: 0.02, unit: m}
+    - {slice: "2",   name: translation_z,  unit_per_action_unit: 0.02, unit: m}
+    - {slice: "3:5", name: rotation_axis_angle, unit_per_action_unit: 0.097, unit: rad}
+  frame: world (env origin); the translation is added to the current fingertip target
+  sign: "action[2] > 0 raises the TCP target, action[2] < 0 lowers it (verified by a kinematic probe)"
+  env_source:
+    - "factory_env_cfg.py: pos_action_threshold=[0.02]*3, rot_action_threshold=[0.097]*3, ema_factor=0.2, pos_action_bounds=[0.05]*3"
+    - "factory_env.py:274 ctrl_target_fingertip_midpoint_pos = fingertip_midpoint_pos + actions[0:3]*threshold"
+    - "factory_env.py:278-281 target clipped to +-0.05 m around the fixed asset"
+    - "factory_env.py:218 actions = 0.2*a + 0.8*actions (EMA before every physics step)"
+deployment_transform:
+  frozen_vla_bc:
+    raw: actor output                     # array action_raw / action_bc_raw
+    clipped: "clip(raw, mean +- 3 sigma)"  # statistics from models/m3_3_2/final_policy/ckpt.pt
+    gain_vector: [1.15, 1.15, 1.15, 1.0, 1.0, 1.0]   # NOTE: Z is amplified too
+    executed: "clipped * gain_vector"      # array action_bc_clip_gain
+  teacher_window:
+    executed: "raw PPO player output, no gain"   # array expert_action / action_expert_raw
+  warning: "gain_xy must never be read as an XY-only gain"
+required_records_per_step:
+  - action_raw          # policy output before any transform
+  - action_clipped      # after clip(+-3 sigma)
+  - action_gain         # after the 1.15 translation gain
+  - action_exec         # what was actually sent to the environment
+  - delta_p_m           # achieved fingertip displacement, offline label
+  - delta_r_rad         # achieved rotation, offline label
+verification_status:
+  full_replay: [m3_6_1, m3_7_0_1]
+  bounds_only: [m3_3, m3_3_1, m3_3_2, m3_4, m3_5]
+  note: >
+    Only m3_6_1 (44/44 exact) and m3_7_0_1 (20/23, the 3 exceptions are scripted kinematic probes)
+    store action_raw, so the clip+gain chain can be replayed exactly there. The other datasets only
+    allow a bounds check, which they pass; their semantics are inferred from the code, not verified.
+physical_mapping_measured:
+  commanded_unit: 0.02 m
+  achieved_per_unit_early_steps: [0.0031, 0.0041, 0.0028]   # regression on prev_actions, R2=0.83
+  achieved_over_commanded_median: 0.00
+  achieved_over_commanded_below_0.1: 0.90
+  consequence: "a linear delta_p = 0.02 * a model is wrong; the action is a position target"

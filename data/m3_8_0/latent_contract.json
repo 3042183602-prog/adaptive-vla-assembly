@@ -1,0 +1,364 @@
+{
+ "milestone": "M3.8.0",
+ "contract": "latent",
+ "version": 1,
+ "theta_g": {
+  "definition": "perturbation of the HOLE root pose applied right after reset, world frame",
+  "components": [
+   "dx_mm",
+   "dy_mm",
+   "alpha_x_deg",
+   "alpha_y_deg"
+  ],
+  "measured_group_values": {
+   "offset_0mm/tilt_0deg": {
+    "offset_mm": 0.0,
+    "tilt_deg": 0.0,
+    "offset_direction_rad": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_axis_z_mean": 1.0
+   },
+   "offset_0mm/tilt_3deg": {
+    "offset_mm": 0.0,
+    "tilt_deg": 3.0000000000000004,
+    "offset_direction_rad": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_axis_z_mean": -0.035266353018563915
+   },
+   "offset_0mm/tilt_5deg": {
+    "offset_mm": 0.0,
+    "tilt_deg": 5.0,
+    "offset_direction_rad": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_axis_z_mean": 0.16300331169348947
+   },
+   "offset_3mm/tilt_0deg": {
+    "offset_mm": 3.0,
+    "tilt_deg": 0.0,
+    "offset_direction_rad": [
+     3.549,
+     3.136,
+     4.768,
+     1.495,
+     4.338,
+     2.096,
+     3.908,
+     4.843,
+     1.878,
+     1.976
+    ],
+    "tilt_axis_z_mean": 1.0
+   },
+   "offset_3mm/tilt_3deg": {
+    "offset_mm": 3.0,
+    "tilt_deg": 3.0000000000000004,
+    "offset_direction_rad": [
+     0.515,
+     5.383,
+     4.176,
+     2.486,
+     0.817,
+     4.022,
+     1.568,
+     3.631,
+     0.152,
+     0.092
+    ],
+    "tilt_axis_z_mean": 0.06062291941141482
+   },
+   "offset_3mm/tilt_5deg": {
+    "offset_mm": 3.0,
+    "tilt_deg": 5.0,
+    "offset_direction_rad": [
+     6.22,
+     4.382,
+     6.247,
+     4.634,
+     2.291,
+     5.72,
+     2.832,
+     4.183,
+     0.431,
+     0.487
+    ],
+    "tilt_axis_z_mean": -0.05826468072464488
+   },
+   "offset_6mm/tilt_0deg": {
+    "offset_mm": 6.0,
+    "tilt_deg": 0.0,
+    "offset_direction_rad": [
+     1.694,
+     3.957,
+     5.649,
+     2.604,
+     5.947,
+     3.443,
+     2.858,
+     5.225,
+     0.788,
+     3.428
+    ],
+    "tilt_axis_z_mean": 1.0
+   },
+   "offset_6mm/tilt_3deg": {
+    "offset_mm": 6.0,
+    "tilt_deg": 3.0000000000000004,
+    "offset_direction_rad": [
+     5.268,
+     5.289,
+     6.207,
+     0.223,
+     4.771,
+     4.263,
+     3.101,
+     4.937,
+     5.768,
+     5.85
+    ],
+    "tilt_axis_z_mean": 0.054923470880621404
+   },
+   "offset_6mm/tilt_5deg": {
+    "offset_mm": 6.0,
+    "tilt_deg": 5.0,
+    "offset_direction_rad": [
+     0.963,
+     2.408,
+     0.117,
+     2.099,
+     2.611,
+     2.463,
+     2.764,
+     0.02,
+     1.736,
+     6.274
+    ],
+    "tilt_axis_z_mean": 0.12354727949242397
+   }
+  },
+  "yaw_free_tilt": true,
+  "tilt_measured_from_group_labels_deg": {
+   "0": 0.0,
+   "3": 2.9,
+   "5": 4.7
+  },
+  "reset_randomisation_mm": 50.0,
+  "observability": "the absolute hole pose is randomised by +-50 mm at reset, so theta_g as recorded is a difference from an unobservable nominal; the agent-relevant latent is the hole pose in the robot base frame"
+ },
+ "dynamic_modes": {
+  "candidates": [
+   "free",
+   "contact",
+   "sliding",
+   "jammed",
+   "insertion"
+  ],
+  "labelled": false,
+  "evidence": {
+   "ratio_hist": [
+    11583,
+    374,
+    462,
+    559,
+    241,
+    11,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    90
+   ],
+   "ratio_edges": [
+    0.0,
+    0.05,
+    0.1,
+    0.15000000000000002,
+    0.2,
+    0.25,
+    0.30000000000000004,
+    0.35000000000000003,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6000000000000001,
+    0.65,
+    0.7000000000000001,
+    0.75,
+    0.8,
+    0.8500000000000001,
+    0.9,
+    0.9500000000000001,
+    1.0
+   ],
+   "frac_ratio_lt_0.1": 0.8976726726726727,
+   "frac_ratio_0.1_0.3": 0.09557057057057057,
+   "frac_ratio_ge_0.3": 0.006756756756756757,
+   "verdict": "the achieved/commanded ratio is unimodal and dominated by small values; there is no visible gap that would justify hard mode labels, so m_t must be a probabilistic latent, not a supervised label",
+   "note": "no contact sensor and no joint torque exist in this task; modes cannot be labelled"
+  },
+  "decision": "probabilistic latent / mixture of dynamics; no supervised mode labels"
+ },
+ "identifiability": {
+  "from_dynamics_with_action_block": {
+   "mae": [
+    3.8879529720996953,
+    4.313232905375817,
+    1.6933606294473278,
+    1.6719134336317047
+   ],
+   "medae": [
+    3.691501372798362,
+    3.6352119576234356,
+    1.4164798794164717,
+    0.9439448577444474
+   ],
+   "r2": [
+    0.8446144189588937,
+    0.7787824059286865,
+    0.16484253657334735,
+    -0.12489492879371467
+   ],
+   "label_std": [
+    11.622398391789934,
+    11.888004700248521,
+    2.3325425983093417,
+    2.2249599420845416
+   ],
+   "r2_mean": 0.41583610816680316,
+   "mae_mean": 2.8916149851386366
+  },
+  "from_dynamics_without_action_block": null,
+  "from_vision_pca_ridge": {
+   "mae": [
+    10.77493508190463,
+    10.400098621215545,
+    2.2774012429123305,
+    2.0914306920012926
+   ],
+   "medae": [
+    9.624238779769719,
+    9.985093034190708,
+    1.7229453979619915,
+    1.6112093019906657
+   ],
+   "r2": [
+    -0.20574120179381916,
+    -0.1051842144849977,
+    -0.632217647561419,
+    -0.55516716001824
+   ],
+   "label_std": [
+    11.622398391789934,
+    11.888004700248521,
+    2.3325425983093417,
+    2.2249599420845416
+   ],
+   "r2_mean": -0.37457755596461895,
+   "mae_mean": 6.385966409508449
+  },
+  "from_vision_shuffled_control": {
+   "mae": [
+    12.192265700279604,
+    12.274465514646815,
+    2.01180685667458,
+    2.0097441425583247
+   ],
+   "medae": [
+    11.26479268345696,
+    11.619352759816666,
+    1.876631186968611,
+    1.436645029531566
+   ],
+   "r2": [
+    -0.5861234943907756,
+    -0.4517281900186976,
+    -0.09367870304749037,
+    -0.47122551137908997
+   ],
+   "label_std": [
+    11.622398391789933,
+    11.888004700248523,
+    2.3325425983093417,
+    2.224959942084541
+   ],
+   "r2_mean": -0.4006889747090134,
+   "mae_mean": 7.122070553539832
+  },
+  "classification": {
+   "offset_magnitude_3class_loo_acc": 0.3,
+   "tilt_magnitude_3class_loo_acc": 0.6888888888888889,
+   "offset_direction_4class_loo_acc": 0.38333333333333336,
+   "silhouette_offset": -0.028064662457042516,
+   "silhouette_tilt": 0.049616943571700885
+  },
+  "targets": [
+   "hole_dx_mm",
+   "hole_dy_mm",
+   "tilt_alpha_x_deg",
+   "tilt_alpha_y_deg"
+  ],
+  "r2_below_zero_means_worse_than_predicting_the_mean": true
+ },
+ "excitation": {
+  "lag1_autocorr": [
+   0.7235513591033712,
+   0.7632814299640713,
+   0.6418047004458083,
+   0.9451547747244389,
+   0.854743203870836,
+   0.9550734577665891
+  ],
+  "window15_effective_rank_mean": 4.212345679012346,
+  "window15_gram_condition_median": 8.511518673116752e+18,
+  "verdict": "the passive action stream excites only about 4 of 6 directions and the 15-step Gram matrix is numerically singular -> passive identification of theta_g is under-determined; active probing is required",
+  "probe_design_required": [
+   "lateral zig-zag at constant Z: +/-0.3 action units (6 mm) in x then y, 3 steps each",
+   "small rotations about the two lateral axes: +/-0.3 action units (0.029 rad), 2 steps each",
+   "executed in free space above the hole, never while in contact",
+   "abort the probe if |delta_p| exceeds 8 mm in one step"
+  ]
+ },
+ "gate_3_theta_supported_by_data_and_code": true,
+ "gate_4_static_vs_dynamic_separated": true,
+ "gate_6_identifiability_computed": true,
+ "gate_6_result": "NEGATIVE for the current passive data; scope must be reduced"
+}

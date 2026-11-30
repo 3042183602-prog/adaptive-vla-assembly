@@ -1,0 +1,1146 @@
+{
+ "milestone": "M3.8.0",
+ "task": "Task 2 identifiability",
+ "n_episodes": 90,
+ "units": {
+  "pos_m_per_action_unit": 0.02,
+  "rot_rad_per_action_unit": 0.097,
+  "control_dt_s": 0.06666666666666667,
+  "control_hz": 15
+ },
+ "A_census": {
+  "offset_0mm/tilt_0deg": {
+   "episodes": 10,
+   "success": 10,
+   "frames": 1490
+  },
+  "offset_0mm/tilt_3deg": {
+   "episodes": 10,
+   "success": 7,
+   "frames": 1490
+  },
+  "offset_0mm/tilt_5deg": {
+   "episodes": 10,
+   "success": 1,
+   "frames": 1490
+  },
+  "offset_3mm/tilt_0deg": {
+   "episodes": 10,
+   "success": 10,
+   "frames": 1490
+  },
+  "offset_3mm/tilt_3deg": {
+   "episodes": 10,
+   "success": 5,
+   "frames": 1490
+  },
+  "offset_3mm/tilt_5deg": {
+   "episodes": 10,
+   "success": 1,
+   "frames": 1490
+  },
+  "offset_6mm/tilt_0deg": {
+   "episodes": 10,
+   "success": 10,
+   "frames": 1490
+  },
+  "offset_6mm/tilt_3deg": {
+   "episodes": 10,
+   "success": 4,
+   "frames": 1490
+  },
+  "offset_6mm/tilt_5deg": {
+   "episodes": 10,
+   "success": 2,
+   "frames": 1490
+  }
+ },
+ "B_action": {
+  "mean": [
+   -0.1433307560630237,
+   -0.7495456548366599,
+   -0.9863662943732907,
+   -0.28451874335973587,
+   0.6519941327169726,
+   0.2367244934174944
+  ],
+  "std": [
+   0.5582646547486628,
+   0.547153272536638,
+   0.1172939798623718,
+   0.5304577608544736,
+   0.321199949629091,
+   0.6257570947926326
+  ],
+  "min": [
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "max": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mean_abs_translation_mm_per_step": [
+   9.308046749815912,
+   17.890717025187016,
+   19.818077411916523
+  ],
+  "saturation_abs_ge_1_fraction": 0.42387521749937856,
+  "per_component_saturation": [
+   0.21707680835197612,
+   0.7987322893363162,
+   0.9730052199850857,
+   0.08076062639821029,
+   0.1638329604772558,
+   0.3098434004474273
+  ],
+  "lag1_autocorr": [
+   0.7235513591033712,
+   0.7632814299640713,
+   0.6418047004458083,
+   0.9451547747244389,
+   0.854743203870836,
+   0.9550734577665891
+  ],
+  "corr_matrix": [
+   [
+    0.9999999999999998,
+    0.013628644872565479,
+    0.04669505294431413,
+    0.2860330853667098,
+    -0.19707744934758786,
+    -0.2694827733160638
+   ],
+   [
+    0.013628644872565479,
+    1.0,
+    0.08719732523851692,
+    0.36047326605809193,
+    -0.16017860618206686,
+    -0.4438159356201878
+   ],
+   [
+    0.04669505294431413,
+    0.08719732523851692,
+    1.0,
+    0.08033220073346628,
+    -0.06505577931620686,
+    -0.06620488304198002
+   ],
+   [
+    0.28603308536670985,
+    0.36047326605809193,
+    0.08033220073346628,
+    0.9999999999999998,
+    -0.28530048025804033,
+    0.02634169942357727
+   ],
+   [
+    -0.19707744934758786,
+    -0.1601786061820669,
+    -0.06505577931620686,
+    -0.2853004802580403,
+    0.9999999999999998,
+    0.05606126344208911
+   ],
+   [
+    -0.26948277331606385,
+    -0.4438159356201878,
+    -0.06620488304198002,
+    0.02634169942357727,
+    0.05606126344208911,
+    1.0
+   ]
+  ],
+  "cov_eigenvalues": [
+   0.5627144504800586,
+   0.34294959290185056,
+   0.29705373000725366,
+   0.09508267562410794,
+   0.08966316823286868,
+   0.013561650388030713
+  ],
+  "cov_condition_number": 41.49306569476971,
+  "window15_effective_rank_mean": 4.212345679012346,
+  "window15_effective_rank_hist": {
+   "1": 1,
+   "2": 22,
+   "3": 99,
+   "4": 451,
+   "5": 156,
+   "6": 81
+  },
+  "window15_gram_condition_median": 8.511518673116752e+18,
+  "window15_gram_condition_p90": 4.257663222369541e+29,
+  "note": "the action stream is strongly autocorrelated and its 6-D covariance is dominated by a few directions, so the effective excitation per 15-step window is far below 6"
+ },
+ "C_latent_gt": {
+  "definition": "perturbation applied to the HOLE root pose right after reset, in the world frame (env origin); it is recorded verbatim in meta.json under 'perturbation'",
+  "reference_frame": "world (env origins), same frame as privileged[0:3]",
+  "per_group": {
+   "offset_0mm/tilt_0deg": {
+    "n": 10,
+    "offset_mm_mean": 0.0,
+    "offset_mm_std": 0.0,
+    "offset_direction_rad": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg_mean": 0.0,
+    "tilt_deg_std": 0.0,
+    "tilt_axis": [
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "tilt_axis_z_mean": 1.0,
+    "obs_frame_minus_perturbed_hole_xy_mm_t0": {
+     "mean": 1.1123818025690324,
+     "sd": 0.4934845691953084
+    }
+   },
+   "offset_0mm/tilt_3deg": {
+    "n": 10,
+    "offset_mm_mean": 0.0,
+    "offset_mm_std": 0.0,
+    "offset_direction_rad": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg_mean": 3.0000000000000004,
+    "tilt_deg_std": 0.0,
+    "tilt_axis": [
+     [
+      -0.397,
+      -0.906,
+      0.15
+     ],
+     [
+      0.196,
+      -0.976,
+      0.095
+     ],
+     [
+      -0.887,
+      0.455,
+      0.081
+     ],
+     [
+      -0.709,
+      0.705,
+      -0.031
+     ],
+     [
+      -0.858,
+      0.513,
+      -0.024
+     ],
+     [
+      0.939,
+      0.341,
+      0.051
+     ],
+     [
+      -0.166,
+      0.744,
+      -0.647
+     ],
+     [
+      0.59,
+      0.807,
+      -0.006
+     ],
+     [
+      0.714,
+      -0.691,
+      -0.115
+     ],
+     [
+      -0.354,
+      -0.931,
+      0.094
+     ]
+    ],
+    "tilt_axis_z_mean": -0.035266353018563915,
+    "obs_frame_minus_perturbed_hole_xy_mm_t0": {
+     "mean": 1.4076079501566707,
+     "sd": 0.5430522569310177
+    }
+   },
+   "offset_0mm/tilt_5deg": {
+    "n": 10,
+    "offset_mm_mean": 0.0,
+    "offset_mm_std": 0.0,
+    "offset_direction_rad": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt_deg_mean": 5.0,
+    "tilt_deg_std": 0.0,
+    "tilt_axis": [
+     [
+      0.107,
+      0.534,
+      0.838
+     ],
+     [
+      -0.99,
+      0.133,
+      -0.038
+     ],
+     [
+      -0.876,
+      -0.47,
+      0.105
+     ],
+     [
+      0.462,
+      -0.497,
+      0.734
+     ],
+     [
+      0.952,
+      -0.3,
+      -0.064
+     ],
+     [
+      -0.909,
+      0.415,
+      -0.035
+     ],
+     [
+      0.123,
+      0.991,
+      -0.046
+     ],
+     [
+      0.079,
+      -0.996,
+      0.051
+     ],
+     [
+      0.937,
+      -0.349,
+      -0.03
+     ],
+     [
+      0.978,
+      0.174,
+      0.113
+     ]
+    ],
+    "tilt_axis_z_mean": 0.16300331169348947,
+    "obs_frame_minus_perturbed_hole_xy_mm_t0": {
+     "mean": 1.9975537869617672,
+     "sd": 0.9207977967959947
+    }
+   },
+   "offset_3mm/tilt_0deg": {
+    "n": 10,
+    "offset_mm_mean": 3.0,
+    "offset_mm_std": 3.4399002279594067e-16,
+    "offset_direction_rad": [
+     3.549,
+     3.136,
+     4.768,
+     1.495,
+     4.338,
+     2.096,
+     3.908,
+     4.843,
+     1.878,
+     1.976
+    ],
+    "tilt_deg_mean": 0.0,
+    "tilt_deg_std": 0.0,
+    "tilt_axis": [
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "tilt_axis_z_mean": 1.0,
+    "obs_frame_minus_perturbed_hole_xy_mm_t0": {
+     "mean": 1.3350755158253413,
+     "sd": 0.5251063331640681
+    }
+   },
+   "offset_3mm/tilt_3deg": {
+    "n": 10,
+    "offset_mm_mean": 3.0,
+    "offset_mm_std": 2.808666774861361e-16,
+    "offset_direction_rad": [
+     0.515,
+     5.383,
+     4.176,
+     2.486,
+     0.817,
+     4.022,
+     1.568,
+     3.631,
+     0.152,
+     0.092
+    ],
+    "tilt_deg_mean": 3.0000000000000004,
+    "tilt_deg_std": 0.0,
+    "tilt_axis": [
+     [
+      0.91,
+      -0.358,
+      -0.21
+     ],
+     [
+      -0.708,
+      0.599,
+      0.374
+     ],
+     [
+      -0.939,
+      0.341,
+      -0.054
+     ],
+     [
+      -0.194,
+      -0.966,
+      -0.172
+     ],
+     [
+      -0.976,
+      -0.2,
+      -0.09
+     ],
+     [
+      -0.604,
+      0.787,
+      -0.123
+     ],
+     [
+      -0.002,
+      0.992,
+      0.127
+     ],
+     [
+      0.523,
+      -0.843,
+      0.125
+     ],
+     [
+      -0.536,
+      -0.195,
+      0.821
+     ],
+     [
+      -0.201,
+      -0.961,
+      -0.191
+     ]
+    ],
+    "tilt_axis_z_mean": 0.06062291941141482,
+    "obs_frame_minus_perturbed_hole_xy_mm_t0": {
+     "mean": 1.2829067364450268,
+     "sd": 0.7612559007467256
+    }
+   },
+   "offset_3mm/tilt_5deg": {
+    "n": 10,
+    "offset_mm_mean": 3.0,
+    "offset_mm_std": 1.9860273225978183e-16,
+    "offset_direction_rad": [
+     6.22,
+     4.382,
+     6.247,
+     4.634,
+     2.291,
+     5.72,
+     2.832,
+     4.183,
+     0.431,
+     0.487
+    ],
+    "tilt_deg_mean": 5.0,
+    "tilt_deg_std": 0.0,
+    "tilt_axis": [
+     [
+      0.052,
+      0.971,
+      -0.233
+     ],
+     [
+      0.229,
+      -0.891,
+      -0.392
+     ],
+     [
+      0.961,
+      -0.076,
+      -0.267
+     ],
+     [
+      0.08,
+      -0.985,
+      -0.155
+     ],
+     [
+      -0.665,
+      -0.611,
+      0.43
+     ],
+     [
+      0.968,
+      -0.141,
+      0.209
+     ],
+     [
+      -0.15,
+      0.984,
+      0.093
+     ],
+     [
+      0.981,
+      0.17,
+      0.098
+     ],
+     [
+      -0.967,
+      -0.242,
+      -0.083
+     ],
+     [
+      0.946,
+      0.161,
+      -0.282
+     ]
+    ],
+    "tilt_axis_z_mean": -0.05826468072464488,
+    "obs_frame_minus_perturbed_hole_xy_mm_t0": {
+     "mean": 2.608088537493839,
+     "sd": 0.7142439780996934
+    }
+   },
+   "offset_6mm/tilt_0deg": {
+    "n": 10,
+    "offset_mm_mean": 6.0,
+    "offset_mm_std": 6.280369834735101e-16,
+    "offset_direction_rad": [
+     1.694,
+     3.957,
+     5.649,
+     2.604,
+     5.947,
+     3.443,
+     2.858,
+     5.225,
+     0.788,
+     3.428
+    ],
+    "tilt_deg_mean": 0.0,
+    "tilt_deg_std": 0.0,
+    "tilt_axis": [
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "tilt_axis_z_mean": 1.0,
+    "obs_frame_minus_perturbed_hole_xy_mm_t0": {
+     "mean": 1.0922145368353289,
+     "sd": 0.4774525559343579
+    }
+   },
+   "offset_6mm/tilt_3deg": {
+    "n": 10,
+    "offset_mm_mean": 6.0,
+    "offset_mm_std": 6.879800455918813e-16,
+    "offset_direction_rad": [
+     5.268,
+     5.289,
+     6.207,
+     0.223,
+     4.771,
+     4.263,
+     3.101,
+     4.937,
+     5.768,
+     5.85
+    ],
+    "tilt_deg_mean": 3.0000000000000004,
+    "tilt_deg_std": 0.0,
+    "tilt_axis": [
+     [
+      0.614,
+      -0.74,
+      -0.273
+     ],
+     [
+      -0.952,
+      0.279,
+      -0.127
+     ],
+     [
+      -0.767,
+      -0.628,
+      0.132
+     ],
+     [
+      0.012,
+      0.981,
+      0.193
+     ],
+     [
+      -0.97,
+      0.2,
+      0.14
+     ],
+     [
+      0.742,
+      -0.671,
+      0.011
+     ],
+     [
+      0.21,
+      0.95,
+      0.231
+     ],
+     [
+      -0.572,
+      -0.816,
+      0.08
+     ],
+     [
+      -0.189,
+      -0.974,
+      0.126
+     ],
+     [
+      -0.002,
+      -0.999,
+      0.037
+     ]
+    ],
+    "tilt_axis_z_mean": 0.054923470880621404,
+    "obs_frame_minus_perturbed_hole_xy_mm_t0": {
+     "mean": 1.3329276158874266,
+     "sd": 0.6866285064311451
+    }
+   },
+   "offset_6mm/tilt_5deg": {
+    "n": 10,
+    "offset_mm_mean": 6.0,
+    "offset_mm_std": 6.280369834735101e-16,
+    "offset_direction_rad": [
+     0.963,
+     2.408,
+     0.117,
+     2.099,
+     2.611,
+     2.463,
+     2.764,
+     0.02,
+     1.736,
+     6.274
+    ],
+    "tilt_deg_mean": 5.0,
+    "tilt_deg_std": 0.0,
+    "tilt_axis": [
+     [
+      0.154,
+      0.944,
+      0.292
+     ],
+     [
+      -0.27,
+      -0.485,
+      0.831
+     ],
+     [
+      0.431,
+      0.901,
+      -0.052
+     ],
+     [
+      0.677,
+      0.73,
+      0.092
+     ],
+     [
+      -0.969,
+      0.246,
+      0.023
+     ],
+     [
+      -0.324,
+      -0.94,
+      0.111
+     ],
+     [
+      -0.014,
+      -1.0,
+      -0.027
+     ],
+     [
+      -0.854,
+      0.517,
+      -0.061
+     ],
+     [
+      0.128,
+      0.992,
+      0.006
+     ],
+     [
+      0.517,
+      -0.856,
+      0.021
+     ]
+    ],
+    "tilt_axis_z_mean": 0.12354727949242397,
+    "obs_frame_minus_perturbed_hole_xy_mm_t0": {
+     "mean": 2.4121428152481217,
+     "sd": 0.5322030076542758
+    }
+   }
+  },
+  "obs_frame_conclusion": "the policy observation frame tracks the perturbed hole in XY to within about 1.2 mm (the observation-noise level) and sits 25 mm above the hole root in Z, i.e. the 3-D relative position the frozen VLA-BC sees DOES contain the perturbation; it is simulator ground truth and therefore forbidden at inference time"
+ },
+ "D_scale": {
+  "code_m_per_unit": {
+   "translation": 0.02,
+   "rotation_rad": 0.097,
+   "source": "factory_env_cfg.py pos_action_threshold=[0.02]*3, rot_action_threshold=[0.097]*3"
+  },
+  "all_steps_regression_diag": [
+   0.00021019165457273622,
+   0.00014036052046477438,
+   0.0010154659247802933
+  ],
+  "all_steps_r2": 0.21090256779664251,
+  "early_steps_t_lt_8_regression_diag": [
+   0.0030889152408988445,
+   0.0040867504413880954,
+   0.002754494373579868
+  ],
+  "early_steps_r2": 0.8260386612624958,
+  "achieved_over_commanded_ratio_median": 0.0008387688789944026,
+  "achieved_over_commanded_ratio_p10": 0.00020099322425084194,
+  "achieved_over_commanded_ratio_p90": 0.10402920908620365,
+  "note": "the command is a target offset of up to 20 mm; the achieved motion per step is a small, contact-dependent fraction of it, so a plain linear dP = 0.02*ema(a) model explains only part of the variance (see r2)"
+ },
+ "E_identifiability_from_response": {
+  "feature_dim": 15,
+  "features": "mean/std of the one-step displacement residual under a shared kinematic model over the first 60 steps, plus the mean EMA action",
+  "offset_magnitude_3class_loo_acc": 0.3,
+  "tilt_magnitude_3class_loo_acc": 0.6888888888888889,
+  "silhouette_offset": -0.028064662457042516,
+  "silhouette_tilt": 0.049616943571700885,
+  "chance_3class": 0.3333333333333333,
+  "offset_direction_4class_loo_acc": 0.38333333333333336,
+  "chance_4class": 0.25,
+  "silhouette_direction": -0.07168212648323555
+ },
+ "F_modes": {
+  "ratio_hist": [
+   11583,
+   374,
+   462,
+   559,
+   241,
+   11,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   90
+  ],
+  "ratio_edges": [
+   0.0,
+   0.05,
+   0.1,
+   0.15000000000000002,
+   0.2,
+   0.25,
+   0.30000000000000004,
+   0.35000000000000003,
+   0.4,
+   0.45,
+   0.5,
+   0.55,
+   0.6000000000000001,
+   0.65,
+   0.7000000000000001,
+   0.75,
+   0.8,
+   0.8500000000000001,
+   0.9,
+   0.9500000000000001,
+   1.0
+  ],
+  "frac_ratio_lt_0.1": 0.8976726726726727,
+  "frac_ratio_0.1_0.3": 0.09557057057057057,
+  "frac_ratio_ge_0.3": 0.006756756756756757,
+  "verdict": "the achieved/commanded ratio is unimodal and dominated by small values; there is no visible gap that would justify hard mode labels, so m_t must be a probabilistic latent, not a supervised label",
+  "note": "no contact sensor and no joint torque exist in this task; modes cannot be labelled"
+ },
+ "G_vision": {
+  "cache_files": 90,
+  "coverage": 1.0,
+  "frame_array_matches": 90,
+  "logo_folds": 9,
+  "logo_group9_accuracy": 0.0,
+  "logo_tilt3_accuracy": 0.9555555555555555,
+  "logo_offset3_accuracy": 0.9222222222222223,
+  "logo_tilt_binary_zero_vs_nonzero_accuracy": 0.3333333333333333,
+  "chance_group9": 0.1111111111111111,
+  "chance_3class": 0.3333333333333333,
+  "chance_binary": 0.5,
+  "features": "mean+std pooled frozen Qwen3-VL tokens (5120-D), ridge classifier",
+  "split": "leave-one-perturbation-group-out"
+ },
+ "E2_regression_from_response": {
+  "targets": [
+   "hole_dx_mm",
+   "hole_dy_mm",
+   "tilt_alpha_x_deg",
+   "tilt_alpha_y_deg"
+  ],
+  "features": "kinematic residual signature (see E)",
+  "loo_ridge": {
+   "mae": [
+    3.8879529720996953,
+    4.313232905375817,
+    1.6933606294473278,
+    1.6719134336317047
+   ],
+   "medae": [
+    3.691501372798362,
+    3.6352119576234356,
+    1.4164798794164717,
+    0.9439448577444474
+   ],
+   "r2": [
+    0.8446144189588937,
+    0.7787824059286865,
+    0.16484253657334735,
+    -0.12489492879371467
+   ],
+   "label_std": [
+    11.622398391789934,
+    11.888004700248521,
+    2.3325425983093417,
+    2.2249599420845416
+   ],
+   "r2_mean": 0.41583610816680316,
+   "mae_mean": 2.8916149851386366
+  },
+  "control_without_action_block": null,
+  "note": "r2 = 0 is the chance level (predicting the mean); the action block inside the signature leaks privileged geometry because the demonstrating PPO policy itself saw the hole position (see D/E of the contract document)"
+ },
+ "G2_regression_from_vision": {
+  "targets": [
+   "hole_dx_mm",
+   "hole_dy_mm",
+   "tilt_alpha_x_deg",
+   "tilt_alpha_y_deg"
+  ],
+  "features": "mean+std pooled frozen tokens -> SVD 30 components -> ridge (lam=10)",
+  "loo_ridge": {
+   "mae": [
+    10.77493508190463,
+    10.400098621215545,
+    2.2774012429123305,
+    2.0914306920012926
+   ],
+   "medae": [
+    9.624238779769719,
+    9.985093034190708,
+    1.7229453979619915,
+    1.6112093019906657
+   ],
+   "r2": [
+    -0.20574120179381916,
+    -0.1051842144849977,
+    -0.632217647561419,
+    -0.55516716001824
+   ],
+   "label_std": [
+    11.622398391789934,
+    11.888004700248521,
+    2.3325425983093417,
+    2.2249599420845416
+   ],
+   "r2_mean": -0.37457755596461895,
+   "mae_mean": 6.385966409508449
+  },
+  "shuffled_label_control": {
+   "mae": [
+    12.192265700279604,
+    12.274465514646815,
+    2.01180685667458,
+    2.0097441425583247
+   ],
+   "medae": [
+    11.26479268345696,
+    11.619352759816666,
+    1.876631186968611,
+    1.436645029531566
+   ],
+   "r2": [
+    -0.5861234943907756,
+    -0.4517281900186976,
+    -0.09367870304749037,
+    -0.47122551137908997
+   ],
+   "label_std": [
+    11.622398391789933,
+    11.888004700248523,
+    2.3325425983093417,
+    2.224959942084541
+   ],
+   "r2_mean": -0.4006889747090134,
+   "mae_mean": 7.122070553539832
+  }
+ },
+ "H_action_semantics": {
+  "details": {
+   "m3_3": {
+    "episodes": 45,
+    "episodes_with_raw": 0,
+    "replay_exact": 0,
+    "worst_replay_diff": 0.0,
+    "bounds_only_ok": 45
+   },
+   "m3_3_1": {
+    "episodes": 10,
+    "episodes_with_raw": 0,
+    "replay_exact": 0,
+    "worst_replay_diff": 0.0,
+    "bounds_only_ok": 10
+   },
+   "m3_3_2": {
+    "episodes": 25,
+    "episodes_with_raw": 0,
+    "replay_exact": 0,
+    "worst_replay_diff": 0.0,
+    "bounds_only_ok": 25
+   },
+   "m3_4": {
+    "episodes": 20,
+    "episodes_with_raw": 0,
+    "replay_exact": 0,
+    "worst_replay_diff": 0.0,
+    "bounds_only_ok": 20
+   },
+   "m3_5": {
+    "episodes": 66,
+    "episodes_with_raw": 0,
+    "replay_exact": 0,
+    "worst_replay_diff": 0.0,
+    "bounds_only_ok": 66
+   },
+   "m3_6_1": {
+    "episodes": 44,
+    "episodes_with_raw": 44,
+    "replay_exact": 44,
+    "worst_replay_diff": 1.2163072837800826e-07,
+    "bounds_only_ok": 0
+   },
+   "m3_7_0_1": {
+    "episodes": 23,
+    "episodes_with_raw": 23,
+    "replay_exact": 20,
+    "worst_replay_diff": 0.9602074347436428,
+    "bounds_only_ok": 0
+   }
+  },
+  "verified_by_replay": [
+   "m3_6_1",
+   "m3_7_0_1"
+  ],
+  "bounds_only": [
+   "m3_3",
+   "m3_3_1",
+   "m3_3_2",
+   "m3_4",
+   "m3_5"
+  ]
+ }
+}

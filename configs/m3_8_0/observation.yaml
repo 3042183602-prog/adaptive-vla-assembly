@@ -1,0 +1,48 @@
+# M3.8.0 observation contract (Task 2)
+# o_t = (s_t_prop, z_t_vision).  Nothing here may carry simulator ground truth.
+version: 1
+milestone: M3.8.0
+frozen_encoder:
+  # the visual encoder is frozen; no fine-tuning of a large model in this milestone
+  kind: qwen3_vl_visual_tokens
+  checkpoint_sha256_16: "0d8c5382832423cb"   # innovation predictor hash placeholder is separate
+  grid: 8
+  tokens_per_frame: 64
+  token_dim: 2560
+  cache_root: data/m3_2_4/feat
+  cache_coverage: "90/90 M3.2.3 episodes (train+val+test); NOT available for closed-loop runs"
+  raw_rgb_root: data/m3_2_3_perturb
+  raw_rgb_shape: [256, 256, 3]
+  raw_rgb_format: jpeg_q95
+  raw_rgb_coverage: "90/90 M3.2.3 episodes, 149 frames each; closed-loop runs must encode online"
+proprio:
+  dim: 30
+  columns:
+    - {name: joint_pos,      slice: "0:7",   unit: rad,     source: joint encoders, deployable: true}
+    - {name: joint_vel,      slice: "7:14",  unit: rad/s,   source: joint encoders, deployable: true}
+    - {name: fingertip_quat, slice: "14:18", unit: "-",     convention: xyzw, source: forward kinematics, deployable: true}
+    - {name: ee_linvel,      slice: "18:21", unit: m/s,     source: official observation (finite difference), deployable: true}
+    - {name: ee_angvel,      slice: "21:24", unit: rad/s,   source: official observation, deployable: true}
+    - {name: prev_actions,   slice: "24:30", unit: action_units, source: EMA(alpha=0.2) of executed actions, deployable: true}
+  forbidden_slices: []
+  note: "the 30-D proprio contains no simulator geometry (verified column by column in Task 1)"
+excluded_privileged:
+  fields:
+    - obs_policy[0:3]
+    - rel_xyz
+    - d_rel_xyz
+    - privileged[0:24]
+    - tilt_err_deg
+    - reward
+    - success_step
+    - terminated
+    - truncated
+  reason: "computed from simulator ground-truth hole/peg poses, or describe the future"
+observation_vector:
+  first_version: proprio_30
+  second_version: proprio_30 + pooled_visual_tokens
+  vision_readout_caveat: >
+    Task 2 measured that mean+std pooled frozen tokens with a linear/ridge readout do NOT identify
+    the hole condition from the first 20 frames (tilt 3-class accuracy 0.478 vs chance 0.333).
+    A spatial readout must be designed and validated in Task 3 before vision is allowed into the
+    belief input.

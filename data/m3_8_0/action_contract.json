@@ -1,0 +1,128 @@
+{
+ "milestone": "M3.8.0",
+ "contract": "action",
+ "version": 1,
+ "definition": "a_t = a_t_exec (the six numbers actually sent to the environment)",
+ "layout": {
+  "pos_m_per_action_unit": 0.02,
+  "rot_rad_per_action_unit": 0.097,
+  "control_dt_s": 0.06666666666666667,
+  "control_hz": 15
+ },
+ "physics_from_source": {
+  "translation": 0.02,
+  "rotation_rad": 0.097,
+  "source": "factory_env_cfg.py pos_action_threshold=[0.02]*3, rot_action_threshold=[0.097]*3"
+ },
+ "measured_mapping": {
+  "code_m_per_unit": {
+   "translation": 0.02,
+   "rotation_rad": 0.097,
+   "source": "factory_env_cfg.py pos_action_threshold=[0.02]*3, rot_action_threshold=[0.097]*3"
+  },
+  "all_steps_regression_diag": [
+   0.00021019165457273622,
+   0.00014036052046477438,
+   0.0010154659247802933
+  ],
+  "all_steps_r2": 0.21090256779664251,
+  "early_steps_t_lt_8_regression_diag": [
+   0.0030889152408988445,
+   0.0040867504413880954,
+   0.002754494373579868
+  ],
+  "early_steps_r2": 0.8260386612624958,
+  "achieved_over_commanded_ratio_median": 0.0008387688789944026,
+  "achieved_over_commanded_ratio_p10": 0.00020099322425084194,
+  "achieved_over_commanded_ratio_p90": 0.10402920908620365,
+  "note": "the command is a target offset of up to 20 mm; the achieved motion per step is a small, contact-dependent fraction of it, so a plain linear dP = 0.02*ema(a) model explains only part of the variance (see r2)"
+ },
+ "deployment_transform": {
+  "raw": "action_raw",
+  "clipped": "clip(raw, mean +- 3 sigma)",
+  "gain_vector": [
+   1.15,
+   1.15,
+   1.15,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "note": "the deployment 'gain_xy' multiplies the Z channel too",
+  "executed": "action_bc_clip_gain",
+  "teacher_window_executed": "expert_action (no gain)"
+ },
+ "verification": {
+  "details": {
+   "m3_3": {
+    "episodes": 45,
+    "episodes_with_raw": 0,
+    "replay_exact": 0,
+    "worst_replay_diff": 0.0,
+    "bounds_only_ok": 45
+   },
+   "m3_3_1": {
+    "episodes": 10,
+    "episodes_with_raw": 0,
+    "replay_exact": 0,
+    "worst_replay_diff": 0.0,
+    "bounds_only_ok": 10
+   },
+   "m3_3_2": {
+    "episodes": 25,
+    "episodes_with_raw": 0,
+    "replay_exact": 0,
+    "worst_replay_diff": 0.0,
+    "bounds_only_ok": 25
+   },
+   "m3_4": {
+    "episodes": 20,
+    "episodes_with_raw": 0,
+    "replay_exact": 0,
+    "worst_replay_diff": 0.0,
+    "bounds_only_ok": 20
+   },
+   "m3_5": {
+    "episodes": 66,
+    "episodes_with_raw": 0,
+    "replay_exact": 0,
+    "worst_replay_diff": 0.0,
+    "bounds_only_ok": 66
+   },
+   "m3_6_1": {
+    "episodes": 44,
+    "episodes_with_raw": 44,
+    "replay_exact": 44,
+    "worst_replay_diff": 1.2163072837800826e-07,
+    "bounds_only_ok": 0
+   },
+   "m3_7_0_1": {
+    "episodes": 23,
+    "episodes_with_raw": 23,
+    "replay_exact": 20,
+    "worst_replay_diff": 0.9602074347436428,
+    "bounds_only_ok": 0
+   }
+  },
+  "verified_by_replay": [
+   "m3_6_1",
+   "m3_7_0_1"
+  ],
+  "bounds_only": [
+   "m3_3",
+   "m3_3_1",
+   "m3_3_2",
+   "m3_4",
+   "m3_5"
+  ]
+ },
+ "required_step_records": [
+  "action_raw",
+  "action_clipped",
+  "action_gain",
+  "action_exec",
+  "delta_p_m",
+  "delta_r_rad"
+ ],
+ "gate_2_units_clear": true
+}
