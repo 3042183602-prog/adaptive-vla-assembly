@@ -1,0 +1,105 @@
+# M3.9.0 pre-registration - written BEFORE any formal episode was collected
+version: 1
+milestone: M3.9.0
+stage: online_cognition_foundation
+created: "dry-run not permitted: this file is committed before the formal collection starts"
+
+research_question: >
+  Can the robot build an action-conditioned world model whose prediction distribution, computed for
+  several candidate environment hypotheses, carries enough information about the unknown hole tilt to
+  drive an online belief update - evaluated on SUSTAINED CONTACT interaction data rather than on the
+  free-flight probes that failed in M3.8.0.
+
+why_new_data_is_needed:
+  - "M3.8.0 active probe: free-flight probes cannot see the environment (tool >= 33 mm above the hole)"
+  - "M3.8.0 active probe: the contact probe was only 9 steps, so H>=8 had 1 row per episode and H=15 none"
+  - "M3.8.0 active probe: Delta R2 <= 0.02 and Delta NLL negative in every cell"
+why_conclusion: "a sustained-contact protocol is required; the probe amplitude is kept and the DURATION is extended"
+
+environment:
+  tilt_deg: [0.0, 3.0, 5.0]
+  xy_offset_mm: [3.0]
+  cells: 3
+  note: "tilt is the only quantitative latent; the offset is held fixed so it cannot confound the tilt"
+
+protocol_per_episode:
+  settle: 3 zero-action steps
+  descent:
+    action: "a_z = -0.5, everything else zero"
+    stop_condition: "deployable stall: last-2-step descent rate < 40% of the early descent rate"
+    forced_stop_after_steps: 40
+  sustained_contact:
+    length_steps: 24
+    axial_preload: "a_z = -0.2 held constant for the whole phase (NEVER increased)"
+    lateral_micro_motion: "one axis at a time, amplitude 0.3, pattern [+, -, +, -] per axis"
+    rotation_micro_motion: "one axis at a time, amplitude 0.2"
+    pattern_8_steps: ["x+0.3", "x-0.3", "y+0.3", "y-0.3", "rx+0.2", "rx-0.2", "ry+0.2", "ry-0.2"]
+    repetitions: 3
+  total_step_cap: 80
+
+invariants:
+  - "the action sequence of the sustained-contact phase is IDENTICAL in every environment cell"
+  - "the sequence is a pure function of constants: no RNG, no observation, no prediction error"
+  - "the axial preload is constant and is never increased to force a difference"
+  - "no simulator ground truth enters any model input; it is used for labels, grouping and offline scoring only"
+  - "contact force, if logged for diagnostics, is never a model input"
+
+safety_bounds:
+  abort_single_step_displacement_mm: 8.0
+  abort_contact_phase_total_displacement_mm: 40.0
+  abort_penetration_mm: 3.0
+  abort_on_non_finite: true
+  abort_on_latency_ms: 500
+  max_axial_preload_action: 0.2
+
+sample_size:
+  episodes_per_cell: 20
+  total_formal_episodes: 60
+  seed_blocks: {A: "episodes 0-9 of every cell", B: "episodes 10-19 of every cell"}
+  justification: >
+    A power calculation is not meaningful without an effect-size estimate, and the honest prior from
+    M3.8.0 is Delta R2 <= 0.02. The design therefore fixes 60 episodes (enough for an episode-level
+    bootstrap on 3 cells and 2 blocks) and pre-registers the decision rule, instead of pretending to
+    size the experiment from an effect we have not observed.
+
+targets_and_models:
+  prediction_targets: "delta fingertip position [mm] and delta fingertip rotation vector [mrad] over H steps, from forward kinematics (deployable)"
+  horizons: [1, 2, 4, 8, 15]
+  models:
+    - persistence
+    - kinematic_linear
+    - state_only
+    - action_conditioned
+    - candidate_conditioned          # the proposed model: state + action + candidate theta
+  same_split_for_all_models: true
+  no_frame_level_split: true
+
+statistics:
+  unit_of_analysis: episode
+  bootstrap:
+    n: 5000
+    unit: episode
+  metrics:
+    - rmse_per_component
+    - mae
+    - gaussian_nll
+    - coverage95
+    - delta_r2
+    - delta_nll
+    - ranking_accuracy
+    - calibration_pit
+  multiple_comparison: "Holm over the horizon x phase grid inside each seed block"
+
+gate_criteria_unchanged_from_M3.8.0:
+  delta_r2_min: 0.10
+  delta_nll: "episode-bootstrap 95% CI must exclude 0 (positive)"
+  ranking_accuracy_min: 0.80
+  replication: "must hold in BOTH independent seed blocks"
+  holm: "required"
+  fail_declaration: "if any criterion fails, the stage reports FAIL and no belief updater is started"
+
+explicit_exclusions:
+  - "no belief updater is trained in this stage"
+  - "no adaptive policy is trained; VLA-BC and PPO stay frozen"
+  - "no large JEPA; the world model stays small and reproducible"
+  - "no historical checkpoint or dataset is modified"
