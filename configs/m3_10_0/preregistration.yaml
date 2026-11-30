@@ -1,0 +1,53 @@
+# M3.10.0 pre-registration - written before any result of this stage was computed
+version: 1
+milestone: M3.10.0
+core_question: >
+  Without reading any environment ground truth and without touching the frozen task policy, can the
+  robot form an internal environment representation from its own interaction history and prediction
+  errors that predicts future physical responses better than the prior representation?
+
+data:
+  source: data/m3_9_0/raw/formal (60 sustained-contact episodes, unchanged)
+  reused_split: {A: "episodes 0-9 of every cell", B: "episodes 10-19"}
+  targets: "exact FK fingertip delta position [mm] and delta rotation vector [mrad] over H steps"
+  horizons: [1, 2, 4, 8, 15]
+  sequence_unit: "one episode = the 24-step sustained-contact phase"
+
+model:
+  latent_dim: 8
+  world_model: "MLP(30 proprio + 6 action + 8 latent) -> (mu 6, var 6), 2x128 SiLU, Gaussian NLL"
+  history_encoder: "GRU over (o, a, y) -> 8-D latent, causal (history only)"
+  learned_updater: "GRU/MLP g(z, e, o, a) -> dz, applied per step, trained with truncated BPTT"
+  gradient_adaptation: "z <- z - eta * grad_z [ -log p(y | o, a, z) + lambda ||z - z_prior||^2 ]"
+  fixed_hyperparameters: {eta: 0.05, lambda: 1.0, grad_steps_per_update: 1, z_clip: 5.0}
+
+methods:
+  - frozen_wm          latent fixed at the prior
+  - history_encoder    latent from the causal history encoder
+  - grad_adaptation    latent optimised online by prediction error
+  - learned_updater    latent updated by the trained network
+  - oracle_context     latent from the true tilt (upper bound, NOT deployable)
+negative_controls:
+  - shuffled_pe        prediction error permuted across steps
+  - zero_pe            prediction error set to zero
+
+primary_metric: "Delta E = E_frozen - E_adapted, mean squared prediction error on the contact phase"
+secondary_metrics: [e_vs_history_step, latent_consistency_within_environment,
+                    latent_separation_between_environments, latent_drift,
+                    linear_readability_of_tilt, adaptation_curve]
+statistics:
+  unit: episode
+  bootstrap: {n: 5000, unit: episode}
+  replication: "both independent seed blocks"
+  primary_test: "Delta E 95% CI must exclude 0 in BOTH blocks"
+  causality_test: "shuffled_pe and zero_pe must each be significantly worse than the main method"
+thresholds_pre_registered:
+  delta_e_ci_excludes_zero: true
+  both_blocks: true
+  min_relative_error_reduction: 0.10
+  causality_gap_min: 0.0
+forbidden:
+  - "no environment label may enter any online input"
+  - "no belief-updater claim may rest on tilt classification accuracy"
+  - "no threshold may be relaxed after seeing results"
+  - "no M3.9.0 file, model or dataset may be modified"
