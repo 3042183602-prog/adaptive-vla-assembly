@@ -1,0 +1,15 @@
+# M3.10.2 world-model contract
+version: 1
+variants: [theta, theta_free, shuffled_theta]
+n_members: 5
+hidden: [128, 128]
+inputs: {proprio: 30, action: 6, theta_features: 3}
+theta_features: "[theta/5, sin(pi*theta/5), cos(pi*theta/5)]"
+outputs: {mean: 6, variance: 6}
+predictive_distribution: "Gaussian MIXTURE over the 5 members (keeps epistemic disagreement)"
+metrics: [nll_mixture, crps_mixture, rmse, coverage50, coverage80, coverage90, pit_histogram]
+variance_calibration:
+  fit_on: "inner validation slice of the TRAIN block only"
+  form: "global temperature, then per-band with shrinkage lambda = n_band/(n_band+20)"
+  measured_factors: {global: [6.9, 10.2, 17.9, 75.2], per_band_range: [2.5, 78.8]}
+  forbidden: "any use of the test block"

@@ -1,0 +1,13 @@
+# M3.10.2 environment contract
+version: 1
+latent: tilt_magnitude_deg
+range_deg: [0.35, 4.92]
+bands: 12
+sampling: "uniform inside the assigned band; band = episode_index mod 12; block = A (ep 0-59) / B (ep 60-119)"
+per_band_per_block: 5
+xy_offset_mm: 3.0
+tilt_definition: "yaw-free: asin of the hole z-axis components (M3.9 definition)"
+evaluation_regimes:
+  A_in_support: "full 0.35-4.92 range on both blocks, episodes and angles disjoint"
+  B_held_out_bands: "interleaved band hold-out (available from the same 120 episodes)"
+  C_extrapolation: "M3.10.1 high-tilt set, kept only as a separate stress test"

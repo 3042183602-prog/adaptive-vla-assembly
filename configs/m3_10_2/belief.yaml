@@ -1,0 +1,9 @@
+# M3.10.2 belief contract (implemented, NOT evaluated in this stage)
+version: 1
+status: blocked_by_prerequisite_gate
+grid_deg: {min: 0.0, max: 5.0, step: 0.25}
+evidence: "ensemble predictive mixture likelihood"
+robust_mixture: "p = (1-eps) p_model + eps p_background, eps from validation"
+tempering: "q ∝ q * p^beta, beta from validation only"
+no_information_guard: "if the likelihood ratio across hypotheses is below a validation threshold, keep q at the prior"
+not_run_reason: "the theta-conditioned model does not beat theta-free on held-out NLL in either direction"

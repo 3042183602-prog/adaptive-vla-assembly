@@ -1,0 +1,17 @@
+# M3.10.2 experiment contract
+version: 1
+episodes: {pilot: 12, formal: 120, per_band_per_block: 5}
+directions: [A_to_B, B_to_A]
+unit_of_analysis: episode
+bootstrap: {n: 5000, seed: 13}
+prerequisite_gate:
+  rule: "dNLL(control - theta) episode-bootstrap 95% CI strictly positive at EVERY horizon in BOTH directions"
+  result: FAIL
+  per_horizon_pass_counts: {theta_beats_free: 0, n_horizons: 4}
+downstream_gates_not_evaluated:
+  - "posterior MAE improvement >= 20%"
+  - "90% credible interval coverage in [80%, 98%]"
+  - "delta NLL vs shuffled evidence CI excludes 0"
+  - "both blocks reproduce"
+  - "no unconditional collapse"
+online_stage: "not executed (prerequisite gate failed)"
