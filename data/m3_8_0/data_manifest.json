@@ -1,0 +1,4965 @@
+{
+ "milestone": "M3.8.0",
+ "task": "Task 1 data audit",
+ "host": "shanghai-System-Product-Name",
+ "root": "/home/student4/adaptive_vla_assembly",
+ "frozen_assets": {
+  "vla_bc": {
+   "path": "/home/student4/adaptive_vla_assembly/models/m3_3_2/final_policy/ckpt.pt",
+   "sha256": "0e786590542e0730aca76bf04b1f6aff15dbed270fce26cff0e7f4f492a77d51",
+   "stats": {
+    "action_mean": [
+     -0.05197079852223396,
+     -0.8443191647529602,
+     -0.9891988039016724,
+     -0.23765935003757477,
+     0.6163471341133118,
+     0.23319195210933685
+    ],
+    "action_std": [
+     0.4756661057472229,
+     0.465343177318573,
+     0.09575976431369781,
+     0.49542009830474854,
+     0.28784507513046265,
+     0.5833150744438171
+    ],
+    "proprio_ext": "rel_pos",
+    "mode": "bc"
+   }
+  }
+ },
+ "families": {
+  "m3_2_3_perturb": {
+   "name": "m3_2_3_perturb",
+   "path": "data/m3_2_3_perturb",
+   "description": "PPO closed-loop demonstrations, 9 perturbation groups",
+   "exists": true,
+   "episodes": 90,
+   "files": 90,
+   "bytes": 4591566,
+   "array_schema": {
+    "frame": {
+     "shape": [
+      149
+     ],
+     "dtype": "float32",
+     "min": 0.0,
+     "max": 148.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "frame index / simulation frame counter",
+     "episodes_seen": 90,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "sim_time_s": {
+     "shape": [
+      149
+     ],
+     "dtype": "float32",
+     "min": 0.0,
+     "max": 9.866666793823242,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "simulation time",
+     "episodes_seen": 90,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "timestamp": {
+     "shape": [
+      149
+     ],
+     "dtype": "float32",
+     "min": 0.0,
+     "max": 9.866666793823242,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "wall-clock timestamp",
+     "episodes_seen": 90,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "obs_policy": {
+     "shape": [
+      149,
+      19
+     ],
+     "dtype": "float32",
+     "min": -0.9999998807907104,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "19-D official policy observation (first 3 values are privileged, see below)",
+     "episodes_seen": 90,
+     "example_shape": [
+      149,
+      19
+     ],
+     "variants": [
+      "(149, 19)"
+     ]
+    },
+    "proprio": {
+     "shape": [
+      149,
+      30
+     ],
+     "dtype": "float32",
+     "min": -2.2810020446777344,
+     "max": 2.667043447494507,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "30-D proprio assembled from joint encoders + official observation",
+     "episodes_seen": 90,
+     "example_shape": [
+      149,
+      30
+     ],
+     "variants": [
+      "(149, 30)"
+     ]
+    },
+    "privileged": {
+     "shape": [
+      149,
+      24
+     ],
+     "dtype": "float32",
+     "min": -0.9996228814125061,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "privileged",
+     "meaning": "24-D simulator ground truth (hole pose, peg pose, fingertip pose, rel_xyz)",
+     "episodes_seen": 90,
+     "example_shape": [
+      149,
+      24
+     ],
+     "variants": [
+      "(149, 24)"
+     ]
+    },
+    "action": {
+     "shape": [
+      149,
+      6
+     ],
+     "dtype": "float32",
+     "min": -1.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "action actually sent to the environment",
+     "episodes_seen": 90,
+     "example_shape": [
+      149,
+      6
+     ],
+     "variants": [
+      "(149, 6)"
+     ]
+    },
+    "reward": {
+     "shape": [
+      149
+     ],
+     "dtype": "float32",
+     "min": 0.21898029744625092,
+     "max": 2.9163033962249756,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "reward obtained AFTER executing action t (future information)",
+     "episodes_seen": 90,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "success_step": {
+     "shape": [
+      149
+     ],
+     "dtype": "uint8",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "success flag after executing action t (future information)",
+     "episodes_seen": 90,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "terminated": {
+     "shape": [
+      149
+     ],
+     "dtype": "uint8",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "episode termination after action t (future information)",
+     "episodes_seen": 90,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "truncated": {
+     "shape": [
+      149
+     ],
+     "dtype": "uint8",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "time-limit flag after action t (future information)",
+     "episodes_seen": 90,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "step": {
+     "shape": [
+      149
+     ],
+     "dtype": "int64",
+     "min": 0.0,
+     "max": 148.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "control-step index",
+     "episodes_seen": 90,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "privileged_state": {
+     "shape": [
+      149,
+      24
+     ],
+     "dtype": "float32",
+     "min": -0.9996228814125061,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "privileged",
+     "meaning": "same 24-D ground-truth state under the older key name",
+     "episodes_seen": 90,
+     "example_shape": [
+      149,
+      24
+     ],
+     "variants": [
+      "(149, 24)"
+     ]
+    }
+   },
+   "length_check": {
+    "ok": 90,
+    "bad": []
+   },
+   "has_visual": false,
+   "visual_shape": null,
+   "has_raw_rgb": true,
+   "meta_keys": {
+    "episode_id": 90,
+    "dir_name": 90,
+    "relative_path": 90,
+    "group": 90,
+    "task": 90,
+    "ckpt": 90,
+    "checkpoint_sha256": 90,
+    "policy_kind": 90,
+    "seed": 90,
+    "xy_offset_mm": 90,
+    "tilt_angle_deg": 90,
+    "tilt_axis": 90,
+    "perturbation": 90,
+    "success": 90,
+    "episode_success": 90,
+    "success_definition": 90,
+    "reward_sum": 90,
+    "steps": 90,
+    "wall_time_s": 90,
+    "timestamp_iso": 90,
+    "image_size": 90,
+    "jpeg_quality": 90,
+    "rgb_frames": 90,
+    "rgb_first_frame_stats": 90,
+    "camera_config": 90,
+    "proprio_layout": 90,
+    "obs_policy_layout": 90,
+    "privileged_layout": 90,
+    "prev_actions_source": 90,
+    "action_layout": 90,
+    "privileged_used_as_model_input": 90,
+    "integrity": 90
+   },
+   "meta_examples": [
+    {
+     "episode_id": "offset_0mm_tilt_0deg_ep_000",
+     "dir_name": "ep_000",
+     "relative_path": "offset_0mm/tilt_0deg/ep_000",
+     "group": "offset_0mm/tilt_0deg",
+     "task": "IsaacContrib-Factory-PegInsert-Direct",
+     "ckpt": "/home/student4/IsaacLab/logs/rl_games/Factory/2026-11-27_19-38-27/nn/Factory.pth",
+     "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+     "policy_kind": "rl_games_formal_checkpoint",
+     "seed": 20261228,
+     "xy_offset_mm": 0.0,
+     "tilt_angle_deg": 0.0,
+     "tilt_axis": "<list>",
+     "perturbation": "<dict>",
+     "success": true,
+     "episode_success": true,
+     "success_definition": "any step with logs_rew_curr_success > 0",
+     "reward_sum": 386.87322998046875,
+     "steps": 149,
+     "wall_time_s": 140.24,
+     "timestamp_iso": "2026-11-28T12:18:39+00:00",
+     "image_size": 256,
+     "jpeg_quality": 95,
+     "rgb_frames": 149,
+     "rgb_first_frame_stats": "<dict>",
+     "camera_config": "<dict>",
+     "proprio_layout": "joint_pos[7],joint_vel[7],fingertip_quat[4],ee_linvel[3],ee_angvel[3],prev_actions[6]",
+     "obs_policy_layout": "fingertip_pos_rel_fixed[3],fingertip_quat[4],ee_linvel[3],ee_angvel[3],prev_actions[6]",
+     "privileged_layout": "fixed_pos[3],fixed_quat[4],held_pos[3],held_quat[4],fingertip_pos[3],fingertip_quat[4],fingertip_pos_rel_fixed[3]",
+     "prev_actions_source": "official policy obs[13:19] == env.prev_actions (EMA)",
+     "action_layout": "raw env action [6]: xyz displacement (x0.02 m), axis-angle rotation (x0.097 rad)",
+     "privileged_used_as_model_input": false,
+     "integrity": "<dict>"
+    },
+    {
+     "episode_id": "offset_0mm_tilt_0deg_ep_001",
+     "dir_name": "ep_001",
+     "relative_path": "offset_0mm/tilt_0deg/ep_001",
+     "group": "offset_0mm/tilt_0deg",
+     "task": "IsaacContrib-Factory-PegInsert-Direct",
+     "ckpt": "/home/student4/IsaacLab/logs/rl_games/Factory/2026-11-27_19-38-27/nn/Factory.pth",
+     "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+     "policy_kind": "rl_games_formal_checkpoint",
+     "seed": 20261229,
+     "xy_offset_mm": 0.0,
+     "tilt_angle_deg": 0.0,
+     "tilt_axis": "<list>",
+     "perturbation": "<dict>",
+     "success": true,
+     "episode_success": true,
+     "success_definition": "any step with logs_rew_curr_success > 0",
+     "reward_sum": 386.5956115722656,
+     "steps": 149,
+     "wall_time_s": 143.04,
+     "timestamp_iso": "2026-11-28T12:21:02+00:00",
+     "image_size": 256,
+     "jpeg_quality": 95,
+     "rgb_frames": 149,
+     "rgb_first_frame_stats": "<dict>",
+     "camera_config": "<dict>",
+     "proprio_layout": "joint_pos[7],joint_vel[7],fingertip_quat[4],ee_linvel[3],ee_angvel[3],prev_actions[6]",
+     "obs_policy_layout": "fingertip_pos_rel_fixed[3],fingertip_quat[4],ee_linvel[3],ee_angvel[3],prev_actions[6]",
+     "privileged_layout": "fixed_pos[3],fixed_quat[4],held_pos[3],held_quat[4],fingertip_pos[3],fingertip_quat[4],fingertip_pos_rel_fixed[3]",
+     "prev_actions_source": "official policy obs[13:19] == env.prev_actions (EMA)",
+     "action_layout": "raw env action [6]: xyz displacement (x0.02 m), axis-angle rotation (x0.097 rad)",
+     "privileged_used_as_model_input": false,
+     "integrity": "<dict>"
+    }
+   ],
+   "action_semantics": {
+    "checked_episodes": 0,
+    "bc_clip_gain_exact": 0,
+    "bc_clip_gain_mismatch": [],
+    "gain_applies_to_indices": null,
+    "executed_equals_bc_outside_window": 0,
+    "executed_equals_teacher_inside_window": 0,
+    "teacher_without_gain": 0,
+    "notes": []
+   },
+   "notes": [],
+   "n_images": 13410,
+   "image_example": {
+    "path": "data/m3_2_3_perturb/offset_0mm/tilt_0deg/ep_000/rgb/frame_000093.jpg",
+    "size": [
+     256,
+     256
+    ],
+    "mode": "RGB",
+    "bytes": 15280
+   },
+   "images_per_episode_summary": {
+    "episodes_with_images": 90,
+    "min": 149,
+    "max": 149,
+    "total": 13410
+   },
+   "duplicates": {
+    "episodes_hashed": 90,
+    "identical_pairs": [],
+    "n_identical_pairs": 0
+   },
+   "leakage": {
+    "episodes_checked": 20,
+    "prev_actions_is_ema_of_executed": {
+     "max_err": 7.152557368605983e-08,
+     "ok": true
+    },
+    "rel_xyz_equals_privileged_21_24": null,
+    "rel_xyz_minus_fingertip_minus_fixed_root": null,
+    "d_rel_xyz_equals_backward_difference": null,
+    "notes": []
+   }
+  },
+  "m3_2_4_feat": {
+   "name": "m3_2_4_feat",
+   "path": "data/m3_2_4/feat",
+   "description": "pre-extracted Qwen3-VL visual tokens for M3.2.3 episodes",
+   "exists": true,
+   "episodes": 0,
+   "files": 90,
+   "bytes": 3355589363,
+   "array_schema": {},
+   "length_check": {
+    "ok": 0,
+    "bad": []
+   },
+   "has_visual": false,
+   "visual_shape": null,
+   "has_raw_rgb": false,
+   "meta_keys": {},
+   "meta_examples": [],
+   "action_semantics": {},
+   "notes": []
+  },
+  "m3_3": {
+   "name": "m3_3",
+   "path": "data/m3_3",
+   "description": "first closed-loop evaluation (pre-fix)",
+   "exists": true,
+   "episodes": 45,
+   "files": 45,
+   "bytes": 1574961,
+   "array_schema": {
+    "step": {
+     "shape": [
+      149
+     ],
+     "dtype": "int64",
+     "min": 0.0,
+     "max": 148.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "control-step index",
+     "episodes_seen": 45,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "action": {
+     "shape": [
+      149,
+      6
+     ],
+     "dtype": "float32",
+     "min": -1.7239196300506592,
+     "max": 1.9831371307373047,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "action actually sent to the environment",
+     "episodes_seen": 45,
+     "example_shape": [
+      149,
+      6
+     ],
+     "variants": [
+      "(149, 6)"
+     ]
+    },
+    "proprio": {
+     "shape": [
+      149,
+      30
+     ],
+     "dtype": "float32",
+     "min": -2.2885138988494873,
+     "max": 2.8973002433776855,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "30-D proprio assembled from joint encoders + official observation",
+     "episodes_seen": 45,
+     "example_shape": [
+      149,
+      30
+     ],
+     "variants": [
+      "(149, 30)"
+     ]
+    },
+    "reward": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.16662374138832092,
+     "max": 2.9162464141845703,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "reward obtained AFTER executing action t (future information)",
+     "episodes_seen": 45,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "success_step": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "success flag after executing action t (future information)",
+     "episodes_seen": 45,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "terminated": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "episode termination after action t (future information)",
+     "episodes_seen": 45,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "truncated": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "time-limit flag after action t (future information)",
+     "episodes_seen": 45,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "latency_s": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0009614999871701002,
+     "max": 0.3871783190406859,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "policy forward latency, bookkeeping",
+     "episodes_seen": 45,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "innovation_norm": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.002946011023595929,
+     "max": 0.7739868760108948,
+     "n_nan": 1,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "norm of the M3.2.4 innovation at this step",
+     "episodes_seen": 45,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "gate": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.41531723737716675,
+     "max": 0.6095470190048218,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "adapter gate value (M3.4)",
+     "episodes_seen": 45,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "context_change": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 166.90533447265625,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "policy context change (M3.4)",
+     "episodes_seen": 45,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "action_magnitude": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.8268160223960876,
+     "max": 3.392104148864746,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "diagnostic",
+     "episodes_seen": 45,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "action_delta_norm": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 3.1593642234802246,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "diagnostic",
+     "episodes_seen": 45,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "privileged": {
+     "shape": [
+      149,
+      24
+     ],
+     "dtype": "float32",
+     "min": -0.9984902739524841,
+     "max": 0.9999999403953552,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "privileged",
+     "meaning": "24-D simulator ground truth (hole pose, peg pose, fingertip pose, rel_xyz)",
+     "episodes_seen": 45,
+     "example_shape": [
+      149,
+      24
+     ],
+     "variants": [
+      "(149, 24)"
+     ]
+    }
+   },
+   "length_check": {
+    "ok": 45,
+    "bad": []
+   },
+   "has_visual": false,
+   "visual_shape": null,
+   "has_raw_rgb": false,
+   "meta_keys": {
+    "policy": 45,
+    "policy_meta": 45,
+    "perturbation": 45,
+    "seed": 45,
+    "xy_mm": 45,
+    "tilt_deg": 45,
+    "steps": 45,
+    "success": 45,
+    "success_definition": 45,
+    "reward_sum": 45,
+    "reward_mean": 45,
+    "terminated": 45,
+    "truncated": 45,
+    "wall_time_s": 45,
+    "step_dt": 45,
+    "latency_mean_s": 45,
+    "latency_p95_s": 45,
+    "action_magnitude_mean": 45,
+    "action_delta_norm_mean": 45,
+    "innovation_norm_mean": 45,
+    "gate_mean": 45,
+    "context_change_mean": 45,
+    "instruction": 45,
+    "privileged_used_as_input": 45
+   },
+   "meta_examples": [
+    {
+     "policy": "adaptive",
+     "policy_meta": "<dict>",
+     "perturbation": "<dict>",
+     "seed": 0,
+     "xy_mm": 0.0,
+     "tilt_deg": 0.0,
+     "steps": 149,
+     "success": false,
+     "success_definition": "any step with logs_rew_curr_success > 0",
+     "reward_sum": 59.366299241781235,
+     "reward_mean": 0.39843153853544455,
+     "terminated": 1.0,
+     "truncated": 1.0,
+     "wall_time_s": 46.3,
+     "step_dt": 0.06666666666666667,
+     "latency_mean_s": 0.08498750196382303,
+     "latency_p95_s": 0.09930383893661202,
+     "action_magnitude_mean": 1.7155702306120189,
+     "action_delta_norm_mean": 0.32558880321331474,
+     "innovation_norm_mean": 0.03873739142373607,
+     "gate_mean": 0.5365717575054041,
+     "context_change_mean": 8.945949901070371,
+     "instruction": "Insert the peg into the hole.",
+     "privileged_used_as_input": false
+    },
+    {
+     "policy": "adaptive",
+     "policy_meta": "<dict>",
+     "perturbation": "<dict>",
+     "seed": 1,
+     "xy_mm": 0.0,
+     "tilt_deg": 0.0,
+     "steps": 149,
+     "success": false,
+     "success_definition": "any step with logs_rew_curr_success > 0",
+     "reward_sum": 42.65957407653332,
+     "reward_mean": 0.2863058662854585,
+     "terminated": 1.0,
+     "truncated": 1.0,
+     "wall_time_s": 45.02,
+     "step_dt": 0.06666666666666667,
+     "latency_mean_s": 0.08304291238911425,
+     "latency_p95_s": 0.09891752216499299,
+     "action_magnitude_mean": 2.5106360352279355,
+     "action_delta_norm_mean": 0.1823282051306443,
+     "innovation_norm_mean": 0.08167777496163507,
+     "gate_mean": 0.5089123671086843,
+     "context_change_mean": 22.20118417135821,
+     "instruction": "Insert the peg into the hole.",
+     "privileged_used_as_input": false
+    }
+   ],
+   "action_semantics": {
+    "checked_episodes": 0,
+    "bc_clip_gain_exact": 0,
+    "bc_clip_gain_mismatch": [],
+    "gain_applies_to_indices": null,
+    "executed_equals_bc_outside_window": 0,
+    "executed_equals_teacher_inside_window": 0,
+    "teacher_without_gain": 0,
+    "notes": []
+   },
+   "notes": [],
+   "duplicates": {
+    "episodes_hashed": 45,
+    "identical_pairs": [],
+    "n_identical_pairs": 0
+   },
+   "leakage": {
+    "episodes_checked": 20,
+    "prev_actions_is_ema_of_executed": {
+     "max_err": 1.4305114737211966e-07,
+     "ok": true
+    },
+    "rel_xyz_equals_privileged_21_24": null,
+    "rel_xyz_minus_fingertip_minus_fixed_root": null,
+    "d_rel_xyz_equals_backward_difference": null,
+    "notes": []
+   }
+  },
+  "m3_3_1": {
+   "name": "m3_3_1",
+   "path": "data/m3_3_1",
+   "description": "action-alignment fix evaluations",
+   "exists": true,
+   "episodes": 10,
+   "files": 10,
+   "bytes": 337502,
+   "array_schema": {
+    "step": {
+     "shape": [
+      149
+     ],
+     "dtype": "int64",
+     "min": 0.0,
+     "max": 148.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "control-step index",
+     "episodes_seen": 10,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "action": {
+     "shape": [
+      149,
+      6
+     ],
+     "dtype": "float32",
+     "min": -1.2871142625808716,
+     "max": 1.3750275373458862,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "action actually sent to the environment",
+     "episodes_seen": 10,
+     "example_shape": [
+      149,
+      6
+     ],
+     "variants": [
+      "(149, 6)"
+     ]
+    },
+    "proprio": {
+     "shape": [
+      149,
+      30
+     ],
+     "dtype": "float32",
+     "min": -2.222717761993408,
+     "max": 2.8973002433776855,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "30-D proprio assembled from joint encoders + official observation",
+     "episodes_seen": 10,
+     "example_shape": [
+      149,
+      30
+     ],
+     "variants": [
+      "(149, 30)"
+     ]
+    },
+    "reward": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.22598640620708466,
+     "max": 2.9162464141845703,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "reward obtained AFTER executing action t (future information)",
+     "episodes_seen": 10,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "success_step": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "success flag after executing action t (future information)",
+     "episodes_seen": 10,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "terminated": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "episode termination after action t (future information)",
+     "episodes_seen": 10,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "truncated": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "time-limit flag after action t (future information)",
+     "episodes_seen": 10,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "latency_s": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0009742180118337274,
+     "max": 0.3007939080707729,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "policy forward latency, bookkeeping",
+     "episodes_seen": 10,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "innovation_norm": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "all_non_finite": true,
+     "classification": "diagnostic",
+     "meaning": "norm of the M3.2.4 innovation at this step",
+     "episodes_seen": 10,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "gate": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "all_non_finite": true,
+     "classification": "diagnostic",
+     "meaning": "adapter gate value (M3.4)",
+     "episodes_seen": 10,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "context_change": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 0.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "policy context change (M3.4)",
+     "episodes_seen": 10,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "action_magnitude": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 1.0141867399215698,
+     "max": 2.3903536796569824,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "diagnostic",
+     "episodes_seen": 10,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "action_delta_norm": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 2.84100079536438,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "diagnostic",
+     "episodes_seen": 10,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "privileged": {
+     "shape": [
+      149,
+      24
+     ],
+     "dtype": "float32",
+     "min": -0.7785811424255371,
+     "max": 0.9999998807907104,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "privileged",
+     "meaning": "24-D simulator ground truth (hole pose, peg pose, fingertip pose, rel_xyz)",
+     "episodes_seen": 10,
+     "example_shape": [
+      149,
+      24
+     ],
+     "variants": [
+      "(149, 24)"
+     ]
+    }
+   },
+   "length_check": {
+    "ok": 10,
+    "bad": []
+   },
+   "has_visual": false,
+   "visual_shape": null,
+   "has_raw_rgb": false,
+   "meta_keys": {
+    "policy": 10,
+    "policy_meta": 10,
+    "perturbation": 10,
+    "seed": 10,
+    "xy_mm": 10,
+    "tilt_deg": 10,
+    "steps": 10,
+    "success": 10,
+    "success_definition": 10,
+    "reward_sum": 10,
+    "reward_mean": 10,
+    "terminated": 10,
+    "truncated": 10,
+    "wall_time_s": 10,
+    "step_dt": 10,
+    "latency_mean_s": 10,
+    "latency_p95_s": 10,
+    "action_magnitude_mean": 10,
+    "action_delta_norm_mean": 10,
+    "innovation_norm_mean": 10,
+    "gate_mean": 10,
+    "context_change_mean": 10,
+    "instruction": 10,
+    "privileged_used_as_input": 10
+   },
+   "meta_examples": [
+    {
+     "policy": "bc",
+     "policy_meta": "<dict>",
+     "perturbation": "<dict>",
+     "seed": 0,
+     "xy_mm": 0.0,
+     "tilt_deg": 0.0,
+     "steps": 149,
+     "success": true,
+     "success_definition": "any step with logs_rew_curr_success > 0",
+     "reward_sum": 356.1827104687691,
+     "reward_mean": 2.3904879897232822,
+     "terminated": 1.0,
+     "truncated": 1.0,
+     "wall_time_s": 48.59,
+     "step_dt": 0.06666666666666667,
+     "latency_mean_s": 0.08435040462962133,
+     "latency_p95_s": 0.09947220925241708,
+     "action_magnitude_mean": 1.742430604544262,
+     "action_delta_norm_mean": 0.18433951173952762,
+     "innovation_norm_mean": null,
+     "gate_mean": null,
+     "context_change_mean": 0.0,
+     "instruction": "Insert the peg into the hole.",
+     "privileged_used_as_input": false
+    },
+    {
+     "policy": "bc",
+     "policy_meta": "<dict>",
+     "perturbation": "<dict>",
+     "seed": 1,
+     "xy_mm": 0.0,
+     "tilt_deg": 0.0,
+     "steps": 149,
+     "success": true,
+     "success_definition": "any step with logs_rew_curr_success > 0",
+     "reward_sum": 383.180357247591,
+     "reward_mean": 2.5716802499838325,
+     "terminated": 1.0,
+     "truncated": 1.0,
+     "wall_time_s": 47.98,
+     "step_dt": 0.06666666666666667,
+     "latency_mean_s": 0.08516110076519016,
+     "latency_p95_s": 0.10230060976464302,
+     "action_magnitude_mean": 1.706251147609429,
+     "action_delta_norm_mean": 0.10595398693776771,
+     "innovation_norm_mean": null,
+     "gate_mean": null,
+     "context_change_mean": 0.0,
+     "instruction": "Insert the peg into the hole.",
+     "privileged_used_as_input": false
+    }
+   ],
+   "action_semantics": {
+    "checked_episodes": 0,
+    "bc_clip_gain_exact": 0,
+    "bc_clip_gain_mismatch": [],
+    "gain_applies_to_indices": null,
+    "executed_equals_bc_outside_window": 0,
+    "executed_equals_teacher_inside_window": 0,
+    "teacher_without_gain": 0,
+    "notes": []
+   },
+   "notes": [],
+   "duplicates": {
+    "episodes_hashed": 10,
+    "identical_pairs": [],
+    "n_identical_pairs": 0
+   },
+   "leakage": {
+    "episodes_checked": 10,
+    "prev_actions_is_ema_of_executed": {
+     "max_err": 9.536743172944284e-08,
+     "ok": true
+    },
+    "rel_xyz_equals_privileged_21_24": null,
+    "rel_xyz_minus_fingertip_minus_fixed_root": null,
+    "d_rel_xyz_equals_backward_difference": null,
+    "notes": []
+   }
+  },
+  "m3_3_2": {
+   "name": "m3_3_2",
+   "path": "data/m3_3_2",
+   "description": "gain sweep evaluations (frozen VLA-BC selected here)",
+   "exists": true,
+   "episodes": 25,
+   "files": 25,
+   "bytes": 857600,
+   "array_schema": {
+    "step": {
+     "shape": [
+      149
+     ],
+     "dtype": "int64",
+     "min": 0.0,
+     "max": 148.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "control-step index",
+     "episodes_seen": 25,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "action": {
+     "shape": [
+      149,
+      6
+     ],
+     "dtype": "float32",
+     "min": -1.9026992321014404,
+     "max": 1.7875357866287231,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "action actually sent to the environment",
+     "episodes_seen": 25,
+     "example_shape": [
+      149,
+      6
+     ],
+     "variants": [
+      "(149, 6)"
+     ]
+    },
+    "proprio": {
+     "shape": [
+      149,
+      30
+     ],
+     "dtype": "float32",
+     "min": -2.2053415775299072,
+     "max": 2.624809980392456,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "30-D proprio assembled from joint encoders + official observation",
+     "episodes_seen": 25,
+     "example_shape": [
+      149,
+      30
+     ],
+     "variants": [
+      "(149, 30)"
+     ]
+    },
+    "reward": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.16544808447360992,
+     "max": 2.916214942932129,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "reward obtained AFTER executing action t (future information)",
+     "episodes_seen": 25,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "success_step": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "success flag after executing action t (future information)",
+     "episodes_seen": 25,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "terminated": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "episode termination after action t (future information)",
+     "episodes_seen": 25,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "truncated": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "time-limit flag after action t (future information)",
+     "episodes_seen": 25,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "latency_s": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0009807450696825981,
+     "max": 0.37813703203573823,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "policy forward latency, bookkeeping",
+     "episodes_seen": 25,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "innovation_norm": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "all_non_finite": true,
+     "classification": "diagnostic",
+     "meaning": "norm of the M3.2.4 innovation at this step",
+     "episodes_seen": 25,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "gate": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "all_non_finite": true,
+     "classification": "diagnostic",
+     "meaning": "adapter gate value (M3.4)",
+     "episodes_seen": 25,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "context_change": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 0.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "policy context change (M3.4)",
+     "episodes_seen": 25,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "action_magnitude": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 1.0095146894454956,
+     "max": 3.371561288833618,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "diagnostic",
+     "episodes_seen": 25,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "action_delta_norm": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 2.8351032733917236,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "diagnostic",
+     "episodes_seen": 25,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "privileged": {
+     "shape": [
+      149,
+      24
+     ],
+     "dtype": "float32",
+     "min": -0.9758385419845581,
+     "max": 0.9999998807907104,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "privileged",
+     "meaning": "24-D simulator ground truth (hole pose, peg pose, fingertip pose, rel_xyz)",
+     "episodes_seen": 25,
+     "example_shape": [
+      149,
+      24
+     ],
+     "variants": [
+      "(149, 24)"
+     ]
+    }
+   },
+   "length_check": {
+    "ok": 25,
+    "bad": []
+   },
+   "has_visual": false,
+   "visual_shape": null,
+   "has_raw_rgb": false,
+   "meta_keys": {
+    "policy": 25,
+    "policy_meta": 25,
+    "gain_xy": 25,
+    "perturbation": 25,
+    "seed": 25,
+    "xy_mm": 25,
+    "tilt_deg": 25,
+    "steps": 25,
+    "success": 25,
+    "success_definition": 25,
+    "reward_sum": 25,
+    "reward_mean": 25,
+    "terminated": 25,
+    "truncated": 25,
+    "wall_time_s": 25,
+    "step_dt": 25,
+    "latency_mean_s": 25,
+    "latency_p95_s": 25,
+    "action_magnitude_mean": 25,
+    "action_delta_norm_mean": 25,
+    "innovation_norm_mean": 25,
+    "gate_mean": 25,
+    "context_change_mean": 25,
+    "instruction": 25,
+    "privileged_used_as_input": 25
+   },
+   "meta_examples": [
+    {
+     "policy": "bc",
+     "policy_meta": "<dict>",
+     "gain_xy": 1.0,
+     "perturbation": "<dict>",
+     "seed": 10,
+     "xy_mm": 0.0,
+     "tilt_deg": 0.0,
+     "steps": 149,
+     "success": true,
+     "success_definition": "any step with logs_rew_curr_success > 0",
+     "reward_sum": 375.9397307932377,
+     "reward_mean": 2.5230854415653536,
+     "terminated": 1.0,
+     "truncated": 1.0,
+     "wall_time_s": 48.35,
+     "step_dt": 0.06666666666666667,
+     "latency_mean_s": 0.0848621504831334,
+     "latency_p95_s": 0.09937030004803091,
+     "action_magnitude_mean": 1.7277290613059229,
+     "action_delta_norm_mean": 0.1531662714586362,
+     "innovation_norm_mean": null,
+     "gate_mean": null,
+     "context_change_mean": 0.0,
+     "instruction": "Insert the peg into the hole.",
+     "privileged_used_as_input": false
+    },
+    {
+     "policy": "bc",
+     "policy_meta": "<dict>",
+     "gain_xy": 1.15,
+     "perturbation": "<dict>",
+     "seed": 10,
+     "xy_mm": 0.0,
+     "tilt_deg": 0.0,
+     "steps": 149,
+     "success": true,
+     "success_definition": "any step with logs_rew_curr_success > 0",
+     "reward_sum": 391.14812049269676,
+     "reward_mean": 2.6251551710919245,
+     "terminated": 1.0,
+     "truncated": 1.0,
+     "wall_time_s": 47.78,
+     "step_dt": 0.06666666666666667,
+     "latency_mean_s": 0.08315296339233649,
+     "latency_p95_s": 0.09950536175165325,
+     "action_magnitude_mean": 2.0541677378968104,
+     "action_delta_norm_mean": 0.1583554504326726,
+     "innovation_norm_mean": null,
+     "gate_mean": null,
+     "context_change_mean": 0.0,
+     "instruction": "Insert the peg into the hole.",
+     "privileged_used_as_input": false
+    }
+   ],
+   "action_semantics": {
+    "checked_episodes": 0,
+    "bc_clip_gain_exact": 0,
+    "bc_clip_gain_mismatch": [],
+    "gain_applies_to_indices": null,
+    "executed_equals_bc_outside_window": 0,
+    "executed_equals_teacher_inside_window": 0,
+    "teacher_without_gain": 0,
+    "notes": []
+   },
+   "notes": [],
+   "duplicates": {
+    "episodes_hashed": 25,
+    "identical_pairs": [],
+    "n_identical_pairs": 0
+   },
+   "leakage": {
+    "episodes_checked": 20,
+    "prev_actions_is_ema_of_executed": {
+     "max_err": 1.4305114737211966e-07,
+     "ok": true
+    },
+    "rel_xyz_equals_privileged_21_24": null,
+    "rel_xyz_minus_fingertip_minus_fixed_root": null,
+    "d_rel_xyz_equals_backward_difference": null,
+    "notes": []
+   }
+  },
+  "m3_4": {
+   "name": "m3_4",
+   "path": "data/m3_4",
+   "description": "innovation residual adapter evaluations (negative result)",
+   "exists": true,
+   "episodes": 20,
+   "files": 20,
+   "bytes": 687287,
+   "array_schema": {
+    "step": {
+     "shape": [
+      149
+     ],
+     "dtype": "int64",
+     "min": 0.0,
+     "max": 148.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "control-step index",
+     "episodes_seen": 20,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "action": {
+     "shape": [
+      149,
+      6
+     ],
+     "dtype": "float32",
+     "min": -1.8574516773223877,
+     "max": 1.6077370643615723,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "action actually sent to the environment",
+     "episodes_seen": 20,
+     "example_shape": [
+      149,
+      6
+     ],
+     "variants": [
+      "(149, 6)"
+     ]
+    },
+    "proprio": {
+     "shape": [
+      149,
+      30
+     ],
+     "dtype": "float32",
+     "min": -2.1446244716644287,
+     "max": 2.5304267406463623,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "30-D proprio assembled from joint encoders + official observation",
+     "episodes_seen": 20,
+     "example_shape": [
+      149,
+      30
+     ],
+     "variants": [
+      "(149, 30)"
+     ]
+    },
+    "reward": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.17113250494003296,
+     "max": 2.9138436317443848,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "reward obtained AFTER executing action t (future information)",
+     "episodes_seen": 20,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "success_step": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "success flag after executing action t (future information)",
+     "episodes_seen": 20,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "terminated": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "episode termination after action t (future information)",
+     "episodes_seen": 20,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "truncated": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "time-limit flag after action t (future information)",
+     "episodes_seen": 20,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "latency_s": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.000943214981816709,
+     "max": 0.38725874200463295,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "policy forward latency, bookkeeping",
+     "episodes_seen": 20,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "innovation_norm": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "all_non_finite": true,
+     "classification": "diagnostic",
+     "meaning": "norm of the M3.2.4 innovation at this step",
+     "episodes_seen": 20,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "gate": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.00021313648903742433,
+     "max": 0.8671456575393677,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "adapter gate value (M3.4)",
+     "episodes_seen": 20,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "context_change": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 0.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "policy context change (M3.4)",
+     "episodes_seen": 20,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "action_magnitude": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 1.2526254653930664,
+     "max": 3.196373462677002,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "diagnostic",
+     "episodes_seen": 20,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "action_delta_norm": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 2.948021650314331,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "diagnostic",
+     "episodes_seen": 20,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "privileged": {
+     "shape": [
+      149,
+      24
+     ],
+     "dtype": "float32",
+     "min": -0.9732038378715515,
+     "max": 0.9999994039535522,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "privileged",
+     "meaning": "24-D simulator ground truth (hole pose, peg pose, fingertip pose, rel_xyz)",
+     "episodes_seen": 20,
+     "example_shape": [
+      149,
+      24
+     ],
+     "variants": [
+      "(149, 24)"
+     ]
+    }
+   },
+   "length_check": {
+    "ok": 20,
+    "bad": []
+   },
+   "has_visual": false,
+   "visual_shape": null,
+   "has_raw_rgb": false,
+   "meta_keys": {
+    "policy": 20,
+    "policy_meta": 20,
+    "gain_xy": 20,
+    "perturbation": 20,
+    "seed": 20,
+    "xy_mm": 20,
+    "tilt_deg": 20,
+    "steps": 20,
+    "success": 20,
+    "success_definition": 20,
+    "reward_sum": 20,
+    "reward_mean": 20,
+    "terminated": 20,
+    "truncated": 20,
+    "wall_time_s": 20,
+    "step_dt": 20,
+    "latency_mean_s": 20,
+    "latency_p95_s": 20,
+    "action_magnitude_mean": 20,
+    "action_delta_norm_mean": 20,
+    "innovation_norm_mean": 20,
+    "gate_mean": 20,
+    "context_change_mean": 20,
+    "instruction": 20,
+    "privileged_used_as_input": 20
+   },
+   "meta_examples": [
+    {
+     "policy": "bc",
+     "policy_meta": "<dict>",
+     "gain_xy": 1.15,
+     "perturbation": "<dict>",
+     "seed": 5,
+     "xy_mm": 3.0,
+     "tilt_deg": 3.0,
+     "steps": 149,
+     "success": true,
+     "success_definition": "any step with logs_rew_curr_success > 0",
+     "reward_sum": 397.87190386652946,
+     "reward_mean": 2.6702812340035535,
+     "terminated": 1.0,
+     "truncated": 1.0,
+     "wall_time_s": 48.99,
+     "step_dt": 0.06666666666666667,
+     "latency_mean_s": 0.08775536214539019,
+     "latency_p95_s": 0.10431851563043892,
+     "action_magnitude_mean": 2.1664644839779643,
+     "action_delta_norm_mean": 0.18279718471716014,
+     "innovation_norm_mean": null,
+     "gate_mean": 0.09271563310176134,
+     "context_change_mean": 0.0,
+     "instruction": "Insert the peg into the hole.",
+     "privileged_used_as_input": false
+    },
+    {
+     "policy": "bc",
+     "policy_meta": "<dict>",
+     "gain_xy": 1.15,
+     "perturbation": "<dict>",
+     "seed": 6,
+     "xy_mm": 3.0,
+     "tilt_deg": 3.0,
+     "steps": 149,
+     "success": true,
+     "success_definition": "any step with logs_rew_curr_success > 0",
+     "reward_sum": 207.60849621891975,
+     "reward_mean": 1.3933456122075152,
+     "terminated": 1.0,
+     "truncated": 1.0,
+     "wall_time_s": 47.93,
+     "step_dt": 0.06666666666666667,
+     "latency_mean_s": 0.08576796131971098,
+     "latency_p95_s": 0.10041346279904247,
+     "action_magnitude_mean": 1.9547913618535804,
+     "action_delta_norm_mean": 0.2773715565481142,
+     "innovation_norm_mean": null,
+     "gate_mean": 0.2985034420914032,
+     "context_change_mean": 0.0,
+     "instruction": "Insert the peg into the hole.",
+     "privileged_used_as_input": false
+    }
+   ],
+   "action_semantics": {
+    "checked_episodes": 0,
+    "bc_clip_gain_exact": 0,
+    "bc_clip_gain_mismatch": [],
+    "gain_applies_to_indices": null,
+    "executed_equals_bc_outside_window": 0,
+    "executed_equals_teacher_inside_window": 0,
+    "teacher_without_gain": 0,
+    "notes": []
+   },
+   "notes": [],
+   "duplicates": {
+    "episodes_hashed": 20,
+    "identical_pairs": [],
+    "n_identical_pairs": 0
+   },
+   "leakage": {
+    "episodes_checked": 20,
+    "prev_actions_is_ema_of_executed": {
+     "max_err": 1.4305114737211966e-07,
+     "ok": true
+    },
+    "rel_xyz_equals_privileged_21_24": null,
+    "rel_xyz_minus_fingertip_minus_fixed_root": null,
+    "d_rel_xyz_equals_backward_difference": null,
+    "notes": []
+   }
+  },
+  "m3_5": {
+   "name": "m3_5",
+   "path": "data/m3_5",
+   "description": "teacher probe / takeover diagnostics",
+   "exists": true,
+   "episodes": 66,
+   "files": 78,
+   "bytes": 451562783,
+   "array_schema": {
+    "step": {
+     "shape": [
+      149
+     ],
+     "dtype": "int64",
+     "min": 0.0,
+     "max": 148.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "control-step index",
+     "episodes_seen": 66,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "action": {
+     "shape": [
+      149,
+      6
+     ],
+     "dtype": "float32",
+     "min": -1.6827576160430908,
+     "max": 1.5812816619873047,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "action actually sent to the environment",
+     "episodes_seen": 66,
+     "example_shape": [
+      149,
+      6
+     ],
+     "variants": [
+      "(149, 6)"
+     ]
+    },
+    "proprio": {
+     "shape": [
+      149,
+      30
+     ],
+     "dtype": "float32",
+     "min": -2.2329018115997314,
+     "max": 2.580634117126465,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "30-D proprio assembled from joint encoders + official observation",
+     "episodes_seen": 66,
+     "example_shape": [
+      149,
+      30
+     ],
+     "variants": [
+      "(149, 30)"
+     ]
+    },
+    "reward": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.16994231939315796,
+     "max": 2.916247844696045,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "reward obtained AFTER executing action t (future information)",
+     "episodes_seen": 66,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "success_step": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "success flag after executing action t (future information)",
+     "episodes_seen": 66,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "terminated": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "episode termination after action t (future information)",
+     "episodes_seen": 66,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "truncated": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "time-limit flag after action t (future information)",
+     "episodes_seen": 66,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "latency_s": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.031572382897138596,
+     "max": 0.37406486307736486,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "policy forward latency, bookkeeping",
+     "episodes_seen": 66,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "innovation_norm": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "all_non_finite": true,
+     "classification": "diagnostic",
+     "meaning": "norm of the M3.2.4 innovation at this step",
+     "episodes_seen": 66,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "gate": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "all_non_finite": true,
+     "classification": "diagnostic",
+     "meaning": "adapter gate value (M3.4)",
+     "episodes_seen": 66,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "context_change": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 0.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "policy context change (M3.4)",
+     "episodes_seen": 66,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "action_magnitude": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.9739425778388977,
+     "max": 3.1723368167877197,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "diagnostic",
+     "episodes_seen": 66,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "action_delta_norm": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 3.326655626296997,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "diagnostic",
+     "episodes_seen": 66,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "privileged": {
+     "shape": [
+      149,
+      24
+     ],
+     "dtype": "float32",
+     "min": -0.9822565317153931,
+     "max": 0.9999998211860657,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "privileged",
+     "meaning": "24-D simulator ground truth (hole pose, peg pose, fingertip pose, rel_xyz)",
+     "episodes_seen": 66,
+     "example_shape": [
+      149,
+      24
+     ],
+     "variants": [
+      "(149, 24)"
+     ]
+    },
+    "expert_action": {
+     "shape": [
+      149,
+      6
+     ],
+     "dtype": "float32",
+     "min": -1.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "frozen PPO player action computed at this state (teacher reference)",
+     "episodes_seen": 66,
+     "example_shape": [
+      149,
+      6
+     ],
+     "variants": [
+      "(149, 6)"
+     ]
+    },
+    "is_takeover": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "whether the teacher action was executed at this step",
+     "episodes_seen": 66,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "hidden": {
+     "shape": [
+      149,
+      256
+     ],
+     "dtype": "float32",
+     "min": -0.9996832013130188,
+     "max": 0.9986875057220459,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "frozen VLA-BC GRU hidden state (policy-internal, reproducible online)",
+     "episodes_seen": 32,
+     "example_shape": [
+      149,
+      256
+     ],
+     "variants": [
+      "(0,)",
+      "(149, 256)"
+     ]
+    },
+    "wall_ts": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 812734.054259405,
+     "max": 813906.947397199,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "monotonic wall clock, bookkeeping",
+     "episodes_seen": 32,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(0,)",
+      "(149,)"
+     ]
+    },
+    "action_raw": {
+     "shape": [
+      149,
+      6
+     ],
+     "dtype": "float32",
+     "min": -1.4638665914535522,
+     "max": 1.494954228401184,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "frozen VLA-BC actor output BEFORE clipping and gain",
+     "episodes_seen": 20,
+     "example_shape": [
+      149,
+      6
+     ],
+     "variants": [
+      "(149, 6)"
+     ]
+    }
+   },
+   "length_check": {
+    "ok": 46,
+    "bad": [
+     {
+      "episode": "data/m3_5/raw/m35r2_00/bc/xy00mm_tilt00deg/seed_200_gain1.15",
+      "T": 149,
+      "mismatch": {
+       "hidden": 0,
+       "wall_ts": 0
+      }
+     },
+     {
+      "episode": "data/m3_5/raw/m35r2_00/bc/xy00mm_tilt00deg/seed_201_gain1.15",
+      "T": 149,
+      "mismatch": {
+       "hidden": 0,
+       "wall_ts": 0
+      }
+     },
+     {
+      "episode": "data/m3_5/raw/m35r2_00/bc/xy00mm_tilt00deg/seed_202_gain1.15",
+      "T": 149,
+      "mismatch": {
+       "hidden": 0,
+       "wall_ts": 0
+      }
+     },
+     {
+      "episode": "data/m3_5/raw/m35r2_00/bc/xy00mm_tilt00deg/seed_203_gain1.15",
+      "T": 149,
+      "mismatch": {
+       "hidden": 0,
+       "wall_ts": 0
+      }
+     },
+     {
+      "episode": "data/m3_5/raw/m35r2_00/bc/xy00mm_tilt00deg/seed_204_gain1.15",
+      "T": 149,
+      "mismatch": {
+       "hidden": 0,
+       "wall_ts": 0
+      }
+     },
+     {
+      "episode": "data/m3_5/raw/m35r2_00/bc/xy00mm_tilt00deg/seed_205_gain1.15",
+      "T": 149,
+      "mismatch": {
+       "hidden": 0,
+       "wall_ts": 0
+      }
+     },
+     {
+      "episode": "data/m3_5/raw/m35r2_00/bc/xy00mm_tilt00deg/seed_206_gain1.15",
+      "T": 149,
+      "mismatch": {
+       "hidden": 0,
+       "wall_ts": 0
+      }
+     },
+     {
+      "episode": "data/m3_5/raw/m35r2_00/bc/xy00mm_tilt00deg/seed_207_gain1.15",
+      "T": 149,
+      "mismatch": {
+       "hidden": 0,
+       "wall_ts": 0
+      }
+     },
+     {
+      "episode": "data/m3_5/raw/m35r2_00/bc/xy00mm_tilt00deg/seed_208_gain1.15",
+      "T": 149,
+      "mismatch": {
+       "hidden": 0,
+       "wall_ts": 0
+      }
+     },
+     {
+      "episode": "data/m3_5/raw/m35r2_00/bc/xy00mm_tilt00deg/seed_209_gain1.15",
+      "T": 149,
+      "mismatch": {
+       "hidden": 0,
+       "wall_ts": 0
+      }
+     },
+     {
+      "episode": "data/m3_5/raw/m35r2_33/bc/xy03mm_tilt03deg/seed_200_gain1.15",
+      "T": 149,
+      "mismatch": {
+       "hidden": 0,
+       "wall_ts": 0
+      }
+     },
+     {
+      "episode": "data/m3_5/raw/m35r2_33/bc/xy03mm_tilt03deg/seed_201_gain1.15",
+      "T": 149,
+      "mismatch": {
+       "hidden": 0,
+       "wall_ts": 0
+      }
+     },
+     {
+      "episode": "data/m3_5/raw/m35r2_33/bc/xy03mm_tilt03deg/seed_202_gain1.15",
+      "T": 149,
+      "mismatch": {
+       "hidden": 0,
+       "wall_ts": 0
+      }
+     },
+     {
+      "episode": "data/m3_5/raw/m35r2_33/bc/xy03mm_tilt03deg/seed_203_gain1.15",
+      "T": 149,
+      "mismatch": {
+       "hidden": 0,
+       "wall_ts": 0
+      }
+     },
+     {
+      "episode": "data/m3_5/raw/m35r2_33/bc/xy03mm_tilt03deg/seed_204_gain1.15",
+      "T": 149,
+      "mismatch": {
+       "hidden": 0,
+       "wall_ts": 0
+      }
+     },
+     {
+      "episode": "data/m3_5/raw/m35r2_33/bc/xy03mm_tilt03deg/seed_205_gain1.15",
+      "T": 149,
+      "mismatch": {
+       "hidden": 0,
+       "wall_ts": 0
+      }
+     },
+     {
+      "episode": "data/m3_5/raw/m35r2_33/bc/xy03mm_tilt03deg/seed_206_gain1.15",
+      "T": 149,
+      "mismatch": {
+       "hidden": 0,
+       "wall_ts": 0
+      }
+     },
+     {
+      "episode": "data/m3_5/raw/m35r2_33/bc/xy03mm_tilt03deg/seed_207_gain1.15",
+      "T": 149,
+      "mismatch": {
+       "hidden": 0,
+       "wall_ts": 0
+      }
+     },
+     {
+      "episode": "data/m3_5/raw/m35r2_33/bc/xy03mm_tilt03deg/seed_208_gain1.15",
+      "T": 149,
+      "mismatch": {
+       "hidden": 0,
+       "wall_ts": 0
+      }
+     },
+     {
+      "episode": "data/m3_5/raw/m35r2_33/bc/xy03mm_tilt03deg/seed_209_gain1.15",
+      "T": 149,
+      "mismatch": {
+       "hidden": 0,
+       "wall_ts": 0
+      }
+     }
+    ]
+   },
+   "has_visual": true,
+   "visual_shape": [
+    149,
+    64,
+    2560
+   ],
+   "has_raw_rgb": false,
+   "meta_keys": {
+    "policy": 66,
+    "policy_meta": 66,
+    "gain_xy": 66,
+    "perturbation": 66,
+    "seed": 66,
+    "xy_mm": 66,
+    "tilt_deg": 66,
+    "steps": 66,
+    "success": 66,
+    "success_definition": 66,
+    "reward_sum": 66,
+    "reward_mean": 66,
+    "terminated": 66,
+    "truncated": 66,
+    "wall_time_s": 66,
+    "step_dt": 66,
+    "latency_mean_s": 66,
+    "latency_p95_s": 66,
+    "action_magnitude_mean": 66,
+    "action_delta_norm_mean": 66,
+    "innovation_norm_mean": 66,
+    "gate_mean": 66,
+    "context_change_mean": 66,
+    "instruction": 66,
+    "takeover_at": 66,
+    "probe_expert": 66,
+    "privileged_used_as_input": 66,
+    "takeover_stagnation": 62,
+    "takeover_step": 62,
+    "stag_params": 62,
+    "trigger_info": 32,
+    "contact_state": 32,
+    "l1_step": 20
+   },
+   "meta_examples": [
+    {
+     "policy": "bc",
+     "policy_meta": "<dict>",
+     "gain_xy": 1.15,
+     "perturbation": "<dict>",
+     "seed": 5,
+     "xy_mm": 0.0,
+     "tilt_deg": 0.0,
+     "steps": 149,
+     "success": true,
+     "success_definition": "any step with logs_rew_curr_success > 0",
+     "reward_sum": 402.2637035548687,
+     "reward_mean": 2.6997563996971055,
+     "terminated": 1.0,
+     "truncated": 1.0,
+     "wall_time_s": 47.82,
+     "step_dt": 0.06666666666666667,
+     "latency_mean_s": 0.08598488169853519,
+     "latency_p95_s": 0.103594830352813,
+     "action_magnitude_mean": 1.8567525564424143,
+     "action_delta_norm_mean": 0.13460596795537627,
+     "innovation_norm_mean": null,
+     "gate_mean": null,
+     "context_change_mean": 0.0,
+     "instruction": "Insert the peg into the hole.",
+     "takeover_at": 60,
+     "probe_expert": true,
+     "privileged_used_as_input": false
+    },
+    {
+     "policy": "bc",
+     "policy_meta": "<dict>",
+     "gain_xy": 1.15,
+     "perturbation": "<dict>",
+     "seed": 6,
+     "xy_mm": 0.0,
+     "tilt_deg": 0.0,
+     "steps": 149,
+     "success": true,
+     "success_definition": "any step with logs_rew_curr_success > 0",
+     "reward_sum": 300.1519402563572,
+     "reward_mean": 2.0144425520560887,
+     "terminated": 1.0,
+     "truncated": 1.0,
+     "wall_time_s": 48.23,
+     "step_dt": 0.06666666666666667,
+     "latency_mean_s": 0.08835714767240113,
+     "latency_p95_s": 0.10054073196370154,
+     "action_magnitude_mean": 1.9746827967214904,
+     "action_delta_norm_mean": 0.20979452656813266,
+     "innovation_norm_mean": null,
+     "gate_mean": null,
+     "context_change_mean": 0.0,
+     "instruction": "Insert the peg into the hole.",
+     "takeover_at": 60,
+     "probe_expert": true,
+     "privileged_used_as_input": false
+    }
+   ],
+   "action_semantics": {
+    "checked_episodes": 0,
+    "bc_clip_gain_exact": 0,
+    "bc_clip_gain_mismatch": [],
+    "gain_applies_to_indices": null,
+    "executed_equals_bc_outside_window": 0,
+    "executed_equals_teacher_inside_window": 0,
+    "teacher_without_gain": 0,
+    "notes": []
+   },
+   "notes": [],
+   "duplicates": {
+    "episodes_hashed": 66,
+    "identical_pairs": [],
+    "n_identical_pairs": 0
+   },
+   "leakage": {
+    "episodes_checked": 20,
+    "prev_actions_is_ema_of_executed": {
+     "max_err": 1.4305114737211966e-07,
+     "ok": true
+    },
+    "rel_xyz_equals_privileged_21_24": null,
+    "rel_xyz_minus_fingertip_minus_fixed_root": null,
+    "d_rel_xyz_equals_backward_difference": null,
+    "notes": []
+   }
+  },
+  "m3_5_single_pass": {
+   "name": "m3_5_single_pass",
+   "path": "data/m3_5_single_pass",
+   "description": "single-pass hidden-state check",
+   "exists": true,
+   "episodes": 0,
+   "files": 0,
+   "bytes": 0,
+   "array_schema": {},
+   "length_check": {
+    "ok": 0,
+    "bad": []
+   },
+   "has_visual": false,
+   "visual_shape": null,
+   "has_raw_rgb": false,
+   "meta_keys": {},
+   "meta_examples": [],
+   "action_semantics": {},
+   "notes": []
+  },
+  "m3_6_1": {
+   "name": "m3_6_1",
+   "path": "data/m3_6_1",
+   "description": "L1 early-intervention formal + pilot episodes",
+   "exists": true,
+   "episodes": 44,
+   "files": 88,
+   "bytes": 1648751944,
+   "array_schema": {
+    "step": {
+     "shape": [
+      149
+     ],
+     "dtype": "int64",
+     "min": 0.0,
+     "max": 148.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "control-step index",
+     "episodes_seen": 44,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "action": {
+     "shape": [
+      149,
+      6
+     ],
+     "dtype": "float32",
+     "min": -1.562605381011963,
+     "max": 1.5812816619873047,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "action actually sent to the environment",
+     "episodes_seen": 44,
+     "example_shape": [
+      149,
+      6
+     ],
+     "variants": [
+      "(149, 6)"
+     ]
+    },
+    "proprio": {
+     "shape": [
+      149,
+      30
+     ],
+     "dtype": "float32",
+     "min": -2.2738587856292725,
+     "max": 2.6608400344848633,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "30-D proprio assembled from joint encoders + official observation",
+     "episodes_seen": 44,
+     "example_shape": [
+      149,
+      30
+     ],
+     "variants": [
+      "(149, 30)"
+     ]
+    },
+    "reward": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.16516725718975067,
+     "max": 2.9162402153015137,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "reward obtained AFTER executing action t (future information)",
+     "episodes_seen": 44,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "success_step": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "success flag after executing action t (future information)",
+     "episodes_seen": 44,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "terminated": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "episode termination after action t (future information)",
+     "episodes_seen": 44,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "truncated": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "time-limit flag after action t (future information)",
+     "episodes_seen": 44,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "latency_s": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.032385858008638024,
+     "max": 0.38183099299203604,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "policy forward latency, bookkeeping",
+     "episodes_seen": 44,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "innovation_norm": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "all_non_finite": true,
+     "classification": "diagnostic",
+     "meaning": "norm of the M3.2.4 innovation at this step",
+     "episodes_seen": 44,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "gate": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "all_non_finite": true,
+     "classification": "diagnostic",
+     "meaning": "adapter gate value (M3.4)",
+     "episodes_seen": 44,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "context_change": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 0.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "policy context change (M3.4)",
+     "episodes_seen": 44,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "action_magnitude": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.9138702154159546,
+     "max": 2.8422060012817383,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "diagnostic",
+     "episodes_seen": 44,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "action_delta_norm": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 3.5936477184295654,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "diagnostic",
+     "episodes_seen": 44,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "privileged": {
+     "shape": [
+      149,
+      24
+     ],
+     "dtype": "float32",
+     "min": -0.9997939467430115,
+     "max": 0.9999995231628418,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "privileged",
+     "meaning": "24-D simulator ground truth (hole pose, peg pose, fingertip pose, rel_xyz)",
+     "episodes_seen": 44,
+     "example_shape": [
+      149,
+      24
+     ],
+     "variants": [
+      "(149, 24)"
+     ]
+    },
+    "expert_action": {
+     "shape": [
+      149,
+      6
+     ],
+     "dtype": "float32",
+     "min": -1.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "frozen PPO player action computed at this state (teacher reference)",
+     "episodes_seen": 44,
+     "example_shape": [
+      149,
+      6
+     ],
+     "variants": [
+      "(149, 6)"
+     ]
+    },
+    "is_takeover": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "whether the teacher action was executed at this step",
+     "episodes_seen": 44,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "hidden": {
+     "shape": [
+      149,
+      256
+     ],
+     "dtype": "float32",
+     "min": -0.9999997019767761,
+     "max": 0.9999995231628418,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "frozen VLA-BC GRU hidden state (policy-internal, reproducible online)",
+     "episodes_seen": 44,
+     "example_shape": [
+      149,
+      256
+     ],
+     "variants": [
+      "(149, 256)"
+     ]
+    },
+    "wall_ts": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 817707.707178846,
+     "max": 820053.84924818,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "monotonic wall clock, bookkeeping",
+     "episodes_seen": 44,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "action_raw": {
+     "shape": [
+      149,
+      6
+     ],
+     "dtype": "float32",
+     "min": -1.795492172241211,
+     "max": 2.1577308177948,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "frozen VLA-BC actor output BEFORE clipping and gain",
+     "episodes_seen": 44,
+     "example_shape": [
+      149,
+      6
+     ],
+     "variants": [
+      "(149, 6)"
+     ]
+    },
+    "actor": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "same as is_takeover for the M3.6.1 records",
+     "episodes_seen": 44,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "action_bc_raw": {
+     "shape": [
+      149,
+      6
+     ],
+     "dtype": "float32",
+     "min": -1.795492172241211,
+     "max": 2.1577308177948,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "duplicate of action_raw in the M3.6.1 records",
+     "episodes_seen": 44,
+     "example_shape": [
+      149,
+      6
+     ],
+     "variants": [
+      "(149, 6)"
+     ]
+    },
+    "action_bc_clip_gain": {
+     "shape": [
+      149,
+      6
+     ],
+     "dtype": "float32",
+     "min": -1.7008146047592163,
+     "max": 1.5812816619873047,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "VLA-BC action AFTER clip(+-3 sigma) and the 1.15 translation gain",
+     "episodes_seen": 44,
+     "example_shape": [
+      149,
+      6
+     ],
+     "variants": [
+      "(149, 6)"
+     ]
+    },
+    "action_expert_raw": {
+     "shape": [
+      149,
+      6
+     ],
+     "dtype": "float32",
+     "min": -1.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "duplicate of expert_action in the M3.6.1 records",
+     "episodes_seen": 44,
+     "example_shape": [
+      149,
+      6
+     ],
+     "variants": [
+      "(149, 6)"
+     ]
+    },
+    "rel_xyz": {
+     "shape": [
+      149,
+      3
+     ],
+     "dtype": "float32",
+     "min": -0.06130588799715042,
+     "max": 0.06117469072341919,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "privileged",
+     "meaning": "fingertip minus hole-tip (simulator ground truth)",
+     "episodes_seen": 44,
+     "example_shape": [
+      149,
+      3
+     ],
+     "variants": [
+      "(149, 3)"
+     ]
+    },
+    "d_rel_xyz": {
+     "shape": [
+      149,
+      3
+     ],
+     "dtype": "float32",
+     "min": -0.006068587303161621,
+     "max": 0.00312650203704834,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "privileged",
+     "meaning": "difference of rel_xyz (simulator ground truth)",
+     "episodes_seen": 44,
+     "example_shape": [
+      149,
+      3
+     ],
+     "variants": [
+      "(149, 3)"
+     ]
+    },
+    "tilt_err_deg": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 1.0302383589222697,
+     "max": 179.9886834360834,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "privileged",
+     "meaning": "peg-to-hole tilt from ground-truth quaternions (offline evaluation only)",
+     "episodes_seen": 44,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "l1_count": {
+     "shape": [
+      149
+     ],
+     "dtype": "int64",
+     "min": 0.0,
+     "max": 146.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "L1 stagnation counter",
+     "episodes_seen": 44,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "action_saturated": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "whether action_raw hit the 3-sigma clip",
+     "episodes_seen": 44,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "finite_ok": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 1.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "per-step finite check",
+     "episodes_seen": 44,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    }
+   },
+   "length_check": {
+    "ok": 44,
+    "bad": []
+   },
+   "has_visual": true,
+   "visual_shape": [
+    149,
+    64,
+    2560
+   ],
+   "has_raw_rgb": false,
+   "meta_keys": {
+    "policy": 44,
+    "policy_meta": 44,
+    "gain_xy": 44,
+    "perturbation": 44,
+    "seed": 44,
+    "xy_mm": 44,
+    "tilt_deg": 44,
+    "steps": 44,
+    "success": 44,
+    "success_definition": 44,
+    "reward_sum": 44,
+    "reward_mean": 44,
+    "terminated": 44,
+    "truncated": 44,
+    "wall_time_s": 44,
+    "step_dt": 44,
+    "latency_mean_s": 44,
+    "latency_p95_s": 44,
+    "action_magnitude_mean": 44,
+    "action_delta_norm_mean": 44,
+    "innovation_norm_mean": 44,
+    "gate_mean": 44,
+    "context_change_mean": 44,
+    "instruction": 44,
+    "takeover_at": 44,
+    "takeover_stagnation": 44,
+    "takeover_step": 44,
+    "trigger_info": 44,
+    "l1_step": 44,
+    "contact_state": 44,
+    "stag_params": 44,
+    "probe_expert": 44,
+    "privileged_used_as_input": 44,
+    "arm": 44,
+    "l1_takeover_steps": 44,
+    "l1_ref_step": 44,
+    "l1_window_start": 44,
+    "l1_window_end_exclusive": 44,
+    "ppo_steps_executed": 44,
+    "l1_trigger": 44,
+    "l1_plus15": 44,
+    "delta_xy_15_mm": 44,
+    "delta_z_15_mm": 44,
+    "delta_tilt_15_deg": 44,
+    "window_completed": 44,
+    "final_rel_xyz_m": 44,
+    "final_xy_mm": 44,
+    "final_z_mm": 44,
+    "action_saturation_ratio": 44,
+    "all_finite": 44,
+    "wall_ts_monotonic": 44,
+    "failure_type": 44
+   },
+   "meta_examples": [
+    {
+     "policy": "bc",
+     "policy_meta": "<dict>",
+     "gain_xy": 1.15,
+     "perturbation": "<dict>",
+     "seed": 300,
+     "xy_mm": 0.0,
+     "tilt_deg": 0.0,
+     "steps": 149,
+     "success": true,
+     "success_definition": "any step with logs_rew_curr_success > 0",
+     "reward_sum": 383.82557037472725,
+     "reward_mean": 2.5760105394276995,
+     "terminated": 1.0,
+     "truncated": 1.0,
+     "wall_time_s": 44.2,
+     "step_dt": 0.06666666666666667,
+     "latency_mean_s": 0.07522584865926046,
+     "latency_p95_s": 0.09508548339363188,
+     "action_magnitude_mean": 2.008918324572928,
+     "action_delta_norm_mean": 0.1889412906458414,
+     "innovation_norm_mean": null,
+     "gate_mean": null,
+     "context_change_mean": 0.0,
+     "instruction": "Insert the peg into the hole.",
+     "takeover_at": -1,
+     "takeover_stagnation": false,
+     "takeover_step": -1,
+     "trigger_info": "<dict>",
+     "l1_step": 14,
+     "contact_state": "unknown (this Factory task exposes no contact sensor; not inferred)",
+     "stag_params": "<dict>",
+     "probe_expert": false,
+     "privileged_used_as_input": false,
+     "arm": "treatment",
+     "l1_takeover_steps": 15,
+     "l1_ref_step": 14,
+     "l1_window_start": 14,
+     "l1_window_end_exclusive": 29,
+     "ppo_steps_executed": 15,
+     "l1_trigger": "<dict>",
+     "l1_plus15": "<dict>",
+     "delta_xy_15_mm": -0.45354454778134823,
+     "delta_z_15_mm": -25.300204753875732,
+     "delta_tilt_15_deg": -8.425570128203674,
+     "window_completed": true,
+     "final_rel_xyz_m": "<list>",
+     "final_xy_mm": 0.7448754040524364,
+     "final_z_mm": 9.773999452590942,
+     "action_saturation_ratio": 0.03355704697986577,
+     "all_finite": true,
+     "wall_ts_monotonic": true,
+     "failure_type": "success"
+    },
+    {
+     "policy": "bc",
+     "policy_meta": "<dict>",
+     "gain_xy": 1.15,
+     "perturbation": "<dict>",
+     "seed": 301,
+     "xy_mm": 0.0,
+     "tilt_deg": 0.0,
+     "steps": 149,
+     "success": true,
+     "success_definition": "any step with logs_rew_curr_success > 0",
+     "reward_sum": 368.0577319264412,
+     "reward_mean": 2.470186120311686,
+     "terminated": 1.0,
+     "truncated": 1.0,
+     "wall_time_s": 45.08,
+     "step_dt": 0.06666666666666667,
+     "latency_mean_s": 0.08058584962843374,
+     "latency_p95_s": 0.09978255077730865,
+     "action_magnitude_mean": 1.9953518817888811,
+     "action_delta_norm_mean": 0.1890710972612036,
+     "innovation_norm_mean": null,
+     "gate_mean": null,
+     "context_change_mean": 0.0,
+     "instruction": "Insert the peg into the hole.",
+     "takeover_at": -1,
+     "takeover_stagnation": false,
+     "takeover_step": -1,
+     "trigger_info": "<dict>",
+     "l1_step": 18,
+     "contact_state": "unknown (this Factory task exposes no contact sensor; not inferred)",
+     "stag_params": "<dict>",
+     "probe_expert": false,
+     "privileged_used_as_input": false,
+     "arm": "control",
+     "l1_takeover_steps": 15,
+     "l1_ref_step": 18,
+     "l1_window_start": -1,
+     "l1_window_end_exclusive": -1,
+     "ppo_steps_executed": 0,
+     "l1_trigger": "<dict>",
+     "l1_plus15": "<dict>",
+     "delta_xy_15_mm": -1.16129987873137,
+     "delta_z_15_mm": -25.667473673820496,
+     "delta_tilt_15_deg": -4.253534518969186,
+     "window_completed": true,
+     "final_rel_xyz_m": "<list>",
+     "final_xy_mm": 2.0320056937634945,
+     "final_z_mm": 9.211555123329163,
+     "action_saturation_ratio": 0.12080536912751678,
+     "all_finite": true,
+     "wall_ts_monotonic": true,
+     "failure_type": "success"
+    }
+   ],
+   "action_semantics": {
+    "checked_episodes": 44,
+    "bc_clip_gain_exact": 44,
+    "bc_clip_gain_mismatch": [],
+    "gain_applies_to_indices": [
+     1.1499999758449921,
+     1.1499999768815206,
+     1.1499999761634843,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "executed_equals_bc_outside_window": 44,
+    "executed_equals_teacher_inside_window": 21,
+    "teacher_without_gain": 21,
+    "notes": []
+   },
+   "notes": [],
+   "duplicates": {
+    "episodes_hashed": 44,
+    "identical_pairs": [],
+    "n_identical_pairs": 0
+   },
+   "leakage": {
+    "episodes_checked": 20,
+    "prev_actions_is_ema_of_executed": {
+     "max_err": 1.4305114737211966e-07,
+     "ok": true
+    },
+    "rel_xyz_equals_privileged_21_24": {
+     "max_err": 0.0,
+     "ok": true
+    },
+    "rel_xyz_minus_fingertip_minus_fixed_root": {
+     "max_err_m": 0.02786668762564659,
+     "note": "non-zero by construction: rel_xyz is measured against the hole TIP frame captured at reset, not against the (perturbed) hole root"
+    },
+    "d_rel_xyz_equals_backward_difference": {
+     "max_err": 0.0,
+     "ok": true,
+     "note": "backward difference -> causal"
+    },
+    "notes": []
+   }
+  },
+  "m3_7_0_1": {
+   "name": "m3_7_0_1",
+   "path": "data/m3_7_0_1/raw",
+   "description": "constant-Z-bias pilot and direction probes (pilot gate FAILED)",
+   "exists": true,
+   "episodes": 23,
+   "files": 23,
+   "bytes": 3486079,
+   "array_schema": {
+    "step": {
+     "shape": [
+      149
+     ],
+     "dtype": "int64",
+     "min": 0.0,
+     "max": 148.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "control-step index",
+     "episodes_seen": 23,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)",
+      "(26,)",
+      "(32,)"
+     ]
+    },
+    "action": {
+     "shape": [
+      149,
+      6
+     ],
+     "dtype": "float32",
+     "min": -1.4463204145431519,
+     "max": 1.5812816619873047,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "action actually sent to the environment",
+     "episodes_seen": 23,
+     "example_shape": [
+      149,
+      6
+     ],
+     "variants": [
+      "(149, 6)",
+      "(26, 6)",
+      "(32, 6)"
+     ]
+    },
+    "proprio": {
+     "shape": [
+      149,
+      30
+     ],
+     "dtype": "float32",
+     "min": -1.99338698387146,
+     "max": 2.5215649604797363,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "30-D proprio assembled from joint encoders + official observation",
+     "episodes_seen": 23,
+     "example_shape": [
+      149,
+      30
+     ],
+     "variants": [
+      "(149, 30)",
+      "(26, 30)",
+      "(32, 30)"
+     ]
+    },
+    "reward": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.2702774703502655,
+     "max": 2.9159247875213623,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "reward obtained AFTER executing action t (future information)",
+     "episodes_seen": 23,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)",
+      "(26,)",
+      "(32,)"
+     ]
+    },
+    "success_step": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "success flag after executing action t (future information)",
+     "episodes_seen": 23,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)",
+      "(26,)",
+      "(32,)"
+     ]
+    },
+    "terminated": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "episode termination after action t (future information)",
+     "episodes_seen": 23,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)",
+      "(26,)",
+      "(32,)"
+     ]
+    },
+    "truncated": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "time-limit flag after action t (future information)",
+     "episodes_seen": 23,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)",
+      "(26,)",
+      "(32,)"
+     ]
+    },
+    "latency_s": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 0.385396649944596,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "policy forward latency, bookkeeping",
+     "episodes_seen": 23,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)",
+      "(26,)",
+      "(32,)"
+     ]
+    },
+    "innovation_norm": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "all_non_finite": true,
+     "classification": "diagnostic",
+     "meaning": "norm of the M3.2.4 innovation at this step",
+     "episodes_seen": 23,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)",
+      "(26,)",
+      "(32,)"
+     ]
+    },
+    "gate": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "all_non_finite": true,
+     "classification": "diagnostic",
+     "meaning": "adapter gate value (M3.4)",
+     "episodes_seen": 23,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)",
+      "(26,)",
+      "(32,)"
+     ]
+    },
+    "context_change": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 0.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "policy context change (M3.4)",
+     "episodes_seen": 23,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)",
+      "(26,)",
+      "(32,)"
+     ]
+    },
+    "action_magnitude": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 2.4668240547180176,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "diagnostic",
+     "episodes_seen": 23,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)",
+      "(26,)",
+      "(32,)"
+     ]
+    },
+    "action_delta_norm": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 2.425957202911377,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "diagnostic",
+     "episodes_seen": 23,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)",
+      "(26,)",
+      "(32,)"
+     ]
+    },
+    "privileged": {
+     "shape": [
+      149,
+      24
+     ],
+     "dtype": "float32",
+     "min": -0.7039296627044678,
+     "max": 0.9999979138374329,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "privileged",
+     "meaning": "24-D simulator ground truth (hole pose, peg pose, fingertip pose, rel_xyz)",
+     "episodes_seen": 23,
+     "example_shape": [
+      149,
+      24
+     ],
+     "variants": [
+      "(149, 24)",
+      "(26, 24)",
+      "(32, 24)"
+     ]
+    },
+    "expert_action": {
+     "shape": [
+      149,
+      6
+     ],
+     "dtype": "float32",
+     "all_non_finite": true,
+     "classification": "diagnostic",
+     "meaning": "frozen PPO player action computed at this state (teacher reference)",
+     "episodes_seen": 23,
+     "example_shape": [
+      149,
+      6
+     ],
+     "variants": [
+      "(149, 6)",
+      "(26, 6)",
+      "(32, 6)"
+     ]
+    },
+    "is_takeover": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "whether the teacher action was executed at this step",
+     "episodes_seen": 23,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)",
+      "(26,)",
+      "(32,)"
+     ]
+    },
+    "hidden": {
+     "shape": [
+      149,
+      256
+     ],
+     "dtype": "float32",
+     "min": -0.9989227652549744,
+     "max": 0.9979618191719055,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "frozen VLA-BC GRU hidden state (policy-internal, reproducible online)",
+     "episodes_seen": 23,
+     "example_shape": [
+      149,
+      256
+     ],
+     "variants": [
+      "(0,)",
+      "(149, 256)",
+      "(32, 256)"
+     ]
+    },
+    "wall_ts": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 823015.88533407,
+     "max": 825703.620341715,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "monotonic wall clock, bookkeeping",
+     "episodes_seen": 23,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)",
+      "(26,)",
+      "(32,)"
+     ]
+    },
+    "action_raw": {
+     "shape": [
+      149,
+      6
+     ],
+     "dtype": "float32",
+     "min": -1.5729739665985107,
+     "max": 2.1072897911071777,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "frozen VLA-BC actor output BEFORE clipping and gain",
+     "episodes_seen": 23,
+     "example_shape": [
+      149,
+      6
+     ],
+     "variants": [
+      "(149, 6)",
+      "(26, 6)",
+      "(32, 6)"
+     ]
+    },
+    "actor": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "same as is_takeover for the M3.6.1 records",
+     "episodes_seen": 23,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)",
+      "(26,)",
+      "(32,)"
+     ]
+    },
+    "action_bc_raw": {
+     "shape": [
+      149,
+      6
+     ],
+     "dtype": "float32",
+     "min": -1.5729739665985107,
+     "max": 2.1072897911071777,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "duplicate of action_raw in the M3.6.1 records",
+     "episodes_seen": 23,
+     "example_shape": [
+      149,
+      6
+     ],
+     "variants": [
+      "(149, 6)",
+      "(26, 6)",
+      "(32, 6)"
+     ]
+    },
+    "action_bc_clip_gain": {
+     "shape": [
+      149,
+      6
+     ],
+     "dtype": "float32",
+     "min": -1.7008146047592163,
+     "max": 1.5812816619873047,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "VLA-BC action AFTER clip(+-3 sigma) and the 1.15 translation gain",
+     "episodes_seen": 23,
+     "example_shape": [
+      149,
+      6
+     ],
+     "variants": [
+      "(149, 6)",
+      "(26, 6)",
+      "(32, 6)"
+     ]
+    },
+    "action_expert_raw": {
+     "shape": [
+      149,
+      6
+     ],
+     "dtype": "float32",
+     "all_non_finite": true,
+     "classification": "diagnostic",
+     "meaning": "duplicate of expert_action in the M3.6.1 records",
+     "episodes_seen": 23,
+     "example_shape": [
+      149,
+      6
+     ],
+     "variants": [
+      "(149, 6)",
+      "(26, 6)",
+      "(32, 6)"
+     ]
+    },
+    "rel_xyz": {
+     "shape": [
+      149,
+      3
+     ],
+     "dtype": "float32",
+     "min": -0.01875060796737671,
+     "max": 0.050851427018642426,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "privileged",
+     "meaning": "fingertip minus hole-tip (simulator ground truth)",
+     "episodes_seen": 23,
+     "example_shape": [
+      149,
+      3
+     ],
+     "variants": [
+      "(149, 3)",
+      "(26, 3)",
+      "(32, 3)"
+     ]
+    },
+    "d_rel_xyz": {
+     "shape": [
+      149,
+      3
+     ],
+     "dtype": "float32",
+     "min": -0.004550457000732422,
+     "max": 0.0021556615829467773,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "privileged",
+     "meaning": "difference of rel_xyz (simulator ground truth)",
+     "episodes_seen": 23,
+     "example_shape": [
+      149,
+      3
+     ],
+     "variants": [
+      "(149, 3)",
+      "(26, 3)",
+      "(32, 3)"
+     ]
+    },
+    "tilt_err_deg": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.18990739625334055,
+     "max": 98.58540871393693,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "privileged",
+     "meaning": "peg-to-hole tilt from ground-truth quaternions (offline evaluation only)",
+     "episodes_seen": 23,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)",
+      "(26,)",
+      "(32,)"
+     ]
+    },
+    "l1_count": {
+     "shape": [
+      149
+     ],
+     "dtype": "int64",
+     "min": 0.0,
+     "max": 138.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "L1 stagnation counter",
+     "episodes_seen": 23,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)",
+      "(26,)",
+      "(32,)"
+     ]
+    },
+    "action_saturated": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "whether action_raw hit the 3-sigma clip",
+     "episodes_seen": 23,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)",
+      "(26,)",
+      "(32,)"
+     ]
+    },
+    "finite_ok": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 1.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "per-step finite check",
+     "episodes_seen": 23,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)",
+      "(26,)",
+      "(32,)"
+     ]
+    },
+    "in_window": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "L1 intervention window flag",
+     "episodes_seen": 23,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)",
+      "(26,)",
+      "(32,)"
+     ]
+    },
+    "z_bias": {
+     "shape": [
+      149
+     ],
+     "dtype": "float64",
+     "min": -0.153,
+     "max": 0.153,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "diagnostic",
+     "meaning": "constant Z bias applied at this step (M3.7.0.1)",
+     "episodes_seen": 23,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)",
+      "(26,)",
+      "(32,)"
+     ]
+    }
+   },
+   "length_check": {
+    "ok": 20,
+    "bad": [
+     {
+      "episode": "data/m3_7_0_1/raw/m3701_probe_kin_minus/bc/xy00mm_tilt00deg/seed_425_gain1.15",
+      "T": 26,
+      "mismatch": {
+       "hidden": 0
+      }
+     },
+     {
+      "episode": "data/m3_7_0_1/raw/m3701_probe_kin_plus/bc/xy00mm_tilt00deg/seed_425_gain1.15",
+      "T": 26,
+      "mismatch": {
+       "hidden": 0
+      }
+     },
+     {
+      "episode": "data/m3_7_0_1/raw/m3701_probe_kin_zero/bc/xy00mm_tilt00deg/seed_425_gain1.15",
+      "T": 26,
+      "mismatch": {
+       "hidden": 0
+      }
+     }
+    ]
+   },
+   "has_visual": false,
+   "visual_shape": null,
+   "has_raw_rgb": false,
+   "meta_keys": {
+    "policy": 23,
+    "policy_meta": 23,
+    "gain_xy": 23,
+    "perturbation": 23,
+    "seed": 23,
+    "xy_mm": 23,
+    "tilt_deg": 23,
+    "steps": 23,
+    "success": 23,
+    "success_definition": 23,
+    "reward_sum": 23,
+    "reward_mean": 23,
+    "terminated": 23,
+    "truncated": 23,
+    "wall_time_s": 23,
+    "step_dt": 23,
+    "latency_mean_s": 23,
+    "latency_p95_s": 23,
+    "action_magnitude_mean": 23,
+    "action_delta_norm_mean": 23,
+    "innovation_norm_mean": 23,
+    "gate_mean": 23,
+    "context_change_mean": 23,
+    "instruction": 23,
+    "takeover_at": 23,
+    "takeover_stagnation": 23,
+    "takeover_step": 23,
+    "trigger_info": 23,
+    "l1_step": 23,
+    "contact_state": 23,
+    "stag_params": 23,
+    "probe_expert": 23,
+    "privileged_used_as_input": 23,
+    "arm": 23,
+    "l1_takeover_steps": 23,
+    "l1_ref_step": 23,
+    "l1_window_start": 23,
+    "l1_window_end_exclusive": 23,
+    "ppo_steps_executed": 23,
+    "z_bias": 23,
+    "bias_steps_executed": 23,
+    "stop_after_window": 23,
+    "stopped_early": 23,
+    "probe_z_delta": 23,
+    "repeat_index": 17,
+    "l1_trigger": 23,
+    "l1_plus15": 23,
+    "delta_xy_15_mm": 23,
+    "delta_z_15_mm": 23,
+    "delta_tilt_15_deg": 23,
+    "window_completed": 23,
+    "final_rel_xyz_m": 23,
+    "final_xy_mm": 23,
+    "final_z_mm": 23,
+    "action_saturation_ratio": 23,
+    "all_finite": 23,
+    "wall_ts_monotonic": 23,
+    "failure_type": 23,
+    "prefix_written": 15,
+    "prefix_replay": 15
+   },
+   "meta_examples": [
+    {
+     "policy": "bc",
+     "policy_meta": "<dict>",
+     "gain_xy": 1.15,
+     "perturbation": "<dict>",
+     "seed": 425,
+     "xy_mm": 0.0,
+     "tilt_deg": 0.0,
+     "steps": 149,
+     "success": false,
+     "success_definition": "any step with logs_rew_curr_success > 0",
+     "reward_sum": 61.203429043293,
+     "reward_mean": 0.41076126874693286,
+     "terminated": 1.0,
+     "truncated": 1.0,
+     "wall_time_s": 43.8,
+     "step_dt": 0.06666666666666667,
+     "latency_mean_s": 0.07818640386154438,
+     "latency_p95_s": 0.09862535381689667,
+     "action_magnitude_mean": 1.3871566537242608,
+     "action_delta_norm_mean": 0.21965290559768277,
+     "innovation_norm_mean": null,
+     "gate_mean": null,
+     "context_change_mean": 0.0,
+     "instruction": "Insert the peg into the hole.",
+     "takeover_at": -1,
+     "takeover_stagnation": false,
+     "takeover_step": -1,
+     "trigger_info": "<dict>",
+     "l1_step": 16,
+     "contact_state": "unknown (this Factory task exposes no contact sensor; not inferred)",
+     "stag_params": "<dict>",
+     "probe_expert": false,
+     "privileged_used_as_input": false,
+     "arm": "control",
+     "l1_takeover_steps": 15,
+     "l1_ref_step": 16,
+     "l1_window_start": -1,
+     "l1_window_end_exclusive": -1,
+     "ppo_steps_executed": 0,
+     "z_bias": 0.153,
+     "bias_steps_executed": 0,
+     "stop_after_window": false,
+     "stopped_early": false,
+     "probe_z_delta": "",
+     "repeat_index": 0,
+     "l1_trigger": "<dict>",
+     "l1_plus15": "<dict>",
+     "delta_xy_15_mm": -0.9856910910457373,
+     "delta_z_15_mm": 0.013336539268493652,
+     "delta_tilt_15_deg": -6.0856991785401675,
+     "window_completed": true,
+     "final_rel_xyz_m": "<list>",
+     "final_xy_mm": 6.5285940654575825,
+     "final_z_mm": 34.78112071752548,
+     "action_saturation_ratio": 0.10067114093959731,
+     "all_finite": true,
+     "wall_ts_monotonic": true,
+     "failure_type": "timeout"
+    },
+    {
+     "policy": "bc",
+     "policy_meta": "<dict>",
+     "gain_xy": 1.15,
+     "perturbation": "<dict>",
+     "seed": 425,
+     "xy_mm": 0.0,
+     "tilt_deg": 0.0,
+     "steps": 149,
+     "success": false,
+     "success_definition": "any step with logs_rew_curr_success > 0",
+     "reward_sum": 60.81602671742439,
+     "reward_mean": 0.40816125313707646,
+     "terminated": 1.0,
+     "truncated": 1.0,
+     "wall_time_s": 43.41,
+     "step_dt": 0.06666666666666667,
+     "latency_mean_s": 0.07663631459523067,
+     "latency_p95_s": 0.09952294158283621,
+     "action_magnitude_mean": 1.34110337215782,
+     "action_delta_norm_mean": 0.2075607337732643,
+     "innovation_norm_mean": null,
+     "gate_mean": null,
+     "context_change_mean": 0.0,
+     "instruction": "Insert the peg into the hole.",
+     "takeover_at": -1,
+     "takeover_stagnation": false,
+     "takeover_step": -1,
+     "trigger_info": "<dict>",
+     "l1_step": 17,
+     "contact_state": "unknown (this Factory task exposes no contact sensor; not inferred)",
+     "stag_params": "<dict>",
+     "probe_expert": false,
+     "privileged_used_as_input": false,
+     "arm": "control",
+     "l1_takeover_steps": 15,
+     "l1_ref_step": 17,
+     "l1_window_start": -1,
+     "l1_window_end_exclusive": -1,
+     "ppo_steps_executed": 0,
+     "z_bias": 0.153,
+     "bias_steps_executed": 0,
+     "stop_after_window": false,
+     "stopped_early": false,
+     "probe_z_delta": "",
+     "repeat_index": 1,
+     "l1_trigger": "<dict>",
+     "l1_plus15": "<dict>",
+     "delta_xy_15_mm": -0.13127177953720093,
+     "delta_z_15_mm": 0.008285045623779297,
+     "delta_tilt_15_deg": -9.265117582022683,
+     "window_completed": true,
+     "final_rel_xyz_m": "<list>",
+     "final_xy_mm": 6.299776025116444,
+     "final_z_mm": 34.795694053173065,
+     "action_saturation_ratio": 0.06040268456375839,
+     "all_finite": true,
+     "wall_ts_monotonic": true,
+     "failure_type": "timeout"
+    }
+   ],
+   "action_semantics": {
+    "checked_episodes": 23,
+    "bc_clip_gain_exact": 20,
+    "bc_clip_gain_mismatch": [
+     {
+      "episode": "data/m3_7_0_1/raw/m3701_probe_kin_minus/bc/xy00mm_tilt00deg/seed_425_gain1.15",
+      "max_abs_diff": 0.8072074376046657
+     },
+     {
+      "episode": "data/m3_7_0_1/raw/m3701_probe_kin_plus/bc/xy00mm_tilt00deg/seed_425_gain1.15",
+      "max_abs_diff": 0.9602074347436428
+     },
+     {
+      "episode": "data/m3_7_0_1/raw/m3701_probe_kin_zero/bc/xy00mm_tilt00deg/seed_425_gain1.15",
+      "max_abs_diff": 0.8072074376046657
+     }
+    ],
+    "gain_applies_to_indices": [
+     1.1499999814512563,
+     1.1499999688545708,
+     1.1499999711784166,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "executed_equals_bc_outside_window": 23,
+    "executed_equals_teacher_inside_window": 1,
+    "teacher_without_gain": 1,
+    "notes": []
+   },
+   "notes": [],
+   "duplicates": {
+    "episodes_hashed": 23,
+    "identical_pairs": [],
+    "n_identical_pairs": 0
+   },
+   "leakage": {
+    "episodes_checked": 20,
+    "prev_actions_is_ema_of_executed": {
+     "max_err": 1.1920928955078125e-07,
+     "ok": true
+    },
+    "rel_xyz_equals_privileged_21_24": {
+     "max_err": 0.0,
+     "ok": true
+    },
+    "rel_xyz_minus_fingertip_minus_fixed_root": {
+     "max_err_m": 0.025843344628810883,
+     "note": "non-zero by construction: rel_xyz is measured against the hole TIP frame captured at reset, not against the (perturbed) hole root"
+    },
+    "d_rel_xyz_equals_backward_difference": {
+     "max_err": 0.0027576833963394165,
+     "ok": false,
+     "note": "backward difference -> causal"
+    },
+    "notes": []
+   }
+  },
+  "real_rgb_5ep": {
+   "name": "real_rgb_5ep",
+   "path": "data/real_rgb_5ep",
+   "description": "five RGB episodes kept from the M3.1 real-image work",
+   "exists": true,
+   "episodes": 5,
+   "files": 5,
+   "bytes": 204103,
+   "array_schema": {
+    "frame": {
+     "shape": [
+      149
+     ],
+     "dtype": "float32",
+     "min": 0.0,
+     "max": 148.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "frame index / simulation frame counter",
+     "episodes_seen": 5,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "sim_time_s": {
+     "shape": [
+      149
+     ],
+     "dtype": "float32",
+     "min": 0.0,
+     "max": 9.866666793823242,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "simulation time",
+     "episodes_seen": 5,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "obs_policy": {
+     "shape": [
+      149,
+      19
+     ],
+     "dtype": "float32",
+     "min": -0.9999998807907104,
+     "max": 0.9999996423721313,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "19-D official policy observation (first 3 values are privileged, see below)",
+     "episodes_seen": 5,
+     "example_shape": [
+      149,
+      19
+     ],
+     "variants": [
+      "(149, 19)"
+     ]
+    },
+    "proprio": {
+     "shape": [
+      149,
+      30
+     ],
+     "dtype": "float32",
+     "min": -2.097027540206909,
+     "max": 2.5929083824157715,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "30-D proprio assembled from joint encoders + official observation",
+     "episodes_seen": 5,
+     "example_shape": [
+      149,
+      30
+     ],
+     "variants": [
+      "(149, 30)"
+     ]
+    },
+    "action": {
+     "shape": [
+      149,
+      6
+     ],
+     "dtype": "float32",
+     "min": -1.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "action actually sent to the environment",
+     "episodes_seen": 5,
+     "example_shape": [
+      149,
+      6
+     ],
+     "variants": [
+      "(149, 6)"
+     ]
+    },
+    "reward": {
+     "shape": [
+      149
+     ],
+     "dtype": "float32",
+     "min": 0.24375265836715698,
+     "max": 2.915983200073242,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "reward obtained AFTER executing action t (future information)",
+     "episodes_seen": 5,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "success_step": {
+     "shape": [
+      149
+     ],
+     "dtype": "uint8",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "success flag after executing action t (future information)",
+     "episodes_seen": 5,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "terminated": {
+     "shape": [
+      149
+     ],
+     "dtype": "uint8",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "episode termination after action t (future information)",
+     "episodes_seen": 5,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "truncated": {
+     "shape": [
+      149
+     ],
+     "dtype": "uint8",
+     "min": 0.0,
+     "max": 1.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "future_info",
+     "meaning": "time-limit flag after action t (future information)",
+     "episodes_seen": 5,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    },
+    "privileged_state": {
+     "shape": [
+      149,
+      24
+     ],
+     "dtype": "float32",
+     "min": -0.9975519180297852,
+     "max": 0.9999996423721313,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "privileged",
+     "meaning": "same 24-D ground-truth state under the older key name",
+     "episodes_seen": 5,
+     "example_shape": [
+      149,
+      24
+     ],
+     "variants": [
+      "(149, 24)"
+     ]
+    },
+    "step": {
+     "shape": [
+      149
+     ],
+     "dtype": "int64",
+     "min": 0.0,
+     "max": 148.0,
+     "n_nan": 0,
+     "n_inf": 0,
+     "classification": "deployable",
+     "meaning": "control-step index",
+     "episodes_seen": 5,
+     "example_shape": [
+      149
+     ],
+     "variants": [
+      "(149,)"
+     ]
+    }
+   },
+   "length_check": {
+    "ok": 5,
+    "bad": []
+   },
+   "has_visual": false,
+   "visual_shape": null,
+   "has_raw_rgb": true,
+   "meta_keys": {
+    "episode_id": 5,
+    "task": 5,
+    "ckpt": 5,
+    "policy_kind": 5,
+    "seed": 5,
+    "steps": 5,
+    "success": 5,
+    "episode_success": 5,
+    "success_definition": 5,
+    "instruction": 5,
+    "instruction_id": 5,
+    "image_size": 5,
+    "jpeg_quality": 5,
+    "jpeg_subsampling": 5,
+    "camera_name": 5,
+    "camera_pos": 5,
+    "camera_rot_xyzw": 5,
+    "camera_convention": 5,
+    "proprio_layout": 5,
+    "obs_policy_layout": 5,
+    "prev_actions_source": 5,
+    "privileged_layout": 5,
+    "privileged_used_as_model_input": 5,
+    "action_layout": 5,
+    "created_at": 5
+   },
+   "meta_examples": [
+    {
+     "episode_id": "ep_000",
+     "task": "IsaacContrib-Factory-PegInsert-Direct",
+     "ckpt": "logs/rl_games/Factory/2026-11-27_19-38-27/nn/Factory.pth",
+     "policy_kind": "rl_games_formal_checkpoint",
+     "seed": 1,
+     "steps": 149,
+     "success": true,
+     "episode_success": true,
+     "success_definition": "any step with logs_rew_curr_success > 0",
+     "instruction": "Insert the peg into the hole.",
+     "instruction_id": 0,
+     "image_size": 256,
+     "jpeg_quality": 95,
+     "jpeg_subsampling": 0,
+     "camera_name": "tiled_camera",
+     "camera_pos": "<list>",
+     "camera_rot_xyzw": "<list>",
+     "camera_convention": "opengl",
+     "proprio_layout": "joint_pos[7],joint_vel[7],fingertip_quat[4],ee_linvel[3],ee_angvel[3],prev_actions[6]",
+     "obs_policy_layout": "fingertip_pos_rel_fixed[3],fingertip_quat[4],ee_linvel[3],ee_angvel[3],prev_actions[6]",
+     "prev_actions_source": "official policy obs[13:19] == env.prev_actions (EMA)",
+     "privileged_layout": "fixed_pos[3],fixed_quat[4],held_pos[3],held_quat[4],fingertip_pos[3],fingertip_quat[4],fingertip_pos_rel_fixed[3]",
+     "privileged_used_as_model_input": false,
+     "action_layout": "raw env action [6]: xyz displacement, axis-angle rotation",
+     "created_at": "2026-11-28T09:09:37.653856+00:00"
+    },
+    {
+     "episode_id": "ep_001",
+     "task": "IsaacContrib-Factory-PegInsert-Direct",
+     "ckpt": "logs/rl_games/Factory/2026-11-27_19-38-27/nn/Factory.pth",
+     "policy_kind": "rl_games_formal_checkpoint",
+     "seed": 1,
+     "steps": 149,
+     "success": true,
+     "episode_success": true,
+     "success_definition": "any step with logs_rew_curr_success > 0",
+     "instruction": "Insert the peg into the hole.",
+     "instruction_id": 0,
+     "image_size": 256,
+     "jpeg_quality": 95,
+     "jpeg_subsampling": 0,
+     "camera_name": "tiled_camera",
+     "camera_pos": "<list>",
+     "camera_rot_xyzw": "<list>",
+     "camera_convention": "opengl",
+     "proprio_layout": "joint_pos[7],joint_vel[7],fingertip_quat[4],ee_linvel[3],ee_angvel[3],prev_actions[6]",
+     "obs_policy_layout": "fingertip_pos_rel_fixed[3],fingertip_quat[4],ee_linvel[3],ee_angvel[3],prev_actions[6]",
+     "prev_actions_source": "official policy obs[13:19] == env.prev_actions (EMA)",
+     "privileged_layout": "fixed_pos[3],fixed_quat[4],held_pos[3],held_quat[4],fingertip_pos[3],fingertip_quat[4],fingertip_pos_rel_fixed[3]",
+     "privileged_used_as_model_input": false,
+     "action_layout": "raw env action [6]: xyz displacement, axis-angle rotation",
+     "created_at": "2026-11-28T09:10:15.521510+00:00"
+    }
+   ],
+   "action_semantics": {
+    "checked_episodes": 0,
+    "bc_clip_gain_exact": 0,
+    "bc_clip_gain_mismatch": [],
+    "gain_applies_to_indices": null,
+    "executed_equals_bc_outside_window": 0,
+    "executed_equals_teacher_inside_window": 0,
+    "teacher_without_gain": 0,
+    "notes": []
+   },
+   "notes": [],
+   "n_images": 745,
+   "image_example": {
+    "path": "data/real_rgb_5ep/ep_000/rgb/frame_000093.jpg",
+    "size": [
+     256,
+     256
+    ],
+    "mode": "RGB",
+    "bytes": 15601
+   },
+   "images_per_episode_summary": {
+    "episodes_with_images": 5,
+    "min": 149,
+    "max": 149,
+    "total": 745
+   },
+   "duplicates": {
+    "episodes_hashed": 5,
+    "identical_pairs": [],
+    "n_identical_pairs": 0
+   },
+   "leakage": {
+    "episodes_checked": 5,
+    "prev_actions_is_ema_of_executed": {
+     "max_err": 7.152557368605983e-08,
+     "ok": true
+    },
+    "rel_xyz_equals_privileged_21_24": null,
+    "rel_xyz_minus_fingertip_minus_fixed_root": null,
+    "d_rel_xyz_equals_backward_difference": null,
+    "notes": []
+   }
+  }
+ },
+ "environment_parameters": {
+  "mechanism": "the evaluator writes the hole (fixed asset) root pose directly after reset",
+  "controllable": [
+   "hole xy offset [mm]",
+   "hole tilt angle [deg]",
+   "tilt axis direction (random)"
+  ],
+  "not_controllable_from_the_evaluator": [
+   "friction",
+   "peg/hole mass",
+   "peg-hole clearance",
+   "gripper force",
+   "contact stiffness or damping",
+   "mm-level manufacturing error"
+  ],
+  "ground_truth_available_offline": [
+   "fixed_pos / fixed_quat",
+   "held_pos / held_quat",
+   "fingertip_pos / fingertip_quat",
+   "fingertip_pos_rel_fixed (= obs_policy[0:3] before observation noise)"
+  ],
+  "perturbation_function": "scripts/m3_3_eval.py::perturb_fixed_asset",
+  "note": "the perturbation is applied at reset only and is identical in spirit to M3.2.3 data collection, so exploration and evaluation share one mechanism"
+ },
+ "splits": {
+  "path": "data/m3_2_4/splits.json",
+  "policy": "episode-level, whole perturbation groups held out: val=offset_0mm/tilt_5deg test=offset_3mm/tilt_5deg, train=remaining 7 groups",
+  "reused_from": "M3.2.3 acceptance.json (not re-randomised)",
+  "n_train": 70,
+  "n_val": 10,
+  "n_test": 10,
+  "val_groups": [
+   "offset_0mm_tilt_5deg"
+  ],
+  "test_groups": [
+   "offset_3mm_tilt_5deg"
+  ],
+  "train_groups": [
+   "offset_0mm_tilt_0deg",
+   "offset_0mm_tilt_3deg",
+   "offset_3mm_tilt_0deg",
+   "offset_3mm_tilt_3deg",
+   "offset_6mm_tilt_0deg",
+   "offset_6mm_tilt_3deg",
+   "offset_6mm_tilt_5deg"
+  ]
+ },
+ "units": {
+  "pos_action_unit_m": 0.02,
+  "rot_action_unit_rad": 0.097,
+  "control_dt_s": 0.06666666666666667,
+  "control_hz": 15,
+  "ema_factor": 0.2,
+  "action_clip_sigma": 3.0,
+  "gain_xy": 1.15
+ },
+ "findings": [
+  {
+   "id": "A1",
+   "severity": "high",
+   "finding": "the deployment 'gain_xy' multiplies all three translation channels, not just XY",
+   "evidence": "replaying clip(action_raw, mean +- 3 sigma) and comparing with the recorded action_bc_clip_gain gives a per-channel ratio of exactly [1.15, 1.15, 1.15, 1.0, 1.0, 1.0] on 44/44 M3.6.1 episodes",
+   "consequence": "any M3.8.0 controller that re-derives the VLA action must apply the same transform; the Z channel is amplified too"
+  },
+  {
+   "id": "A2",
+   "severity": "high",
+   "finding": "raw RGB exists for all 90 M3.2.3 episodes (13,410 frames, 256x256 JPEG)",
+   "evidence": "data/m3_2_3_perturb/**/rgb/frame_*.jpg, 149 frames per episode",
+   "consequence": "a real vision ablation is possible without re-rendering; the M3.2.4 cache (64x2560 Qwen3-VL tokens) is a derived artefact of these frames"
+  },
+  {
+   "id": "A3",
+   "severity": "high",
+   "finding": "obs_policy[0:3] (= rel_xyz) is simulator ground truth, not a deployable observation",
+   "evidence": "rel_xyz equals privileged[21:24] bit-exactly and differs from fingertip_pos - fixed_pos by up to 27.9 mm, because it is measured against the hole TIP frame captured at reset",
+   "consequence": "the frozen VLA-BC 33-D input contains this privileged geometry, so the current BC policy is not deployable without a perception or estimation substitute; M3.8.0 must infer it"
+  },
+  {
+   "id": "A4",
+   "severity": "medium",
+   "finding": "real_rgb_5ep is simulation, not real-robot data",
+   "evidence": "its meta.json declares task=IsaacContrib-Factory-PegInsert-Direct and policy_kind=rl_games_formal_checkpoint; no real-robot episode data exists",
+   "consequence": "the repository still contains zero real-robot trajectories"
+  },
+  {
+   "id": "A5",
+   "severity": "medium",
+   "finding": "held-out perturbation groups already exist and were never trained on",
+   "evidence": "data/m3_2_4/splits.json: val = offset_0mm/tilt_5deg, test = offset_3mm/tilt_5deg, train = the other 7 groups; episode-level",
+   "consequence": "M3.8.0 has a genuine unseen-environment split available for free"
+  },
+  {
+   "id": "A6",
+   "severity": "medium",
+   "finding": "the M3.7.0.1 replayed episodes store a wrong d_rel_xyz at the splice row",
+   "evidence": "one row per A2/B/C episode (index = l1_ref_step) deviates by up to 2.8 mm because prev_rel_xyz was restored from the recorded value at K instead of K-1",
+   "consequence": "rel_xyz itself is correct; d_rel_xyz must be recomputed from rel_xyz for those records; no M3.7.0.1 result was ever used, so nothing is invalidated"
+  },
+  {
+   "id": "A7",
+   "severity": "medium",
+   "finding": "the M3.7.0.1 pilot gate FAILED, so no A/B/C constant-bias result exists",
+   "evidence": "data/m3_7_0_1/logs_chain.out: 'PILOT GATE FAILED - formal experiment NOT run'; role C hit a prefix replay mismatch of 6.2e-2",
+   "consequence": "H1/H2/H3 about the constant-bias hypothesis remain undecided; M3.8.0 must not assume any of them"
+  },
+  {
+   "id": "A8",
+   "severity": "low",
+   "finding": "control frequency is 15 Hz (step_dt = 0.0667 s) with a 0.2 EMA on the action",
+   "evidence": "env step_dt recorded in every meta.json; action EMA verified via prev_actions",
+   "consequence": "world-model horizons must be expressed in 66.7 ms steps"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "milestone": "M3.8.0",
+ "deployable_observation": {
+  "proprio_30": {
+   "columns": {
+    "0:7": "joint_pos [rad]",
+    "7:14": "joint_vel [rad/s]",
+    "14:18": "fingertip_quat xyzw [-]",
+    "18:21": "ee_linvel [m/s]",
+    "21:24": "ee_angvel [rad/s]",
+    "24:30": "prev_actions (EMA, action units)"
+   },
+   "deployable": true,
+   "source": "encoders + official observation; no simulator ground truth"
+  },
+  "obs_policy_3_to_19": {
+   "columns": {
+    "3:7": "fingertip_quat xyzw",
+    "7:10": "ee_linvel",
+    "10:13": "ee_angvel",
+    "13:19": "prev_actions"
+   },
+   "deployable": true
+  },
+  "visual_tokens": {
+   "shape": "[T, 64, 2560] float16",
+   "source": "frozen Qwen3-VL visual encoder, grid 8",
+   "deployable": true,
+   "cache": "data/m3_2_4/feat/*.npz, 90 files, 3.36 GB",
+   "caveat": "the cache exists only for the 90 M3.2.3 episodes; closed-loop runs must encode frames online"
+  },
+  "raw_rgb": {
+   "shape": "[T, 256, 256, 3] uint8 (JPEG q95 on disk)",
+   "source": "data/m3_2_3_perturb/**/rgb/frame_*.jpg",
+   "deployable": true,
+   "coverage": "90/90 M3.2.3 episodes, 149 frames each, 13,410 files; plus data/real_rgb_5ep (5 simulation episodes, 745 files)"
+  },
+  "executed_action_6": {
+   "columns": {
+    "0:2": "translation x,y [0.02 m per unit]",
+    "2": "translation z [0.02 m per unit]",
+    "3:5": "rotation axis-angle [0.097 rad per unit]"
+   },
+   "deployable": true,
+   "sign_convention": "translation is added to the world-frame fingertip target, so action[2] > 0 raises the TCP",
+   "deployment_transform": "VLA-BC output is clipped to mean +- 3 sigma and then multiplied by [1.15, 1.15, 1.15, 1, 1, 1]; Z is amplified too"
+  }
+ },
+ "privileged_excluded": {
+  "privileged_24": "hole/peg/fingertip ground-truth poses and rel_xyz",
+  "obs_policy_0_to_3": "fingertip_pos_rel_fixed computed from the ground-truth hole pose; forbidden as an online input, evaluation only",
+  "rel_xyz": "simulator ground truth",
+  "d_rel_xyz": "simulator ground truth",
+  "tilt_err_deg": "computed from ground-truth quaternions, offline evaluation only"
+ },
+ "labels_allowed_future_info": [
+  "reward",
+  "success_step",
+  "terminated",
+  "truncated",
+  "meta.success"
+ ],
+ "leakage_rules": [
+  "any feature at step t may use observations and actions up to t only",
+  "reward/success at step t describe the outcome of action t and must never be inputs",
+  "prev_actions[t] must be the EMA of the actions executed before t (verified)",
+  "the GRU hidden state at t must come from a causal forward pass (verified online)"
+ ]
+}
