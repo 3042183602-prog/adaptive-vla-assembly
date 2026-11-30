@@ -1,0 +1,11 @@
+# M3.10.1 environment contract
+version: 1
+latent_variable: tilt_magnitude_deg
+range_deg: [0.0, 5.0]
+sampling: "continuous uniform, one value per episode, stratified: every third episode from the held-out interval"
+xy_offset_mm: 3.0
+held_out_interval_deg: [3.5, 5.0]
+train_interval_deg: [0.0, 3.5]
+per_episode_fixed: true
+tilt_definition: "yaw-free: asin of the hole z-axis components (M3.9 definition); the old tilt_err_deg is forbidden"
+forbidden_online: [tilt_label, hole_pose, contact_force, peg_pose, any privileged simulator state]

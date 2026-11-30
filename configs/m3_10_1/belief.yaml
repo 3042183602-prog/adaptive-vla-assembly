@@ -1,0 +1,10 @@
+# M3.10.1 belief-filter contract
+version: 1
+representation: discrete_grid
+grid: {min_deg: 0.0, max_deg: 5.0, step_deg: 0.25}
+prior: uniform
+update: "q ∝ q * exp(loglik), log domain, max-subtracted"
+evidence_windows: "non-overlapping, one window every H steps (a stretch of interaction is never counted twice)"
+particle_floor: 1.0e-6
+reported: [posterior_mean, posterior_sd, posterior_entropy, credible_interval_90, pred_err_per_window]
+forbidden: [true_tilt_initialisation, likelihood_reuse_of_the_same_transition]

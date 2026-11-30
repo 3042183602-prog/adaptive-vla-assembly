@@ -1,0 +1,13 @@
+# M3.10.1 experiment contract
+version: 1
+methods: [prior, frozen, history_encoder, grad_tilt, bayes_filter, shuffled_evidence, mean_evidence, oracle_fixed]
+primary_metric: "posterior tilt MAE vs the uniform prior"
+secondary: [ci90_coverage, entropy_trajectory, pred_err_curves, coarse_accuracy]
+statistics: {unit: episode, bootstrap: 5000, replication: "two seed blocks"}
+gate:
+  mae_improvement_min: 0.20
+  ci90_coverage_range: [0.80, 0.98]
+  causal_ci_must_exclude_zero: true
+  both_blocks: true
+  uncertainty_must_not_collapse: true
+online_stage: "only after the offline gate passes (it did not)"

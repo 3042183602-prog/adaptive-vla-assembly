@@ -1,0 +1,14 @@
+# M3.10.1 world-model contract
+version: 1
+kind: ensemble_mlp_gaussian
+n_members: 5
+hidden: [128, 128]
+activation: silu
+inputs: {proprio: 30, action: 6, theta_features: 3}
+theta_features: "[theta/5, sin(pi*theta/5), cos(pi*theta/5)]"
+outputs: {mean: 6, variance: 6}
+loss: gaussian_nll
+targets: "FK fingertip delta position [mm] + delta rotation vector [mrad] over H steps"
+horizons: [1, 2, 4, 8, 15]
+variance_calibration: "single scalar fitted on an inner split of the train tilt interval (measured 8.58)"
+training_discipline: "train-tilt interval only; the held-out interval is never seen during fitting or calibration"
