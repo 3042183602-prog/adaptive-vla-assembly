@@ -1,0 +1,118 @@
+{
+ "variants": {
+  "main": {
+   "input_dim": 38,
+   "loss_table": {
+    "train": {
+     "nll_normalised": -0.18709143996238708,
+     "rmse_physical_mean_over_components": 4.035190582275391
+    },
+    "val": {
+     "nll_normalised": 0.15017125010490417,
+     "rmse_physical_mean_over_components": 4.798023700714111
+    },
+    "test": {
+     "nll_normalised": 0.22211356461048126,
+     "rmse_physical_mean_over_components": 4.581398010253906
+    }
+   },
+   "members_pt_sha256": "b45aa52f76c2f36d1c9006051b30d7f6bb716cca3334b3332f9e63fc469fa516",
+   "dir": "models/m3_8_0/world_model/main"
+  },
+  "shuffled": {
+   "input_dim": 38,
+   "loss_table": {
+    "train": {
+     "nll_normalised": -0.18006157875061035,
+     "rmse_physical_mean_over_components": 5.445825576782227
+    },
+    "val": {
+     "nll_normalised": 0.14157657325267792,
+     "rmse_physical_mean_over_components": 7.192773818969727
+    },
+    "test": {
+     "nll_normalised": 0.17782793939113617,
+     "rmse_physical_mean_over_components": 6.785688877105713
+    }
+   },
+   "members_pt_sha256": "23ae75ec6dc09c1b3a9a34b6beed19292500019ef3d086747551f9ee9205c263",
+   "dir": "models/m3_8_0/world_model/shuffled"
+  },
+  "state_only": {
+   "input_dim": 30,
+   "loss_table": {
+    "train": {
+     "nll_normalised": -0.16390492022037506,
+     "rmse_physical_mean_over_components": 5.498272895812988
+    },
+    "val": {
+     "nll_normalised": 0.14902834594249725,
+     "rmse_physical_mean_over_components": 6.8667731285095215
+    },
+    "test": {
+     "nll_normalised": 0.12115929275751114,
+     "rmse_physical_mean_over_components": 6.623323440551758
+    }
+   },
+   "members_pt_sha256": "b08d80e421d530691d7f03794b7aea02c21194afd8503b51493da159cfbf6334",
+   "dir": "models/m3_8_0/world_model/state_only"
+  },
+  "action_only": {
+   "input_dim": 8,
+   "loss_table": {
+    "train": {
+     "nll_normalised": 0.2457304298877716,
+     "rmse_physical_mean_over_components": 15.889862060546875
+    },
+    "val": {
+     "nll_normalised": 0.6884855628013611,
+     "rmse_physical_mean_over_components": 18.923015594482422
+    },
+    "test": {
+     "nll_normalised": 0.7527390122413635,
+     "rmse_physical_mean_over_components": 19.187658309936523
+    }
+   },
+   "members_pt_sha256": "1cb46319dc70c82796ddf353e5814819eb108029ec7327a43612207233de47a8",
+   "dir": "models/m3_8_0/world_model/action_only"
+  },
+  "theta_free": {
+   "input_dim": 36,
+   "loss_table": {
+    "train": {
+     "nll_normalised": -0.37322482466697693,
+     "rmse_physical_mean_over_components": 3.831010341644287
+    },
+    "val": {
+     "nll_normalised": -0.059654463082551956,
+     "rmse_physical_mean_over_components": 4.094900131225586
+    },
+    "test": {
+     "nll_normalised": 0.02677399292588234,
+     "rmse_physical_mean_over_components": 4.177981376647949
+    }
+   },
+   "members_pt_sha256": "6e81fd6664a8fd742aba36f7740a3225b5f240954b3bb8d9bead5f8e56d77542",
+   "dir": "models/m3_8_0/world_model/theta_free"
+  }
+ },
+ "cfg": {
+  "hidden": 128,
+  "n_members": 5,
+  "epochs": 300,
+  "batch": 512,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "patience": 25,
+  "seed": 0,
+  "note": ""
+ },
+ "dataset": {
+  "train_episodes": 70,
+  "val_episodes": 10,
+  "test_episodes": 10,
+  "train_rows": 10360,
+  "val_rows": 1480,
+  "test_rows": 1480
+ }
+}

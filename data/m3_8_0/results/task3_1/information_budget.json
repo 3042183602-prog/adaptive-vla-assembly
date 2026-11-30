@@ -1,0 +1,53 @@
+{
+ "unit": "episode-level frozen splits",
+ "target": "one-step ee velocity response",
+ "train": {
+  "r2_theta_only": 0.001626133918762207,
+  "r2_state_action": 0.995717465877533,
+  "r2_state_action_theta": 0.9957290887832642,
+  "delta_r2_from_theta": 1.1622905731201172e-05,
+  "residual_r2_explained_by_theta": 0.0013819336891174316,
+  "per_component_r2_from_theta": [
+   0.0008463859558105469,
+   0.00018167495727539062,
+   0.00020492076873779297,
+   0.003204345703125,
+   0.0002315044403076172,
+   0.0016408562660217285
+  ],
+  "n_transitions": 10360
+ },
+ "val": {
+  "r2_theta_only": 0.010575830936431885,
+  "r2_state_action": 0.9971749186515808,
+  "r2_state_action_theta": 0.9971858263015747,
+  "delta_r2_from_theta": 1.0907649993896484e-05,
+  "residual_r2_explained_by_theta": 0.0007154345512390137,
+  "per_component_r2_from_theta": [
+   0.0039994120597839355,
+   0.000903785228729248,
+   0.0005134344100952148,
+   0.01481097936630249,
+   0.0002149343490600586,
+   0.010643839836120605
+  ],
+  "n_transitions": 1480
+ },
+ "test": {
+  "r2_theta_only": 0.02530050277709961,
+  "r2_state_action": 0.9966281056404114,
+  "r2_state_action_theta": 0.9966550469398499,
+  "delta_r2_from_theta": 2.6941299438476562e-05,
+  "residual_r2_explained_by_theta": 0.002106904983520508,
+  "per_component_r2_from_theta": [
+   0.008104443550109863,
+   0.003814399242401123,
+   0.0030638575553894043,
+   0.022082149982452393,
+   0.0045011043548583984,
+   0.02549302577972412
+  ],
+  "n_transitions": 1480
+ },
+ "conclusion": "the one-step ee velocity response is almost perfectly explained by state+action alone; the tilt parameter adds a negligible amount of explained variance, so a tilt-conditioned likelihood cannot identify the environment from this target"
+}
