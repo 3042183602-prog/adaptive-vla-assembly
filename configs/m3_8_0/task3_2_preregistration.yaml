@@ -1,0 +1,99 @@
+# M3.8.0 Task 3.2 - pre-registration of the next data collection (Task 6 design only)
+# NOT executed in this stage. No simulation was launched, no policy was modified.
+version: 1
+milestone: M3.8.0
+stage: task3_2
+status: design_only_not_executed
+purpose: >
+  Task 3.2 showed that the tilt carries almost no information in the one-step response (+2.7e-5 R2)
+  and only a small amount at long horizons in the passive demonstration data (delta R2 up to 0.0776
+  in pre-interaction transitions at H=15, 0.0005 over all phases). Passive demonstrations cannot be
+  used to build an environment-identifying world model. This config specifies the minimal
+  controlled experiment that can settle the question.
+
+why_the_current_data_is_insufficient:
+  - "action excitation: 42.4% of all actions saturate at |a|>=1, the z channel saturates 97.3%"
+  - "15-step action Gram matrix has an effective rank of 4.21/6 and a median condition number 8.5e18"
+  - "84% of all transitions are post-insertion idle rows, so any pooled statistic is dominated by a"
+  - "  regime in which the tilt cannot matter"
+  - "the trajectory is produced by one PPO policy, so actions are correlated with the environment"
+  - "  the policy itself saw the privileged hole pose (dyanmics leak through the action channel)"
+
+fixed_environment_groups:
+  tilt_deg: [0.0, 3.0, 5.0]
+  xy_offset_mm: [0.0, 3.0]
+  note: "tilt remains the only quantitative latent target; XY offset stays out of scope"
+
+episode_budget:
+  free_flight_probe: 20 episodes per (tilt, offset) cell
+  shallow_contact_probe: 20 episodes per (tilt, offset) cell
+  passive_reference: 10 episodes per (tilt, offset) cell   # same policy, no probe
+  cells: 6
+  total_episodes: 300
+  seeds: "5 independent seeds per cell, 4 episodes per seed"
+
+probe_sequence_design:
+  principle: >
+    The probe is a FIXED, pre-registered action script, identical for every episode in every cell.
+    The action sequence therefore cannot encode the tilt, which removes the action-leakage channel
+    that Task 3.2 measured (action-only tilt regression R2 = 0.157).
+  orthogonality:
+    - "each probe step excites exactly one action axis; the axes are cycled, never combined"
+    - "the six axes are visited in a pre-registered order per repetition"
+  amplitudes:
+    translation_axis_action_units: 0.3        # = 6 mm of position-target offset, NOT 6 mm of motion
+    rotation_axis_action_units: 0.3           # = 0.0291 rad of target rotation
+    note: "the action is a position target, so the commanded offset and the achieved motion differ"
+  length:
+    steps_per_axis: 3
+    axes: 6
+    repetitions: 1
+    max_total_steps: 20
+  phases:
+    free_flight:
+      where: "above the hole, before any descent below the free-flight margin"
+      start_condition: "peg at least 15 mm above the hole tip frame (measured by the descent rate"
+      stop_on_contact_like_response: true
+    shallow_contact:
+      where: "after a deliberate slow descent to 1-2 mm above the hole tip frame"
+      allowed_motion: "translational probe only, no downward probing"
+      forbidden: "no rotation probe while in contact, no increase of downward command"
+
+safety_checks:
+  abort_if_single_step_displacement_exceeds_mm: 8.0
+  abort_if_total_displacement_exceeds_mm: 40.0
+  abort_if_penetration_exceeds_mm: 3.0
+  abort_if_any_nonfinite_observation: true
+  abort_if_latency_exceeds_ms: 500
+  on_abort: "finish the episode with the base policy and record the abort reason"
+  hard_limit_steps: 149
+  note: "these are simulation-only bounds. They are NOT transferable to hardware: this task has no
+         force sensing, so a real-robot version needs a force/torque threshold first."
+
+preregistered_analysis:
+  primary_metric: "delta R2 from theta on the horizon-15 free-flight probe transitions"
+  secondary_metrics:
+    - "delta NLL(wrong theta - true theta) with an episode-level bootstrap (5000 resamples)"
+    - "ranking accuracy of the true theta among 17 candidates"
+    - "action-only tilt regression R2 (must stay below 0.05 for the design to count as balanced)"
+    - "state-only tilt regression R2"
+  success_criteria:
+    delta_r2_threshold: 0.10
+    delta_nll_positive_with_ci_excluding_zero: true
+    ranking_accuracy_threshold: 0.80
+    multiple_comparison_rule: "Holm-corrected over the 5 horizons x 2 probe phases"
+    replication: "must hold in at least 2 independent seed groups before any JEPA training starts"
+  fail_criteria:
+    - "delta R2 stays below 0.03 at every horizon"
+    - "action-only tilt R2 exceeds 0.20 (design leaked the environment into the actions)"
+  stopping_rule: >
+    If the success criteria are met, proceed to a world-model re-fit with the probe data and only
+    then consider an action-conditioned JEPA. If the fail criteria are hit, the conclusion is that
+    the tilt is simply not observable from proprioception plus this action set, and the project
+    must change the observation channel (force sensing or vision) rather than the architecture.
+
+what_this_stage_did_not_do:
+  - "no new simulation was launched"
+  - "no belief updater, no JEPA, no MPC"
+  - "no frozen checkpoint was modified"
+  - "no train/val/test split was changed"

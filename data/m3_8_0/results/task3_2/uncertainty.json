@@ -1,0 +1,162 @@
+{
+ "horizons": {
+  "1": {
+   "val": {
+    "rmse_all": 0.21364621818065643,
+    "nll": -0.8320904970169067,
+    "coverage95": 0.9672297297297298,
+    "disagreement": 0.1376534253358841,
+    "noise": 0.41955944895744324,
+    "noise_over_disagreement": 3.04794049209955,
+    "rmse_by_phase": {
+     "pre": 0.43723273277282715,
+     "interaction": 0.41500934958457947,
+     "post": 0.14403606951236725
+    }
+   },
+   "test": {
+    "rmse_all": 0.21689371764659882,
+    "nll": -0.8349798917770386,
+    "coverage95": 0.9477477477477477,
+    "disagreement": 0.1311994194984436,
+    "noise": 0.37767118215560913,
+    "noise_over_disagreement": 2.878604063946254,
+    "rmse_by_phase": {
+     "pre": 0.47197315096855164,
+     "interaction": 0.4158642590045929,
+     "post": 0.13756662607192993
+    }
+   }
+  },
+  "2": {
+   "val": {
+    "rmse_all": 0.5217934250831604,
+    "nll": -0.2165648639202118,
+    "coverage95": 0.9663265306122449,
+    "disagreement": 0.13441702723503113,
+    "noise": 0.43833106756210327,
+    "noise_over_disagreement": 3.2609787359429676,
+    "rmse_by_phase": {
+     "pre": 1.1771785020828247,
+     "interaction": 0.9896587133407593,
+     "post": 0.3231908679008484
+    }
+   },
+   "test": {
+    "rmse_all": 0.5262128710746765,
+    "nll": -0.2389642298221588,
+    "coverage95": 0.9403628117913833,
+    "disagreement": 0.12225422263145447,
+    "noise": 0.3900238275527954,
+    "noise_over_disagreement": 3.190268762564993,
+    "rmse_by_phase": {
+     "pre": 1.2735923528671265,
+     "interaction": 0.9699102640151978,
+     "post": 0.2975282669067383
+    }
+   }
+  },
+  "4": {
+   "val": {
+    "rmse_all": 1.9692105054855347,
+    "nll": 0.5763096213340759,
+    "coverage95": 0.9512643678160919,
+    "disagreement": 0.10469969362020493,
+    "noise": 0.49703213572502136,
+    "noise_over_disagreement": 4.747216716106075,
+    "rmse_by_phase": {
+     "pre": 3.247136116027832,
+     "interaction": 3.2233824729919434,
+     "post": 1.6254324913024902
+    }
+   },
+   "test": {
+    "rmse_all": 1.7834845781326294,
+    "nll": 0.5681828856468201,
+    "coverage95": 0.9289655172413793,
+    "disagreement": 0.09928089380264282,
+    "noise": 0.4485057592391968,
+    "noise_over_disagreement": 4.517543527869183,
+    "rmse_by_phase": {
+     "pre": 3.231602907180786,
+     "interaction": 2.7948226928710938,
+     "post": 1.430248498916626
+    }
+   }
+  },
+  "8": {
+   "val": {
+    "rmse_all": 7.649901866912842,
+    "nll": 1.9009747505187988,
+    "coverage95": 0.9790780141843972,
+    "disagreement": 0.15823954343795776,
+    "noise": 0.7444742321968079,
+    "noise_over_disagreement": 4.704729399631387,
+    "rmse_by_phase": {
+     "pre": 8.694275856018066,
+     "interaction": 12.794185638427734,
+     "post": 6.8287882804870605
+    }
+   },
+   "test": {
+    "rmse_all": 6.8708815574646,
+    "nll": 1.8567184209823608,
+    "coverage95": 0.9744680851063829,
+    "disagreement": 0.14760516583919525,
+    "noise": 0.6918216347694397,
+    "noise_over_disagreement": 4.686974407949431,
+    "rmse_by_phase": {
+     "pre": 8.69428539276123,
+     "interaction": 11.442059516906738,
+     "post": 6.003620147705078
+    }
+   }
+  },
+  "15": {
+   "val": {
+    "rmse_all": 21.198657989501953,
+    "nll": 2.1465823650360107,
+    "coverage95": 0.9635572139303482,
+    "disagreement": 0.13722501695156097,
+    "noise": 0.6884114742279053,
+    "noise_over_disagreement": 5.0166616082176,
+    "rmse_by_phase": {
+     "pre": 18.664573669433594,
+     "interaction": 41.03767395019531,
+     "post": 18.219314575195312
+    }
+   },
+   "test": {
+    "rmse_all": 18.20720672607422,
+    "nll": 2.1154844760894775,
+    "coverage95": 0.9569651741293532,
+    "disagreement": 0.1342184692621231,
+    "noise": 0.6147448420524597,
+    "noise_over_disagreement": 4.580180696681085,
+    "rmse_by_phase": {
+     "pre": 19.195539474487305,
+     "interaction": 36.80604553222656,
+     "post": 14.785014152526855
+    }
+   }
+  }
+ },
+ "notes": [
+  "disagreement = sqrt of the variance of the member means (model spread)",
+  "noise = sqrt of the mean member variance (predictive noise)",
+  "they are reported separately and neither is a Bayesian posterior"
+ ],
+ "calibration": {
+  "1": {
+   "coverage95_from_metrics": 0.9477477477477477
+  },
+  "15": {
+   "coverage95_from_metrics": 0.9569651741293532
+  }
+ },
+ "verdict": {
+  "disagreement_much_smaller_than_noise_everywhere": true,
+  "implication": "the bootstrap ensemble does not produce a meaningful posterior spread; the likelihood is dominated by the learned noise term, so any environment identification must rely on that noise model being calibrated",
+  "coverage_reported": true
+ }
+}

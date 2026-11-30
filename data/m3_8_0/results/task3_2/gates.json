@@ -1,0 +1,46 @@
+{
+ "gates": {
+  "gate1_data_and_phase": {
+   "data_traceable": true,
+   "no_privileged_input": true,
+   "no_future_information": true,
+   "policy_isolation": true,
+   "phase_diagnosis_has_evidence_boundary": true,
+   "interaction_phase_validated_against_independent_contact_label": false,
+   "verdict": "PASS"
+  },
+  "gate2_multihorizon": {
+   "h1_main_beats_state_only": true,
+   "h15_main_beats_state_only": true,
+   "h1_main_beats_shuffled_action": true,
+   "h15_main_beats_shuffled_action": true,
+   "theta_budget_grows_with_horizon": true,
+   "best_horizon_for_theta_information": "15",
+   "verdict": "PASS"
+  },
+  "gate3_identifiability": {
+   "n_tests_performed": 20,
+   "n_tests_with_ci_above_zero": 1,
+   "significant_cells": [
+    {
+     "H": 15,
+     "phase": "interaction",
+     "delta_nll": 0.00901951789855957,
+     "ci_lo": 0.0003819894790649416
+    }
+   ],
+   "multiple_comparison_correction": "none applied",
+   "action_leakage_action_only_tilt_r2": 0.1565489663534022,
+   "action_leakage_state_only_tilt_r2": -1.3862111584366876,
+   "theta_gain_concentrated_in_well_matched_actions": true,
+   "verdict": "INCONCLUSIVE"
+  },
+  "gate4_uncertainty": {
+   "noise_and_disagreement_reported_separately": true,
+   "disagreement_much_smaller_than_noise": true,
+   "coverage_reported_per_horizon": true,
+   "disagreement_used_as_bayesian_posterior": false,
+   "verdict": "PASS"
+  }
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "window_steps": 30,
+ "unit": "episode (leave-one-episode-out)",
+ "action": {
+  "tilt_class_accuracy": 0.4444444444444444,
+  "chance": 0.3333333333333333,
+  "tilt_regression_r2": 0.1565489663534022,
+  "tilt_regression_mae_deg": 1.4810570045376688,
+  "n_episodes": 90
+ },
+ "state": {
+  "tilt_class_accuracy": 0.45555555555555555,
+  "chance": 0.3333333333333333,
+  "tilt_regression_r2": -1.3862111584366876,
+  "tilt_regression_mae_deg": 2.4840550256718146,
+  "n_episodes": 90
+ },
+ "both": {
+  "tilt_class_accuracy": 0.45555555555555555,
+  "chance": 0.3333333333333333,
+  "tilt_regression_r2": -6.91706876790525,
+  "tilt_regression_mae_deg": 4.203718794436628,
+  "n_episodes": 90
+ },
+ "D_action_matching": {
+  "pairs": [
+   {
+    "test_episode": "offset_3mm_tilt_5deg_ep_000",
+    "tilt_class": 5,
+    "nearest_train_same_class_dist": 2.824004169978994,
+    "nearest_train_cross_class_dist": 2.6223889370075666,
+    "cross_partner": "offset_3mm_tilt_0deg_ep_000",
+    "ratio_cross_over_same": 0.9286066093263144
+   },
+   {
+    "test_episode": "offset_3mm_tilt_5deg_ep_001",
+    "tilt_class": 5,
+    "nearest_train_same_class_dist": 3.5914358684160845,
+    "nearest_train_cross_class_dist": 3.4776177200227636,
+    "cross_partner": "offset_3mm_tilt_3deg_ep_000",
+    "ratio_cross_over_same": 0.9683084558479064
+   },
+   {
+    "test_episode": "offset_3mm_tilt_5deg_ep_002",
+    "tilt_class": 5,
+    "nearest_train_same_class_dist": 2.9192821365395103,
+    "nearest_train_cross_class_dist": 3.2677062229544416,
+    "cross_partner": "offset_0mm_tilt_0deg_ep_005",
+    "ratio_cross_over_same": 1.1193526593589032
+   },
+   {
+    "test_episode": "offset_3mm_tilt_5deg_ep_003",
+    "tilt_class": 5,
+    "nearest_train_same_class_dist": 1.737413247401863,
+    "nearest_train_cross_class_dist": 3.1758173375707446,
+    "cross_partner": "offset_6mm_tilt_3deg_ep_008",
+    "ratio_cross_over_same": 1.8278998058290845
+   },
+   {
+    "test_episode": "offset_3mm_tilt_5deg_ep_004",
+    "tilt_class": 4,
+    "nearest_train_same_class_dist": null,
+    "nearest_train_cross_class_dist": 4.082655149200665,
+    "cross_partner": "offset_6mm_tilt_5deg_ep_005",
+    "ratio_cross_over_same": null
+   },
+   {
+    "test_episode": "offset_3mm_tilt_5deg_ep_005",
+    "tilt_class": 5,
+    "nearest_train_same_class_dist": 3.0640436455999804,
+    "nearest_train_cross_class_dist": 2.0509316621676934,
+    "cross_partner": "offset_0mm_tilt_0deg_ep_004",
+    "ratio_cross_over_same": 0.6693545847863057
+   },
+   {
+    "test_episode": "offset_3mm_tilt_5deg_ep_006",
+    "tilt_class": 5,
+    "nearest_train_same_class_dist": 4.274572525788875,
+    "nearest_train_cross_class_dist": 4.114221675810071,
+    "cross_partner": "offset_6mm_tilt_3deg_ep_002",
+    "ratio_cross_over_same": 0.9624872781988391
+   },
+   {
+    "test_episode": "offset_3mm_tilt_5deg_ep_007",
+    "tilt_class": 5,
+    "nearest_train_same_class_dist": 3.5581083542420666,
+    "nearest_train_cross_class_dist": 3.3808636850337597,
+    "cross_partner": "offset_3mm_tilt_3deg_ep_002",
+    "ratio_cross_over_same": 0.9501857021872334
+   },
+   {
+    "test_episode": "offset_3mm_tilt_5deg_ep_008",
+    "tilt_class": 5,
+    "nearest_train_same_class_dist": 1.9298304870332295,
+    "nearest_train_cross_class_dist": 2.334040121074732,
+    "cross_partner": "offset_3mm_tilt_0deg_ep_000",
+    "ratio_cross_over_same": 1.2094534399562227
+   },
+   {
+    "test_episode": "offset_3mm_tilt_5deg_ep_009",
+    "tilt_class": 5,
+    "nearest_train_same_class_dist": 5.926845950799372,
+    "nearest_train_cross_class_dist": 1.9517189454888093,
+    "cross_partner": "offset_6mm_tilt_0deg_ep_003",
+    "ratio_cross_over_same": 0.329301446619441
+   }
+  ],
+  "cross_over_same_distance_median": 0.9624872781988391,
+  "cross_over_same_distance_mean": 0.9961055535678055,
+  "interpretation": "ratio near 1 means the cross-tilt action sequences are as close as the within-tilt ones, i.e. the action stream does NOT trivially reveal the tilt; a large ratio means the actions differ strongly between tilts"
+ },
+ "D_theta_gain_by_action_match": {
+  "H": 15,
+  "n": 10,
+  "well_matched_mean_delta_nll": 0.0032794952392578127,
+  "poorly_matched_mean_delta_nll": -0.00918283462524414,
+  "spearman_like_corr": -0.32121212121212117,
+  "per_episode": [
+   {
+    "episode": "offset_3mm_tilt_5deg_ep_000",
+    "delta_nll": 0.0007245540618896484,
+    "cross_class_action_distance": 2.6223889370075666
+   },
+   {
+    "episode": "offset_3mm_tilt_5deg_ep_001",
+    "delta_nll": -0.0008943080902099609,
+    "cross_class_action_distance": 3.4776177200227636
+   },
+   {
+    "episode": "offset_3mm_tilt_5deg_ep_002",
+    "delta_nll": 0.013571500778198242,
+    "cross_class_action_distance": 3.2677062229544416
+   },
+   {
+    "episode": "offset_3mm_tilt_5deg_ep_003",
+    "delta_nll": 0.010598897933959961,
+    "cross_class_action_distance": 3.1758173375707446
+   },
+   {
+    "episode": "offset_3mm_tilt_5deg_ep_004",
+    "delta_nll": -0.05573320388793945,
+    "cross_class_action_distance": 4.082655149200665
+   },
+   {
+    "episode": "offset_3mm_tilt_5deg_ep_005",
+    "delta_nll": -0.012534618377685547,
+    "cross_class_action_distance": 2.0509316621676934
+   },
+   {
+    "episode": "offset_3mm_tilt_5deg_ep_006",
+    "delta_nll": -0.002773284912109375,
+    "cross_class_action_distance": 4.114221675810071
+   },
+   {
+    "episode": "offset_3mm_tilt_5deg_ep_007",
+    "delta_nll": -8.487701416015625e-05,
+    "cross_class_action_distance": 3.3808636850337597
+   },
+   {
+    "episode": "offset_3mm_tilt_5deg_ep_008",
+    "delta_nll": -0.008737802505493164,
+    "cross_class_action_distance": 2.334040121074732
+   },
+   {
+    "episode": "offset_3mm_tilt_5deg_ep_009",
+    "delta_nll": 0.026346445083618164,
+    "cross_class_action_distance": 1.9517189454888093
+   }
+  ]
+ }
+}

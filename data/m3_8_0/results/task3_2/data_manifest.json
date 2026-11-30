@@ -1,0 +1,249 @@
+{
+ "milestone": "M3.8.0",
+ "task": "Task 3.2 audit",
+ "n_episodes": 90,
+ "n_transitions": {
+  "train": {
+   "1": 10360,
+   "2": 10290,
+   "4": 10150,
+   "8": 9870,
+   "15": 9380
+  },
+  "val": {
+   "1": 1480,
+   "2": 1470,
+   "4": 1450,
+   "8": 1410,
+   "15": 1340
+  },
+  "test": {
+   "1": 1480,
+   "2": 1470,
+   "4": 1450,
+   "8": 1410,
+   "15": 1340
+  }
+ },
+ "splits": {
+  "train": {
+   "episodes": 70,
+   "steps_total": 10430,
+   "steps_min": 149,
+   "steps_max": 149,
+   "transitions": {
+    "1": 10360,
+    "2": 10290,
+    "4": 10150,
+    "8": 9870,
+    "15": 9380
+   },
+   "success": 48,
+   "terminated_early": 70,
+   "truncated_at_limit": 70
+  },
+  "val": {
+   "episodes": 10,
+   "steps_total": 1490,
+   "steps_min": 149,
+   "steps_max": 149,
+   "transitions": {
+    "1": 1480,
+    "2": 1470,
+    "4": 1450,
+    "8": 1410,
+    "15": 1340
+   },
+   "success": 1,
+   "terminated_early": 10,
+   "truncated_at_limit": 10
+  },
+  "test": {
+   "episodes": 10,
+   "steps_total": 1490,
+   "steps_min": 149,
+   "steps_max": 149,
+   "transitions": {
+    "1": 1480,
+    "2": 1470,
+    "4": 1450,
+    "8": 1410,
+    "15": 1340
+   },
+   "success": 1,
+   "terminated_early": 10,
+   "truncated_at_limit": 10
+  }
+ },
+ "groups": {
+  "off0_tilt0": {
+   "episodes": 10,
+   "success": 10,
+   "theta_alpha_x_mean": -6.878429314850384e-07,
+   "theta_alpha_y_mean": -8.40683696080963e-08,
+   "theta_magnitude_mean": 1.9755079447164793e-06,
+   "theta_magnitude_std": 2.9701420188238678e-06
+  },
+  "off0_tilt3": {
+   "episodes": 10,
+   "success": 7,
+   "theta_alpha_x_mean": 0.018194955643971465,
+   "theta_alpha_y_mean": 0.27391650905413256,
+   "theta_magnitude_mean": 2.9185546023131073,
+   "theta_magnitude_std": 0.21089212055124457
+  },
+  "off0_tilt5": {
+   "episodes": 10,
+   "success": 1,
+   "theta_alpha_x_mean": -0.17235131430928088,
+   "theta_alpha_y_mean": -0.4313939671033434,
+   "theta_magnitude_mean": 4.601764253471391,
+   "theta_magnitude_std": 0.7862890939546476
+  },
+  "off3_tilt0": {
+   "episodes": 10,
+   "success": 10,
+   "theta_alpha_x_mean": 4.961279267130694e-07,
+   "theta_alpha_y_mean": -1.1459276709679104e-06,
+   "theta_magnitude_mean": 2.134434157835315e-06,
+   "theta_magnitude_std": 2.6245730397627794e-06
+  },
+  "off3_tilt3": {
+   "episodes": 10,
+   "success": 5,
+   "theta_alpha_x_mean": -0.24535968470325836,
+   "theta_alpha_y_mean": 0.8210664285505939,
+   "theta_magnitude_mean": 2.82359903340561,
+   "theta_magnitude_std": 0.3753055583906911
+  },
+  "off3_tilt5": {
+   "episodes": 10,
+   "success": 1,
+   "theta_alpha_x_mean": -0.34102013031008754,
+   "theta_alpha_y_mean": -1.2147398366408262,
+   "theta_magnitude_mean": 4.835227230372999,
+   "theta_magnitude_std": 0.15429099962035667
+  },
+  "off6_tilt0": {
+   "episodes": 10,
+   "success": 10,
+   "theta_alpha_x_mean": -1.450695116332975e-06,
+   "theta_alpha_y_mean": -1.1147902652785221e-07,
+   "theta_magnitude_mean": 2.438694243240999e-06,
+   "theta_magnitude_std": 2.8184097528737774e-06
+  },
+  "off6_tilt3": {
+   "episodes": 10,
+   "success": 4,
+   "theta_alpha_x_mean": -0.7276731944963067,
+   "theta_alpha_y_mean": 0.5641762791863429,
+   "theta_magnitude_mean": 2.9629939257402844,
+   "theta_magnitude_std": 0.03474824862872161
+  },
+  "off6_tilt5": {
+   "episodes": 10,
+   "success": 2,
+   "theta_alpha_x_mean": 0.5214116582785988,
+   "theta_alpha_y_mean": 0.25705338427921004,
+   "theta_magnitude_mean": 4.747530522793947,
+   "theta_magnitude_std": 0.6597133702297351
+  }
+ },
+ "field_deployability": {
+  "proprio[0:30]": {
+   "deployable": true,
+   "source": "joint encoders + official observation",
+   "used_as": "input"
+  },
+  "action": {
+   "deployable": true,
+   "source": "executed action sent to the environment",
+   "used_as": "input"
+  },
+  "privileged[14:17] fingertip_pos": {
+   "deployable": true,
+   "source": "FK: body_pos_w[panda_fingertip_centered] - env_origins",
+   "used_as": "TARGET only (multi-step position difference); never an input"
+  },
+  "privileged[17:21] fingertip_quat": {
+   "deployable": true,
+   "source": "FK: body_quat_w[panda_fingertip_centered]",
+   "used_as": "TARGET only (multi-step rotation difference); never an input"
+  },
+  "privileged[0:7] hole pose": {
+   "deployable": false,
+   "source": "simulator ground truth",
+   "used_as": "offline validation / theta label only"
+  },
+  "privileged[7:10] peg pose": {
+   "deployable": false,
+   "source": "simulator ground truth",
+   "used_as": "offline diagnostics only"
+  },
+  "rel_xyz / privileged[21:24]": {
+   "deployable": false,
+   "source": "fingertip minus hole tip frame (GT)",
+   "used_as": "offline interaction-onset validation only"
+  },
+  "theta (alpha_x, alpha_y)": {
+   "deployable": false,
+   "source": "hole quaternion GT",
+   "used_as": "conditioning label / candidate hypothesis only"
+  },
+  "contact events / forces / torques": {
+   "deployable": false,
+   "source": "DO NOT EXIST in this task",
+   "used_as": "not available at all - no contact label, no torque channel"
+  }
+ },
+ "action_semantics": {
+  "dims": 6,
+  "n_steps": 13410,
+  "mean": [
+   -0.1433307560630237,
+   -0.7495456548366599,
+   -0.9863662943732907,
+   -0.28451874335973587,
+   0.6519941327169726,
+   0.2367244934174944
+  ],
+  "std": [
+   0.5582646547486682,
+   0.5471532725366691,
+   0.11729397986237212,
+   0.5304577608544744,
+   0.32119994962909154,
+   0.6257570947926318
+  ],
+  "sat_abs_ge_1_fraction": 0.42387521749937856,
+  "per_component_saturation": [
+   0.21707680835197612,
+   0.7987322893363162,
+   0.9730052199850857,
+   0.08076062639821029,
+   0.1638329604772558,
+   0.3098434004474273
+  ],
+  "policy_source": "official rl_games PPO player, deterministic (meta.policy_kind=rl_games_formal_checkpoint) - one policy for the whole dataset",
+  "note": "this dataset contains ONE policy only, so no cross-policy mixing is possible here; M3.5 / M3.6.1 (frozen VLA-BC + teacher windows) are NOT used in Task 3.2"
+ },
+ "integrity": {
+  "all_episodes_same_length": true,
+  "steps_value_s_": [
+   149
+  ],
+  "terminated_before_limit": 0,
+  "duplicate_episode_ids": 0,
+  "nan_in_proprio": false,
+  "nan_in_action": false,
+  "unique_policy": [
+   "rl_games_formal_checkpoint"
+  ]
+ },
+ "limitations": [
+  "no contact sensor, no contact force, no joint torque anywhere in the data",
+  "all episodes are 149-step truncations of a 150-step limit; success is 'any step'",
+  "5 degree groups have very low success (see groups), so late-episode behaviour is under-represented in successful cases",
+  "only one policy (PPO) exists, so task-level conclusions cannot be transferred to the frozen VLA-BC policy without new data"
+ ]
+}
