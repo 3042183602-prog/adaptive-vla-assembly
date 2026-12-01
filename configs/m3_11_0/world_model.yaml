@@ -1,0 +1,58 @@
+# M3.11.0 Task 2 -- action-conditioned task outcome world model contract
+schema: m3_11_0.world_model.v1
+
+model:
+  equation: "Y_{t+H} = f_phi(O_t, Yhat_t, A_{t:t+H-1}, h_t)"
+  horizons: [1, 4, 8, 15]
+  targets: [insertion_depth_mm, lateral_offset_x_mm, lateral_offset_y_mm,
+            axis_error_x_deg, axis_error_y_deg]
+  also_predicted: deltas (Y_{t+H} - Y_t) are reported, derived from the same head
+  uncertainty: heteroscedastic gaussian per component; 5-member ensemble for epistemic spread
+  outputs: mean[5], sigma[5]
+
+inputs:
+  O_t:
+    proprio: 30
+    fingertip_pose_fk: 7      # FK, deployable
+  Yhat_t: 5                    # the observer's current outcome estimate
+  A: 6 per step, h_t = last 3 actions + current proprio velocity
+
+architecture:
+  encoders:
+    proprio_mlp: [30 -> 64 -> 64]
+    outcome_mlp: [5 -> 32 -> 32]
+    action_encoder: per-step MLP [6 -> 32] then GRU(32 -> 32) over the action sequence
+    history_encoder: GRU(64 -> 32) over the last 4 proprio vectors
+  fusion: concat -> MLP [160 -> 128 -> 128] -> heads (mean 5, log-sigma 5)
+  params_target_lt: 150000
+
+baselines:
+  persistence:            Y_hat_{t+H} = Y_t
+  kinematic:              integrate the applied action through the known action scaling
+                          (0.02 m/unit position, 0.097 rad/unit rotation) and the FK peg pose,
+                          then evaluate the outcome against the observed hole estimate
+  state_only:             O_t only, no action sequence, no Yhat_t
+  action_only:            A only, no O_t, no Yhat_t
+  state_action:           O_t + A, no Yhat_t  (no task-outcome observation at all)
+  history_only:           h_t only (GRU over past proprio), no action, no Yhat_t
+  vision_only:            a compact depth-derived feature map (16x16x2 from both cameras) + Yhat_t
+  multimodal:             the full model
+  shuffled_action:        the full model with the action sequence replaced by another episode's
+                          action sequence (negative control)
+
+training:
+  loss: heteroscedastic gaussian nll
+  optimiser: {name: adam, lr: 1.0e-3, weight_decay: 1.0e-4}
+  schedule: {epochs: 80, batch: 256, early_stop_patience: 12}
+  ensemble_size: 5
+  seeds: [0, 1, 2, 3, 4]
+  calibration: hierarchical temperature on the inner validation slice of the TRAINING block
+               only, exactly as M3.10.2 (global factor, then per-component shrinkage
+               lambda = n / (n + 20))
+
+reporting:
+  per_horizon: true
+  per_component: true
+  per_phase: [approach, contact, insertion]   # phase from the outcome trajectory, offline
+  per_block: [A_to_B, B_to_A]
+  per_environment_interval: [seen, unseen]    # 12 tilt bands, held-out band = unseen

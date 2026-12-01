@@ -1,0 +1,46 @@
+# M3.11.0 dataset contract
+schema: m3_11_0.dataset.v1
+
+raw_episode_layout:
+  data/m3_11_0/raw/<stage>/ep_<NNN>/arrays.npz:
+    step:           int64  [T]
+    phase:          str    [T]        # always "ppo" in this stage
+    action_policy:  float32[T, 6]     # action handed to env.step (before env EMA)
+    action_ema:     float32[T, 6]     # env.actions after the EMA, i.e. what actually drove the target
+    proprio:        float32[T, 30]    # joint_pos[7], joint_vel[7], fingertip_quat[4](xyzw),
+                                      #   ee_linvel[3], ee_angvel[3], prev_actions[6]  (deployable)
+    obs_policy:     float32[T, 19]    # fingertip_pos_rel_fixed[3], quat[4], linvel[3], angvel[3],
+                                      #   prev_actions[6]  -- contains hole geometry, NOT deployable
+    privileged:     float32[T, 24]    # SUPERVISION ONLY, never a model input
+    reward:         float32[T]
+    success:        float32[T]
+    wall_ts:        float64[T]
+    cam_read_s:     float64[T]
+  data/m3_11_0/raw/<stage>/ep_<NNN>/rgb/<cam>/fNNNN.jpg
+  data/m3_11_0/raw/<stage>/ep_<NNN>/depth/<cam>/fNNNN.png    # uint16, metres * 10000
+  data/m3_11_0/raw/<stage>/ep_<NNN>/meta.json
+
+privileged_layout: fixed_pos[3], fixed_quat[4], held_pos[3], held_quat[4],
+                   fingertip_pos[3], fingertip_quat[4], fingertip_pos_rel_fixed[3]
+
+deployable_observation_set:
+  proprio_30: proprio
+  fingertip_pose_from_fk: privileged[14:21]
+    note: >
+      body_pos_w["panda_fingertip_centered"] - env_origins / body_quat_w, i.e. pure forward
+      kinematics of the measured joint state.  Deployable, verified in M3.10.1.
+  vision: rgb + distance_to_image_plane from two calibrated cameras
+not_deployable:
+  - privileged[0:14]   (hole pose and peg-in-hole relative pose)
+  - obs_policy[0:3]    (fingertip_pos_rel_fixed = hole-relative, so it leaks the hole pose)
+  - any simulator state, contact force ground truth, segmentation id, or the true tilt
+
+labels:
+  outcome:   scripts/m3_11_0/geometry.py :: outcome_from_pose  (from privileged)
+  validity:  outcome_valid from the observer's own uncertainty + geometric visibility mask
+
+normalisation:
+  fit: training block only
+  applied: all blocks
+
+random_seeds: [0, 1, 2, 3, 4]

@@ -1,0 +1,94 @@
+# =============================================================================
+# M3.11.0 pre-registration.  Written and committed BEFORE any test-block result
+# was produced.  Nothing in this file may be edited after seeing test numbers.
+# =============================================================================
+schema: m3_11_0.experiment.v1
+frozen_before_results: true
+
+research_question: >
+  Can the robot observe the physical result of the peg-in-hole task from sensors it
+  actually has, predict how that result will evolve under a candidate action sequence,
+  and does the prediction error carry information about the unknown environment that is
+  not already in the current observation or in the action?
+
+data:
+  source: data/m3_11_0/raw
+  collection_protocol: frozen_ppo_closed_loop
+  environment_distribution: 12 equal tilt bands x 2 independent seed blocks x 5 episodes
+  tilt_range_deg: [0.35, 4.92]
+  lateral_offset_mm: 3.0
+  seeds:
+    block_A: episodes 000-059
+    block_B: episodes 060-119
+  splits:
+    primary:   {train: block_A, test: block_B}
+    replicate: {train: block_B, test: block_A}
+  unit_of_analysis: episode
+  calibration_data: inner validation slice of the TRAINING block only
+  test_blocks_used_for_selection: false
+
+outcome:
+  keys: [insertion_depth_mm, lateral_offset_x_mm, lateral_offset_y_mm,
+         axis_error_x_deg, axis_error_y_deg]
+  auxiliary_keys: [lateral_offset_mm, axis_error_tot_deg]
+  units: {insertion_depth_mm: mm, lateral_offset_x_mm: mm, lateral_offset_y_mm: mm,
+          axis_error_x_deg: deg, axis_error_y_deg: deg}
+  definition_file: scripts/m3_11_0/geometry.py
+  yaw_free: true
+  rationale: >
+    Axis errors are the tilt vector of the hole axis projected on the world x/y axes and
+    converted with asin.  The legacy tilt_err_deg (angle between the two frame quaternions)
+    is forbidden because it contains the random hole yaw.
+
+# ---------------------------------------------------------------------------
+# Task 1 acceptance: how good must the task-outcome observer be?
+# Physical anchors: the task's own success tolerance is 2.5 mm lateral / 1 mm axial;
+# the bore is 25 mm deep and 8.1 mm wide (radial clearance 0.057 mm); the environment
+# factor spans 0.35-4.92 deg of tilt and a 3 mm hole offset.
+# ---------------------------------------------------------------------------
+observer_acceptance:
+  lateral_mae_mm: 0.5          # 20% of the 2.5 mm success tolerance
+  axis_mae_deg: 0.30           # 6% of the 4.92 deg tilt range
+  insertion_depth_mae_mm: 1.0  # 4% of the 25 mm bore depth
+  valid_fraction_min: 0.95     # of steps whose bore is geometrically in view
+  calibration_cov90_range: [0.80, 0.98]
+  note: >
+    A failure of any single criterion is reported as a failure of that quantity only; the
+    other quantities are not re-weighted to compensate.
+
+# ---------------------------------------------------------------------------
+# Task 3 acceptance: what counts as a real prediction improvement?
+# ---------------------------------------------------------------------------
+world_model_acceptance:
+  primary_metric: rmse            # per outcome component, per horizon, per block direction
+  horizons: [1, 4, 8, 15]
+  meaningful_relative_improvement: 0.10   # >=10% RMSE reduction vs the best single-modality baseline
+  bootstrap: {unit: episode, n_resamples: 5000, ci: 0.95, paired: true}
+  multiplicity: holm
+  must_replicate_on: [block_A_to_B, block_B_to_A]
+  calibration_cov90_range: [0.80, 0.98]
+
+# ---------------------------------------------------------------------------
+# Task 4 acceptance: does the prediction error carry environment information?
+# Same threshold family as M3.8.0 / M3.9.0 / M3.10.2 so the negatives stay comparable.
+# ---------------------------------------------------------------------------
+residual_information_acceptance:
+  target: offline_only_hole_tilt_alpha_deg (2-D, never a model input)
+  metric: delta_r2
+  minimum_delta_r2: 0.10
+  bootstrap: {unit: episode, n_resamples: 5000, ci: 0.95}
+  must_replicate_on: [block_A_to_B, block_B_to_A]
+  must_beat: [raw_observation_features, action_features, observation_plus_action]
+  note: >
+    Tilt-classification accuracy is NOT the acceptance metric.  The question is whether the
+    residual r = Y_actual - Y_hat adds explanatory power for the environment factor beyond
+    what the current observation and the action already carry.
+
+forbidden:
+  - changing the research question
+  - using privileged hole poses, simulator segmentation ids or the true tilt as online inputs
+  - using the test block for model selection or calibration
+  - swapping the split or lowering a threshold after seeing test results
+  - reporting simulator success as real-robot success
+  - training a Belief Updater, Adaptive Policy, DAgger, RL or MPC policy in this stage
+  - retraining the frozen VLA-BC or PPO checkpoints

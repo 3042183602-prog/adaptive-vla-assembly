@@ -1,0 +1,38 @@
+{
+ "stage": "smoke",
+ "episodes_planned": 1,
+ "bands": 12,
+ "protocol": "frozen_ppo_closed_loop",
+ "config": {
+  "tilt_min": 0.35,
+  "tilt_max": 4.92,
+  "per_band_per_block": 5,
+  "offset_mmm": 3.0,
+  "settle_steps": 3,
+  "max_steps": 120,
+  "cam_res": 320,
+  "cam_radius": 0.3,
+  "cam_elev_deg": 32.0,
+  "cam_fov_deg": 20.5,
+  "seed_base": 20270501,
+  "task": "IsaacContrib-Factory-PegInsert-Direct",
+  "abort_step_mm": 20.0
+ },
+ "episodes": [
+  {
+   "episode_index": 0,
+   "band": 0,
+   "block": "A",
+   "tilt_measured_deg": 0.7023167829472858,
+   "steps": 120,
+   "success": true,
+   "abort_reason": null
+  }
+ ],
+ "aborts": [],
+ "wall_time_s": 28.6,
+ "n_episodes": 1,
+ "n_success": 1,
+ "abort_fraction": 0.0,
+ "safety_gate_passed": true
+}

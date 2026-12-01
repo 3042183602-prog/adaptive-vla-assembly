@@ -1,0 +1,80 @@
+# M3.11.0 Task 1 -- task outcome observer contract
+schema: m3_11_0.observer.v1
+status: >
+  PARTIALLY IMPLEMENTED.  Only geometric_baseline below was built and evaluated.  cnn_reader and
+  fusion_reader remain a specification: they were not trained, and no result in
+  docs/M3.11.0_REPORT.md depends on them.  See section 2.5 of that report.
+
+goal: >
+  Estimate the physical result of the peg-in-hole task from deployable sensors only, and say
+  when the estimate is not trustworthy.  This is an OBSERVER, not a belief updater: it has no
+  memory of the environment and no posterior over it.
+
+decomposition:
+  statement: >
+    The peg pose is known exactly by forward kinematics from the measured joint state, so the
+    only unknown quantity is the hole pose.  The observer therefore estimates the hole
+    entrance centre (3-D) and the hole axis (2-D tilt) and the outcome components follow
+    analytically from geometry.outcome_from_pose(estimated hole, FK peg).
+  estimated_quantities:
+    hole_centre:   [x, y, z] metres, world frame
+    hole_axis:     [ax, ay, az] unit vector, world frame
+  derived: [insertion_depth_mm, lateral_offset_x_mm, lateral_offset_y_mm,
+            axis_error_x_deg, axis_error_y_deg]
+
+inputs:
+  geometric_baseline:
+    - depth image (distance_to_image_plane)
+    - camera intrinsics + extrinsics
+    - per-pixel validity mask
+  cnn_reader:
+    - rgb (3xHxW, uint8 -> float/255)
+    - depth (1xHxW, metres, clamped)
+    - per-pixel validity mask (1xHxW)
+  fusion_reader:
+    - everything in cnn_reader
+    - proprio (30-D)
+    - FK fingertip pose relative to the camera-frame workspace origin (7-D)
+  forbidden_inputs: [privileged hole pose, obs_policy[0:3], true tilt, segmentation id]
+
+models:
+  geometric_baseline:
+    method: >
+      unproject the depth image, RANSAC the dominant horizontal plane (the table), then
+      RANSAC/RANSAC-refine the block top face as the set of points within 0.030 m above the
+      table and within 0.06 m of the expected bore, fit that plane by least squares to get
+      the hole axis, then fit a circle of known radius 4.05 mm to the rim points in the plane
+      to get the bore centre.
+    uncertainty: propagated plane-fit residual + circle-fit covariance + ensemble of
+                 bootstrap refits (32 members)
+  cnn_reader:
+    arch: small conv trunk (4 blocks, 3x3, BN, GELU, stride 2) -> global pool -> MLP(128) ->
+          2 heads: (hole_centre 3, hole_axis 2) and log-sigma 5
+    params_target_lt: 200000
+    augmentation: random crop-free photometric jitter, depth dropout, small in-plane rotation
+  fusion_reader:
+    arch: cnn trunk + proprio/FK MLP(64) concatenated before the head
+    training: identical schedule to cnn_reader
+
+training:
+  loss: heteroscedastic gaussian nll on the 5 derived outcome components + geometric aux loss
+        on hole centre (huber) and hole axis (cosine)
+  optimiser: {name: adam, lr: 1.0e-3, weight_decay: 1.0e-4}
+  schedule: {epochs: 60, batch_episodes: 4, early_stop_patience: 10}
+  ensemble_size: 5
+  seeds: [0, 1, 2, 3, 4]
+  data: training block only; the inner 15% of the training block is the calibration/validation
+        slice; the test block is touched once
+
+outputs:
+  - configs/m3_11_0/observer.yaml (this file)
+  - models/m3_11_0/outcome_observer/*.pt   (gitignored; SHA-256 committed)
+  - data/m3_11_0/results/observer_eval.json
+  - data/m3_11_0/results/observer_predictions_<split>.npz
+
+validity_rule:
+  outcome_valid: false when any of
+    - fewer than 200 valid depth pixels inside the expected bore window
+    - the geometric baseline's plane-fit residual sd > 1.0 mm
+    - the bootstrapped hole-centre spread (2 sigma) > 2.0 mm
+    - the ensemble predicted sigma on any component exceeds 3x its training-set median

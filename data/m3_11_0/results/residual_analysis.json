@@ -1,0 +1,123 @@
+{
+ "stage": "formal",
+ "model_variant": "multimodal",
+ "targets": {
+  "theta": {
+   "A_to_B": {
+    "n_train": 7140,
+    "n_test": 7140,
+    "r2_test": {
+     "obs": 0.8378869774064739,
+     "action": -0.05561914144735969,
+     "obs_action": 0.8380011370316702,
+     "obs_action_residual": 0.9498177652622015
+    },
+    "r2_train": {
+     "obs": 0.8645171412119231,
+     "action": 0.017803915554542082,
+     "obs_action": 0.8645305293392188,
+     "obs_action_residual": 0.9501584187522844
+    },
+    "alpha": {
+     "obs": 100.0,
+     "action": 0.001,
+     "obs_action": 100.0,
+     "obs_action_residual": 0.001
+    },
+    "delta_r2_residual": 0.11181662823053129,
+    "delta_r2_ci": [
+     0.07872326796828655,
+     0.16275718516906346
+    ],
+    "pass": true
+   },
+   "B_to_A": {
+    "n_train": 7140,
+    "n_test": 7140,
+    "r2_test": {
+     "obs": 0.7439415184287126,
+     "action": -0.027906866562757537,
+     "obs_action": 0.7439320158325555,
+     "obs_action_residual": 0.9029872554299925
+    },
+    "r2_train": {
+     "obs": 0.8383225904187283,
+     "action": -0.011375765033614593,
+     "obs_action": 0.8383225931638603,
+     "obs_action_residual": 0.9036937791764753
+    },
+    "alpha": {
+     "obs": 0.001,
+     "action": 100.0,
+     "obs_action": 0.001,
+     "obs_action_residual": 0.001
+    },
+    "delta_r2_residual": 0.15905523959743695,
+    "delta_r2_ci": [
+     0.047212687964103356,
+     0.3929176571976089
+    ],
+    "pass": true
+   }
+  },
+  "gain": {
+   "A_to_B": {
+    "n_train": 7140,
+    "n_test": 7140,
+    "r2_test": {
+     "obs": -4.046042084526579,
+     "action": -4.312720678138291,
+     "obs_action": -4.046549440518466,
+     "obs_action_residual": -4.111686820004539
+    },
+    "r2_train": {
+     "obs": -3.890840136963427,
+     "action": -4.151725370644224,
+     "obs_action": -3.890802831375284,
+     "obs_action_residual": -3.8391984230979945
+    },
+    "alpha": {
+     "obs": 100.0,
+     "action": 0.001,
+     "obs_action": 100.0,
+     "obs_action_residual": 100.0
+    },
+    "delta_r2_residual": -0.06513737948607279,
+    "delta_r2_ci": [
+     -0.272582209421884,
+     0.10516317246308889
+    ],
+    "pass": false
+   },
+   "B_to_A": {
+    "n_train": 7140,
+    "n_test": 7140,
+    "r2_test": {
+     "obs": -5.230965178277047,
+     "action": -4.145291204576981,
+     "obs_action": -5.234704387980961,
+     "obs_action_residual": -5.954455393463206
+    },
+    "r2_train": {
+     "obs": -3.9213611572455394,
+     "action": -4.205384067147478,
+     "obs_action": -3.921045313133737,
+     "obs_action_residual": -3.85457675602413
+    },
+    "alpha": {
+     "obs": 10.0,
+     "action": 100.0,
+     "obs_action": 10.0,
+     "obs_action_residual": 10.0
+    },
+    "delta_r2_residual": -0.7197510054822454,
+    "delta_r2_ci": [
+     -2.001288572078289,
+     0.01875147803705387
+    ],
+    "pass": false
+   }
+  }
+ },
+ "verdict": "FAIL"
+}
