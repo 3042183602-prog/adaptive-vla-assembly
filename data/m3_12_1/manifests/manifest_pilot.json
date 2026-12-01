@@ -1,0 +1,383 @@
+{
+ "stage": "pilot",
+ "pairs_planned": 12,
+ "bands": 12,
+ "config": {
+  "tilt_min": 0.35,
+  "tilt_max": 4.92,
+  "per_band_per_block": 5,
+  "offset_mmm": 3.0,
+  "max_steps": 200,
+  "probe_amplitude": 0.004,
+  "probe_bit_clock": 3,
+  "probe_bits": 12,
+  "probe_seed": 17,
+  "trigger_depth_lo": 0.5,
+  "trigger_depth_hi": 20.0,
+  "trigger_track_max": 1.01,
+  "trigger_consecutive": 1,
+  "safety_max_lateral": 8.0,
+  "safety_max_depth": 30.0,
+  "cam_res": 384,
+  "seed_base": 20270601,
+  "task": "IsaacContrib-Factory-PegInsert-Direct"
+ },
+ "intrinsics": {
+  "fx": 461.2503749950867,
+  "fy": 461.2503749950867,
+  "cx": 192.0,
+  "cy": 192.0,
+  "width": 384,
+  "height": 384,
+  "focal_length": 24.0,
+  "horizontal_aperture": 19.98047156080506,
+  "vertical_aperture": 19.98047156080506,
+  "metres_per_pixel_at_1m": 0.002168019917622077,
+  "metres_per_pixel_at_target": 0.0005636851785817401
+ },
+ "pairs": [
+  {
+   "pair_index": 0,
+   "band": 0,
+   "block": "A",
+   "seed": 20270601,
+   "order": [
+    "baseline",
+    "probe"
+   ],
+   "baseline": {
+    "tag": "ep_000_b",
+    "steps": 149,
+    "success": true,
+    "abort_reason": null,
+    "probe_start_step": -1,
+    "probe_killed": null,
+    "tilt_measured_deg": 0.5518885649250524
+   },
+   "probe": {
+    "tag": "ep_000_p",
+    "steps": 149,
+    "success": true,
+    "abort_reason": null,
+    "probe_start_step": 12,
+    "probe_killed": null,
+    "tilt_measured_deg": 0.5498055903437369
+   }
+  },
+  {
+   "pair_index": 1,
+   "band": 1,
+   "block": "A",
+   "seed": 20271608,
+   "order": [
+    "baseline",
+    "probe"
+   ],
+   "baseline": {
+    "tag": "ep_001_b",
+    "steps": 149,
+    "success": true,
+    "abort_reason": null,
+    "probe_start_step": -1,
+    "probe_killed": null,
+    "tilt_measured_deg": 0.9640414778641695
+   },
+   "probe": {
+    "tag": "ep_001_p",
+    "steps": 149,
+    "success": true,
+    "abort_reason": null,
+    "probe_start_step": 13,
+    "probe_killed": null,
+    "tilt_measured_deg": 1.0522135229797553
+   }
+  },
+  {
+   "pair_index": 2,
+   "band": 2,
+   "block": "A",
+   "seed": 20272615,
+   "order": [
+    "baseline",
+    "probe"
+   ],
+   "baseline": {
+    "tag": "ep_002_b",
+    "steps": 149,
+    "success": false,
+    "abort_reason": null,
+    "probe_start_step": -1,
+    "probe_killed": null,
+    "tilt_measured_deg": 1.118182304239706
+   },
+   "probe": {
+    "tag": "ep_002_p",
+    "steps": 149,
+    "success": true,
+    "abort_reason": null,
+    "probe_start_step": 9,
+    "probe_killed": null,
+    "tilt_measured_deg": 1.0578925614900168
+   }
+  },
+  {
+   "pair_index": 3,
+   "band": 3,
+   "block": "A",
+   "seed": 20273622,
+   "order": [
+    "baseline",
+    "probe"
+   ],
+   "baseline": {
+    "tag": "ep_003_b",
+    "steps": 149,
+    "success": true,
+    "abort_reason": null,
+    "probe_start_step": -1,
+    "probe_killed": null,
+    "tilt_measured_deg": 1.7710090979348034
+   },
+   "probe": {
+    "tag": "ep_003_p",
+    "steps": 149,
+    "success": true,
+    "abort_reason": null,
+    "probe_start_step": 12,
+    "probe_killed": null,
+    "tilt_measured_deg": 1.7616834805658945
+   }
+  },
+  {
+   "pair_index": 4,
+   "band": 4,
+   "block": "A",
+   "seed": 20274629,
+   "order": [
+    "baseline",
+    "probe"
+   ],
+   "baseline": {
+    "tag": "ep_004_b",
+    "steps": 149,
+    "success": true,
+    "abort_reason": null,
+    "probe_start_step": -1,
+    "probe_killed": null,
+    "tilt_measured_deg": 2.1672023189578744
+   },
+   "probe": {
+    "tag": "ep_004_p",
+    "steps": 149,
+    "success": true,
+    "abort_reason": null,
+    "probe_start_step": 14,
+    "probe_killed": null,
+    "tilt_measured_deg": 2.0855513035641295
+   }
+  },
+  {
+   "pair_index": 5,
+   "band": 5,
+   "block": "A",
+   "seed": 20275636,
+   "order": [
+    "baseline",
+    "probe"
+   ],
+   "baseline": {
+    "tag": "ep_005_b",
+    "steps": 149,
+    "success": false,
+    "abort_reason": null,
+    "probe_start_step": -1,
+    "probe_killed": null,
+    "tilt_measured_deg": 2.474192148555249
+   },
+   "probe": {
+    "tag": "ep_005_p",
+    "steps": 149,
+    "success": true,
+    "abort_reason": null,
+    "probe_start_step": 10,
+    "probe_killed": null,
+    "tilt_measured_deg": 2.331170922900163
+   }
+  },
+  {
+   "pair_index": 6,
+   "band": 6,
+   "block": "A",
+   "seed": 20276643,
+   "order": [
+    "probe",
+    "baseline"
+   ],
+   "probe": {
+    "tag": "ep_006_p",
+    "steps": 149,
+    "success": false,
+    "abort_reason": null,
+    "probe_start_step": 32,
+    "probe_killed": null,
+    "tilt_measured_deg": 2.7297344873968363
+   },
+   "baseline": {
+    "tag": "ep_006_b",
+    "steps": 149,
+    "success": false,
+    "abort_reason": null,
+    "probe_start_step": -1,
+    "probe_killed": null,
+    "tilt_measured_deg": 2.711166542225215
+   }
+  },
+  {
+   "pair_index": 7,
+   "band": 7,
+   "block": "A",
+   "seed": 20277650,
+   "order": [
+    "baseline",
+    "probe"
+   ],
+   "baseline": {
+    "tag": "ep_007_b",
+    "steps": 149,
+    "success": true,
+    "abort_reason": null,
+    "probe_start_step": -1,
+    "probe_killed": null,
+    "tilt_measured_deg": 3.1774615218345463
+   },
+   "probe": {
+    "tag": "ep_007_p",
+    "steps": 149,
+    "success": true,
+    "abort_reason": null,
+    "probe_start_step": 15,
+    "probe_killed": null,
+    "tilt_measured_deg": 3.089299674608983
+   }
+  },
+  {
+   "pair_index": 8,
+   "band": 8,
+   "block": "A",
+   "seed": 20278657,
+   "order": [
+    "probe",
+    "baseline"
+   ],
+   "probe": {
+    "tag": "ep_008_p",
+    "steps": 149,
+    "success": false,
+    "abort_reason": null,
+    "probe_start_step": 11,
+    "probe_killed": null,
+    "tilt_measured_deg": 3.5338637271538698
+   },
+   "baseline": {
+    "tag": "ep_008_b",
+    "steps": 149,
+    "success": false,
+    "abort_reason": null,
+    "probe_start_step": -1,
+    "probe_killed": null,
+    "tilt_measured_deg": 3.6163584642722144
+   }
+  },
+  {
+   "pair_index": 9,
+   "band": 9,
+   "block": "A",
+   "seed": 20279664,
+   "order": [
+    "baseline",
+    "probe"
+   ],
+   "baseline": {
+    "tag": "ep_009_b",
+    "steps": 149,
+    "success": false,
+    "abort_reason": null,
+    "probe_start_step": -1,
+    "probe_killed": null,
+    "tilt_measured_deg": 3.9503061755012165
+   },
+   "probe": {
+    "tag": "ep_009_p",
+    "steps": 149,
+    "success": false,
+    "abort_reason": null,
+    "probe_start_step": 9,
+    "probe_killed": null,
+    "tilt_measured_deg": 3.946951969311572
+   }
+  },
+  {
+   "pair_index": 10,
+   "band": 10,
+   "block": "A",
+   "seed": 20280671,
+   "order": [
+    "baseline",
+    "probe"
+   ],
+   "baseline": {
+    "tag": "ep_010_b",
+    "steps": 149,
+    "success": false,
+    "abort_reason": null,
+    "probe_start_step": -1,
+    "probe_killed": null,
+    "tilt_measured_deg": 4.224024331514243
+   },
+   "probe": {
+    "tag": "ep_010_p",
+    "steps": 149,
+    "success": false,
+    "abort_reason": null,
+    "probe_start_step": 10,
+    "probe_killed": null,
+    "tilt_measured_deg": 4.229213936038611
+   }
+  },
+  {
+   "pair_index": 11,
+   "band": 11,
+   "block": "A",
+   "seed": 20281678,
+   "order": [
+    "probe",
+    "baseline"
+   ],
+   "probe": {
+    "tag": "ep_011_p",
+    "steps": 149,
+    "success": false,
+    "abort_reason": null,
+    "probe_start_step": 17,
+    "probe_killed": null,
+    "tilt_measured_deg": 4.74068571684124
+   },
+   "baseline": {
+    "tag": "ep_011_b",
+    "steps": 149,
+    "success": false,
+    "abort_reason": null,
+    "probe_start_step": -1,
+    "probe_killed": null,
+    "tilt_measured_deg": 4.693738665449798
+   }
+  }
+ ],
+ "aborts": [],
+ "wall_time_s": 855.2,
+ "n_pairs": 12,
+ "n_episodes": 24,
+ "n_aborts": 0,
+ "abort_fraction": 0.0,
+ "safety_gate_passed": true
+}

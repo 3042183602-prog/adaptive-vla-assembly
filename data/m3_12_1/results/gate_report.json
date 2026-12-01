@@ -1,0 +1,233 @@
+{
+ "gates": {
+  "gate0_control_and_safety": {
+   "control_rate_hz": 15,
+   "probe_channel": 0,
+   "precompensated": true,
+   "preregistered": true,
+   "detail": "see docs/M3.12.1_ENGINEERING_AUDIT.md",
+   "pass": true
+  },
+  "gate1_probe_executed": {
+   "audit": {
+    "stage": "formal",
+    "n_pairs": 48,
+    "checks": {
+     "probe_identical_across_environments": true,
+     "n_compared": 48,
+     "n_distinct_zero_patterns": 1,
+     "probe_steps": {
+      "mean": 36.0,
+      "min": 36,
+      "max": 36
+     },
+     "cmd_nonzero_fraction_in_window": 1.0,
+     "saturation_action0_probe_arm": 0.04194630872483222,
+     "saturation_action0_baseline_arm": 0.0683724832214765,
+     "probe_adds_saturation": false,
+     "fir_fit_r2_mean": 0.10693036495724033,
+     "fir_fit_r2_median": 0.1680338039305806,
+     "realized_tracks_probe": true
+    },
+    "excitation": {
+     "fs_hz": 15.0,
+     "f_hz": [
+      0.9375,
+      1.875,
+      2.8125,
+      3.75,
+      4.6875,
+      5.625,
+      6.5625,
+      7.5
+     ],
+     "psd": [
+      0.26869504741390143,
+      0.37926499963370336,
+      0.17751569766901631,
+      0.08628569317025245,
+      0.00609024337590477,
+      0.009777385921896148,
+      0.04833134781126405,
+      0.024039585004061472
+     ],
+     "energy_fraction_per_bin": [
+      0.26869504741390143,
+      0.37926499963370336,
+      0.17751569766901631,
+      0.08628569317025245,
+      0.00609024337590477,
+      0.009777385921896148,
+      0.04833134781126405,
+      0.024039585004061472
+     ],
+     "centroid_hz": 2.366874899523382,
+     "criterion": "compare with the M3.12.0 passive action, whose energy was 24.7% in 0.5-1.5 Hz and <1% above 3 Hz"
+    },
+    "pass": true
+   },
+   "pass": true
+  },
+  "gate2_physical_response": {
+   "summary": {
+    "stage": "formal",
+    "n_pairs": 48,
+    "note": "differential response = probe arm minus baseline arm at the same control steps; both arms share the trajectory up to the probe, so the difference isolates the probe response",
+    "response_magnitude": {
+     "x": {
+      "abs_gain_mean": 16.86905692365761,
+      "abs_gain_median": 8.833912688554392,
+      "abs_gain_sd": 22.949911354906767,
+      "fir_r2_median": 0.16108017531458868,
+      "n": 48
+     },
+     "y": {
+      "abs_gain_mean": 12.679461848870664,
+      "abs_gain_median": 9.027913111368907,
+      "abs_gain_sd": 12.849245068041927,
+      "fir_r2_median": 0.12344810915566623,
+      "n": 48
+     },
+     "z": {
+      "abs_gain_mean": 164.32815890926074,
+      "abs_gain_median": 163.1736109664149,
+      "abs_gain_sd": 135.08399509947992,
+      "fir_r2_median": 0.14847929008712446,
+      "n": 48
+     }
+    },
+    "environment_dependence": {
+     "x": {
+      "per_block": {
+       "A": {
+        "n": 48,
+        "spearman_rho": NaN,
+        "p": NaN
+       },
+       "B": {
+        "n": 0,
+        "spearman_rho": null,
+        "p": null
+       }
+      },
+      "same_sign": false
+     },
+     "y": {
+      "per_block": {
+       "A": {
+        "n": 48,
+        "spearman_rho": NaN,
+        "p": NaN
+       },
+       "B": {
+        "n": 0,
+        "spearman_rho": null,
+        "p": null
+       }
+      },
+      "same_sign": false
+     },
+     "z": {
+      "per_block": {
+       "A": {
+        "n": 48,
+        "spearman_rho": NaN,
+        "p": NaN
+       },
+       "B": {
+        "n": 0,
+        "spearman_rho": null,
+        "p": null
+       }
+      },
+      "same_sign": false
+     }
+    },
+    "pass": true
+   },
+   "pass": true
+  },
+  "gate3_environment_information": {
+   "residual_r2": {
+    "A_to_B": {
+     "A_persist": null,
+     "B_state": 0.04665635179065042,
+     "C_action": 0.026531781889805206,
+     "BC_state_action": 0.03437271087255034,
+     "BC_probe": -0.17650111777745137,
+     "BC_timeshift": 0.08279579142605131,
+     "BC_shuffled": -0.16044996551646107
+    },
+    "B_to_A": {
+     "A_persist": null,
+     "B_state": -0.015043218919830625,
+     "C_action": 0.02827030577791656,
+     "BC_state_action": 0.029784601132032296,
+     "BC_probe": -0.5532384938313735,
+     "BC_timeshift": -0.6498468371427422,
+     "BC_shuffled": -0.5362484266275114
+    }
+   },
+   "pass": false
+  },
+  "gate4_incremental_over_prior": {
+   "detail": {
+    "A_to_B": {
+     "rmse": 2.463144974199504,
+     "rel": -0.06719266985994765,
+     "ci": [
+      -0.2570095923802859,
+      0.45600251801534125
+     ],
+     "pass": false
+    },
+    "B_to_A": {
+     "rmse": 2.391143599395767,
+     "rel": -0.31658881861222643,
+     "ci": [
+      0.1267795583147324,
+      0.9457072448576023
+     ],
+     "pass": false
+    }
+   },
+   "pass": false
+  },
+  "gate5_cross_block": {
+   "detail": {
+    "relative_improvement": {
+     "A_to_B": -0.06719266985994765,
+     "B_to_A": -0.31658881861222643
+    },
+    "same_sign": true
+   },
+   "pass": true
+  },
+  "gate_causality_controls": {
+   "detail": {
+    "A_to_B": {
+     "probe": 2.463144974199504,
+     "zeros": 2.2315086121834984,
+     "timeshift": 2.1748375429113005,
+     "shuffled": 2.4462847723886387,
+     "beats_timeshift": false,
+     "beats_shuffled": false,
+     "beats_state_action": false
+    },
+    "B_to_A": {
+     "probe": 2.391143599395767,
+     "zeros": 1.8898209859988462,
+     "timeshift": 2.464384110988749,
+     "shuffled": 2.3780299023607037,
+     "beats_timeshift": true,
+     "beats_shuffled": false,
+     "beats_state_action": false
+    }
+   },
+   "pass": false
+  }
+ },
+ "n_pass": 4,
+ "n_gates": 7,
+ "verdict": "PARTIAL"
+}

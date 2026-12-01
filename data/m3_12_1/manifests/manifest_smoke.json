@@ -1,0 +1,131 @@
+{
+ "stage": "smoke",
+ "pairs_planned": 3,
+ "bands": 12,
+ "config": {
+  "tilt_min": 0.35,
+  "tilt_max": 4.92,
+  "per_band_per_block": 5,
+  "offset_mmm": 3.0,
+  "max_steps": 200,
+  "probe_amplitude": 0.004,
+  "probe_bit_clock": 3,
+  "probe_bits": 12,
+  "probe_seed": 17,
+  "trigger_depth_lo": 0.5,
+  "trigger_depth_hi": 20.0,
+  "trigger_track_max": 1.01,
+  "trigger_consecutive": 1,
+  "safety_max_lateral": 8.0,
+  "safety_max_depth": 30.0,
+  "cam_res": 384,
+  "seed_base": 20270601,
+  "task": "IsaacContrib-Factory-PegInsert-Direct"
+ },
+ "intrinsics": {
+  "fx": 461.2503749950867,
+  "fy": 461.2503749950867,
+  "cx": 192.0,
+  "cy": 192.0,
+  "width": 384,
+  "height": 384,
+  "focal_length": 24.0,
+  "horizontal_aperture": 19.98047156080506,
+  "vertical_aperture": 19.98047156080506,
+  "metres_per_pixel_at_1m": 0.002168019917622077,
+  "metres_per_pixel_at_target": 0.0005636851785817401
+ },
+ "pairs": [
+  {
+   "pair_index": 0,
+   "band": 0,
+   "block": "A",
+   "seed": 20270601,
+   "order": [
+    "baseline",
+    "probe"
+   ],
+   "baseline": {
+    "tag": "ep_000_b",
+    "steps": 149,
+    "success": true,
+    "abort_reason": null,
+    "probe_start_step": -1,
+    "probe_killed": null,
+    "tilt_measured_deg": 0.5703084498302041
+   },
+   "probe": {
+    "tag": "ep_000_p",
+    "steps": 149,
+    "success": true,
+    "abort_reason": null,
+    "probe_start_step": 11,
+    "probe_killed": null,
+    "tilt_measured_deg": 0.5870647129985658
+   }
+  },
+  {
+   "pair_index": 1,
+   "band": 1,
+   "block": "A",
+   "seed": 20271608,
+   "order": [
+    "baseline",
+    "probe"
+   ],
+   "baseline": {
+    "tag": "ep_001_b",
+    "steps": 149,
+    "success": true,
+    "abort_reason": null,
+    "probe_start_step": -1,
+    "probe_killed": null,
+    "tilt_measured_deg": 1.0073741232070912
+   },
+   "probe": {
+    "tag": "ep_001_p",
+    "steps": 149,
+    "success": true,
+    "abort_reason": null,
+    "probe_start_step": 15,
+    "probe_killed": null,
+    "tilt_measured_deg": 1.0238473565393718
+   }
+  },
+  {
+   "pair_index": 2,
+   "band": 2,
+   "block": "A",
+   "seed": 20272615,
+   "order": [
+    "baseline",
+    "probe"
+   ],
+   "baseline": {
+    "tag": "ep_002_b",
+    "steps": 149,
+    "success": true,
+    "abort_reason": null,
+    "probe_start_step": -1,
+    "probe_killed": null,
+    "tilt_measured_deg": 1.1201970866136848
+   },
+   "probe": {
+    "tag": "ep_002_p",
+    "steps": 149,
+    "success": true,
+    "abort_reason": null,
+    "probe_start_step": 10,
+    "probe_killed": null,
+    "tilt_measured_deg": 1.0602472643449912
+   }
+  }
+ ],
+ "aborts": [],
+ "wall_time_s": 446.8,
+ "n_pairs": 3,
+ "n_episodes": 6,
+ "n_aborts": 0,
+ "abort_fraction": 0.0,
+ "safety_gate_passed": true
+}

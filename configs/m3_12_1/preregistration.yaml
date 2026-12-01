@@ -1,0 +1,86 @@
+# =============================================================================
+# M3.12.1 PREREGISTRATION - written after the 12-pair pilot, BEFORE any formal
+# episode.  No threshold here may be changed after formal data exists.
+# =============================================================================
+schema: m3_12_1.preregistration.v1
+frozen_before_formal: true
+based_on: {commit: b57d509}
+
+question: >
+  Does a deliberately applied, identical probe action produce a physical response that differs
+  between unknown environments, and does that response carry environment information BEYOND the
+  deployable visual prior the robot already has?
+
+audit_facts (docs/M3.12.1_ENGINEERING_AUDIT.md):
+  control_rate_hz: 15
+  physics_rate_hz: 120
+  action: "position-target increment, 0.02 m/unit and 0.097 rad/unit, EMA alpha=0.2 - never a force"
+  actuated_channels: "action[0..2] (position) and action[5] (yaw); roll/pitch are overwritten every step"
+  probe_channel: "action[0] only - the single channel with real headroom (5% saturation vs 64% / 82.6%)"
+
+probe:
+  signal: "deterministic 2-level PRBS, maximal-length LFSR, 6-bit seed 17"
+  amplitude_ema_units: 0.004
+  bit_clock_control_steps: 3
+  bits: 12
+  duration_control_steps: 36
+  precompensation: >
+    the command is inverse-filtered through the environment EMA, p_t = (p_des_t - 0.8*p_des_t-1)/0.2,
+    so the APPLIED residual equals the designed PRBS.  Verified exact to 1e-9 in probe_lib self-test.
+  identical_across_environments: true
+  identical_evidence: "pilot: 1 distinct probe pattern over 12 pairs"
+  trigger: "observer insertion depth >= 0.5 mm (deployable geometry) - bore entry"
+  trigger_note: >
+    MEASURED in the pilot: the frozen policy crosses 0.5-20 mm of insertion in about 8 control
+    steps and then spends about 125 steps seated on the bore bottom, so a 36-step probe necessarily
+    spans the end of the descent and the start of seated contact.  A descent-rate cap was tried to
+    keep the peg shallow and MEASURED to jam it (depth stalled at 5.7 mm, insertion failed), so it
+    is disabled.  This is a documented deviation from the brief preference for shallow-only probing.
+  safety: "probe command bound 0.25, lateral 8 mm, single-step 20 mm, non-finite -> probe removed, frozen PPO continues"
+
+design:
+  pairs: 48
+  cells: "12 tilt bands x 2 seed blocks x 2 matched pairs per cell"
+  episodes: 96
+  size_reduction_note: >
+    The brief specifies 5 pairs per cell (120 pairs / 240 episodes).  The pilot measured 71 s per
+    pair (149 control steps, two 384x384 RGB-D cameras) and the remaining compute budget allows 48
+    pairs.  The reduction to 2 pairs per cell was made BEFORE any formal episode and it lowers
+    statistical power; every formal number is reported with an episode-level bootstrap CI and the
+    power limitation is stated in the report.
+  arms: [baseline (frozen PPO only), probe (frozen PPO + PRBS residual)]
+  pairing: "same seed and same environment perturbation; run order randomised per pair"
+
+endpoint:
+  primary: >
+    final bore-angle error after correcting the deployable visual prior with the probe response:
+    theta_hat = theta_visual + f(probe response), compared against theta_hat = theta_visual.
+  metric: "2-D RMSE in degrees, episode-level paired bootstrap 5000, 95% CI"
+  threshold: "at least a 10 percent error reduction in BOTH block directions with the CI excluding zero"
+
+methods:
+  A_persist: "keep the visual prior (residual identically zero)"
+  B_state: "pre-probe proprio/FK state features"
+  C_action: "PPO action statistics"
+  BC_state_action: "state + action"
+  BC_probe: "state + action + FIR response of the realized tip motion to the actual probe"
+  BC_timeshift: "same, correlated with the probe circularly shifted by 5 control steps"
+  BC_shuffled: "same, correlated with a different PRBS seed (a sequence that was never played)"
+
+gates:
+  gate1_probe_executed: "probe non-zero in the window, bit-identical across environments, no added saturation, realized motion tracks the probe (FIR R2 > 0.10)"
+  gate2_physical_response: "FIR fit R2 above chance and the response differs between environments with a reproducible sign"
+  gate3_environment_information: "probe response predicts the visual-prior residual, R2 > 0"
+  gate4_incremental_over_prior: "at least 10 percent error reduction, both directions, CI excludes zero"
+  gate5_cross_block: "same effect sign in A_to_B and B_to_A"
+verdict_rules:
+  PASS: gates 1-5 pass
+  PARTIAL: probe works and a physical response is measurable, but no incremental environment information
+  FAIL: the probe does not modulate the response at all
+  BLOCKED: the probe cannot be executed safely or the prior cannot be obtained
+
+prohibited:
+  - new simulation data beyond this protocol, retraining PPO or VLA, training a belief updater or policy
+  - privileged quantities as inputs; calling the position command a force
+  - selecting bands, channels, lags or episodes after seeing the formal result
+  - lowering any threshold above
