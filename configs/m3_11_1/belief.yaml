@@ -1,0 +1,24 @@
+# M3.11.1 belief semantics
+schema: m3_11_1.belief.v1
+claim: >
+  b_t(theta) = N(mu_t, Sigma_t) is a belief over ONE geometric environment variable, the axis
+  angle theta of the bore.  It is not a belief over friction, stiffness or contact mode, and it
+  is not a posterior over world-model parameters.
+what_the_numbers_mean:
+  mu_t: the current best estimate of theta, initialised from the geometric observer
+  Sigma_t: a calibrated predictive spread of that estimate; coverage is measured, not assumed
+  gate: a learned reliability weight in [0,1] deciding how much of the new innovation reaches
+        the belief
+what_they_do_not_mean:
+  - ensemble disagreement of the world model is not this covariance
+  - the world-model predictive variance is not this covariance
+  - a small Sigma_t is not proof of a correct belief
+evidence_structure_finding: >
+  Within one episode the hole estimate error is constant, so every innovation carries the same
+  systematic offset (measured lag-1 autocorrelation 0.998, lag-8 0.909).  The innovations are
+  ONE strongly autocorrelated measurement, not repeated independent observations, and every
+  episode contains exactly one contiguous evidence block.  Consequently the sequential-update
+  gate is BLOCKED and any observed improvement is a single-shot correction.
+no_update_rule: >
+  A step whose innovation mask is invalid leaves the belief exactly where it was; no privileged
+  quantity may ever fill the gap.

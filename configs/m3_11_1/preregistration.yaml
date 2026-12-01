@@ -1,0 +1,122 @@
+# =============================================================================
+# M3.11.1 PREREGISTRATION - written before any test-block number exists.
+# Nothing in this file may be edited after test results are produced.
+# =============================================================================
+schema: m3_11_1.preregistration.v1
+frozen_before_results: true
+based_on: {branch: m3.11.0-task-outcome-world-model, commit: "2233737"}
+
+question: >
+  Can the prediction innovation that M3.11.0 showed to be informative be turned into a
+  calibrated, time-updating probability belief over the environment angle theta, using only
+  deployable information?
+
+primary_endpoint:
+  quantity: final 2-D posterior RMSE of theta (deg) over the test block
+  comparator: method B (Observer, the raw geometric hole-axis estimate)
+  statistic: relative improvement, episode-level paired bootstrap (5000), 95% CI
+  must_hold_in: [A_to_B, B_to_A]
+
+data:
+  source: data/m3_11_0/results (M3.11.0 formal 120 episodes; no new simulation data)
+  splits:
+    A_to_B: {train: block A (60 episodes), test: block B (60 episodes)}
+    B_to_A: {train: block B (60 episodes), test: block A (60 episodes)}
+  training_block_cv:
+    kind: 5-fold stratified by tilt band, one episode per band held out per fold
+    purpose: out-of-fold predictions -> uncertainty calibration only
+  final_fit: full training block, after hyperparameters and calibration are frozen
+  unit_of_analysis: episode (never frame)
+  test_block_usage: >
+    the test block is read exactly once, after every model, hyperparameter and calibration
+    constant is frozen.  No standardisation, feature selection, threshold or architecture
+    decision may use it.
+
+features:
+  theta_gt:   privileged hole axis, 2-D, LABEL ONLY
+  theta_obs:  geometric observer hole-axis estimate from the episode's early frames (static
+              fixture assumption, already recorded in M3.11.0), 2-D, deployable
+  innovation_online: Y_obs(t) - Yhat_wm(t|t-h), 5 components x h in {1,4,8,15} = 20, deployable
+  innovation_offline: Y_gt(t) - Yhat_wm(t|t-h), NOT deployable; upper bound only, never used
+  wm_sigma:   calibrated world-model predictive spread, 5 per horizon, deployable
+  context:    proprio rates and the applied action (deployable)
+  component_ablation:
+    reliable_channels: insertion_depth at h in {4, 8} -> 2 features
+    full: 20 features
+    reason: M3.11.0 passes the per-component gate only for insertion depth at H=4 and H=8 in
+            both block directions; lateral offsets and axis errors do not improve on any
+            deployable baseline.
+
+model:
+  name: Innovation-Gated Recurrent Belief Updater
+  parts: [innovation encoder, reliability gate, GRU belief state (hidden 16), Gaussian head]
+  posterior: b_t(theta) = N(mu_t, Sigma_t), Sigma_t positive definite with a training-derived
+             floor, parameterised as a Cholesky factor of the 2x2 covariance
+  init: mu_0 = theta_obs, Sigma_0 from the training-block out-of-fold observer error
+  loss: episode-normalised Gaussian NLL
+  hidden_size_max: 32
+  seeds: [0, 1, 2, 3, 4]
+
+methods:
+  A_prior:          training-block mean theta, no observation
+  B_observer:       theta_obs, no update
+  C_history:        GRU with context only, innovation input absent
+  D_innovation:     GRU with innovation_online (reliable channel) + context
+  E_zero_innovation: D with every innovation entry set to 0
+  F_shuffled_innovation: D with innovations permuted across episodes, 100 deterministic draws,
+                        time positions and validity structure preserved
+  G_full_innovation: GRU with all 20 innovation features + context
+  H_reliable_innovation: D (same thing); H is D restricted to insertion depth h in {4,8}, which
+                        is the primary candidate; D and H are therefore identical by
+                        construction and only G differs in width
+
+gates:
+  gate0_data_availability:
+    require:
+      - all inference inputs deployable (field_contract.json)
+      - no privileged leakage into any inference path
+      - innovation causally uses only t-h and earlier for the prediction
+      - episode-level splits respected
+      - at least two time-separated, informationally distinct update opportunities per episode
+    hard_block: >
+      if the last condition is violated, Gate 5 is BLOCKED and the final verdict can be at most
+      PARTIAL.  It may not be reported as sequential belief updating.
+  gate1_accuracy:
+    require: [final 2-D RMSE improvement >= 0.10 vs Observer, A_to_B and B_to_A,
+              paired episode bootstrap 95% CI excluding zero]
+  gate2_calibration:
+    require: [90% credible coverage in [0.85, 0.95], 50% coverage in [0.40, 0.60],
+              no over-confident collapse]
+  gate3_innovation_causality:
+    require: [D better than E (zero innovation) and D better than F (shuffled) on final RMSE,
+              with statistical support]
+  gate4_cross_block:
+    require: [effect sign identical in A_to_B and B_to_A]
+  gate5_sequential_update:
+    require: [multiple valid evidence events drive measurable posterior change,
+              invalid evidence leaves the belief unchanged,
+              uncertainty tracks information content]
+    condition: BLOCKED if per-episode independent evidence events < 2
+
+verdict_rules:
+  PASS: gates 0-5 all pass
+  PARTIAL: accuracy or information contribution improves but calibration or sequential update is
+           incomplete or BLOCKED
+  FAIL: no real gain, or the negative controls reproduce the main method
+  BLOCKED: no deployable continuous evidence exists, so sequential updating cannot be validated
+
+statistics:
+  bootstrap: {unit: episode, n: 5000, ci: 0.95, paired: true}
+  multiplicity: Holm correction across the secondary comparisons
+  do_not_use: [frame-level resampling, test block for any selection]
+
+prohibited: 
+  - collecting new simulation data or re-running Isaac Lab
+  - retraining PPO or touching VLA-BC / the arm C predictor
+  - modifying the M3.11.0 world model, its configs or its report
+  - using privileged data in any inference path
+  - calling a predictive variance a Bayesian posterior
+  - describing an offline estimator as adaptive control
+  - extending theta to friction, stiffness or contact-mode identification
+  - relaxing any threshold above after seeing test numbers
+  - treating a single correction as accumulative cognition

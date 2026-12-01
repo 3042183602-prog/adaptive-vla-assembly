@@ -1,0 +1,715 @@
+{
+ "stage": "formal",
+ "wm_variant": "multimodal",
+ "n_steps": 17880,
+ "n_episodes": 120,
+ "fields": {
+  "theta_gt": {
+   "dim": 2,
+   "unit": "deg",
+   "source": "privileged simulator hole axis",
+   "deployable": false,
+   "inference_input": false,
+   "use": "supervision and error computation ONLY; yaw-free (asin of x,y)"
+  },
+  "theta_obs": {
+   "dim": 2,
+   "unit": "deg",
+   "source": "M3.11.0 geometric observer hole-axis estimate, early frames, static-fixture assumption",
+   "deployable": true,
+   "inference_input": true,
+   "use": "initial belief mean; ONE piece of evidence per episode"
+  },
+  "innovation_online": {
+   "dim": "5 per horizon x 4 horizons = 20",
+   "source": "Y_obs(t) - Yhat_wm(t|t-h)",
+   "deployable": true,
+   "inference_input": true,
+   "causality": "WM prediction made at t-h from O_{t-h}, Yhat_{t-h}, A_{t-h..t-1}; Y_obs(t) is measured at t"
+  },
+  "innovation_offline": {
+   "dim": "20",
+   "source": "Y_gt(t) - Yhat_wm(t|t-h)",
+   "deployable": false,
+   "inference_input": false,
+   "use": "upper-bound comparison only (this is what M3.11.0 Task 4 actually analysed)"
+  },
+  "wm_sigma": {
+   "dim": "5 per horizon",
+   "deployable": true,
+   "inference_input": true,
+   "note": "calibrated predictive spread of the world model, NOT a posterior over environment parameters"
+  }
+ },
+ "innovation_diag": {
+  "online": {
+   "finite_frac": {
+    "1": 0.9932885906040269,
+    "4": 0.9731543624161074,
+    "8": 0.9463087248322147,
+    "15": 0.8993288590604027
+   },
+   "abs_mean_first_component": {
+    "1": 35.741024017333984,
+    "4": 34.87442398071289,
+    "8": 26.918306350708008,
+    "15": 18.197080612182617
+   }
+  },
+  "offline": {
+   "finite_frac": {
+    "1": 0.9932885906040269,
+    "4": 0.9731543624161074,
+    "8": 0.9463087248322147,
+    "15": 0.8993288590604027
+   },
+   "abs_mean_first_component": {
+    "1": 5.429445266723633,
+    "4": 4.791927337646484,
+    "8": 8.922825813293457,
+    "15": 16.75505256652832
+   }
+  },
+  "within_episode_autocorr_depth": {
+   "1": {
+    "lag1": 0.9980614340503428,
+    "lag4": 0.9732362388992333,
+    "lag8": 0.9162266718433996
+   },
+   "4": {
+    "lag1": 0.99757525347778,
+    "lag4": 0.9673824434498637,
+    "lag8": 0.9089206794012734
+   },
+   "8": {
+    "lag1": 0.9975564891945017,
+    "lag4": 0.9716209747521416,
+    "lag8": 0.9274774656217672
+   },
+   "15": {
+    "lag1": 0.9981023524732124,
+    "lag4": 0.9759928936905398,
+    "lag8": 0.9412285455555462
+   }
+  },
+  "note": "within an episode the hole estimate error is constant, so every innovation carries the same systematic offset; the innovations are NOT independent evidence and must not be multiplied as independent likelihoods"
+ },
+ "update_opportunities": {
+  "per_episode": [
+   {
+    "episode": 0,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 1,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 2,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 3,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 4,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 5,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 6,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 7,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 8,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 9,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 10,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 11,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 12,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 13,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 14,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 15,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 16,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 17,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 18,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 19,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 20,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 21,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 22,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 23,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 24,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 25,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 26,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 27,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 28,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 29,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 30,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 31,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 32,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 33,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 34,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 35,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 36,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 37,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 38,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 39,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 40,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 41,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 42,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 43,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 44,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 45,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 46,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 47,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 48,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 49,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 50,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 51,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 52,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 53,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 54,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 55,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 56,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 57,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 58,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 59,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 60,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 61,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 62,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 63,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 64,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 65,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 66,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 67,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 68,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 69,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 70,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 71,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 72,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 73,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 74,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 75,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 76,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 77,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 78,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 79,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 80,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 81,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 82,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 83,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 84,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 85,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 86,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 87,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 88,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 89,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 90,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 91,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 92,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 93,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 94,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 95,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 96,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 97,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 98,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 99,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 100,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 101,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 102,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 103,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 104,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 105,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 106,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 107,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 108,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 109,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 110,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 111,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 112,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 113,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 114,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 115,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 116,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 117,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 118,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   },
+   {
+    "episode": 119,
+    "valid_steps_H4": 145,
+    "separated_blocks_H4": 1
+   }
+  ],
+  "summary": {
+   "episodes_with_ge2_blocks": 0,
+   "fraction_ge2_blocks": 0.0,
+   "median_blocks": 1.0,
+   "min": 1,
+   "max": 1
+  }
+ },
+ "theta_diag": {
+  "n_episodes_with_theta_obs": 120,
+  "theta_obs_vs_gt_mean_deg": 0.3870834298435393,
+  "theta_obs_vs_gt_max_deg": 2.300068353046305,
+  "theta_gt_amplitude_mean_deg": 2.5712419906122848,
+  "relative_error": 0.15054336824647294
+ }
+}

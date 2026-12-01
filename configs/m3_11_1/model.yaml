@@ -1,0 +1,32 @@
+# M3.11.1 belief updater model contract
+schema: m3_11_1.model.v1
+name: Innovation-Gated Recurrent Belief Updater
+purpose: >
+  Turn M3.11.0 prediction innovations into a calibrated, time-updating Gaussian belief over the
+  environment angle theta, using deployable information only.
+
+inputs:
+  innovation: 2 per reliable channel (insertion depth, h in {4, 8}), normalised by the world
+              model predictive spread; 20 for the full ablation
+  innovation_valid_mask: per horizon
+  wm_sigma: predictive spread, deployable, NOT a posterior
+  context: joint velocities 7-13, applied action 6, observer outcome 5  (all deployable)
+  belief_state: GRU hidden 16 carried from t-1
+outputs:
+  mu_t: 2-D posterior mean (initialised as theta_obs + learned correction)
+  Sigma_t: 2x2 posterior covariance via a lower-triangular Cholesky factor
+architecture:
+  innovation_encoder: [in -> 16 -> 16, tanh]
+  reliability_gate: sigmoid([in, h_{t-1}] -> 1)
+  context_encoder: [19 -> 16, tanh]
+  belief: GRUCell(16 -> 16)
+  heads: mu (16 -> 2), cholesky (16 -> 3, log-diagonal with a floor of 0.02 deg)
+  parameters_lt: 5000
+training:
+  loss: episode-normalised 2-D Gaussian NLL
+  optimiser: {name: adam, lr: 2.0e-3, weight_decay: 1.0e-4, grad_clip: 5.0}
+  epochs: 25
+  seeds: [0, 1, 2]
+  cross_validation: 5-fold stratified by tilt band inside the training block only
+  calibration: global covariance temperature from out-of-fold predictions, then a diagonal floor
+  replay_stride: 2  (every second step plus the last; the innovation lag-1 autocorrelation is 0.998)

@@ -1,0 +1,64 @@
+{
+ "status": "diagnostic upper bound, never deployable",
+ "explanation": "the deployable innovation is built from two quantities that share the same hole estimate, so the environment error cancels inside the difference; with a privileged outcome it does not",
+ "directions": {
+  "A_to_B": {
+   "observer_rmse": 0.42859195255511556,
+   "variants": {
+    "deployable_online": {
+     "rmse2_deg": 0.2789311702860382,
+     "relative_improvement": 0.4179120008201999,
+     "bootstrap": {
+      "mean_delta": -0.16806645287047373,
+      "ci": [
+       -0.1968367383506446,
+       -0.138962554906646
+      ],
+      "n_episodes": 60
+     }
+    },
+    "privileged_offline": {
+     "rmse2_deg": 0.26965323056220863,
+     "relative_improvement": 0.4496339591157526,
+     "bootstrap": {
+      "mean_delta": -0.1808236768754681,
+      "ci": [
+       -0.21181711071994658,
+       -0.1496995960803953
+      ],
+      "n_episodes": 60
+     }
+    }
+   }
+  },
+  "B_to_A": {
+   "observer_rmse": 0.4668718011193247,
+   "variants": {
+    "deployable_online": {
+     "rmse2_deg": 0.3481556629160415,
+     "relative_improvement": 0.470975028449192,
+     "bootstrap": {
+      "mean_delta": -0.17520711042169287,
+      "ci": [
+       -0.20473026712408504,
+       -0.14585466921082715
+      ],
+      "n_episodes": 60
+     }
+    },
+    "privileged_offline": {
+     "rmse2_deg": 0.3525468765636593,
+     "relative_improvement": 0.4046394645653976,
+     "bootstrap": {
+      "mean_delta": -0.15052966095150924,
+      "ci": [
+       -0.18243188200745689,
+       -0.11942621176234598
+      ],
+      "n_episodes": 60
+     }
+    }
+   }
+  }
+ }
+}

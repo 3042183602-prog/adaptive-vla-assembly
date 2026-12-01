@@ -1,0 +1,15 @@
+# M3.11.1 evaluation contract
+schema: m3_11_1.evaluation.v1
+primary_endpoint:
+  metric: final 2-D RMSE of theta on the held-out block
+  comparator: B_observer
+  test: episode-level paired bootstrap, 5000 resamples, 95% CI
+  threshold: relative improvement >= 0.10 in BOTH block directions
+secondary:
+  accuracy: [2-D MAE, amplitude MAE, direction error deg, bias]
+  probability: [Gaussian NLL, 90% and 50% credible coverage (joint and per axis),
+                mean interval width, posterior entropy]
+  accumulation: [error at t=0, error after the first update, error over time, final error,
+                 posterior sigma over time]
+gates: see configs/m3_11_1/preregistration.yaml
+reporting: per block direction separately; A->B and B->A are NOT treated as paired seeds
