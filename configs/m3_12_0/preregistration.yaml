@@ -1,0 +1,96 @@
+# =============================================================================
+# M3.12.0-F PREREGISTRATION - written before any spectral result exists.
+# =============================================================================
+schema: m3_12_0.preregistration.v1
+frozen_before_results: true
+based_on: {branch: m3.11.1-innovation-belief-updater, commit: "1d33e05"}
+
+hypothesis: >
+  The near-unit autocorrelation that M3.11.1 measured may be produced by a large static offset
+  that hides a dynamic response.  Removing the DC level, the trend and the first difference, and
+  then looking at the action-to-outcome relation in the frequency domain, may expose environment
+  information that the time-domain residual did not carry.  This is a hypothesis to be tested,
+  not assumed.
+
+objects:
+  u_t: "applied action, env.actions after the alpha=0.2 EMA (6-D).  A POSITION TARGET
+        displacement in normalised units, never a force: 0.02 m/unit (position) and
+        0.097 rad/unit (rotation).  The raw policy action saturates at +-1 and is recorded
+        separately; it is not u_t."
+  y_t: "task outcome response from the M3.11.0 observer (deployable): insertion depth [mm],
+        lateral offset x/y [mm], axis error x/y [deg]; plus the FK end-effector motion
+        response (deployable) as a separate channel"
+  theta_gt: "bore axis angle [deg], 2-D.  Offline label ONLY - supervised training and error
+        computation, never an input"
+  y_gt: "privileged outcome, reference only, never an input"
+
+signal_processing:
+  sampling_rate_hz: 15.0            # from step_dt = 0.0667 s, M3.11.0
+  episode_samples: 149
+  representations: [raw, demean, detrend_linear, diff1]
+  welch:
+    nperseg: 32                     # 2.13 s = 32 samples, chosen from the 149-sample budget
+    noverlap: 16
+    window: hann
+    detrend: constant
+    zero_padding: false             # never inflate resolution artificially
+  phase_segmentation: [approach, align, insert]   # thesis: an episode is not stationary
+  resolution: {df_hz: 0.469, nyquist_hz: 7.5, n_segments: 8}
+
+identifiability_bands_hz: [[0.5, 1.5], [1.5, 3.0], [3.0, 4.5], [4.5, 7.0]]
+
+notes_on_closed_loop: >
+  The action comes from a feedback policy, so H(f) = S_yu/S_uu is a CLOSED-LOOP action-to-outcome
+  frequency relation, not a causal plant transfer function.  Any band without action excitation
+  is marked unidentifiable rather than interpreted.
+
+methods:
+  A_static: initial geometric observation (theta_obs 2-D, observer spread, band id)
+  B_action: action statistics (mean, std, saturation fraction, zero crossings, band energies)
+  C_time: time-domain dynamic features (std, ACF lag-1..4, diff std, excursion)
+  D_psd: output power spectral features per channel per band
+  E_cross: cross-spectrum, coherence and frequency-response features
+  F_full: static + action + spectral
+  primary_comparison: [A_static + B_action] vs [A_static + B_action + D_psd + E_cross]
+  model: ridge regression, alpha chosen by inner episode-level CV on the TRAINING block only
+  splits: {A_to_B: {train: block A, test: block B}, B_to_A: {train: block B, test: block A}}
+  unit_of_analysis: episode
+
+statistics:
+  bootstrap: {unit: episode, n: 5000, ci: 0.95}
+  permutation: {n: 1000, scheme: shuffle theta labels across episodes within the same block}
+  multiplicity: Holm over the four identifiability bands
+  negative_controls:
+    time_shift: circularly shift u_t against y_t inside each episode, preserving both spectra
+    episode_shuffle: permute the episode-to-theta correspondence within a block
+  forbidden: [frame-level resampling, test block for band selection or filter tuning]
+
+gates:
+  gate1_data_quality:
+    require: [sampling rate known, timestamps aligned, action semantics documented,
+              no privileged input, invalid intervals masked and not interpolated]
+  gate2_spectral_estimability:
+    require: [effective window length adequate, resolution adequate for the bands analysed,
+              the analysed bands carry real excitation, estimator variance reasonable]
+  gate3_environment_identifiability:
+    require: [spectral features differ between environments, effect recomputed episode-wise,
+              reproducible across the two independent blocks]
+  gate4_incremental_information:
+    require: [Delta R2 over static+action >= 0.10 with a 95% episode bootstrap CI excluding 0,
+              in BOTH block directions]
+  gate5_cross_block:
+    require: [same effect sign in A_to_B and B_to_A]
+verdict_rules:
+  PASS: gates 1-5 pass
+  PARTIAL: reproducible spectral structure found but identifiability or incremental gain fails
+  FAIL: spectral features carry no meaningful additional information
+  BLOCKED: sampling, excitation or effective window are insufficient to judge
+
+prohibited:
+  - collecting new simulation data, retraining PPO or VLA, training a new world model or belief
+    updater, or building a new cognitive architecture claim
+  - using privileged quantities as inputs
+  - calling a closed-loop frequency relation a plant transfer function
+  - selecting frequency bands on the test block
+  - treating frequency bins as independent samples
+  - tuning any threshold after seeing test results

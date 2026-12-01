@@ -1,0 +1,17 @@
+# M3.12.0-F evaluation contract
+schema: m3_12_0.evaluation.v1
+target: theta = [alpha_x, alpha_y] bore axis angle in degrees (offline label)
+models:
+  A_static: [theta_obs_x, theta_obs_y, observer_spread_deg, band]
+  B_action: action statistics per channel
+  C_time: time-domain dynamic statistics per channel
+  D_psd: Welch band powers + centroid + entropy per channel
+  E_cross: coherence and frequency-response features per channel/band
+  F_full: A + B + D + E
+  ridge: alpha over [1e-2, 1e-1, 1, 10, 100, 1000] by inner episode-level CV on the training block
+metrics: [2-D RMSE, 2-D MAE, R2 (per component and joint), direction error, delta R2, delta RMSE]
+statistics:
+  bootstrap: episode-level paired, 5000
+  permutation: 1000 label shuffles
+  controls: [time-shift u vs y, episode shuffle]
+reporting: per block direction separately; A_to_B and B_to_A are not paired seeds

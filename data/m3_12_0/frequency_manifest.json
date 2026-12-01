@@ -1,0 +1,2691 @@
+{
+ "schema": "m3_12_0.frequency_manifest.v1",
+ "sampling_rate_hz": 15.0,
+ "nperseg": 32,
+ "noverlap": 16,
+ "bands_hz": [
+  [
+   0.5,
+   1.5
+  ],
+  [
+   1.5,
+   3.0
+  ],
+  [
+   3.0,
+   4.5
+  ],
+  [
+   4.5,
+   7.0
+  ]
+ ],
+ "input_channels": [
+  "pos_x",
+  "pos_y",
+  "pos_z",
+  "rot_x",
+  "rot_y",
+  "rot_z"
+ ],
+ "output_channels": [
+  "insertion_depth_mm",
+  "lateral_x_mm",
+  "lateral_y_mm",
+  "axis_x_deg",
+  "axis_y_deg",
+  "ee_x_mm",
+  "ee_y_mm",
+  "ee_z_mm"
+ ],
+ "provenance": {
+  "action_exec": "data/m3_11_0 wm_dataset action = env.actions after the 0.2 EMA; a POSITION TARGET displacement in normalised units (0.02 m/unit, 0.097 rad/unit). Not a force.",
+  "observer_outcome": "data/m3_11_0 wm_dataset Yhat = geometric observer outcome composed with the FK peg pose (deployable)",
+  "ee_motion": "data/m3_11_0 wm_dataset fk = FK fingertip pose (deployable)",
+  "theta_gt": "privileged bore axis, OFFLINE LABEL ONLY",
+  "y_gt": "*_gt series are privileged outcomes, REFERENCE ONLY, never an input"
+ },
+ "episodes": [
+  {
+   "episode_id": 0,
+   "block": "A",
+   "band": 0,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.12799686139341607,
+    0.6905518689826982
+   ],
+   "theta_obs_deg": [
+    0.3157004415988922,
+    0.4510926902294159
+   ],
+   "phase_counts": {
+    "approach": 7,
+    "align": 2,
+    "insert": 140
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 1,
+   "block": "A",
+   "band": 1,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.565034798960381,
+    0.5875335664919785
+   ],
+   "theta_obs_deg": [
+    0.8798376321792603,
+    0.5021244883537292
+   ],
+   "phase_counts": {
+    "approach": 11,
+    "align": 3,
+    "insert": 135
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 2,
+   "block": "A",
+   "band": 2,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -1.0360492201834082,
+    0.5880894644015697
+   ],
+   "theta_obs_deg": [
+    -0.8141146898269653,
+    0.6992251873016357
+   ],
+   "phase_counts": {
+    "approach": 10,
+    "align": 3,
+    "insert": 136
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 3,
+   "block": "A",
+   "band": 3,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -1.4981325478320089,
+    0.6413581676171107
+   ],
+   "theta_obs_deg": [
+    -1.2571098804473877,
+    0.6752045154571533
+   ],
+   "phase_counts": {
+    "approach": 12,
+    "align": 4,
+    "insert": 133
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 4,
+   "block": "A",
+   "band": 4,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    1.2597271128162488,
+    -1.3897181857912229
+   ],
+   "theta_obs_deg": [
+    1.7335904836654663,
+    -1.3190739154815674
+   ],
+   "phase_counts": {
+    "approach": 9,
+    "align": 5,
+    "insert": 135
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 5,
+   "block": "A",
+   "band": 5,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -1.8776579389829233,
+    1.378474851471062
+   ],
+   "theta_obs_deg": [
+    -1.3975021839141846,
+    0.9199419617652893
+   ],
+   "phase_counts": {
+    "approach": 7,
+    "align": 1,
+    "insert": 141
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 6,
+   "block": "A",
+   "band": 6,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -2.075876694039145,
+    -1.6513876968428334
+   ],
+   "theta_obs_deg": [
+    -1.8992074728012085,
+    -1.7314826250076294
+   ],
+   "phase_counts": {
+    "approach": 9,
+    "align": 3,
+    "insert": 137
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 7,
+   "block": "A",
+   "band": 7,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -1.0144162375303054,
+    -3.1627006700067284
+   ],
+   "theta_obs_deg": [
+    -0.6246554851531982,
+    -2.5954272747039795
+   ],
+   "phase_counts": {
+    "approach": 6,
+    "align": 7,
+    "insert": 136
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 8,
+   "block": "A",
+   "band": 8,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.3170839997903559,
+    3.382554941483047
+   ],
+   "theta_obs_deg": [
+    -0.12647578120231628,
+    3.5009584426879883
+   ],
+   "phase_counts": {
+    "approach": 8,
+    "align": 3,
+    "insert": 138
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 9,
+   "block": "A",
+   "band": 9,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    2.82719087778195,
+    -2.66844375061937
+   ],
+   "theta_obs_deg": [
+    3.6505126953125,
+    -0.5207808613777161
+   ],
+   "phase_counts": {
+    "approach": 10,
+    "align": 4,
+    "insert": 135
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 10,
+   "block": "A",
+   "band": 10,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.7215328663100223,
+    4.167414866483502
+   ],
+   "theta_obs_deg": [
+    1.0441194772720337,
+    4.327918529510498
+   ],
+   "phase_counts": {
+    "approach": 9,
+    "align": 2,
+    "insert": 138
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 11,
+   "block": "A",
+   "band": 11,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    4.498393135015357,
+    -0.5906845302184892
+   ],
+   "theta_obs_deg": [
+    4.917703628540039,
+    -0.5484400391578674
+   ],
+   "phase_counts": {
+    "approach": 8,
+    "align": 10,
+    "insert": 131
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 12,
+   "block": "A",
+   "band": 0,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.057933855019555475,
+    -0.5382394743098653
+   ],
+   "theta_obs_deg": [
+    0.2927250564098358,
+    -0.6053024530410767
+   ],
+   "phase_counts": {
+    "approach": 13,
+    "align": 5,
+    "insert": 131
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 13,
+   "block": "A",
+   "band": 1,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.5464403765016262,
+    0.6177849075845948
+   ],
+   "theta_obs_deg": [
+    -0.13040004670619965,
+    0.6560379862785339
+   ],
+   "phase_counts": {
+    "approach": 10,
+    "align": 4,
+    "insert": 135
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 14,
+   "block": "A",
+   "band": 2,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.44508384796221634,
+    1.2007232787959268
+   ],
+   "theta_obs_deg": [
+    0.8537094593048096,
+    1.3648115396499634
+   ],
+   "phase_counts": {
+    "approach": 7,
+    "align": 6,
+    "insert": 136
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 15,
+   "block": "A",
+   "band": 3,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.3599255633620862,
+    1.6704400865277533
+   ],
+   "theta_obs_deg": [
+    0.7701640129089355,
+    1.9431883096694946
+   ],
+   "phase_counts": {
+    "approach": 7,
+    "align": 4,
+    "insert": 138
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 16,
+   "block": "A",
+   "band": 4,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    1.8053130519761271,
+    0.5027187373287698
+   ],
+   "theta_obs_deg": [
+    2.003075122833252,
+    0.4874410927295685
+   ],
+   "phase_counts": {
+    "approach": 12,
+    "align": 4,
+    "insert": 133
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 17,
+   "block": "A",
+   "band": 5,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.04654478841256388,
+    2.31839491886486
+   ],
+   "theta_obs_deg": [
+    0.1626509577035904,
+    2.47257399559021
+   ],
+   "phase_counts": {
+    "approach": 3,
+    "align": 11,
+    "insert": 135
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 18,
+   "block": "A",
+   "band": 6,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    2.5543759380693833,
+    0.6651312962049747
+   ],
+   "theta_obs_deg": [
+    2.7938077449798584,
+    0.4140358865261078
+   ],
+   "phase_counts": {
+    "approach": 11,
+    "align": 2,
+    "insert": 136
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 19,
+   "block": "A",
+   "band": 7,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    1.5077805262914603,
+    -2.6458295845585535
+   ],
+   "theta_obs_deg": [
+    1.8765008449554443,
+    -2.787975788116455
+   ],
+   "phase_counts": {
+    "approach": 8,
+    "align": 6,
+    "insert": 135
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 20,
+   "block": "A",
+   "band": 8,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    3.2471090953142623,
+    -1.7257302965772463
+   ],
+   "theta_obs_deg": [
+    3.5572192668914795,
+    -1.8396600484848022
+   ],
+   "phase_counts": {
+    "approach": 43,
+    "align": 24,
+    "insert": 82
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 21,
+   "block": "A",
+   "band": 9,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    3.556550804813505,
+    1.4958644543797324
+   ],
+   "theta_obs_deg": [
+    3.921795606613159,
+    1.5206303596496582
+   ],
+   "phase_counts": {
+    "approach": 8,
+    "align": 5,
+    "insert": 136
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 22,
+   "block": "A",
+   "band": 10,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    1.1703661888930903,
+    -4.178513458843211
+   ],
+   "theta_obs_deg": [
+    1.5645982027053833,
+    -4.011986255645752
+   ],
+   "phase_counts": {
+    "approach": 14,
+    "align": 13,
+    "insert": 122
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 23,
+   "block": "A",
+   "band": 11,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.716091011767674,
+    -4.552685108842734
+   ],
+   "theta_obs_deg": [
+    -0.48184826970100403,
+    -4.661718368530273
+   ],
+   "phase_counts": {
+    "approach": 18,
+    "align": 6,
+    "insert": 125
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 24,
+   "block": "A",
+   "band": 0,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.6057401619910802,
+    0.05301535631994003
+   ],
+   "theta_obs_deg": [
+    -0.4898209571838379,
+    0.12814560532569885
+   ],
+   "phase_counts": {
+    "approach": 12,
+    "align": 11,
+    "insert": 126
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 25,
+   "block": "A",
+   "band": 1,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.41233787620397183,
+    0.8182879727754248
+   ],
+   "theta_obs_deg": [
+    0.5532485246658325,
+    0.8976914882659912
+   ],
+   "phase_counts": {
+    "approach": 6,
+    "align": 12,
+    "insert": 131
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 26,
+   "block": "A",
+   "band": 2,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.7184829165777329,
+    0.56945468698673
+   ],
+   "theta_obs_deg": [
+    -0.4214370846748352,
+    0.6642945408821106
+   ],
+   "phase_counts": {
+    "approach": 8,
+    "align": 3,
+    "insert": 138
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 27,
+   "block": "A",
+   "band": 3,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    1.0782277950487285,
+    1.0883361473662878
+   ],
+   "theta_obs_deg": [
+    1.1655229330062866,
+    0.8554292321205139
+   ],
+   "phase_counts": {
+    "approach": 6,
+    "align": 10,
+    "insert": 133
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 28,
+   "block": "A",
+   "band": 4,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.7981463116750358,
+    1.979977275855084
+   ],
+   "theta_obs_deg": [
+    1.0869308710098267,
+    1.9773470163345337
+   ],
+   "phase_counts": {
+    "approach": 19,
+    "align": 9,
+    "insert": 121
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 29,
+   "block": "A",
+   "band": 5,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    2.034514433341438,
+    1.2983264528414966
+   ],
+   "theta_obs_deg": [
+    2.294320821762085,
+    1.3244997262954712
+   ],
+   "phase_counts": {
+    "approach": 9,
+    "align": 6,
+    "insert": 134
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 30,
+   "block": "A",
+   "band": 6,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    2.6940787917537192,
+    -0.47977308677027
+   ],
+   "theta_obs_deg": [
+    2.800222873687744,
+    -0.3091220259666443
+   ],
+   "phase_counts": {
+    "approach": 5,
+    "align": 4,
+    "insert": 140
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 31,
+   "block": "A",
+   "band": 7,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -1.871686423301434,
+    2.79922481337689
+   ],
+   "theta_obs_deg": [
+    -1.4350330829620361,
+    2.7967007160186768
+   ],
+   "phase_counts": {
+    "approach": 4,
+    "align": 4,
+    "insert": 141
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 32,
+   "block": "A",
+   "band": 8,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -3.582625138405071,
+    0.27366345421801397
+   ],
+   "theta_obs_deg": [
+    -3.431276321411133,
+    0.3971870541572571
+   ],
+   "phase_counts": {
+    "approach": 9,
+    "align": 12,
+    "insert": 128
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 33,
+   "block": "A",
+   "band": 9,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    2.6065427844987563,
+    -3.0638690769541683
+   ],
+   "theta_obs_deg": [
+    2.625657796859741,
+    -2.723512887954712
+   ],
+   "phase_counts": {
+    "approach": 7,
+    "align": 5,
+    "insert": 137
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 34,
+   "block": "A",
+   "band": 10,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    1.574716430209749,
+    -4.068110694974592
+   ],
+   "theta_obs_deg": [
+    1.8143723011016846,
+    -3.7640631198883057
+   ],
+   "phase_counts": {
+    "approach": 0,
+    "align": 10,
+    "insert": 139
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 35,
+   "block": "A",
+   "band": 11,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    3.5101649105245225,
+    2.501484161310464
+   ],
+   "theta_obs_deg": [
+    3.7889914512634277,
+    2.5674190521240234
+   ],
+   "phase_counts": {
+    "approach": 8,
+    "align": 5,
+    "insert": 136
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 36,
+   "block": "A",
+   "band": 0,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.5876903386879075,
+    -0.21910462198696723
+   ],
+   "theta_obs_deg": [
+    1.1022733449935913,
+    -0.4183751046657562
+   ],
+   "phase_counts": {
+    "approach": 8,
+    "align": 6,
+    "insert": 135
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 37,
+   "block": "A",
+   "band": 1,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.17841516558378087,
+    -0.9282820884606162
+   ],
+   "theta_obs_deg": [
+    0.1016179770231247,
+    -1.3798285722732544
+   ],
+   "phase_counts": {
+    "approach": 6,
+    "align": 7,
+    "insert": 136
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 38,
+   "block": "A",
+   "band": 2,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.5417889889508791,
+    -0.9776822165973289
+   ],
+   "theta_obs_deg": [
+    -0.20021598041057587,
+    -0.822628378868103
+   ],
+   "phase_counts": {
+    "approach": 15,
+    "align": 3,
+    "insert": 131
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 39,
+   "block": "A",
+   "band": 3,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.6978610539139877,
+    -1.4087457410957906
+   ],
+   "theta_obs_deg": [
+    1.0360870361328125,
+    -1.2507574558258057
+   ],
+   "phase_counts": {
+    "approach": 7,
+    "align": 16,
+    "insert": 126
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 40,
+   "block": "A",
+   "band": 4,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.02093843583325771,
+    -1.9398425117101297
+   ],
+   "theta_obs_deg": [
+    0.4367063045501709,
+    -1.5333343744277954
+   ],
+   "phase_counts": {
+    "approach": 6,
+    "align": 4,
+    "insert": 139
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 41,
+   "block": "A",
+   "band": 5,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    2.493603459111665,
+    0.5246460732111585
+   ],
+   "theta_obs_deg": [
+    2.769559860229492,
+    0.39310017228126526
+   ],
+   "phase_counts": {
+    "approach": 11,
+    "align": 10,
+    "insert": 128
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 42,
+   "block": "A",
+   "band": 6,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.4242146358352701,
+    -2.7972373277876184
+   ],
+   "theta_obs_deg": [
+    0.7100943326950073,
+    -2.8643641471862793
+   ],
+   "phase_counts": {
+    "approach": 13,
+    "align": 6,
+    "insert": 130
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 43,
+   "block": "A",
+   "band": 7,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    1.9384921371716648,
+    2.7635927244066503
+   ],
+   "theta_obs_deg": [
+    2.0926153659820557,
+    2.9386355876922607
+   ],
+   "phase_counts": {
+    "approach": 14,
+    "align": 6,
+    "insert": 129
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 44,
+   "block": "A",
+   "band": 8,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -2.40723162017412,
+    -2.73191759091867
+   ],
+   "theta_obs_deg": [
+    -2.204620361328125,
+    -2.8245484828948975
+   ],
+   "phase_counts": {
+    "approach": 7,
+    "align": 3,
+    "insert": 139
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 45,
+   "block": "A",
+   "band": 9,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    3.8901901983103495,
+    0.639912275541429
+   ],
+   "theta_obs_deg": [
+    4.060402870178223,
+    0.6058126091957092
+   ],
+   "phase_counts": {
+    "approach": 14,
+    "align": 5,
+    "insert": 130
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 46,
+   "block": "A",
+   "band": 10,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -1.8712751012289968,
+    3.899759101861821
+   ],
+   "theta_obs_deg": [
+    -1.6311336755752563,
+    3.8483669757843018
+   ],
+   "phase_counts": {
+    "approach": 8,
+    "align": 4,
+    "insert": 137
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 47,
+   "block": "A",
+   "band": 11,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -2.972265819018843,
+    3.4510331479989036
+   ],
+   "theta_obs_deg": [
+    -2.686289072036743,
+    3.6486308574676514
+   ],
+   "phase_counts": {
+    "approach": 12,
+    "align": 3,
+    "insert": 134
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 48,
+   "block": "A",
+   "band": 0,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.39245974603792233,
+    -0.24705605157778926
+   ],
+   "theta_obs_deg": [
+    0.0037601091898977757,
+    -0.3415526747703552
+   ],
+   "phase_counts": {
+    "approach": 7,
+    "align": 2,
+    "insert": 140
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 49,
+   "block": "A",
+   "band": 1,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.6340225199614793,
+    -0.7937491231320223
+   ],
+   "theta_obs_deg": [
+    -0.5368298292160034,
+    -0.926327109336853
+   ],
+   "phase_counts": {
+    "approach": 10,
+    "align": 9,
+    "insert": 130
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 50,
+   "block": "A",
+   "band": 2,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.31295052387142186,
+    1.3200825350472185
+   ],
+   "theta_obs_deg": [
+    0.5877944827079773,
+    1.51312255859375
+   ],
+   "phase_counts": {
+    "approach": 7,
+    "align": 11,
+    "insert": 131
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 51,
+   "block": "A",
+   "band": 3,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.7619846555023337,
+    -1.2622110264232238
+   ],
+   "theta_obs_deg": [
+    -0.2540217339992523,
+    -1.2418943643569946
+   ],
+   "phase_counts": {
+    "approach": 8,
+    "align": 11,
+    "insert": 130
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 52,
+   "block": "A",
+   "band": 4,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -1.756381319177925,
+    -1.2548280807738732
+   ],
+   "theta_obs_deg": [
+    -1.4243701696395874,
+    -1.321166753768921
+   ],
+   "phase_counts": {
+    "approach": 5,
+    "align": 29,
+    "insert": 115
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 53,
+   "block": "A",
+   "band": 5,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -1.779776667751569,
+    1.8817666499289514
+   ],
+   "theta_obs_deg": [
+    -1.4810858964920044,
+    1.9919016361236572
+   ],
+   "phase_counts": {
+    "approach": 11,
+    "align": 7,
+    "insert": 131
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 54,
+   "block": "A",
+   "band": 6,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -2.355683362393583,
+    1.1158210866389768
+   ],
+   "theta_obs_deg": [
+    -1.8508599996566772,
+    0.949167788028717
+   ],
+   "phase_counts": {
+    "approach": 13,
+    "align": 3,
+    "insert": 133
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 55,
+   "block": "A",
+   "band": 7,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.15443169703731197,
+    3.012078870776803
+   ],
+   "theta_obs_deg": [
+    0.09095706790685654,
+    3.000171422958374
+   ],
+   "phase_counts": {
+    "approach": 6,
+    "align": 6,
+    "insert": 137
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 56,
+   "block": "A",
+   "band": 8,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -3.488354835167313,
+    0.8656872922076995
+   ],
+   "theta_obs_deg": [
+    -3.248684883117676,
+    0.9005782604217529
+   ],
+   "phase_counts": {
+    "approach": 0,
+    "align": 12,
+    "insert": 137
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 57,
+   "block": "A",
+   "band": 9,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.06377517878347957,
+    -3.9871356252744254
+   ],
+   "theta_obs_deg": [
+    0.03276916965842247,
+    -3.944908380508423
+   ],
+   "phase_counts": {
+    "approach": 0,
+    "align": 16,
+    "insert": 133
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 58,
+   "block": "A",
+   "band": 10,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    2.145847411194564,
+    -3.79023522680286
+   ],
+   "theta_obs_deg": [
+    2.5331480503082275,
+    -3.4266884326934814
+   ],
+   "phase_counts": {
+    "approach": 5,
+    "align": 8,
+    "insert": 136
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 59,
+   "block": "A",
+   "band": 11,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    1.5144259587028757,
+    4.488372735298758
+   ],
+   "theta_obs_deg": [
+    1.7617552280426025,
+    4.588980197906494
+   ],
+   "phase_counts": {
+    "approach": 9,
+    "align": 5,
+    "insert": 135
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 60,
+   "block": "B",
+   "band": 0,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.6628593472668722,
+    -0.03052263918025316
+   ],
+   "theta_obs_deg": [
+    0.8886427283287048,
+    -0.14784549176692963
+   ],
+   "phase_counts": {
+    "approach": 8,
+    "align": 3,
+    "insert": 138
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 61,
+   "block": "B",
+   "band": 1,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.9600185299135209,
+    -0.26731678382271035
+   ],
+   "theta_obs_deg": [
+    1.2386006116867065,
+    -0.2351284772157669
+   ],
+   "phase_counts": {
+    "approach": 10,
+    "align": 5,
+    "insert": 134
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 62,
+   "block": "B",
+   "band": 2,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.4656185373046361,
+    1.2385552259639097
+   ],
+   "theta_obs_deg": [
+    -0.19117538630962372,
+    1.3406131267547607
+   ],
+   "phase_counts": {
+    "approach": 13,
+    "align": 3,
+    "insert": 133
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 63,
+   "block": "B",
+   "band": 3,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    1.4712498363978563,
+    0.5192779993315259
+   ],
+   "theta_obs_deg": [
+    1.530175805091858,
+    0.7099652886390686
+   ],
+   "phase_counts": {
+    "approach": 8,
+    "align": 3,
+    "insert": 138
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 64,
+   "block": "B",
+   "band": 4,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    1.891923527559923,
+    -0.0020222438032625497
+   ],
+   "theta_obs_deg": [
+    2.175769090652466,
+    0.25619256496429443
+   ],
+   "phase_counts": {
+    "approach": 12,
+    "align": 5,
+    "insert": 132
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 65,
+   "block": "B",
+   "band": 5,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.4733466807653029,
+    -1.803185877377427
+   ],
+   "theta_obs_deg": [
+    0.8555583357810974,
+    -2.345776081085205
+   ],
+   "phase_counts": {
+    "approach": 7,
+    "align": 1,
+    "insert": 141
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 66,
+   "block": "B",
+   "band": 6,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    1.2471923027103025,
+    -2.4551840267014575
+   ],
+   "theta_obs_deg": [
+    1.409569263458252,
+    -2.2307519912719727
+   ],
+   "phase_counts": {
+    "approach": 8,
+    "align": 5,
+    "insert": 136
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 67,
+   "block": "B",
+   "band": 7,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.3992407909978564,
+    -3.0178349612725905
+   ],
+   "theta_obs_deg": [
+    -0.04897984489798546,
+    -3.170283555984497
+   ],
+   "phase_counts": {
+    "approach": 9,
+    "align": 1,
+    "insert": 139
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 68,
+   "block": "B",
+   "band": 8,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.4340735720449932,
+    -3.474131410835166
+   ],
+   "theta_obs_deg": [
+    -0.16116082668304443,
+    -3.669029474258423
+   ],
+   "phase_counts": {
+    "approach": 3,
+    "align": 5,
+    "insert": 141
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 69,
+   "block": "B",
+   "band": 9,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -3.517771591000202,
+    -1.93024463843653
+   ],
+   "theta_obs_deg": [
+    -2.883549690246582,
+    -1.5508192777633667
+   ],
+   "phase_counts": {
+    "approach": 11,
+    "align": 3,
+    "insert": 135
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 70,
+   "block": "B",
+   "band": 10,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    4.1661913486284705,
+    1.630522234966219
+   ],
+   "theta_obs_deg": [
+    4.32261848449707,
+    1.8662365674972534
+   ],
+   "phase_counts": {
+    "approach": 13,
+    "align": 4,
+    "insert": 132
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 71,
+   "block": "B",
+   "band": 11,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    2.610927526959611,
+    -3.599690760023357
+   ],
+   "theta_obs_deg": [
+    2.961871862411499,
+    -3.8651344776153564
+   ],
+   "phase_counts": {
+    "approach": 10,
+    "align": 3,
+    "insert": 136
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 72,
+   "block": "B",
+   "band": 0,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.5450935580714056,
+    0.16611968043047387
+   ],
+   "theta_obs_deg": [
+    0.9116016626358032,
+    0.6183516383171082
+   ],
+   "phase_counts": {
+    "approach": 9,
+    "align": 8,
+    "insert": 132
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 73,
+   "block": "B",
+   "band": 1,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.6051695734066062,
+    0.8212660896631633
+   ],
+   "theta_obs_deg": [
+    1.0428515672683716,
+    0.8147615194320679
+   ],
+   "phase_counts": {
+    "approach": 19,
+    "align": 14,
+    "insert": 116
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 74,
+   "block": "B",
+   "band": 2,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.8792227336271632,
+    0.6009917755075134
+   ],
+   "theta_obs_deg": [
+    1.2663586139678955,
+    0.5145334005355835
+   ],
+   "phase_counts": {
+    "approach": 7,
+    "align": 8,
+    "insert": 134
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 75,
+   "block": "B",
+   "band": 3,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -1.0497307159933673,
+    1.2202836468588847
+   ],
+   "theta_obs_deg": [
+    -0.6716153025627136,
+    1.4072481393814087
+   ],
+   "phase_counts": {
+    "approach": 14,
+    "align": 3,
+    "insert": 132
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 76,
+   "block": "B",
+   "band": 4,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -1.570404715021912,
+    1.1435014505355372
+   ],
+   "theta_obs_deg": [
+    -1.2491483688354492,
+    0.9272807240486145
+   ],
+   "phase_counts": {
+    "approach": 13,
+    "align": 11,
+    "insert": 125
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 77,
+   "block": "B",
+   "band": 5,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.4027168704831958,
+    -2.4437067334651164
+   ],
+   "theta_obs_deg": [
+    0.2165009081363678,
+    -2.459073781967163
+   ],
+   "phase_counts": {
+    "approach": 7,
+    "align": 7,
+    "insert": 135
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 78,
+   "block": "B",
+   "band": 6,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    2.6558214172159094,
+    1.2877986865314832
+   ],
+   "theta_obs_deg": [
+    2.7663493156433105,
+    1.3309178352355957
+   ],
+   "phase_counts": {
+    "approach": 10,
+    "align": 4,
+    "insert": 135
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 79,
+   "block": "B",
+   "band": 7,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    1.695717584807133,
+    -2.5256491874480917
+   ],
+   "theta_obs_deg": [
+    2.2634127140045166,
+    -2.553196668624878
+   ],
+   "phase_counts": {
+    "approach": 9,
+    "align": 1,
+    "insert": 139
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 80,
+   "block": "B",
+   "band": 8,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -2.3705658522764184,
+    -2.543347758377485
+   ],
+   "theta_obs_deg": [
+    -2.120291233062744,
+    -2.609250545501709
+   ],
+   "phase_counts": {
+    "approach": 7,
+    "align": 3,
+    "insert": 139
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 81,
+   "block": "B",
+   "band": 9,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    3.3584893710216126,
+    1.0577522193220557
+   ],
+   "theta_obs_deg": [
+    3.6565396785736084,
+    0.9424604177474976
+   ],
+   "phase_counts": {
+    "approach": 10,
+    "align": 5,
+    "insert": 134
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 82,
+   "block": "B",
+   "band": 10,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.6504442854777671,
+    4.28569694136962
+   ],
+   "theta_obs_deg": [
+    -0.07801534235477448,
+    4.440724849700928
+   ],
+   "phase_counts": {
+    "approach": 3,
+    "align": 8,
+    "insert": 138
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 83,
+   "block": "B",
+   "band": 11,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -4.022345766457975,
+    -2.5158080228713087
+   ],
+   "theta_obs_deg": [
+    -3.710641860961914,
+    -2.2862560749053955
+   ],
+   "phase_counts": {
+    "approach": 6,
+    "align": 8,
+    "insert": 135
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 84,
+   "block": "B",
+   "band": 0,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.2409941988119543,
+    -0.34688061563183936
+   ],
+   "theta_obs_deg": [
+    0.0391872264444828,
+    -0.2191804200410843
+   ],
+   "phase_counts": {
+    "approach": 16,
+    "align": 6,
+    "insert": 127
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 85,
+   "block": "B",
+   "band": 1,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.8878018713148321,
+    -0.5909772965261819
+   ],
+   "theta_obs_deg": [
+    -0.6117302179336548,
+    -1.18953537940979
+   ],
+   "phase_counts": {
+    "approach": 8,
+    "align": 7,
+    "insert": 134
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 86,
+   "block": "B",
+   "band": 2,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.9625442262245447,
+    -0.8149905580801745
+   ],
+   "theta_obs_deg": [
+    -0.7547552585601807,
+    -1.1080632209777832
+   ],
+   "phase_counts": {
+    "approach": 7,
+    "align": 5,
+    "insert": 137
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 87,
+   "block": "B",
+   "band": 3,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -1.216494540595732,
+    -0.997339008427258
+   ],
+   "theta_obs_deg": [
+    -0.7745020985603333,
+    -1.2823431491851807
+   ],
+   "phase_counts": {
+    "approach": 8,
+    "align": 3,
+    "insert": 138
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 88,
+   "block": "B",
+   "band": 4,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -1.8939243161972328,
+    -1.124722743580272
+   ],
+   "theta_obs_deg": [
+    -1.6522035598754883,
+    -1.1102581024169922
+   ],
+   "phase_counts": {
+    "approach": 13,
+    "align": 3,
+    "insert": 133
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 89,
+   "block": "B",
+   "band": 5,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -1.6281597064078501,
+    -1.9062634509193135
+   ],
+   "theta_obs_deg": [
+    -1.31511390209198,
+    -1.8992666006088257
+   ],
+   "phase_counts": {
+    "approach": 6,
+    "align": 5,
+    "insert": 138
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 90,
+   "block": "B",
+   "band": 6,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.4189753657646248,
+    1.9432741206553965
+   ],
+   "theta_obs_deg": [
+    0.8728024959564209,
+    1.523021936416626
+   ],
+   "phase_counts": {
+    "approach": 8,
+    "align": 2,
+    "insert": 139
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 91,
+   "block": "B",
+   "band": 7,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    2.9706271685598096,
+    1.4602035145404282
+   ],
+   "theta_obs_deg": [
+    3.385786294937134,
+    1.4819363355636597
+   ],
+   "phase_counts": {
+    "approach": 11,
+    "align": 4,
+    "insert": 134
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 92,
+   "block": "B",
+   "band": 8,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    2.083176129501407,
+    3.123597687734258
+   ],
+   "theta_obs_deg": [
+    2.4611315727233887,
+    3.221359968185425
+   ],
+   "phase_counts": {
+    "approach": 6,
+    "align": 7,
+    "insert": 136
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 93,
+   "block": "B",
+   "band": 9,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.027669347471433445,
+    -3.734552422318526
+   ],
+   "theta_obs_deg": [
+    0.22369498014450073,
+    -3.43280291557312
+   ],
+   "phase_counts": {
+    "approach": 7,
+    "align": 2,
+    "insert": 140
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 94,
+   "block": "B",
+   "band": 10,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    4.02061896516563,
+    0.8166650737384844
+   ],
+   "theta_obs_deg": [
+    4.307428359985352,
+    0.832797110080719
+   ],
+   "phase_counts": {
+    "approach": 10,
+    "align": 3,
+    "insert": 136
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 95,
+   "block": "B",
+   "band": 11,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    1.4302983416937969,
+    -4.327496134960681
+   ],
+   "theta_obs_deg": [
+    1.6715967655181885,
+    -4.233418941497803
+   ],
+   "phase_counts": {
+    "approach": 12,
+    "align": 3,
+    "insert": 134
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 96,
+   "block": "B",
+   "band": 0,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.08674966746004004,
+    -0.5621085722620948
+   ],
+   "theta_obs_deg": [
+    0.44441133737564087,
+    -0.9560065269470215
+   ],
+   "phase_counts": {
+    "approach": 7,
+    "align": 3,
+    "insert": 139
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 97,
+   "block": "B",
+   "band": 1,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.10692096293175439,
+    0.9942468880768166
+   ],
+   "theta_obs_deg": [
+    0.4379394054412842,
+    0.7070234417915344
+   ],
+   "phase_counts": {
+    "approach": 9,
+    "align": 3,
+    "insert": 137
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 98,
+   "block": "B",
+   "band": 2,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.4697908617678896,
+    -1.2643197416379923
+   ],
+   "theta_obs_deg": [
+    -0.15542668104171753,
+    -0.9906526803970337
+   ],
+   "phase_counts": {
+    "approach": 14,
+    "align": 5,
+    "insert": 130
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 99,
+   "block": "B",
+   "band": 3,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.02916141719414568,
+    -1.5510179195265998
+   ],
+   "theta_obs_deg": [
+    0.28352877497673035,
+    -1.7629643678665161
+   ],
+   "phase_counts": {
+    "approach": 7,
+    "align": 3,
+    "insert": 139
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 100,
+   "block": "B",
+   "band": 4,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.4062823485115857,
+    -1.9657164106963072
+   ],
+   "theta_obs_deg": [
+    -0.08683226257562637,
+    -1.9074448347091675
+   ],
+   "phase_counts": {
+    "approach": 0,
+    "align": 9,
+    "insert": 140
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 101,
+   "block": "B",
+   "band": 5,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    1.6178257275784618,
+    1.8146805675238737
+   ],
+   "theta_obs_deg": [
+    1.787185549736023,
+    1.2237775325775146
+   ],
+   "phase_counts": {
+    "approach": 9,
+    "align": 4,
+    "insert": 136
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 102,
+   "block": "B",
+   "band": 6,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.9010974659630684,
+    2.6195878491182762
+   ],
+   "theta_obs_deg": [
+    -0.5801634788513184,
+    2.8937931060791016
+   ],
+   "phase_counts": {
+    "approach": 12,
+    "align": 13,
+    "insert": 124
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 103,
+   "block": "B",
+   "band": 7,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    3.133879936423954,
+    -0.2889271435876614
+   ],
+   "theta_obs_deg": [
+    3.4312050342559814,
+    -0.13894008100032806
+   ],
+   "phase_counts": {
+    "approach": 7,
+    "align": 18,
+    "insert": 124
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 104,
+   "block": "B",
+   "band": 8,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -2.0911928712047514,
+    -2.831426276417539
+   ],
+   "theta_obs_deg": [
+    -1.964167833328247,
+    -2.734551191329956
+   ],
+   "phase_counts": {
+    "approach": 7,
+    "align": 4,
+    "insert": 138
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 105,
+   "block": "B",
+   "band": 9,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -2.7754588687699435,
+    -2.8499340513900293
+   ],
+   "theta_obs_deg": [
+    -2.26597261428833,
+    -2.8548583984375
+   ],
+   "phase_counts": {
+    "approach": 10,
+    "align": 3,
+    "insert": 136
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 106,
+   "block": "B",
+   "band": 10,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    4.333110600261687,
+    -1.0601556154622347
+   ],
+   "theta_obs_deg": [
+    4.431203365325928,
+    -1.327453851699829
+   ],
+   "phase_counts": {
+    "approach": 13,
+    "align": 4,
+    "insert": 132
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 107,
+   "block": "B",
+   "band": 11,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -1.370409109341541,
+    4.454099659018398
+   ],
+   "theta_obs_deg": [
+    -0.9432032108306885,
+    4.5528388023376465
+   ],
+   "phase_counts": {
+    "approach": 6,
+    "align": 5,
+    "insert": 138
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 108,
+   "block": "B",
+   "band": 0,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.08827695001309031,
+    0.3470396917019933
+   ],
+   "theta_obs_deg": [
+    0.141434907913208,
+    0.7619644999504089
+   ],
+   "phase_counts": {
+    "approach": 12,
+    "align": 3,
+    "insert": 134
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 109,
+   "block": "B",
+   "band": 1,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.7218348913870465,
+    0.12692312438174846
+   ],
+   "theta_obs_deg": [
+    -0.4544909596443176,
+    0.6031330823898315
+   ],
+   "phase_counts": {
+    "approach": 10,
+    "align": 3,
+    "insert": 136
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 110,
+   "block": "B",
+   "band": 2,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    0.4321541683012232,
+    -1.3819176402410016
+   ],
+   "theta_obs_deg": [
+    0.6065900325775146,
+    -1.398432731628418
+   ],
+   "phase_counts": {
+    "approach": 4,
+    "align": 8,
+    "insert": 137
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 111,
+   "block": "B",
+   "band": 3,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -1.5119549912111683,
+    -0.9990465541350825
+   ],
+   "theta_obs_deg": [
+    -1.3736827373504639,
+    -0.9389815926551819
+   ],
+   "phase_counts": {
+    "approach": 6,
+    "align": 5,
+    "insert": 138
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 112,
+   "block": "B",
+   "band": 4,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    1.2907898357871566,
+    -1.7244304528856105
+   ],
+   "theta_obs_deg": [
+    1.7334873676300049,
+    -1.7316745519638062
+   ],
+   "phase_counts": {
+    "approach": 6,
+    "align": 7,
+    "insert": 136
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 113,
+   "block": "B",
+   "band": 5,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.03727859230817731,
+    2.037215588065592
+   ],
+   "theta_obs_deg": [
+    0.21701520681381226,
+    1.9664185047149658
+   ],
+   "phase_counts": {
+    "approach": 9,
+    "align": 4,
+    "insert": 136
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 114,
+   "block": "B",
+   "band": 6,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -0.5299310323069526,
+    -2.559855316057906
+   ],
+   "theta_obs_deg": [
+    -0.34382790327072144,
+    -2.347341775894165
+   ],
+   "phase_counts": {
+    "approach": 9,
+    "align": 11,
+    "insert": 129
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 115,
+   "block": "B",
+   "band": 7,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    1.2597205914483405,
+    2.7837873781643694
+   ],
+   "theta_obs_deg": [
+    1.3881908655166626,
+    3.1970150470733643
+   ],
+   "phase_counts": {
+    "approach": 8,
+    "align": 4,
+    "insert": 137
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 116,
+   "block": "B",
+   "band": 8,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -2.9566636800839428,
+    -1.9426466547288666
+   ],
+   "theta_obs_deg": [
+    -2.6991255283355713,
+    -2.3766138553619385
+   ],
+   "phase_counts": {
+    "approach": 12,
+    "align": 6,
+    "insert": 131
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 117,
+   "block": "B",
+   "band": 9,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -2.223700703266625,
+    3.074765152154116
+   ],
+   "theta_obs_deg": [
+    -1.9590482711791992,
+    3.104109525680542
+   ],
+   "phase_counts": {
+    "approach": 12,
+    "align": 3,
+    "insert": 134
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 118,
+   "block": "B",
+   "band": 10,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -4.151453780248411,
+    1.612935167897583
+   ],
+   "theta_obs_deg": [
+    -3.372225284576416,
+    1.6547952890396118
+   ],
+   "phase_counts": {
+    "approach": 4,
+    "align": 5,
+    "insert": 140
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  },
+  {
+   "episode_id": 119,
+   "block": "B",
+   "band": 11,
+   "n_samples": 149,
+   "duration_s": 9.933333333333334,
+   "theta_gt_deg": [
+    -2.4776837471050728,
+    -3.593752725709574
+   ],
+   "theta_obs_deg": [
+    -1.8922595977783203,
+    -3.4706273078918457
+   ],
+   "phase_counts": {
+    "approach": 0,
+    "align": 10,
+    "insert": 139
+   },
+   "invalid_samples": 0,
+   "sensor_source": "observer_outcome+FK"
+  }
+ ]
+}

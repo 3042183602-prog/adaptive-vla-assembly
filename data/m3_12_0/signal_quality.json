@@ -1,0 +1,106 @@
+{
+ "sampling": {
+  "rate_hz": 15.0,
+  "samples_per_episode": 149,
+  "duration_s": 9.933333333333334,
+  "nyquist_hz": 7.5,
+  "df_hz": 0.46875,
+  "n_segments": 8,
+  "zero_padding": false
+ },
+ "phase_segments": {
+  "approach": {
+   "mean": 9.05,
+   "max": 43,
+   "min": 0,
+   "episodes_with_at_least_nperseg": 1
+  },
+  "align": {
+   "mean": 6.116666666666666,
+   "max": 29,
+   "min": 1,
+   "episodes_with_at_least_nperseg": 0
+  },
+  "insert": {
+   "mean": 133.83333333333334,
+   "max": 141,
+   "min": 82,
+   "episodes_with_at_least_nperseg": 120
+  }
+ },
+ "action": {
+  "dims": 6,
+  "semantics": "position-target displacement, normalised; 0.02 m/unit and 0.097 rad/unit",
+  "std_per_dim": [
+   0.4330454107095205,
+   0.43191225885737305,
+   0.1490253331927156,
+   0.47826010897614035,
+   0.2899222175754303,
+   0.5603768228063828
+  ],
+  "saturation_frac_per_dim": [
+   0.05016778523489933,
+   0.6402125279642058,
+   0.8256711409395974,
+   0.07472035794183446,
+   0.05341163310961969,
+   0.11717002237136466
+  ],
+  "mean_zero_crossing_rate": [
+   0.04876126126126127,
+   0.052308558558558566,
+   0.0068693693693693695,
+   0.034684684684684684,
+   0.022916666666666665,
+   0.01587837837837838
+  ],
+  "note": "a saturated dimension is a rail, not an excitation"
+ },
+ "excitation": {
+  "input_band_mean_psd": {
+   "0": 0.039980826456421314,
+   "1": 0.0041667327579458175,
+   "2": 0.000825553414345468,
+   "3": 0.00019980649243657117
+  },
+  "input_band_energy_fraction": {
+   "0": 0.247225104866431,
+   "1": 0.04162522978202247,
+   "2": 0.008418965559339433,
+   "3": 0.0033631345642093696
+  },
+  "bands_hz": [
+   [
+    0.5,
+    1.5
+   ],
+   [
+    1.5,
+    3.0
+   ],
+   [
+    3.0,
+    4.5
+   ],
+   [
+    4.5,
+    7.0
+   ]
+  ],
+  "criterion": "a band is treated as identifiable only if it carries >= 5% of the input energy on average and >= 1% in at least 80% of the episodes",
+  "band_identifiable": {
+   "0": true,
+   "1": false,
+   "2": false,
+   "3": false
+  }
+ },
+ "estimator_variance": {
+  "n_segments_per_estimate": 8,
+  "null_coherence_mean": 0.12602315281302656,
+  "null_coherence_p95": 0.36499661304835584,
+  "null_coherence_p99": 0.5056416264863274,
+  "note": "with 8 averages the expected coherence of two independent signals is 1/8 = 0.125; any reported coherence must be compared against this null, not against zero"
+ }
+}

@@ -1,0 +1,38 @@
+# M3.12.0-F signal processing contract
+schema: m3_12_0.signal_processing.v1
+source_sampling:
+  rate_hz: 15.0
+  derivation: "step_dt = 0.0666667 s recorded by the M3.11.0 collector; 149 steps = 9.93 s"
+  wall_clock_note: >
+    wall_ts exists but its median spacing is 0.229 s (real time incl. rendering). The SIMULATION
+    time is the metric axis; wall_ts is only used to verify no dropped steps.
+representations:
+  raw: y(t)
+  demean: y(t) - mean(y)
+  detrend_linear: least-squares linear trend removed
+  diff1: y(t) - y(t-1)   (length N-1)
+welch:
+  window: hann
+  nperseg: 32
+  noverlap: 16
+  detrend: constant
+  scaling: density
+  zero_padding: false
+  resolution: {df_hz: 0.46875, nyquist_hz: 7.5, segments: 8}
+  rationale: >
+    32 samples over 149 is the largest segment that still leaves 8 non-degenerate averages after
+    50% overlap; a longer segment would leave too few averages for a variance estimate, a shorter
+    one would not resolve the 0.5 Hz low band.
+estimators:
+  psd: scipy.signal.welch
+  cross: scipy.signal.csd
+  coherence: |S_uy|^2 / (S_uu S_yy)
+  frequency_response: H = S_yu / S_uu, magnitude and phase; CLOSED-LOOP relation only
+features:
+  band_power: mean PSD within each identifiability band
+  band_ratio: log of the ratio between the lowest and the highest band
+  centroid: spectral centroid (Hz)
+  entropy: normalised spectral entropy
+  coherence_peak: max coherence and its frequency
+  response_gain: mean |H| per band
+  response_phase: circular mean phase per band

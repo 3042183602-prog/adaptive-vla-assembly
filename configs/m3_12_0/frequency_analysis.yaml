@@ -1,0 +1,24 @@
+# M3.12.0-F analysis plan
+schema: m3_12_0.frequency_analysis.v1
+channels:
+  inputs: {action_pos_x: 0, action_pos_y: 1, action_pos_z: 2,
+           action_rot_x: 3, action_rot_y: 4, action_rot_z: 5}
+  outputs:
+    insertion_depth_mm: observer insertion depth (deployable)
+    lateral_x_mm: observer lateral offset x (deployable)
+    lateral_y_mm: observer lateral offset y (deployable)
+    axis_x_deg: observer axis error x (deployable)
+    axis_y_deg: observer axis error y (deployable)
+    ee_x_mm: FK fingertip x (deployable)
+    ee_y_mm: FK fingertip y (deployable)
+    ee_z_mm: FK fingertip z (deployable)
+questions:
+  q1: "is the high autocorrelation static offset or slow real dynamics?"
+  q2: "do demeaning and differencing expose new dynamic information?"
+  q3: "do the spectra differ stably between tilt bands?"
+  q4: "is there a reliable action-to-outcome frequency relation?"
+  q5: "do spectral features beat time-domain features?"
+  q6: "is there incremental gain over static + action?"
+  q7: "does it replicate A->B and B->A?"
+  q8: "are sampling rate, episode length and excitation sufficient at all?"
+  q9: "if it fails, is it the physics, the excitation, or the bandwidth?"

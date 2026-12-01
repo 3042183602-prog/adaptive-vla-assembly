@@ -1,0 +1,227 @@
+{
+ "gates": {
+  "gate1_data_quality": {
+   "sampling_rate_hz": 15.0,
+   "timestamps_aligned": true,
+   "timestamps_note": "simulation time is the metric axis (delta = 66.667 ms); wall_ts has a median spacing of 0.229 s because it includes rendering, and is used only to confirm no step was dropped",
+   "action_semantics": "position-target displacement, normalised; 0.02 m/unit and 0.097 rad/unit",
+   "privileged_leakage": false,
+   "invalid_intervals": "no invalid samples in the frequency dataset (0 per episode); the observer validity flag is carried and no interpolation was applied",
+   "pass": true
+  },
+  "gate2_spectral_estimability": {
+   "df_hz": 0.46875,
+   "n_segments": 8,
+   "nyquist_hz": 7.5,
+   "identifiable_bands": {
+    "0": true,
+    "1": false,
+    "2": false,
+    "3": false
+   },
+   "n_identifiable_bands": 1,
+   "band_energy_fraction": {
+    "0": 0.247225104866431,
+    "1": 0.04162522978202247,
+    "2": 0.008418965559339433,
+    "3": 0.0033631345642093696
+   },
+   "phase_segment_coverage": {
+    "approach": 1,
+    "align": 0,
+    "insert": 120
+   },
+   "null_coherence_p95": 0.36499661304835584,
+   "pass": false,
+   "blocked": true,
+   "reason": "only 1 of 4 analysis bands carries real action excitation (>=5% of input energy); bands 2 and 3 carry <1%, so no frequency-response comparison above ~1.5 Hz is identifiable"
+  },
+  "gate3_environment_identifiability": {
+   "per_direction": {
+    "A_to_B": {
+     "D_psd_r2": 0.07277688426646822,
+     "E_cross_r2": -0.1568739846124665,
+     "C_time_r2": 0.14265861380291212,
+     "A_static_r2": 0.9781986119061129,
+     "spectral_beats_static": false
+    },
+    "B_to_A": {
+     "D_psd_r2": 0.030988514718601645,
+     "E_cross_r2": 0.03274465750209099,
+     "C_time_r2": 0.3452927113391512,
+     "A_static_r2": 0.9587756126421417,
+     "spectral_beats_static": false
+    }
+   },
+   "pass": false,
+   "note": "the environment IS identifiable (static R2 ~0.96-0.98) - the question this gate asks is whether the SPECTRAL features do it, and they do not"
+  },
+  "gate4_incremental_information": {
+   "per_cell": {
+    "A_to_B|ABD": {
+     "delta_r2": -0.14050873269085795,
+     "rmse_base": 0.49315583950642083,
+     "rmse_method": 1.1729710446235084,
+     "ci": [
+      0.35673982240365937,
+      0.7149527969512898
+     ],
+     "pass": false
+    },
+    "A_to_B|ABE": {
+     "delta_r2": -0.6332462374461683,
+     "rmse_base": 0.49315583950642083,
+     "rmse_method": 2.312548258942283,
+     "ci": [
+      1.2215633393155931,
+      1.8444663757758897
+     ],
+     "pass": false
+    },
+    "A_to_B|ABDE": {
+     "delta_r2": -0.6789316273920266,
+     "rmse_base": 0.49315583950642083,
+     "rmse_method": 2.390848189816401,
+     "ci": [
+      1.3140768580506959,
+      1.942806457644984
+     ],
+     "pass": false
+    },
+    "A_to_B|F_full": {
+     "delta_r2": -0.6188913271402684,
+     "rmse_base": 0.49315583950642083,
+     "rmse_method": 2.287392124358624,
+     "ci": [
+      1.2359517110482634,
+      1.8416206953241696
+     ],
+     "pass": false
+    },
+    "A_to_B|AB_pca8": {
+     "delta_r2": -0.0076941699691898124,
+     "rmse_base": 0.49315583950642083,
+     "rmse_method": 0.5524729352562348,
+     "ci": [
+      0.022332931572705543,
+      0.09871672715307506
+     ],
+     "pass": false
+    },
+    "A_to_B|AB_time": {
+     "delta_r2": -0.01716966120493224,
+     "rmse_base": 0.49315583950642083,
+     "rmse_method": 0.6177454644678612,
+     "ci": [
+      0.048505133976280916,
+      0.18670356206007238
+     ],
+     "pass": false
+    },
+    "B_to_A|ABD": {
+     "delta_r2": -0.1740378729723009,
+     "rmse_base": 0.7451677325542798,
+     "rmse_method": 1.413171098191327,
+     "ci": [
+      0.5748468331529668,
+      0.8819911553939874
+     ],
+     "pass": false
+    },
+    "B_to_A|ABE": {
+     "delta_r2": -0.29909337981557316,
+     "rmse_base": 0.7451677325542798,
+     "rmse_method": 1.7415644587200914,
+     "ci": [
+      0.7654952755495273,
+      1.2263689988236302
+     ],
+     "pass": false
+    },
+    "B_to_A|ABDE": {
+     "delta_r2": -0.5634718626224157,
+     "rmse_base": 0.7451677325542798,
+     "rmse_method": 2.2854388690353113,
+     "ci": [
+      1.2048413206415036,
+      1.7431679323962448
+     ],
+     "pass": false
+    },
+    "B_to_A|F_full": {
+     "delta_r2": -0.46928561333776597,
+     "rmse_base": 0.7451677325542798,
+     "rmse_method": 2.107834441358771,
+     "ci": [
+      1.0548367613644716,
+      1.5694713059746885
+     ],
+     "pass": false
+    },
+    "B_to_A|AB_pca8": {
+     "delta_r2": -0.06604047132949842,
+     "rmse_base": 0.7451677325542798,
+     "rmse_method": 1.0499392251000856,
+     "ci": [
+      0.24361033948017324,
+      0.4742938622986564
+     ],
+     "pass": false
+    },
+    "B_to_A|AB_time": {
+     "delta_r2": -0.00044820116927957177,
+     "rmse_base": 0.7451677325542798,
+     "rmse_method": 0.7476549815185215,
+     "ci": [
+      -0.04584310369044758,
+      0.14667316571954198
+     ],
+     "pass": false
+    }
+   },
+   "pass": false,
+   "threshold": "Delta R2 >= 0.10 with a 95% episode bootstrap CI excluding zero"
+  },
+  "gate5_cross_block": {
+   "detail": {
+    "ABD": {
+     "delta_r2_A_to_B": -0.14050873269085795,
+     "delta_r2_B_to_A": -0.1740378729723009,
+     "same_sign": true,
+     "both_positive_10pct": false
+    },
+    "ABE": {
+     "delta_r2_A_to_B": -0.6332462374461683,
+     "delta_r2_B_to_A": -0.29909337981557316,
+     "same_sign": true,
+     "both_positive_10pct": false
+    },
+    "ABDE": {
+     "delta_r2_A_to_B": -0.6789316273920266,
+     "delta_r2_B_to_A": -0.5634718626224157,
+     "same_sign": true,
+     "both_positive_10pct": false
+    },
+    "F_full": {
+     "delta_r2_A_to_B": -0.6188913271402684,
+     "delta_r2_B_to_A": -0.46928561333776597,
+     "same_sign": true,
+     "both_positive_10pct": false
+    },
+    "AB_pca8": {
+     "delta_r2_A_to_B": -0.0076941699691898124,
+     "delta_r2_B_to_A": -0.06604047132949842,
+     "same_sign": true,
+     "both_positive_10pct": false
+    }
+   },
+   "pass": false,
+   "note": "sign agreement alone is not enough; the pre-registration requires the effect to be positive and >= 0.10 in both directions"
+  }
+ },
+ "n_pass": 1,
+ "n_gates": 5,
+ "verdict": "BLOCKED",
+ "secondary_verdict": "FAIL",
+ "secondary_meaning": "the closed-loop frequency-response CHARACTERISATION above ~1.5 Hz is not identifiable from this data (primary verdict BLOCKED), but the question that could be answered - do spectral features add environment information on top of static geometry and action - was answered and the answer is no"
+}
