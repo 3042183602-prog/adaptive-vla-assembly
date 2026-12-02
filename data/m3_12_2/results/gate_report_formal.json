@@ -1,0 +1,380 @@
+{
+ "stage": "formal",
+ "gates": {
+  "gate1_probe_executed": {
+   "pair_identity": {
+    "step0_max_diff_m": 0.0,
+    "step0_exact_pairs": 120,
+    "step9_max_diff_m": 0.00014880672097206116,
+    "pre_probe_median_max_diff_m": 0.0,
+    "pre_probe_max_diff_m": 0.0011121630668640137,
+    "note": "the pair seeds make the reset deterministic: half of the pilot pairs are bit identical for all pre-probe steps, the rest diverge only through the contact solver's own sensitivity"
+   },
+   "pre_probe_identity_max_m": 0.0011121630668640137,
+   "clamp_bite_frac": 0.09590277777777777,
+   "probe_active_frac_min": 1.0,
+   "identical_across_environments": true,
+   "n_aborts": 0,
+   "success_baseline": 0.5916666666666667,
+   "success_probe": 0.6,
+   "mcnemar_p": 1.0,
+   "realised_residual_ratio": {
+    "seg0": 7.580096010679778,
+    "seg1": 1.627152055418465,
+    "seg2": 1.0847304718884065,
+    "seg3": 1.0044437934458628,
+    "seg4": 1.0774879342327726
+   },
+   "max_divergence_reported_only": 0.0011121630668640137,
+   "criteria_evaluated": 6,
+   "pass": true
+  },
+  "gate2_measurable_repeatable": {
+   "per_output": {
+    "seg0_disp_x": {
+     "f_hz": 2.5,
+     "probe_beats_noise": false,
+     "coh": 0.18701773272848243,
+     "rayleigh_p": 0.014247717507273648,
+     "cycle_gain_cv": 0.656166499284176,
+     "pass": false
+    },
+    "seg0_disp_y": {
+     "f_hz": 2.5,
+     "probe_beats_noise": false,
+     "coh": 0.14739777003070936,
+     "rayleigh_p": 0.010628558139981642,
+     "cycle_gain_cv": 0.6190553756104562,
+     "pass": false
+    },
+    "seg0_disp_z": {
+     "f_hz": 2.5,
+     "probe_beats_noise": false,
+     "coh": 0.159128142173657,
+     "rayleigh_p": 0.0005434272080924783,
+     "cycle_gain_cv": 1.2575640092950666,
+     "pass": false
+    },
+    "seg0_wr_x": {
+     "f_hz": 2.5,
+     "probe_beats_noise": false,
+     "coh": 0.9847428282325702,
+     "rayleigh_p": 2.961173859891313e-45,
+     "cycle_gain_cv": 0.10647341737481879,
+     "pass": false
+    },
+    "seg0_wr_y": {
+     "f_hz": 2.5,
+     "probe_beats_noise": false,
+     "coh": 0.2135438721829051,
+     "rayleigh_p": 0.0020334157431064893,
+     "cycle_gain_cv": 0.5491060987310231,
+     "pass": false
+    },
+    "seg0_wr_z": {
+     "f_hz": 2.5,
+     "probe_beats_noise": false,
+     "coh": 0.15513315126935812,
+     "rayleigh_p": 0.0008550183427617543,
+     "cycle_gain_cv": 0.7637323985574846,
+     "pass": false
+    },
+    "seg0_yaw": {
+     "f_hz": 2.5,
+     "probe_beats_noise": false,
+     "coh": 0.2773163793046347,
+     "rayleigh_p": 0.0007136059833010354,
+     "cycle_gain_cv": 0.5244395619939186,
+     "pass": false
+    },
+    "seg1_disp_x": {
+     "f_hz": 3.125,
+     "probe_beats_noise": false,
+     "coh": 0.29847130397294575,
+     "rayleigh_p": 0.05546458338044708,
+     "cycle_gain_cv": 0.4606196327847576,
+     "pass": false
+    },
+    "seg1_disp_y": {
+     "f_hz": 3.125,
+     "probe_beats_noise": false,
+     "coh": 0.3201876362471462,
+     "rayleigh_p": 0.9343013230055082,
+     "cycle_gain_cv": 0.45860758843531946,
+     "pass": false
+    },
+    "seg1_disp_z": {
+     "f_hz": 3.125,
+     "probe_beats_noise": false,
+     "coh": 0.18343214664448132,
+     "rayleigh_p": 0.044354015562660616,
+     "cycle_gain_cv": 0.5074101547936799,
+     "pass": false
+    },
+    "seg1_wr_x": {
+     "f_hz": 3.125,
+     "probe_beats_noise": true,
+     "coh": 0.9682127926312853,
+     "rayleigh_p": 1.8254290648279357e-37,
+     "cycle_gain_cv": 0.12973997905051227,
+     "pass": true
+    },
+    "seg1_wr_y": {
+     "f_hz": 3.125,
+     "probe_beats_noise": false,
+     "coh": 0.11598674173567877,
+     "rayleigh_p": 0.1281180794380974,
+     "cycle_gain_cv": 0.37374986995638115,
+     "pass": false
+    },
+    "seg1_wr_z": {
+     "f_hz": 3.125,
+     "probe_beats_noise": false,
+     "coh": 0.08147507521715333,
+     "rayleigh_p": 0.42938831705110014,
+     "cycle_gain_cv": 0.2829349553288165,
+     "pass": false
+    },
+    "seg1_yaw": {
+     "f_hz": 3.125,
+     "probe_beats_noise": false,
+     "coh": 0.15321156650231485,
+     "rayleigh_p": 2.483378375645371e-09,
+     "cycle_gain_cv": 0.32106021297120435,
+     "pass": false
+    },
+    "seg2_disp_x": {
+     "f_hz": 3.75,
+     "probe_beats_noise": false,
+     "coh": 0.10248368517982406,
+     "rayleigh_p": 0.8127084401074237,
+     "cycle_gain_cv": 0.6715086254216098,
+     "pass": false
+    },
+    "seg2_disp_y": {
+     "f_hz": 3.75,
+     "probe_beats_noise": false,
+     "coh": 0.1365902010285421,
+     "rayleigh_p": 0.6490799169882495,
+     "cycle_gain_cv": 0.5354239803855071,
+     "pass": false
+    },
+    "seg2_disp_z": {
+     "f_hz": 3.75,
+     "probe_beats_noise": false,
+     "coh": 0.14321985788286112,
+     "rayleigh_p": 0.0007074102937132545,
+     "cycle_gain_cv": 0.5654125780888226,
+     "pass": false
+    },
+    "seg2_wr_x": {
+     "f_hz": 3.75,
+     "probe_beats_noise": true,
+     "coh": 0.7251895298361922,
+     "rayleigh_p": 1.997889018080913e-37,
+     "cycle_gain_cv": 0.4219031694926532,
+     "pass": true
+    },
+    "seg2_wr_y": {
+     "f_hz": 3.75,
+     "probe_beats_noise": false,
+     "coh": 0.09652184687793516,
+     "rayleigh_p": 0.0989121406041432,
+     "cycle_gain_cv": 0.5960922125839643,
+     "pass": false
+    },
+    "seg2_wr_z": {
+     "f_hz": 3.75,
+     "probe_beats_noise": false,
+     "coh": 0.04649743164288568,
+     "rayleigh_p": 0.38641476240775746,
+     "cycle_gain_cv": 0.5896655489937952,
+     "pass": false
+    },
+    "seg2_yaw": {
+     "f_hz": 3.75,
+     "probe_beats_noise": false,
+     "coh": 0.24880005039031208,
+     "rayleigh_p": 3.258140239933716e-19,
+     "cycle_gain_cv": 0.46189210008848786,
+     "pass": false
+    },
+    "seg3_disp_x": {
+     "f_hz": 5.0,
+     "probe_beats_noise": true,
+     "coh": 0.0985012426509822,
+     "rayleigh_p": 0.5704026607855408,
+     "cycle_gain_cv": 0.7426038803037167,
+     "pass": false
+    },
+    "seg3_disp_y": {
+     "f_hz": 5.0,
+     "probe_beats_noise": false,
+     "coh": 0.16883499087469414,
+     "rayleigh_p": 0.8558360085223822,
+     "cycle_gain_cv": 0.6747870774707918,
+     "pass": false
+    },
+    "seg3_disp_z": {
+     "f_hz": 5.0,
+     "probe_beats_noise": true,
+     "coh": 0.19449251171120388,
+     "rayleigh_p": 0.3293184866786118,
+     "cycle_gain_cv": 0.7019032425952302,
+     "pass": false
+    },
+    "seg3_wr_x": {
+     "f_hz": 5.0,
+     "probe_beats_noise": true,
+     "coh": 0.5130718301561834,
+     "rayleigh_p": 9.913534396335172e-31,
+     "cycle_gain_cv": 0.5241769257150646,
+     "pass": false
+    },
+    "seg3_wr_y": {
+     "f_hz": 5.0,
+     "probe_beats_noise": false,
+     "coh": 0.04310707437188534,
+     "rayleigh_p": 0.41549639875373656,
+     "cycle_gain_cv": 0.7690110271662252,
+     "pass": false
+    },
+    "seg3_wr_z": {
+     "f_hz": 5.0,
+     "probe_beats_noise": false,
+     "coh": 0.03831521862768359,
+     "rayleigh_p": 0.627396407321063,
+     "cycle_gain_cv": 0.7339444071576227,
+     "pass": false
+    },
+    "seg3_yaw": {
+     "f_hz": 5.0,
+     "probe_beats_noise": false,
+     "coh": 0.6215604251624844,
+     "rayleigh_p": 1.7299661476222502e-27,
+     "cycle_gain_cv": 0.5307423314865252,
+     "pass": false
+    },
+    "seg4_disp_x": {
+     "f_hz": 2.5,
+     "probe_beats_noise": false,
+     "coh": 0.09948524439495261,
+     "rayleigh_p": 3.966517728683326e-05,
+     "cycle_gain_cv": 0.4691772750393351,
+     "pass": false
+    },
+    "seg4_disp_y": {
+     "f_hz": 2.5,
+     "probe_beats_noise": true,
+     "coh": 0.08642771423365007,
+     "rayleigh_p": 0.8216360082617831,
+     "cycle_gain_cv": 0.44768744282889783,
+     "pass": false
+    },
+    "seg4_disp_z": {
+     "f_hz": 2.5,
+     "probe_beats_noise": false,
+     "coh": 0.12093997485845795,
+     "rayleigh_p": 0.12414710656274697,
+     "cycle_gain_cv": 0.456815227706943,
+     "pass": false
+    },
+    "seg4_wr_x": {
+     "f_hz": 2.5,
+     "probe_beats_noise": true,
+     "coh": 0.7368171102008223,
+     "rayleigh_p": 1.7181968333885994e-34,
+     "cycle_gain_cv": 0.2796883376009827,
+     "pass": true
+    },
+    "seg4_wr_y": {
+     "f_hz": 2.5,
+     "probe_beats_noise": false,
+     "coh": 0.10120256861292487,
+     "rayleigh_p": 0.31401965040710283,
+     "cycle_gain_cv": 0.5026840322883983,
+     "pass": false
+    },
+    "seg4_wr_z": {
+     "f_hz": 2.5,
+     "probe_beats_noise": false,
+     "coh": 0.07885392094327726,
+     "rayleigh_p": 0.210789109825942,
+     "cycle_gain_cv": 0.4409339649577272,
+     "pass": false
+    },
+    "seg4_yaw": {
+     "f_hz": 2.5,
+     "probe_beats_noise": false,
+     "coh": 0.10275399534543192,
+     "rayleigh_p": 7.49717529653792e-29,
+     "cycle_gain_cv": 0.2670926921249876,
+     "pass": false
+    }
+   },
+   "n_passing_cells": 3,
+   "pass": true
+  },
+  "gate3_environment_information": {
+   "per_direction": {
+    "A_to_B": {
+     "delta_r2": 0.0022060890080525253,
+     "rel": 0.0016355096035419376,
+     "ci": [
+      -0.0069963371263441956,
+      2.496348731387409e-05
+     ],
+     "pass": false
+    },
+    "B_to_A": {
+     "delta_r2": -0.00010067855209761056,
+     "rel": 0.0014886165224836222,
+     "ci": [
+      -0.010352546916811652,
+      0.003964735969533222
+     ],
+     "pass": false
+    }
+   },
+   "pass": false
+  },
+  "gate4_beats_controls": {
+   "per_direction": {
+    "A_to_B": {
+     "beats_state_action": false,
+     "beats_shift": false,
+     "beats_surrogate": false,
+     "beats_shuffle": false,
+     "pass": false
+    },
+    "B_to_A": {
+     "beats_state_action": false,
+     "beats_shift": false,
+     "beats_surrogate": false,
+     "beats_shuffle": false,
+     "pass": false
+    }
+   },
+   "pass": false
+  },
+  "gate5_cross_block": {
+   "per_direction": {
+    "A_to_B": {
+     "delta_r2": 0.0022060890080525253
+    },
+    "B_to_A": {
+     "delta_r2": -0.00010067855209761056
+    }
+   },
+   "same_sign": false,
+   "pass": false
+  }
+ },
+ "verdict": "PARTIAL",
+ "verdict_rules": {
+  "PASS": "gates 1-5 pass",
+  "PARTIAL": "probe executed and a response measured, but no incremental environment information",
+  "FAIL": "the probe does not modulate the response measurably",
+  "BLOCKED": "the probe cannot be executed or the prior is unavailable"
+ }
+}

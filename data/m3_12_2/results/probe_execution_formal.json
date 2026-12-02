@@ -1,0 +1,72 @@
+{
+ "stage": "formal",
+ "design_amplitude": 0.01,
+ "probe_start": 14,
+ "probe_channel": 0,
+ "n_pairs": 120,
+ "identical_across_environments": true,
+ "n_distinct_probe_patterns": 1,
+ "clamp_bite_frac": 0.09590277777777777,
+ "clamp_bite_frac_max": 0.5166666666666667,
+ "probe_active_frac_min": 1.0,
+ "n_aborts": 0,
+ "success_baseline": 0.5916666666666667,
+ "success_probe": 0.6,
+ "success_discordant_pairs": 3,
+ "mcnemar_p": 1.0,
+ "realised_residual_per_segment": {
+  "seg0": {
+   "f_hz": 2.5,
+   "median_abs": 0.07580096010679778,
+   "median_abs_no_probe": 0.06907982098444757,
+   "design_amplitude": 0.01,
+   "ratio_to_design": 7.580096010679778,
+   "input_snr_vs_policy": 1.0972952596947725,
+   "ema_uncompensated_ratio": 0.21821789023599242
+  },
+  "seg1": {
+   "f_hz": 3.125,
+   "median_abs": 0.01627152055418465,
+   "median_abs_no_probe": 0.010749185782747429,
+   "design_amplitude": 0.01,
+   "ratio_to_design": 1.627152055418465,
+   "input_snr_vs_policy": 1.5137444717255362,
+   "ema_uncompensated_ratio": 0.18063600849985217
+  },
+  "seg2": {
+   "f_hz": 3.75,
+   "median_abs": 0.010847304718884065,
+   "median_abs_no_probe": 0.003424873359242499,
+   "design_amplitude": 0.01,
+   "ratio_to_design": 1.0847304718884065,
+   "input_snr_vs_policy": 3.1672133772803885,
+   "ema_uncompensated_ratio": 0.15617376188860607
+  },
+  "seg3": {
+   "f_hz": 5.0,
+   "median_abs": 0.010044437934458628,
+   "median_abs_no_probe": 0.001582369021987556,
+   "design_amplitude": 0.01,
+   "ratio_to_design": 1.0044437934458628,
+   "input_snr_vs_policy": 6.347721545914856,
+   "ema_uncompensated_ratio": 0.12803687993289598
+  },
+  "seg4": {
+   "f_hz": 2.5,
+   "median_abs": 0.010774879342327726,
+   "median_abs_no_probe": 0.00264264486697485,
+   "design_amplitude": 0.01,
+   "ratio_to_design": 1.0774879342327726,
+   "input_snr_vs_policy": 4.077308864683811,
+   "ema_uncompensated_ratio": 0.21821789023599242
+  }
+ },
+ "pair_identity": {
+  "step0_max_diff_m": 0.0,
+  "step0_exact_pairs": 120,
+  "step9_max_diff_m": 0.00014880672097206116,
+  "pre_probe_median_max_diff_m": 0.0,
+  "pre_probe_max_diff_m": 0.0011121630668640137,
+  "note": "the pair seeds make the reset deterministic: half of the pilot pairs are bit identical for all pre-probe steps, the rest diverge only through the contact solver's own sensitivity"
+ }
+}

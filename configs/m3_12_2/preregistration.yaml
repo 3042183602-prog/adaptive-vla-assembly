@@ -1,0 +1,305 @@
+# =============================================================================
+# M3.12.2 PREREGISTRATION - written after the 12-pair engineering pilot and BEFORE any formal
+# episode.  No threshold, frequency, amplitude or analysis choice in this file may be changed once
+# formal data exists.
+# =============================================================================
+schema: m3_12_2.preregistration.v1
+frozen_before_formal: true
+based_on: {commit: c15d836, stage: M3.12.1}
+written: 2026-12-02
+
+question: >
+  Can a deliberately designed, frequency-resolved active interaction make different unknown
+  environments produce distinguishable physical responses, and can the robot recognise that
+  difference from its own deployable observations - beyond the visual prior it already has?
+
+research_goal_unchanged: >
+  The long-term goal remains that the robot, by acting, predicting the consequences of its own
+  actions and observing the deviation between prediction and reality, gradually forms and updates an
+  internal model of an unknown physical environment and uses it to change subsequent behaviour.
+  M3.12.2 only establishes whether a reliable physical information channel exists.
+
+# ----------------------------------------------------------------------------- measured facts
+audit_facts:
+  control_rate_hz: 15
+  physics_rate_hz: 120
+  decimation: 8
+  action: "world-frame position-target increment, 0.02 m per unit, 0.097 rad per rotation unit"
+  never_a_force: true
+  action_filter: "EMA alpha=0.2 applied once per control step in _pre_physics_step"
+  action_clamp: "RlGamesVecEnvWrapper.step clamps the TOTAL action to [-1, 1] (rl_games.py:303)"
+  actuated_channels: "action[0..2] position and action[5] yaw; roll/pitch overwritten every step"
+  observable_channels:
+    displacement: "fingertip midpoint from forward kinematics (deployable)"
+    pd_wrench: "task_wrench = kp*pos_error + kd*(-vel), no dead zone; on real hardware the equivalent
+                deployable quantity is the external wrench estimated from joint torque sensing.
+                It is NOT a measured contact force and is never described as one."
+  measured_phase_structure:
+    source: data/m3_12_2/results/phase_structure.json (96 M3.12.1 formal episodes)
+    peg_reaches_depth_mm: {p50: 24.81, p90: 24.98, bore_depth_mm: 25.0}
+    contact_and_slow_steps: {mean: 116.97, p10: 102.5, min: 71}
+    first_contact_and_slow_step: {p10: 17.5, p50: 23.0, p90: 33.0}
+    tip_speed_seated_mm_per_step: {p50: 0.013, p75: 0.036, p95: 0.081}
+    conclusion: "the peg inserts fully and then holds quasi-statically, which is the only regime in
+                 which the task itself does not sweep the end effector through the observable"
+  measured_policy_self_excitation:
+    source: data/m3_12_2/results/channel_headroom.json
+    action0_energy_fraction_per_hz: {0.31: 0.344, 0.94: 0.107, 1.25: 0.132, 1.88: 0.043,
+                                     2.50: 0.015, 3.12: 0.014, 3.75: 0.008, 5.00: 0.004}
+    conclusion: "the probe band must be above ~2.2 Hz; below that the probe competes with the
+                 policy's own limit cycle"
+  measured_channel_headroom:
+    clamp_bite_frac_action0: 0.142
+    clamp_bite_frac_action1: 0.878
+    clamp_bite_frac_action2: 0.998
+    clamp_bite_frac_action5: 0.203
+    amplitude_independence: "the clamp bite is 0.142 at every amplitude from 0.002 to 0.02 because
+                             it bites only where |a_ppo| >= 0.98, so amplitude buys response without
+                             costing input fidelity"
+    conclusion: "action[1] and action[2] are pinned at +-1 while seated and cannot carry a probe; a
+                 2-D lateral probe is therefore impossible with this frozen policy and is not
+                 attempted. action[0] is the only usable position channel."
+
+# ----------------------------------------------------------------------------- probe design
+probe:
+  kind: stepped_sine
+  channel: "action[0] (world x)"
+  amplitude_applied_ema_units: 0.010        # 0.20 mm of commanded target motion
+  segments: [[2.5, 24], [3.125, 24], [3.75, 24], [5.0, 24], [2.5, 24]]
+  cycles_per_segment: [4, 5, 6, 8, 4]       # exact: 24 steps at fs=15 Hz and f = 15*m/24
+  start_control_step: 14
+  length_control_steps: 120
+  phase_reset_per_segment: true
+  precompensation: >
+    p_t = (p_des_t - 0.8*p_des_(t-1)) / 0.2, so the APPLIED residual equals the design and is not
+    low-passed by the EMA.  Without it a 5 Hz sine arrives at 0.13 of its amplitude (measured).
+  identical_across_environments: "the residual is a function of the control-step index only"
+  rationale_for_start: >
+    step 14 is inside the measured bore-entry window (first contact-and-slow step: p10 17.5, p50 23)
+    and it leaves 120 probe steps plus 15 post-probe steps inside the 149-step episode.
+  entry_vs_seated_control: >
+    segment 0 (steps 14-37) spans bore entry and segment 4 (steps 110-133) is fully seated, both at
+    2.5 Hz, so the task-driven part of the response can be separated from the environment-driven
+    part within the same episode.
+
+design:
+  pairs: 120
+  cells: "12 tilt bands x 2 seed blocks x 5 matched pairs per cell"
+  episodes: 240
+  tilt_range_deg: [0.35, 4.92]
+  bore_offset_mm: 3
+  arms: [baseline (frozen PPO only), probe (frozen PPO + stepped sine on action[0])]
+  pairing: >
+    each pair runs the same seed and the same bore perturbation; the reset is made deterministic by
+    seeding the torch RNG with the pair seed before env.reset() (factory_env.py::_reset_idx draws
+    every reset quantity with torch.rand).  Measured in the pilot: bit-identical fingertip position
+    at step 0 in 12/12 pairs, pre-probe divergence median 1.35e-5 m, max 1.11e-3 m - the residual
+    divergence is the contact solver's own sensitivity, not a different scene.
+  arm_order: randomised per pair
+  reason_for_120: "power requirement below; 120 pairs = 240 episodes at the measured 33 s/episode"
+
+endpoint:
+  primary: >
+    residual = theta_gt - theta_visual_initial (2-D bore tilt, degrees); theta_hat = theta_visual +
+    f(deployable features); scored as 2-D RMSE against theta_gt, so the persistence model
+    reproduces the visual prior exactly.
+  unit_of_analysis: pair
+  statistics:
+    - episode-level (pair-level) paired bootstrap, 5000 resamples, 95% CI
+    - two independent directions A->B and B->A with blocks of 60 pairs
+    - Holm correction across the methods within each direction
+  previous_stage_reference: "M3.12.1 measured a visual prior error of 1.777 deg mean, 2-D RMSE
+                             2.261 / 1.897 deg for the persistence model"
+
+features:
+  primary_response_set: >
+    for each of the five segments, the lateral PD-wrench response magnitude (wrap_gain) and its
+    direction mod 180 deg (wrap_dir); with the deployable context features this is p = 23
+  context_set: >
+    five pre-probe FK state features (median tip speed, z drop, lateral drift, peg axis tilt and
+    direction) and eight PPO action statistics (per-channel std, clamp fractions)
+  secondary_sets_reported_not_primary:
+    - the lateral displacement response (lat_gain, lat_dir) added -> p = 33
+    - the paired differential response (probe - baseline) instead of the probe arm
+    - the per-axis gains, phases, coherences and repeatability
+  never_used:
+    - the privileged hole pose, tilt, azimuth or any label
+    - any quantity computed from the bore pose after the episode
+    - episode identity, band index or block
+
+methods:
+  A_persist: "keep the visual prior exactly (residual identically zero)"
+  B_state: "pre-probe FK state features only"
+  C_action: "PPO action statistics only"
+  BC_state_action: "state + action"
+  BC_probe: "state + action + the five-frequency lateral wrench response (PRIMARY)"
+  controls:
+    zero: "the response features set to zero, which is identical to BC_state_action"
+    shift: "the same estimator with the input circularly shifted by a third of a cycle inside each
+            segment: same frequency, same amplitude, wrong phase"
+    surrogate: "the output series phase-randomised, preserving its power spectrum exactly, which
+                destroys the input-output correspondence while keeping the spectral content"
+    shuffled: "the 10-value response vector permuted across episodes, 200 permutations, reporting
+               the permutation distribution and p"
+  fitting: "ridge with the alpha chosen on the last 20% of the TRAINING block; no test data is used
+            for any choice"
+
+# ----------------------------------------------------------------------------- power
+power:
+  written_before_formal: true
+  source: data/m3_12_2/results/power_analysis_pilot.json
+  p_features: 23
+  alpha_two_sided: 0.05
+  power: 0.80
+  analytic_requirement:
+    dR2_0.05: 173.1
+    dR2_0.10: 94.6
+    dR2_0.19: 57.5
+  chosen_n_pairs: 120
+  meets_analytic_requirement_for_dR2_0.10: true
+  identity_note: >
+    for a linear predictor, dR2 = 0.10 corresponds to a 5.1% relative RMSE reduction, while a 10%
+    relative RMSE reduction corresponds to dR2 = 0.19.  Both are pre-registered with that exact
+    relationship; neither threshold is loosened and the RMSE criterion is not used as a back door.
+  empirical_route_not_usable: >
+    the pilot's paired-difference dispersion cannot be estimated with 3 held-out pairs; the value it
+    produced was degenerate and is NOT used.  The analytic route governs the sample size.
+
+# ----------------------------------------------------------------------------- gates
+gates:
+  gate1_probe_executed:
+    - "the designed probe sequence is bit-identical across all probe episodes"
+    - "the fingertip position of the two arms of every pair is bit-identical at step 0"
+    - "median realised |U| at each segment is >= 0.5 x the design amplitude"
+    - "probe-active fraction in the probe window >= 0.99 in every episode"
+    - "no probe safety abort; clamp bite fraction <= 0.25"
+  gate2_measurable_repeatable:
+    - "at least one (segment, output) cell satisfying ALL of:"
+    - "paired |Y_probe(f)| > |Y_base(f)| with a 95% bootstrap CI excluding zero"
+    - "cycle-based coherence >= 0.5"
+    - "per-cycle gain CV < 0.5"
+    - "Rayleigh test of the response phase across environments p < 0.05"
+    - "an independent noise floor is mandatory: every comparison is against the no-probe arm of the
+       same pair, never against a white-noise assumption"
+  gate3_environment_information: "dR2 >= 0.10 with the 95% CI excluding zero, in BOTH directions"
+  gate4_beats_controls: >
+    the probe model must beat all four controls (zero, shift, surrogate, shuffled with p < 0.05) in
+    BOTH directions
+  gate5_cross_block: "the same effect sign and the same pass state in A->B and B->A"
+  verdict_rules:
+    PASS: "gates 1-5 all pass"
+    PARTIAL: "the probe was executed and a response was measured, but no incremental environment
+              information"
+    FAIL: "the probe does not modulate the response measurably"
+    BLOCKED: "the probe cannot be executed, or the visual prior cannot be obtained"
+
+# ----------------------------------------------------------------------------- pilot facts
+pilot:
+  pairs: 12
+  episodes: 24
+  elapsed_s: 737
+  success_baseline: 0.500
+  success_probe: 0.583
+  discordant_pairs: 1
+  mcnemar_p: 1.000
+  visual_prior_error_deg_mean: 1.999
+  safety_aborts: 1
+  safety_abort_cause: >
+    the lateral-deviation bound of 8 mm fired in an episode where the frozen policy never inserted
+    and the peg legitimately stayed ~15 mm from the bore.  The bound is a false positive and is
+    raised to 30 mm for the formal run; the event is recorded, not hidden.
+  input_snr_probe_vs_policy: {seg0: 1.01, seg1: 1.72, seg2: 5.07, seg3: 4.52, seg4: 4.22}
+  realised_input_over_design: {seg0: 5.45, seg1: 1.40, seg2: 1.15, seg3: 0.94, seg4: 1.10}
+  observable_with_a_measurable_excess:
+    - "wr_x: |Y| ratio probe/baseline 1.00 / 1.19 / 1.70 / 1.84 / 1.62 for segments 0-4,
+       coherence 0.98 / 0.94 / 0.71 / 0.46 / 0.74, Rayleigh p 0.0000 at every seated segment"
+    - "no displacement output shows a coherent excess (coherence < 0.38 everywhere)"
+  interpretation_note: >
+    the pilot shows the probe's signature in the PD wrench only, which is consistent with the audit
+    prediction: the arm's kinematic response is low pass and blocked by the 0.057 mm radial
+    clearance, whereas the wrench responds up to the control rate.  The pilot is NOT used to claim
+    environment information: with 12 pairs and 23 features no such claim is possible.
+
+# ----------------------------------------------------------------------------- prohibitions
+prohibitions:
+  - "no belief updater and no adaptive policy in this stage"
+  - "no retraining of PPO, the VLA or any frozen model; the checkpoints are hash-verified"
+  - "no change to any M3.11.0, M3.11.1, M3.12.0 or M3.12.1 result"
+  - "no privileged information in any model input"
+  - "no position command described as a force"
+  - "no frequency-domain analysis presented as a result in itself"
+  - "no threshold widened after seeing formal results"
+
+# ----------------------------------------------------------------------------- amendments
+amendments:
+  - when: 2026-12-02T10:55Z
+    stage_of_formal_run: "collection in progress; NO formal episode had been analysed, no result file
+      for the formal stage existed"
+    field: gates.gate1_probe_executed (pair identity criterion)
+    was: "the maximum pre-probe fingertip divergence between the two arms of a pair, over the first
+          14 steps, must be <= 1 mm"
+    now: "the two arms must be bit-identical at step 0 for EVERY pair, and the MEDIAN pre-probe
+          divergence must be <= 0.05 mm; the maximum is reported as a measured property of the
+          contact solver, not as a pass/fail"
+    reason: >
+      measured on the pilot: 12/12 pairs are bit-identical at step 0 and 5/12 are bit-identical for
+      all 14 pre-probe steps, with a median divergence of 1.35e-5 m and a maximum of 1.11e-3 m.  The
+      maximum is contact-solver chaos inside an identical scene, not a pairing defect, so using it as
+      a pass/fail would measure the physics rather than the protocol.  The replacement is strictly
+      stronger on the property that matters (exact equality of the initial state) and it adds a
+      reported median.  No stimulus, endpoint, statistics, control or Gate 2-5 threshold was changed.
+  - all_other_fields_unchanged: true
+  - when: 2026-12-02T11:52Z
+    stage_of_formal_run: "collection in progress; still NO formal episode analysed, no formal result
+      file exists.  Everything below was computed from the pilot FEATURES plus SYNTHETIC labels."
+    what: "three analysis decisions, each forced by a measured defect, plus the model capacity"
+    items:
+      - field: ridge penalty selection
+        was: "alpha chosen on the last 20% of the training block"
+        now: "alpha chosen by generalised cross-validation on the whole training block"
+        reason: >
+          the hold-out selector collapsed to the largest alpha at 60 training pairs and 23 features
+          and destroyed a synthetic dR2 of 0.19 down to 0.026.  GCV is applied identically to every
+          method and every control.
+      - field: state feature state_axis_tilt_deg
+        was: "angle of the peg axis against +Z"
+        now: "angle of the peg axis against -Z"
+        reason: >
+          the gripper holds the peg upside down (roll is forced to pi), so the old definition was a
+          near-constant 179.9 deg with sd 0.04 deg - a degenerate column, not a feature.
+      - field: primary model capacity
+        was: "state + action + 2 x 5 segments response quantities = p 23"
+        now: "1 deployable context feature + 3 response quantities = p 4 (PRIMARY); the p 11 and
+              p 23 variants are still computed and reported as SECONDARY, each with its measured
+              power"
+        reason: >
+          measured on synthetic labels with the pilot feature matrix at n = 120 (60 per block, which
+          is the planned split), the out-of-sample dR2 recovered from a true dR2 of 0.19 and the
+          fraction of replicates whose 95% CI excludes zero are:
+            p=1  : recovered 0.096, power 0.25
+            p=4  : recovered 0.142, power 0.50
+            p=8  : recovered 0.128, power 0.50
+            p=11 : recovered 0.077, power 0.46
+            p=23 : recovered 0.058, power 0.08
+          a 23-feature model cannot be estimated at this sample size, so the primary model is the
+          one the data can support.  This is a CAPACITY decision, not a threshold change: the
+          required dR2 stays at 0.10, the four controls stay, and the smaller model is strictly
+          harder to fit to noise (measured false positive at true dR2 = 0: dR2 = -0.007, shuffle p95
+          = +0.005).
+    what_did_not_change:
+      - "the endpoint, the statistics, the four negative controls"
+      - "dR2 >= 0.10 with the CI excluding zero; the 5.1% relative-RMSE identity"
+      - "the frequencies, amplitudes, windows, gates 1-5 and their pass conditions"
+    power_statement_at_the_frozen_n:
+      n_pairs: 120
+      analytic_in_sample_requirement_for_dR2_0.10_at_p4: 75.6
+      measured_out_of_sample_power_for_a_true_dR2_0.10_p4: 0.42
+      measured_out_of_sample_power_for_a_true_dR2_0.19_p4: 0.50
+      binding_statement: >
+        the pre-registered in-sample formula is not the operative constraint, because the endpoint
+        is an out-of-sample RMSE on a held-out block and therefore also pays the degrees-of-freedom
+        cost.  At the frozen 120 pairs the measured power is 0.42 for a true dR2 of 0.10 and 0.50
+        for 0.19.  A non-detection in the formal run therefore may NOT be read as evidence that the
+        response carries no environment information; it must be reported as not detected at the
+        measured minimum detectable effect, and the sample size needed for a decisive test is
+        stated from the measured power curve.

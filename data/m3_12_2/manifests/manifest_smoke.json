@@ -1,0 +1,94 @@
+{
+ "stage": "smoke",
+ "task": "IsaacContrib-Factory-PegInsert-Direct",
+ "pairs": [
+  {
+   "pair_index": 0,
+   "band": 0,
+   "block": "A",
+   "seed": 20270601,
+   "order": [
+    "baseline",
+    "probe"
+   ],
+   "baseline": {
+    "tag": "p000_baseline",
+    "steps": 149,
+    "success": true,
+    "probe_killed": null,
+    "depth_max_mm": 24.99512225490177,
+    "contact_force_max_n": null
+   },
+   "probe": {
+    "tag": "p000_probe",
+    "steps": 149,
+    "success": true,
+    "probe_killed": null,
+    "depth_max_mm": 24.91881191461187,
+    "contact_force_max_n": null
+   }
+  },
+  {
+   "pair_index": 1,
+   "band": 1,
+   "block": "B",
+   "seed": 20271608,
+   "order": [
+    "probe",
+    "baseline"
+   ],
+   "probe": {
+    "tag": "p001_probe",
+    "steps": 149,
+    "success": true,
+    "probe_killed": null,
+    "depth_max_mm": 24.97546096042588,
+    "contact_force_max_n": null
+   },
+   "baseline": {
+    "tag": "p001_baseline",
+    "steps": 149,
+    "success": true,
+    "probe_killed": null,
+    "depth_max_mm": 24.99316037910362,
+    "contact_force_max_n": null
+   }
+  }
+ ],
+ "n_pairs": 2,
+ "bands": 12,
+ "tilt_range_deg": [
+  0.35,
+  4.92
+ ],
+ "offset_mmm": 3.0,
+ "segments": [
+  [
+   5.0,
+   24
+  ],
+  [
+   3.75,
+   24
+  ],
+  [
+   2.5,
+   24
+  ],
+  [
+   1.875,
+   24
+  ],
+  [
+   5.0,
+   24
+  ]
+ ],
+ "probe_amplitude": 0.006,
+ "probe_start": 14,
+ "probe_channel": 0,
+ "block_rule": "pairs 0..n/2-1 = block A, the rest = block B (pre-registered)",
+ "pairing": "same seed, same environment perturbation, arm order randomised",
+ "started": "2026-12-02T02:05:34Z",
+ "elapsed_s": 129.6712184639182
+}

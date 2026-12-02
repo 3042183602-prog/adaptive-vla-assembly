@@ -1,0 +1,120 @@
+{
+ "stage": "smoke2",
+ "task": "IsaacContrib-Factory-PegInsert-Direct",
+ "pairs": [
+  {
+   "pair_index": 0,
+   "band": 0,
+   "block": "A",
+   "seed": 20270601,
+   "order": [
+    "baseline",
+    "probe"
+   ],
+   "baseline": {
+    "tag": "p000_baseline",
+    "steps": 149,
+    "success": true,
+    "probe_killed": null,
+    "depth_max_mm": 24.91630742193283,
+    "contact_force_max_n": null
+   },
+   "probe": {
+    "tag": "p000_probe",
+    "steps": 149,
+    "success": true,
+    "probe_killed": null,
+    "depth_max_mm": 24.914306428732317,
+    "contact_force_max_n": null
+   }
+  },
+  {
+   "pair_index": 1,
+   "band": 1,
+   "block": "B",
+   "seed": 20271608,
+   "order": [
+    "probe",
+    "baseline"
+   ],
+   "probe": {
+    "tag": "p001_probe",
+    "steps": 149,
+    "success": true,
+    "probe_killed": null,
+    "depth_max_mm": 24.987692039203427,
+    "contact_force_max_n": null
+   },
+   "baseline": {
+    "tag": "p001_baseline",
+    "steps": 149,
+    "success": true,
+    "probe_killed": null,
+    "depth_max_mm": 24.987472839145582,
+    "contact_force_max_n": null
+   }
+  },
+  {
+   "pair_index": 2,
+   "band": 2,
+   "block": "B",
+   "seed": 20272615,
+   "order": [
+    "baseline",
+    "probe"
+   ],
+   "baseline": {
+    "tag": "p002_baseline",
+    "steps": 149,
+    "success": true,
+    "probe_killed": null,
+    "depth_max_mm": 24.95259193792055,
+    "contact_force_max_n": null
+   },
+   "probe": {
+    "tag": "p002_probe",
+    "steps": 149,
+    "success": true,
+    "probe_killed": null,
+    "depth_max_mm": 24.95333359815119,
+    "contact_force_max_n": null
+   }
+  }
+ ],
+ "n_pairs": 3,
+ "bands": 12,
+ "tilt_range_deg": [
+  0.35,
+  4.92
+ ],
+ "offset_mmm": 3.0,
+ "segments": [
+  [
+   2.5,
+   24
+  ],
+  [
+   3.125,
+   24
+  ],
+  [
+   3.75,
+   24
+  ],
+  [
+   5.0,
+   24
+  ],
+  [
+   2.5,
+   24
+  ]
+ ],
+ "probe_amplitude": 0.01,
+ "probe_start": 14,
+ "probe_channel": 0,
+ "block_rule": "pairs 0..n/2-1 = block A, the rest = block B (pre-registered)",
+ "pairing": "same seed, same environment perturbation, arm order randomised",
+ "started": "2026-12-02T02:14:02Z",
+ "elapsed_s": 194.28237334697042
+}

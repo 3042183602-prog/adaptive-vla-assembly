@@ -1,0 +1,68 @@
+{
+ "stage": "pilot",
+ "n_pilot_pairs": 12,
+ "p_features": 4,
+ "feature_keys": [
+  "seg2_P_wrap_gain",
+  "seg4_P_wrap_dir",
+  "seg4_P_wrap_gain",
+  "state_axis_tilt_deg"
+ ],
+ "empirical_route_features": [
+  "seg3_P_wrap_gain",
+  "seg4_P_wrap_gain",
+  "state_axis_tilt_deg"
+ ],
+ "residual_rms_deg": 2.37092712440597,
+ "pilot_relative_improvement": 0.0008697730746339863,
+ "pilot_paired_sd_deg": 0.002657220276868432,
+ "identity": {
+  "dR2_to_rel_rmse": "rel_rmse = 1 - sqrt(1 - dR2)",
+  "dR2_0.10_means_rel_rmse": 0.05131670194948623,
+  "rel_rmse_0.10_means_dR2": 0.19
+ },
+ "routes": {
+  "analytic_dR2_0.05": {
+   "dR2": 0.05,
+   "f2": 0.052631578947368425,
+   "lambda": 7.848875584890633,
+   "n_required": 154.128636112922,
+   "implied_rel_rmse": 0.025320565519103666
+  },
+  "analytic_dR2_0.10": {
+   "dR2": 0.1,
+   "f2": 0.11111111111111112,
+   "lambda": 7.848875584890633,
+   "n_required": 75.6398802640157,
+   "implied_rel_rmse": 0.05131670194948623
+  },
+  "analytic_dR2_0.19": {
+   "dR2": 0.19,
+   "f2": 0.2345679012345679,
+   "lambda": 7.848875584890633,
+   "n_required": 38.460995914533754,
+   "implied_rel_rmse": 0.09999999999999998
+  },
+  "empirical_rel_0.05": {
+   "target_rel_rmse": 0.05,
+   "delta_deg": 0.0999503779454309,
+   "sd_paired_deg": 0.002657220276868432,
+   "n_required": 0.005547456547840166,
+   "note": "sigma_d from an over-fitted pilot model is an upper bound, so this n is conservative"
+  },
+  "empirical_rel_0.10": {
+   "target_rel_rmse": 0.1,
+   "delta_deg": 0.1999007558908618,
+   "sd_paired_deg": 0.002657220276868432,
+   "n_required": 0.0013868641369600414,
+   "note": "sigma_d from an over-fitted pilot model is an upper bound, so this n is conservative"
+  }
+ },
+ "max_n_required": 154.128636112922,
+ "cost_per_episode_s": 33.0,
+ "feasible_pairs": 120,
+ "feasible_episodes": 240,
+ "feasible_hours": 2.2,
+ "analytic_requirement_met": true,
+ "empirical_requirement_met": true
+}
