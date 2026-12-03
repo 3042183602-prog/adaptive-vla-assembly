@@ -1,0 +1,410 @@
+{
+ "stage": "pi05_bootstrap",
+ "task": "official pi0.5 (pi05_droid) inference smoke test",
+ "host": "shanghai-System-Product-Name",
+ "started": "2026-12-03T07:44:07Z",
+ "argv": [
+  "scripts/pi05_smoke_test.py",
+  "--prompt",
+  "insert the peg into the hole",
+  "--runs",
+  "4",
+  "--gpu",
+  "0"
+ ],
+ "cuda_visible_devices": "0",
+ "openpi_data_home": "/home/student4/experiments/pi05_bootstrap/model_cache",
+ "gpu_before": [
+  {
+   "index": 0,
+   "used_MiB": 652,
+   "total_MiB": 97887,
+   "util_pct": 0
+  },
+  {
+   "index": 1,
+   "used_MiB": 78809,
+   "total_MiB": 97887,
+   "util_pct": 0
+  }
+ ],
+ "versions": {
+  "python": "3.11.18",
+  "jax": "0.5.3",
+  "jax_backend": "gpu",
+  "jax_devices": [
+   "cuda:0"
+  ],
+  "openpi_path": "/home/student4/experiments/pi05_bootstrap/repos/openpi/src/openpi/__init__.py",
+  "flax": "0.10.2",
+  "numpy": "1.26.4"
+ },
+ "config": {
+  "name": "pi05_droid",
+  "model_type": "ModelType.PI05",
+  "action_dim": 32,
+  "action_horizon": 15,
+  "max_token_len": 200,
+  "dtype": "bfloat16",
+  "pi05": true,
+  "paligemma_variant": "gemma_2b",
+  "action_expert_variant": "gemma_300m",
+  "image_resolution": [
+   224,
+   224
+  ],
+  "data_transforms": {
+   "inputs": [
+    "DroidInputs"
+   ],
+   "outputs": [
+    "DroidOutputs"
+   ]
+  }
+ },
+ "checkpoint": {
+  "uri": "gs://openpi-assets/checkpoints/pi05_droid",
+  "local_path": "/home/student4/experiments/pi05_bootstrap/model_cache/openpi-assets/checkpoints/pi05_droid",
+  "resolve_s": 0.0,
+  "was_already_cached": true,
+  "n_files": 187,
+  "bytes": 12429488932,
+  "size_gb": 11.576
+ },
+ "load_s": 4.84,
+ "gpu_after_load": [
+  {
+   "index": 0,
+   "used_MiB": 9455,
+   "total_MiB": 97887,
+   "util_pct": 0
+  },
+  {
+   "index": 1,
+   "used_MiB": 78809,
+   "total_MiB": 97887,
+   "util_pct": 0
+  }
+ ],
+ "input_raw": {
+  "observation/exterior_image_1_left": {
+   "shape": [
+    224,
+    224,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "observation/wrist_image_left": {
+   "shape": [
+    224,
+    224,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "observation/joint_position": {
+   "shape": [
+    7
+   ],
+   "dtype": "float64"
+  },
+  "observation/gripper_position": {
+   "shape": [
+    1
+   ],
+   "dtype": "float64"
+  },
+  "prompt": {
+   "type": "str",
+   "len": 28,
+   "value": "insert the peg into the hole"
+  }
+ },
+ "input_transformed": {
+  "state": {
+   "shape": [
+    8
+   ],
+   "dtype": "float64"
+  },
+  "image": {
+   "base_0_rgb": {
+    "shape": [
+     224,
+     224,
+     3
+    ],
+    "dtype": "uint8"
+   },
+   "left_wrist_0_rgb": {
+    "shape": [
+     224,
+     224,
+     3
+    ],
+    "dtype": "uint8"
+   },
+   "right_wrist_0_rgb": {
+    "shape": [
+     224,
+     224,
+     3
+    ],
+    "dtype": "uint8"
+   }
+  },
+  "image_mask": {
+   "base_0_rgb": {
+    "type": "bool",
+    "value": true
+   },
+   "left_wrist_0_rgb": {
+    "type": "bool",
+    "value": true
+   },
+   "right_wrist_0_rgb": {
+    "type": "bool",
+    "value": false
+   }
+  },
+  "prompt": {
+   "type": "str",
+   "len": 28,
+   "value": "insert the peg into the hole"
+  }
+ },
+ "input_note": "make_droid_example() produces random uint8 images and random state; the prompt is replaced by the caller's instruction. DroidInputs maps them to state (8,) = 7 joint + 1 gripper, base_0_rgb / left_wrist_0_rgb / right_wrist_0_rgb images with masks.",
+ "expected_output_shape": [
+  15,
+  8
+ ],
+ "expected_output_note": "model action_horizon=15 from config; DroidOutputs returns actions[..., :8] (7 joints + gripper) out of the model's 32-D action vector",
+ "saved_actions": "/home/student4/experiments/pi05_bootstrap/results/smoke_actions.npy",
+ "runs": [
+  {
+   "run": 1,
+   "wall_s": 22.843,
+   "infer_ms_reported": 22532.25,
+   "actions_shape": [
+    15,
+    8
+   ],
+   "actions_dtype": "float64",
+   "finite": true,
+   "has_nan": false,
+   "has_inf": false,
+   "min": -0.5061367634180783,
+   "max": 0.8869352477828265,
+   "mean": -0.024122656778236714,
+   "std": 0.3891958458324687,
+   "per_dim_mean": [
+    0.10013,
+    -0.15664,
+    -0.34465,
+    -0.06105,
+    -0.38834,
+    -0.00222,
+    -0.20288,
+    0.86267
+   ],
+   "per_dim_min": [
+    -0.06028,
+    -0.25008,
+    -0.46241,
+    -0.22938,
+    -0.50614,
+    -0.25727,
+    -0.49701,
+    0.80943
+   ],
+   "per_dim_max": [
+    0.16427,
+    -0.0999,
+    -0.20818,
+    -0.00431,
+    -0.23353,
+    0.16511,
+    0.22714,
+    0.88694
+   ],
+   "compiled": false
+  },
+  {
+   "run": 2,
+   "wall_s": 0.048,
+   "infer_ms_reported": 35.25,
+   "actions_shape": [
+    15,
+    8
+   ],
+   "actions_dtype": "float64",
+   "finite": true,
+   "has_nan": false,
+   "has_inf": false,
+   "min": -0.6103065524630547,
+   "max": 0.24499870340692997,
+   "mean": -0.02564957782316975,
+   "std": 0.14927906687490342,
+   "per_dim_mean": [
+    0.07753,
+    -0.01243,
+    -0.17462,
+    0.12922,
+    -0.03954,
+    -0.16464,
+    -0.04539,
+    0.02469
+   ],
+   "per_dim_min": [
+    -0.01573,
+    -0.30501,
+    -0.24007,
+    -0.36066,
+    -0.23634,
+    -0.20816,
+    -0.61031,
+    0.01639
+   ],
+   "per_dim_max": [
+    0.10417,
+    0.06338,
+    -0.12894,
+    0.245,
+    0.05002,
+    -0.03711,
+    0.10612,
+    0.04008
+   ],
+   "compiled": true
+  },
+  {
+   "run": 3,
+   "wall_s": 0.048,
+   "infer_ms_reported": 35.16,
+   "actions_shape": [
+    15,
+    8
+   ],
+   "actions_dtype": "float64",
+   "finite": true,
+   "has_nan": false,
+   "has_inf": false,
+   "min": -0.25849438232514255,
+   "max": 0.7610473997114897,
+   "mean": 0.09833847850875284,
+   "std": 0.2830172875436209,
+   "per_dim_mean": [
+    -0.02651,
+    -0.03912,
+    -0.05212,
+    0.00122,
+    0.10094,
+    -0.2267,
+    0.32088,
+    0.70811
+   ],
+   "per_dim_min": [
+    -0.06739,
+    -0.14655,
+    -0.17947,
+    -0.08662,
+    -0.15135,
+    -0.25849,
+    0.16251,
+    0.60113
+   ],
+   "per_dim_max": [
+    0.03723,
+    0.08167,
+    0.0428,
+    0.15241,
+    0.2362,
+    -0.18278,
+    0.47789,
+    0.76105
+   ],
+   "compiled": true
+  },
+  {
+   "run": 4,
+   "wall_s": 0.048,
+   "infer_ms_reported": 35.31,
+   "actions_shape": [
+    15,
+    8
+   ],
+   "actions_dtype": "float64",
+   "finite": true,
+   "has_nan": false,
+   "has_inf": false,
+   "min": -0.44960290613311527,
+   "max": 0.23765453058332206,
+   "mean": -0.10720970237217418,
+   "std": 0.17606931396906964,
+   "per_dim_mean": [
+    0.16146,
+    -0.2372,
+    -0.23984,
+    -0.15385,
+    -0.28017,
+    -0.08716,
+    -0.12479,
+    0.10386
+   ],
+   "per_dim_min": [
+    -0.01803,
+    -0.31912,
+    -0.29565,
+    -0.22763,
+    -0.4496,
+    -0.27839,
+    -0.28941,
+    0.02871
+   ],
+   "per_dim_max": [
+    0.20871,
+    -0.06735,
+    0.01493,
+    0.05264,
+    -0.07149,
+    0.06945,
+    -0.00665,
+    0.23765
+   ],
+   "compiled": true
+  }
+ ],
+ "timing": {
+  "first_s": 22.843,
+  "mean_after_first_s": 0.048,
+  "min_after_first_s": 0.048
+ },
+ "gpu_after_infer": [
+  {
+   "index": 0,
+   "used_MiB": 9529,
+   "total_MiB": 97887,
+   "util_pct": 77
+  },
+  {
+   "index": 1,
+   "used_MiB": 78809,
+   "total_MiB": 97887,
+   "util_pct": 0
+  }
+ ],
+ "checks": {
+  "model_loaded": true,
+  "n_inference_calls": 4,
+  "at_least_4_calls": true,
+  "output_shape_matches_config": true,
+  "no_nan": true,
+  "no_inf": true,
+  "all_finite": true,
+  "nonzero_output": true,
+  "gpu_backend": true
+ },
+ "PASS": true,
+ "finished": "2026-12-03T07:44:38Z"
+}

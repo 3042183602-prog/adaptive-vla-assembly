@@ -1,0 +1,47 @@
+{
+ "host": "shanghai-System-Product-Name",
+ "os": {
+  "distro": "Ubuntu 22.04.5 LTS",
+  "kernel": "6.8.0-149-generic",
+  "release_file": "NAME=\"Ubuntu\" VERSION=\"22.04.5 LTS (Jammy Jellyfish)\""
+ },
+ "cpu": {
+  "nproc": 24,
+  "model": ""
+ },
+ "memory_gb": "248",
+ "gpu": {
+  "nvidia_smi_header": "index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], driver_version\n0, NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB, 652 MiB, 0 %, 595.99.02\n1, NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB, 78809 MiB, 99 %, 595.99.02",
+  "processes": "pid, process_name, used_gpu_memory [MiB]\n4424, /usr/libexec/gnome-remote-desktop-daemon, 558 MiB\n25789, /snap/snapd-desktop-integration/391/usr/bin/snapd-desktop-integration, 16 MiB\n5129, /snap/snapd-desktop-integration/391/usr/bin/snapd-desktop-integration, 16 MiB\n6039, /home/student1/Strata/engine/strata-vision, 1766 MiB\n6046, /home/student1/Strata/engine/strata, 64818 MiB\n428857, text-embeddings-router, 8626 MiB\n908542, python3, 3552 MiB",
+  "cuda_driver_version": "595.99.02\n595.99.02",
+  "note": "GPU 0 is the selected device (~97 GB free, idle). GPU 1 is occupied by other users' jobs (Strata, text-embeddings-router) and is NOT touched."
+ },
+ "disk": {
+  "df_root": "/dev/nvme0n1p2  3.6T  3.4T   20G  100% /",
+  "df_tmpfs_shm": "tmpfs           125G  3.7G  121G    3% /dev/shm",
+  "home_usage": "240G"
+ },
+ "python": {
+  "system": "Python 3.10.12",
+  "uv_managed_list": "cpython-3.12.13-linux-x86_64-gnu    /usr/bin/python3.12\ncpython-3.12.13-linux-x86_64-gnu    /home/student4/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12\ncpython-3.10.12-linux-x86_64-gnu    /usr/bin/python3.10\ncpython-3.10.12-linux-x86_64-gnu    /usr/bin/python3 -> python3.10",
+  "venv": "Python 3.11.18"
+ },
+ "uv": {
+  "path": "/snap/bin/uv",
+  "version": "uv 0.13.10 (e3e7c1eac 2026-11-24 x86_64-unknown-linux-gnu)"
+ },
+ "network": {
+  "github_com_https": "BLOCKED (curl timeout; git ls-remote https://github.com returns nothing)",
+  "codeload_github_com": "OK (measured 488 KB/s) - used to fetch the pinned source tarball",
+  "api_github_com": "OK",
+  "raw_githubusercontent_com": "OK",
+  "github_com_port22": "open, but no SSH key is registered -> git clone over ssh impossible",
+  "storage_googleapis_com": "OK but SLOW: 68-110 KB/s single stream; ~1.3 MB/s with 6-14 parallel range requests",
+  "pypi_org": "reachable",
+  "pypi_mirror": "https://pypi.tuna.tsinghua.edu.cn/simple (already configured in ~/.pip/pip.conf; passed to uv via UV_DEFAULT_INDEX for this work only)",
+  "proxy_vars": "none set; none modified"
+ },
+ "selected_gpu": "0",
+ "workdir": "/home/student4/experiments/pi05_bootstrap",
+ "layout_note": "The root filesystem has only ~20 GB free, while the official install needs ~24 GB (11.58 GB checkpoint + ~11 GB venv + repo). The venv, the uv cache and the uv-managed Python therefore live in /dev/shm (RAM-backed, 125 GB, nothing existing is modified) and are re-creatable with scripts/setup_env.sh; the checkpoint stays on disk. This is documented as a deviation, not hidden."
+}

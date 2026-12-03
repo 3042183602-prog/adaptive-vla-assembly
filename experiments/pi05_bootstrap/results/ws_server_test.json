@@ -1,0 +1,80 @@
+{
+ "stage": "pi05_bootstrap",
+ "transport": "websocket",
+ "uri": "ws://127.0.0.1:8123",
+ "prompt": "insert the peg into the hole",
+ "connect_s": 0.0,
+ "server_metadata": {},
+ "runs": [
+  {
+   "run": 1,
+   "round_trip_s": 8.358,
+   "actions_shape": [
+    15,
+    8
+   ],
+   "actions_dtype": "float64",
+   "finite": true,
+   "min": -0.4828654843381047,
+   "max": 0.9532974734700322,
+   "mean": 0.023046048968817325,
+   "keys": [
+    "actions",
+    "policy_timing",
+    "server_timing"
+   ],
+   "policy_timing": {
+    "infer_ms": 8029.700133949518
+   }
+  },
+  {
+   "run": 2,
+   "round_trip_s": 0.048,
+   "actions_shape": [
+    15,
+    8
+   ],
+   "actions_dtype": "float64",
+   "finite": true,
+   "min": -0.45535576529264454,
+   "max": 0.4036094833623768,
+   "mean": 0.04980540260665197,
+   "keys": [
+    "actions",
+    "policy_timing",
+    "server_timing"
+   ],
+   "policy_timing": {
+    "infer_ms": 35.16589407809079
+   }
+  },
+  {
+   "run": 3,
+   "round_trip_s": 0.048,
+   "actions_shape": [
+    15,
+    8
+   ],
+   "actions_dtype": "float64",
+   "finite": true,
+   "min": -0.3267692757997214,
+   "max": 0.8036719723738432,
+   "mean": 0.12402404203555338,
+   "keys": [
+    "actions",
+    "policy_timing",
+    "server_timing"
+   ],
+   "policy_timing": {
+    "infer_ms": 35.10047518648207
+   }
+  }
+ ],
+ "checks": {
+  "n_runs": 3,
+  "all_finite": true,
+  "shape_ok": true,
+  "nontrivial": true
+ },
+ "PASS": true
+}
