@@ -1,0 +1,142 @@
+{
+ "schema": "pi05_zerith.feature_contract.v1",
+ "written_after_measurement": true,
+ "source": {
+  "path": "~/adaptive_vla_assembly/data/m3_11_0/raw/formal",
+  "episodes": 120,
+  "steps": 17880,
+  "manifest": "data/m3_11_0/raw/manifest_formal.json",
+  "audit": "results/audit_m3_11.json",
+  "bootstrap_commit": "4c5c59f"
+ },
+ "state": {
+  "name": "observation.state",
+  "dim": 30,
+  "dtype": "float32",
+  "source_code": "scripts/m3_11_0/collect_rgbd.py::proprio_of",
+  "layout": [
+   {
+    "index": [
+     0,
+     7
+    ],
+    "name": "joint_pos",
+    "unit": "rad",
+    "frame": "Franka arm joints, IsaacLab URDF order",
+    "evidence": "raw.joint_pos[0,:7]; not independently checkable from the episode"
+   },
+   {
+    "index": [
+     7,
+     14
+    ],
+    "name": "joint_vel",
+    "unit": "rad/s",
+    "frame": "same joint order",
+    "evidence": "raw.joint_vel[0,:7]"
+   },
+   {
+    "index": [
+     14,
+     18
+    ],
+    "name": "fingertip_quat",
+    "unit": "quaternion xyzw",
+    "frame": "world",
+    "evidence": "max |\u2016q\u2016-1| = 1.30e-07 over all episodes -> this really is a quaternion"
+   },
+   {
+    "index": [
+     18,
+     21
+    ],
+    "name": "ee_linvel",
+    "unit": "m/s",
+    "frame": "world",
+    "evidence": "correlation with the finite difference of the privileged fingertip position: median 0.952 (min 0.594)"
+   },
+   {
+    "index": [
+     21,
+     24
+    ],
+    "name": "ee_angvel",
+    "unit": "rad/s",
+    "frame": "world"
+   },
+   {
+    "index": [
+     24,
+     30
+    ],
+    "name": "prev_actions",
+    "unit": "EMA action units",
+    "frame": "the 6-D action applied at the previous control step",
+    "evidence": "proprio[24:30] equals action_ema at the SAME index to 0.0e+00 (the lag-1 hypothesis is off by 0.395, so the alignment is proven, not assumed)"
+   }
+  ],
+  "privileged_information_present": false,
+  "privileged_note": "the 30-D proprio is built only from joint state, FK and previously applied actions; the hole pose, tilt, offset and any outcome flag live in arrays.npz:privileged (24-D) and meta.json and are NEVER model inputs",
+  "normalization": "quantile (q01/q99) computed by the official RunningStats from the TRAINING split only; see results/norm_stats_report.json",
+  "normalization_dim": 30
+ },
+ "privileged_record": {
+  "name": "privileged",
+  "dim": 24,
+  "used_as_input": false,
+  "layout": [
+   "fixed_pos(3)",
+   "fixed_quat(4)",
+   "held_pos(3)",
+   "held_quat(4)",
+   "fingertip_pos(3)",
+   "fingertip_quat(4)",
+   "rel_xyz(3)"
+  ],
+  "purpose": "labels / diagnostics only"
+ },
+ "images": {
+  "features": [
+   "observation.images.cam_a",
+   "observation.images.cam_b"
+  ],
+  "resolution": [
+   384,
+   384
+  ],
+  "channels": 3,
+  "dtype_source": "uint8 JPEG",
+  "depth": {
+   "kept_separately": true,
+   "encoding": "uint16 png, metres * 10000",
+   "valid_frac_mean": {
+    "cam_a": 0.9397311740451388,
+    "cam_b": 0.96795352888696
+   },
+   "used_in_stage_1": false
+  },
+  "model_transform": "the official ResizeImages(224,224) resizes at load time; the dataset is NOT pre-resized, so training and inference share one transform"
+ },
+ "control_rate_hz": 15.0,
+ "frames_per_episode": {
+  "min": 149,
+  "max": 149,
+  "median": 149.0
+ },
+ "camera_resolution_note": "384x384 RGB, 149 frames per camera per episode, no missing and no duplicate frames (checked by the audit)",
+ "split": {
+  "unit": "episode",
+  "counts": {
+   "train": 32,
+   "val": 8,
+   "test_heldout": 39,
+   "excluded": 41
+  },
+  "overlap": {
+   "train_val": 0,
+   "train_test": 0,
+   "val_test": 0
+  },
+  "file": "results/splits.json"
+ }
+}

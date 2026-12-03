@@ -1,0 +1,136 @@
+{
+ "schema": "pi05_zerith.camera_mapping.v1",
+ "cameras": [
+  {
+   "name": "cam_a",
+   "role": "exterior view, azimuth -55 deg",
+   "pos_m": [
+    0.7221600407021681,
+    -0.17446261863233692,
+    0.224129873451272
+   ],
+   "rot_xyzw": [
+    0.44037747942542493,
+    0.13885048591250923,
+    0.26672930175951826,
+    0.845957267099024
+   ],
+   "model_slot": "base_0_rgb",
+   "slot_mask": true
+  },
+  {
+   "name": "cam_b",
+   "role": "exterior view, azimuth +55 deg (NOT a wrist camera)",
+   "pos_m": [
+    0.7221600407021681,
+    0.17446261863233692,
+    0.224129873451272
+   ],
+   "rot_xyzw": [
+    0.13885048591250923,
+    0.44037747942542493,
+    0.845957267099024,
+    0.26672930175951826
+   ],
+   "model_slot": "left_wrist_0_rgb",
+   "slot_mask": true
+  }
+ ],
+ "third_slot": {
+  "model_slot": "right_wrist_0_rgb",
+  "used": false,
+  "mask": false,
+  "why": "ZERITH has two cameras; the model has three slots, so the unused slot is zero-filled and masked out (the same mechanism DROID uses for its missing right wrist camera)"
+ },
+ "slot_semantics": "the slots are learned positional roles, not a claim about hardware. Mapping cam_b (an exterior camera) into the left_wrist slot is a relabelling, and the report states it explicitly. Set camera_slots=('cam_a', None) in LeRobotZerithDataConfig to feed a single view instead.",
+ "intrinsics": {
+  "fx": 461.2503749950867,
+  "fy": 461.2503749950867,
+  "cx": 192.0,
+  "cy": 192.0,
+  "width": 384,
+  "height": 384,
+  "focal_length_mm": 24.0
+ },
+ "extrinsics_per_episode": "stored in each meta.json under camera_poses (pos, rot_xyzw, opengl convention); the two cameras are placed at radius 0.26 m, elevation 35 deg, looking at (0.6, 0, 0.075)",
+ "projection_convention": "opengl: u = cx + fx*px/d, v = cy - fy*py/d, d = -pz",
+ "calibration_evidence": {
+  "method": "unproject one depth frame per camera and episode, fit the table plane by SVD",
+  "plane_normal_z": [
+   1.0,
+   0.99999998,
+   0.99999994,
+   0.99999999,
+   0.99999999,
+   0.99999996,
+   0.99999999,
+   0.99999999,
+   0.99999999,
+   0.99999998,
+   0.99999999,
+   0.99999999
+  ],
+  "plane_sd_mm": [
+   0.0882,
+   0.0934,
+   0.0214,
+   0.0904,
+   0.0912,
+   0.0969,
+   0.0931,
+   0.0923,
+   0.093,
+   0.0934,
+   0.0918,
+   0.0908
+  ],
+  "plane_height_m": [
+   -0.00139,
+   -0.00144,
+   -0.00122,
+   -0.00142,
+   -0.00142,
+   -0.00148,
+   -0.00144,
+   -0.00144,
+   -0.00143,
+   -0.00144,
+   -0.00143,
+   -0.00143
+  ],
+  "conclusion": "normal = (0,0,1) to <2e-4 and residual sd of 0.021-0.097 mm, so the stored intrinsics/extrinsics convention is the one that was used to record the data"
+ },
+ "depth": {
+  "feature": "distance_to_image_plane",
+  "encoding": "uint16 png x 10000 per metre",
+  "resolution": [
+   384,
+   384
+  ],
+  "valid_frac_mean": {
+   "cam_a": 0.9397311740451388,
+   "cam_b": 0.96795352888696
+  },
+  "range_m": {
+   "cam_a": [
+    0.07490000128746033,
+    0.96670001745224
+   ],
+   "cam_b": [
+    0.0658000037074089,
+    0.96670001745224
+   ]
+  },
+  "used_in_stage_1": false,
+  "kept_untouched_in_source": true
+ },
+ "time_sync": {
+  "construction": "images, proprio and the policy action of index t are all read in one loop iteration before env.step, so the offset is 0 by construction",
+  "measured_bound": "peg-base depth error over the approach phase: median 5.5 mm, worst 10.4 mm (at ~1.2 mm of peg travel per control step this bounds a misalignment to a few steps at worst)",
+  "occlusion_note": "the fingertip midpoint projects INTO the gripper and is occluded (a ~23 mm depth offset, as expected), which is why the peg base and the table plane are used as the probes instead"
+ },
+ "duplicate_or_dropped_frames": {
+  "n_episodes_with_missing_frames": 0,
+  "detail": []
+ }
+}

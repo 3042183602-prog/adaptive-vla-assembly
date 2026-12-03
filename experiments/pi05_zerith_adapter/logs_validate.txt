@@ -1,0 +1,11 @@
+dataset_opens                                  PASS {'fps': 15, 'episodes': 3, 'frames': 447, 'features': ['action', 'episode_index', 'frame_index', 'index', 'observation.images.cam_a', 'observation.images.cam_b', 'observation.state', 'task_index', 'timestamp'], 'tasks': [0]}
+fps_is_15                                      PASS 15
+frame_count_matches_source                     PASS {'dataset': 447, 'source': 447}
+Traceback (most recent call last):
+  File "/home/student4/experiments/pi05_zerith_adapter/scripts/validate_dataset.py", line 221, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/student4/experiments/pi05_zerith_adapter/scripts/validate_dataset.py", line 84, in main
+    check("state_shape", st.shape == (ZERITH_STATE_DIM,), list(st.shape))
+                                      ^^^^^^^^^^^^^^^^
+NameError: name 'ZERITH_STATE_DIM' is not defined

@@ -89,3 +89,8 @@ data/m3_12_2/results/*.npz
 # PI0.5 bootstrap: the 11.58 GB official checkpoint stays on the lab server only
 experiments/pi05_bootstrap/model_cache/
 experiments/pi05_bootstrap/repos/
+
+# PI05-ZERITH-ADAPT-0: the 81 MB smoke-conversion parquet payload stays on the lab server
+# (regenerate with scripts/convert_m3_11_to_lerobot.py --n 3 --overwrite); its metadata,
+# source index and SHA-256 manifest are committed instead.
+experiments/pi05_zerith_adapter/datasets/*/*/data/

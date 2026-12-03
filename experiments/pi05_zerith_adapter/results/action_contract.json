@@ -1,0 +1,129 @@
+{
+ "schema": "pi05_zerith.action_contract.v1",
+ "written_after_measurement": true,
+ "action": {
+  "name": "action",
+  "dim": 6,
+  "dtype": "float32",
+  "range": [
+   -1.0,
+   1.0
+  ],
+  "semantics": "normalised POSITION/ROTATION TARGET INCREMENT in the world frame, applied to the fingertip midpoint; never a torque and never a joint-space target",
+  "never_a_force": true,
+  "source_code": [
+   "IsaacLab factory_env.py::_apply_action",
+   "CtrlCfg.pos_action_threshold = [0.02]*3",
+   "CtrlCfg.rot_action_threshold = [0.097]*3",
+   "CtrlCfg.ema_factor = 0.2",
+   "rl_games.py:303 clamp(actions,-1,1)"
+  ],
+  "channels": [
+   {
+    "index": 0,
+    "name": "pos_x",
+    "frame": "world x",
+    "scale_m_per_unit": 0.02,
+    "live": true,
+    "saturation_abs_gt_0.99": 0.2041387024608501
+   },
+   {
+    "index": 1,
+    "name": "pos_y",
+    "frame": "world y",
+    "scale_m_per_unit": 0.02,
+    "live": true,
+    "saturation_abs_gt_0.99": 0.8304809843400447
+   },
+   {
+    "index": 2,
+    "name": "pos_z",
+    "frame": "world z",
+    "scale_m_per_unit": 0.02,
+    "live": true,
+    "saturation_abs_gt_0.99": 0.9693512304250559
+   },
+   {
+    "index": 3,
+    "name": "rot_roll",
+    "scale_rad_per_unit": 0.097,
+    "live": false,
+    "why_dead": "the environment overwrites roll to pi on every control step"
+   },
+   {
+    "index": 4,
+    "name": "rot_pitch",
+    "scale_rad_per_unit": 0.097,
+    "live": false,
+    "why_dead": "the environment overwrites pitch to 0 on every control step"
+   },
+   {
+    "index": 5,
+    "name": "rot_yaw",
+    "frame": "world z",
+    "scale_rad_per_unit": 0.097,
+    "live": true,
+    "saturation_abs_gt_0.99": 0.32108501118568233
+   }
+  ],
+  "gripper": {
+   "present": false,
+   "note": "the gripper is commanded to a fixed closed position by the environment; there is no gripper action in this dataset"
+  },
+  "live_dims": 4,
+  "dead_dims": [
+   3,
+   4
+  ],
+  "dead_dims_note": "dims 3 and 4 are recorded as produced by the expert but have no effect in this environment; they are kept because dropping them would change the action layout, and a prediction must be replayable unchanged"
+ },
+ "time_base": {
+  "control_hz": 15.0,
+  "step_dt_s": 0.066666,
+  "physics_hz": 120,
+  "decimation": 8,
+  "measured_from": "meta.json step_dt on all 120 episodes"
+ },
+ "storage_choice": {
+  "stored": "action_policy  (the expert PPO output before the EMA filter)",
+  "not_stored": "action_ema  (the environment-side filtered action)",
+  "why": "the cloned policy must reproduce the expert's decision; the EMA is part of the deployment control interface and is applied by the environment at inference time",
+  "measured_relation": "action_ema[t] = 0.2*action_policy[t-1] + 0.8*action_ema[t-1] with max abs error 7.2e-08; the alternative same-index recursion is off by 0.400, so the alignment is established by test",
+  "verified_in_dataset": {
+   "max_abs_diff_vs_action_policy": 0.0,
+   "max_abs_diff_vs_action_ema": 1.0
+  }
+ },
+ "alignment": {
+  "observation_and_action": "same control-step index: the image, the proprio and the policy action of index t all belong to the state at the beginning of step t",
+  "evidence": [
+   "the collector reads the cameras and the observation before env.step, in the same loop iteration",
+   "the peg-base projection error over the approach phase is 5.5 mm median (7.3 mm mean) - a gross misalignment would show up as tens of mm"
+  ]
+ },
+ "effective_dynamics": {
+  "nominal_command_per_unit": 0.02,
+  "measured_displacement_per_unit_free_space": {
+   "axis_0": 0.0013945896331484173,
+   "axis_1": 0.003184536744182462,
+   "axis_2": 0.002148206515563891
+  },
+  "measured_corr_free_space": [
+   0.48661687844745705,
+   0.18719287270314885,
+   0.9428535634860251
+  ],
+  "measured_displacement_per_unit_all_steps": {
+   "axis_0": 0.00014210253074509882,
+   "axis_1": 2.4665378291374918e-05,
+   "axis_2": 0.00024450194735438764
+  },
+  "interpretation": "the action is a velocity-like position-target increment: the target is recomputed every physics step, and the realised displacement is limited by the task-space impedance (kp=100 N/m) and by contact. The realised gain is therefore ~7-10x smaller than the nominal increment and drops to near zero once the peg is seated. Only the nominal 0.02 m/unit and 0.097 rad/unit are contractual; the realised gain is an environment property, not part of the action definition."
+ },
+ "model_side": {
+  "model_action_dim": 32,
+  "padding": "the official PadStatesAndActions in ModelTransformFactory zero-pads the 6 real channels to 32; this is a model-internal padding and NOT 26 extra robot degrees of freedom",
+  "output_truncation": "configs/pi05_zerith.py::ZerithOutputs returns actions[..., :6], so a prediction comes back in ZERITH units with no rescaling",
+  "numbers_not_reused_from_droid": "the 8-D DROID action (7 joint velocities + gripper) is a different physical space and is never mapped onto ZERITH"
+ }
+}

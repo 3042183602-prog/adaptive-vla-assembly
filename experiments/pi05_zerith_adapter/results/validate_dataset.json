@@ -1,0 +1,265 @@
+{
+ "checks": {
+  "dataset_opens": {
+   "pass": true,
+   "detail": {
+    "fps": 15,
+    "episodes": 3,
+    "frames": 447,
+    "features": [
+     "action",
+     "episode_index",
+     "frame_index",
+     "index",
+     "observation.images.cam_a",
+     "observation.images.cam_b",
+     "observation.state",
+     "task_index",
+     "timestamp"
+    ],
+    "tasks": [
+     0
+    ]
+   }
+  },
+  "fps_is_15": {
+   "pass": true,
+   "detail": 15
+  },
+  "frame_count_matches_source": {
+   "pass": true,
+   "detail": {
+    "dataset": 447,
+    "source": 447
+   }
+  },
+  "state_shape": {
+   "pass": true,
+   "detail": [
+    30
+   ]
+  },
+  "action_shape": {
+   "pass": true,
+   "detail": [
+    6
+   ]
+  },
+  "image_shapes": {
+   "pass": true,
+   "detail": {
+    "cam_a": [
+     3,
+     384,
+     384
+    ],
+    "cam_b": [
+     3,
+     384,
+     384
+    ],
+    "dtype": "float32"
+   }
+  },
+  "image_matches_source_jpeg": {
+   "pass": true,
+   "detail": {
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0
+   }
+  },
+  "state_matches_source_proprio": {
+   "pass": true,
+   "detail": 0.0
+  },
+  "action_is_expert_policy_action": {
+   "pass": true,
+   "detail": {
+    "max_abs_diff_vs_action_policy": 0.0,
+    "max_abs_diff_vs_action_ema": 1.0
+   }
+  },
+  "episode_lengths": {
+   "pass": true,
+   "detail": {
+    "dataset": [
+     149,
+     149,
+     149
+    ],
+    "source": [
+     149,
+     149,
+     149
+    ]
+   }
+  },
+  "episode_and_frame_index": {
+   "pass": true,
+   "detail": {
+    "episode_index": [
+     0,
+     0,
+     1,
+     2
+    ],
+    "frame_index": [
+     0,
+     148,
+     0,
+     148
+    ]
+   }
+  },
+  "prompt_is_the_instruction": {
+   "pass": true,
+   "detail": [
+    "insert the peg into the hole"
+   ]
+  },
+  "action_chunk_shape": {
+   "pass": true,
+   "detail": [
+    15,
+    6
+   ]
+  },
+  "action_chunk_padded_at_episode_end": {
+   "pass": true,
+   "detail": {
+    "n_pad_last_frame": 14,
+    "n_pad_first_frame": 0
+   }
+  },
+  "official_transform_chain_shapes": {
+   "pass": true,
+   "detail": {
+    "state": [
+     32
+    ],
+    "actions": [
+     15,
+     32
+    ],
+    "images": {
+     "base_0_rgb": [
+      224,
+      224,
+      3
+     ],
+     "left_wrist_0_rgb": [
+      224,
+      224,
+      3
+     ],
+     "right_wrist_0_rgb": [
+      224,
+      224,
+      3
+     ]
+    },
+    "image_mask": {
+     "base_0_rgb": true,
+     "left_wrist_0_rgb": true,
+     "right_wrist_0_rgb": false
+    },
+    "prompt_tokens": [
+     200
+    ]
+   }
+  },
+  "padding_is_official_and_zero": {
+   "pass": true,
+   "detail": {
+    "dims": 32,
+    "real": 30
+   }
+  },
+  "lerobot_home_symlink": {
+   "pass": true,
+   "detail": {
+    "link": "/home/student4/.cache/huggingface/lerobot/zerith/m3_11_0_peg_in_hole_smoke",
+    "target": "/home/student4/experiments/pi05_zerith_adapter/datasets/zerith/m3_11_0_peg_in_hole_smoke"
+   }
+  },
+  "official_data_loader_batch": {
+   "pass": true,
+   "detail": {
+    "obs_state": [
+     32,
+     32
+    ],
+    "obs_images": {
+     "base_0_rgb": [
+      32,
+      224,
+      224,
+      3
+     ],
+     "left_wrist_0_rgb": [
+      32,
+      224,
+      224,
+      3
+     ],
+     "right_wrist_0_rgb": [
+      32,
+      224,
+      224,
+      3
+     ]
+    },
+    "actions": [
+     32,
+     15,
+     32
+    ]
+   }
+  },
+  "real_inference_runs": {
+   "pass": true,
+   "detail": {
+    "load_s": 4.78,
+    "first_infer_s": 7.984,
+    "policy_timing_ms": 7713.49,
+    "actions_shape": [
+     15,
+     6
+    ]
+   }
+  },
+  "real_inference_output_shape": {
+   "pass": true,
+   "detail": [
+    15,
+    6
+   ]
+  },
+  "real_inference_finite": {
+   "pass": true,
+   "detail": {
+    "has_nan": false,
+    "has_inf": false,
+    "min": -0.9391249337357515,
+    "max": 0.3044769152002931,
+    "mean": -0.10816885995766563
+   }
+  }
+ },
+ "fail": [],
+ "inference_action_head": [
+  0.03097132409453396,
+  0.01489820495140548,
+  -0.9186359521421016,
+  0.0721391901701689,
+  -0.13458324522432685,
+  -0.13282639125400786
+ ],
+ "inference_action_range": [
+  -0.9391249337357515,
+  0.3044769152002931
+ ],
+ "second_infer_s": 0.053,
+ "second_infer_finite": true,
+ "PASS": true
+}
