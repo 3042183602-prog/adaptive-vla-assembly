@@ -1,0 +1,115 @@
+{
+ "same_observations": true,
+ "n_obs": 8,
+ "per_obs": [
+  {
+   "i": 0,
+   "source_episode": "ep_000",
+   "split": "train",
+   "band": 0,
+   "rmse_base": 1.1533,
+   "rmse_droid": 0.4552,
+   "base_closer": false
+  },
+  {
+   "i": 1,
+   "source_episode": "ep_012",
+   "split": "train",
+   "band": 0,
+   "rmse_base": 0.8195,
+   "rmse_droid": 0.6556,
+   "base_closer": false
+  },
+  {
+   "i": 2,
+   "source_episode": "ep_024",
+   "split": "train",
+   "band": 0,
+   "rmse_base": 1.0209,
+   "rmse_droid": 0.5573,
+   "base_closer": false
+  },
+  {
+   "i": 3,
+   "source_episode": "ep_038",
+   "split": "train",
+   "band": 2,
+   "rmse_base": 0.7276,
+   "rmse_droid": 0.5694,
+   "base_closer": false
+  },
+  {
+   "i": 4,
+   "source_episode": "ep_051",
+   "split": "val",
+   "band": 3,
+   "rmse_base": 0.3584,
+   "rmse_droid": 1.2319,
+   "base_closer": true
+  },
+  {
+   "i": 5,
+   "source_episode": "ep_076",
+   "split": "test",
+   "band": 4,
+   "rmse_base": 0.728,
+   "rmse_droid": 1.0043,
+   "base_closer": true
+  },
+  {
+   "i": 6,
+   "source_episode": "ep_090",
+   "split": "test",
+   "band": 6,
+   "rmse_base": 0.3429,
+   "rmse_droid": 0.7875,
+   "base_closer": true
+  },
+  {
+   "i": 7,
+   "source_episode": "ep_103",
+   "split": "test",
+   "band": 7,
+   "rmse_base": 0.4046,
+   "rmse_droid": 0.8178,
+   "base_closer": true
+  }
+ ],
+ "n_base_closer": 4,
+ "mean_rmse_base": 0.6944,
+ "mean_rmse_droid": 0.7599,
+ "relative_difference_droid_vs_base": 0.0943,
+ "temporal_jumps_base": {
+  "mean": 0.010371428571428571,
+  "max": 0.059270000000000045,
+  "max_at": {
+   "obs": 5,
+   "step_pair": 12,
+   "dim": 5
+  }
+ },
+ "temporal_jumps_droid": {
+  "mean": 0.06138142857142856,
+  "max": 1.9109099999999999,
+  "max_at": {
+   "obs": 0,
+   "step_pair": 13,
+   "dim": 0
+  }
+ },
+ "droid_values_gt_1.5": [
+  {
+   "obs": 4,
+   "step": 0,
+   "dim": 0,
+   "value": 1.5071
+  },
+  {
+   "obs": 7,
+   "step": 1,
+   "dim": 0,
+   "value": 1.5545
+  }
+ ],
+ "base_values_gt_1.5": []
+}

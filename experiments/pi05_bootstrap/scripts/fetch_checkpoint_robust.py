@@ -28,9 +28,17 @@ from pathlib import Path
 
 BUCKET = "openpi-assets"
 W = Path.home() / "experiments/pi05_bootstrap"
-LOG = W / "logs/download_robust.log"
+# PI05-ZERITH-ADAPT-1: allow a different checkpoint prefix / destination / log so the same verified
+# downloader can fetch pi05_base into the new workspace without touching the pi05_droid cache.
+PREFIX_ARG = os.environ.get("PI05_CKPT_PREFIX", "checkpoints/pi05_droid/")
+DEST_ARG = os.environ.get("PI05_CKPT_DEST", str(W / "model_cache"))
+LOG = Path(os.environ.get("PI05_CKPT_LOG", str(W / "logs/download_robust.log")))
 TMP = Path("/dev/shm/pi05_chunks")
-CHUNK = 16 * 1024 * 1024
+# Under heavy throttling a 16 MB chunk at ~10 KB/s per flow needs far more than the original 600 s
+# curl timeout, so chunks started timing out and their retries wasted worker slots.  Both the chunk
+# size and the per-chunk timeout are therefore configurable.
+CHUNK = int(os.environ.get("PI05_CKPT_CHUNK_MB", "16")) * 1024 * 1024
+CURL_TIMEOUT = int(os.environ.get("PI05_CKPT_TIMEOUT_S", "600"))
 BASE = "https://storage.googleapis.com"
 
 _lock = threading.Lock()
@@ -73,7 +81,7 @@ def fetch_chunk(key, lo, hi, target, tmpdir):
     for attempt in range(8):
         if tmp.is_file() and tmp.stat().st_size == n:
             break
-        r = subprocess.run(["curl", "-sS", "--fail", "--location", "-m", "600",
+        r = subprocess.run(["curl", "-sS", "--fail", "--location", "-m", str(CURL_TIMEOUT),
                             "-r", "%d-%d" % (lo, hi), "-o", str(tmp), url],
                            capture_output=True, text=True)
         if r.returncode == 0 and tmp.is_file() and tmp.stat().st_size == n:
@@ -98,9 +106,9 @@ def fetch_chunk(key, lo, hi, target, tmpdir):
 def main():
     only = sys.argv[2] if len(sys.argv) > 2 else None
     workers = int(sys.argv[1]) if len(sys.argv) > 1 else 64
-    dest = W / "model_cache" / BUCKET
+    dest = Path(DEST_ARG) / BUCKET
     TMP.mkdir(parents=True, exist_ok=True)
-    objs = listing("checkpoints/pi05_droid/")
+    objs = listing(PREFIX_ARG.rstrip("/") + "/")
     if only:
         objs = [o for o in objs if o["key"].endswith(only)]
     log("=" * 70)
@@ -168,7 +176,7 @@ def main():
         os.utime(target, None)
     log("VERIFY %s files=%d bad=%d" % ("PASS" if not bad else "FAIL", len(objs), len(bad)))
     prev = {}
-    sp = W / "results/download_summary.json"
+    sp = Path(os.environ.get("PI05_CKPT_SUMMARY", str(W / "results/download_summary.json")))
     if sp.is_file():
         prev = json.loads(sp.read_text())
     prev.update({"robust_pass": {"n_objects": len(objs), "bad": bad, "verified": not bad,

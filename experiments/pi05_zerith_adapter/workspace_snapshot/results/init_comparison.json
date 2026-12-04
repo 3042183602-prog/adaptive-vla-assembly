@@ -1,0 +1,521 @@
+{
+ "config": {
+  "name": "pi05_zerith",
+  "action_dim": 32,
+  "action_horizon": 15,
+  "pi05": true,
+  "dtype": "bfloat16"
+ },
+ "param_tree": {
+  "n_tensors_base": 51,
+  "n_tensors_droid": 51,
+  "identical_names": true,
+  "only_in_base": [],
+  "only_in_droid": [],
+  "shape_mismatches": [],
+  "n_params_base": 3353433872,
+  "n_params_droid": 3353433872,
+  "dtypes": [
+   "bfloat16"
+  ],
+  "identical": true
+ },
+ "param_diff_by_block": {
+  "paligemma": {
+   "n_tensors": 43,
+   "n_changed": 43,
+   "n_values": 3351268080,
+   "max_rel": 1.4394918730594362,
+   "rel_l2_difference": 0.44275520064944296,
+   "mean_abs_diff": 0.03662704293593304
+  },
+  "action_expert": {
+   "n_tensors": 8,
+   "n_changed": 8,
+   "n_values": 2165792,
+   "max_rel": 19.128257986729015,
+   "rel_l2_difference": 0.5339324332060434,
+   "mean_abs_diff": 0.01926245309034817
+  }
+ },
+ "param_diff_top_changed": [
+  {
+   "tensor": "action_out_proj/bias",
+   "block": "action_expert",
+   "numel": 32,
+   "rel_l2": 4.37358639868118,
+   "abs_mean_abs_diff": 0.024897634983062744
+  },
+  {
+   "tensor": "action_in_proj/bias",
+   "block": "action_expert",
+   "numel": 1024,
+   "rel_l2": 1.5605865219271133,
+   "abs_mean_abs_diff": 0.024201324209570885
+  },
+  {
+   "tensor": "time_mlp_out/bias",
+   "block": "action_expert",
+   "numel": 1024,
+   "rel_l2": 1.3711332779118959,
+   "abs_mean_abs_diff": 0.011499952524900436
+  },
+  {
+   "tensor": "time_mlp_in/bias",
+   "block": "action_expert",
+   "numel": 1024,
+   "rel_l2": 1.2055504001416082,
+   "abs_mean_abs_diff": 0.023851493373513222
+  },
+  {
+   "tensor": "PaliGemma/llm/layers/pre_attention_norm_1/Dense_0/kernel",
+   "block": "paligemma",
+   "numel": 56623104,
+   "rel_l2": 1.199788261760981,
+   "abs_mean_abs_diff": 0.01606898382306099
+  },
+  {
+   "tensor": "PaliGemma/llm/layers/mlp/gating_einsum",
+   "block": "paligemma",
+   "numel": 1207959552,
+   "rel_l2": 1.0823829650917083,
+   "abs_mean_abs_diff": 0.029489606618881226
+  },
+  {
+   "tensor": "PaliGemma/llm/layers/pre_attention_norm_1/Dense_0/bias",
+   "block": "paligemma",
+   "numel": 55296,
+   "rel_l2": 1.0811648988391036,
+   "abs_mean_abs_diff": 0.02673453278839588
+  },
+  {
+   "tensor": "PaliGemma/llm/layers/attn/q_einsum/w",
+   "block": "paligemma",
+   "numel": 75497472,
+   "rel_l2": 1.051805564140163,
+   "abs_mean_abs_diff": 0.027777787297964096
+  },
+  {
+   "tensor": "PaliGemma/llm/layers/mlp/linear",
+   "block": "paligemma",
+   "numel": 603979776,
+   "rel_l2": 1.0462234421143826,
+   "abs_mean_abs_diff": 0.02863420732319355
+  },
+  {
+   "tensor": "PaliGemma/llm/layers/pre_ffw_norm_1/Dense_0/kernel",
+   "block": "paligemma",
+   "numel": 56623104,
+   "rel_l2": 1.042112742736136,
+   "abs_mean_abs_diff": 0.019123217090964317
+  },
+  {
+   "tensor": "PaliGemma/img/head/kernel",
+   "block": "paligemma",
+   "numel": 2359296,
+   "rel_l2": 1.0226971276069112,
+   "abs_mean_abs_diff": 0.020783917978405952
+  },
+  {
+   "tensor": "PaliGemma/llm/layers/pre_ffw_norm_1/Dense_0/bias",
+   "block": "paligemma",
+   "numel": 55296,
+   "rel_l2": 0.9892089676965744,
+   "abs_mean_abs_diff": 0.03580406308174133
+  },
+  {
+   "tensor": "PaliGemma/llm/layers/mlp_1/linear",
+   "block": "paligemma",
+   "numel": 75497472,
+   "rel_l2": 0.9859510745795386,
+   "abs_mean_abs_diff": 0.020014384761452675
+  },
+  {
+   "tensor": "PaliGemma/img/Transformer/encoderblock/MultiHeadDotProductAttention_0/query/kernel",
+   "block": "paligemma",
+   "numel": 35831808,
+   "rel_l2": 0.9808492251281572,
+   "abs_mean_abs_diff": 0.02439720556139946
+  },
+  {
+   "tensor": "PaliGemma/llm/final_norm_1/Dense_0/kernel",
+   "block": "paligemma",
+   "numel": 3145728,
+   "rel_l2": 0.9759738949136345,
+   "abs_mean_abs_diff": 0.007018325850367546
+  },
+  {
+   "tensor": "PaliGemma/img/Transformer/encoderblock/MultiHeadDotProductAttention_0/key/kernel",
+   "block": "paligemma",
+   "numel": 35831808,
+   "rel_l2": 0.9631455083190108,
+   "abs_mean_abs_diff": 0.024084506556391716
+  },
+  {
+   "tensor": "PaliGemma/llm/layers/attn/attn_vec_einsum_1/w",
+   "block": "paligemma",
+   "numel": 37748736,
+   "rel_l2": 0.912994761953005,
+   "abs_mean_abs_diff": 0.022044958546757698
+  },
+  {
+   "tensor": "PaliGemma/img/Transformer/encoderblock/MlpBlock_0/Dense_1/kernel",
+   "block": "paligemma",
+   "numel": 133871616,
+   "rel_l2": 0.896300572946332,
+   "abs_mean_abs_diff": 0.022520748898386955
+  },
+  {
+   "tensor": "PaliGemma/img/Transformer/encoderblock/MultiHeadDotProductAttention_0/out/kernel",
+   "block": "paligemma",
+   "numel": 35831808,
+   "rel_l2": 0.8933920134214582,
+   "abs_mean_abs_diff": 0.02180706150829792
+  },
+  {
+   "tensor": "PaliGemma/llm/layers/attn/attn_vec_einsum/w",
+   "block": "paligemma",
+   "numel": 75497472,
+   "rel_l2": 0.8891511978034802,
+   "abs_mean_abs_diff": 0.023891227319836617
+  }
+ ],
+ "param_diff_most_identical": [
+  {
+   "tensor": "PaliGemma/img/Transformer/encoderblock/MlpBlock_0/Dense_0/bias",
+   "block": "paligemma",
+   "numel": 116208,
+   "rel_l2": 0.00849240534584572,
+   "abs_mean_abs_diff": 0.0072552477940917015
+  },
+  {
+   "tensor": "PaliGemma/img/Transformer/encoderblock/LayerNorm_1/scale",
+   "block": "paligemma",
+   "numel": 31104,
+   "rel_l2": 0.01120742306434474,
+   "abs_mean_abs_diff": 0.03064100816845894
+  },
+  {
+   "tensor": "PaliGemma/img/Transformer/encoderblock/MultiHeadDotProductAttention_0/query/bias",
+   "block": "paligemma",
+   "numel": 31104,
+   "rel_l2": 0.014445014897013326,
+   "abs_mean_abs_diff": 0.010367962531745434
+  },
+  {
+   "tensor": "PaliGemma/img/Transformer/encoder_norm/scale",
+   "block": "paligemma",
+   "numel": 1152,
+   "rel_l2": 0.01755845367964988,
+   "abs_mean_abs_diff": 0.021431604400277138
+  },
+  {
+   "tensor": "PaliGemma/img/Transformer/encoder_norm/bias",
+   "block": "paligemma",
+   "numel": 1152,
+   "rel_l2": 0.022571620299052374,
+   "abs_mean_abs_diff": 0.007546504493802786
+  },
+  {
+   "tensor": "PaliGemma/img/Transformer/encoderblock/MlpBlock_0/Dense_1/bias",
+   "block": "paligemma",
+   "numel": 31104,
+   "rel_l2": 0.02290642470667506,
+   "abs_mean_abs_diff": 0.008057774975895882
+  },
+  {
+   "tensor": "PaliGemma/img/Transformer/encoderblock/LayerNorm_0/scale",
+   "block": "paligemma",
+   "numel": 31104,
+   "rel_l2": 0.025414520152926466,
+   "abs_mean_abs_diff": 0.02004276216030121
+  },
+  {
+   "tensor": "PaliGemma/llm/layers/pre_attention_norm/scale",
+   "block": "paligemma",
+   "numel": 36864,
+   "rel_l2": 0.026954424008603647,
+   "abs_mean_abs_diff": 0.029789946973323822
+  },
+  {
+   "tensor": "PaliGemma/img/Transformer/encoderblock/MultiHeadDotProductAttention_0/out/bias",
+   "block": "paligemma",
+   "numel": 31104,
+   "rel_l2": 0.028360348741048313,
+   "abs_mean_abs_diff": 0.007829678244888783
+  },
+  {
+   "tensor": "PaliGemma/llm/layers/pre_ffw_norm/scale",
+   "block": "paligemma",
+   "numel": 36864,
+   "rel_l2": 0.03001577335980119,
+   "abs_mean_abs_diff": 0.03897466883063316
+  }
+ ],
+ "cross_model": {
+  "same_observations": true,
+  "same_noise_seed": true,
+  "same_num_steps": true,
+  "rmse_overall": 0.8221,
+  "rmse_first_step": 0.8707,
+  "per_dim_rmse": [
+   1.1785,
+   0.8119,
+   0.181,
+   0.8757,
+   0.571,
+   0.9388
+  ],
+  "corr_first_step": 0.0975,
+  "per_obs_rmse": [
+   0.9024,
+   0.5575,
+   0.7969,
+   0.8255,
+   1.2804,
+   0.5712,
+   0.8165,
+   0.5771
+  ]
+ },
+ "per_model": {
+  "base": {
+   "checkpoint": "/home/student4/experiments/pi05_zerith_workspace/checkpoints/openpi-assets/checkpoints/pi05_base",
+   "load_s": 5.06,
+   "first_call_s": 7.86,
+   "steady_call_s_mean": 0.053,
+   "steady_infer_ms_mean": 35.17,
+   "action_stats": {
+    "shape": [
+     8,
+     15,
+     6
+    ],
+    "finite": true,
+    "min": -1.031007813092053,
+    "max": 1.2384771227749587,
+    "mean": -0.1884641159854696,
+    "std": 0.5825028485854061,
+    "per_dim_mean": [
+     -0.2135,
+     -0.227,
+     -0.7772,
+     -0.2507,
+     0.2111,
+     0.1265
+    ],
+    "per_dim_std": [
+     0.5271,
+     0.5494,
+     0.1054,
+     0.612,
+     0.4131,
+     0.5372
+    ],
+    "per_dim_min": [
+     -0.8468,
+     -0.8893,
+     -1.031,
+     -1.0051,
+     -0.4364,
+     -0.6213
+    ],
+    "per_dim_max": [
+     1.0403,
+     0.816,
+     -0.6626,
+     0.6774,
+     1.003,
+     1.2385
+    ],
+    "mean_abs_step_diff": 0.0104,
+    "max_abs_step_diff": 0.0593,
+    "n_abs_gt_1": 49,
+    "frac_abs_gt_1": 0.0681,
+    "n_abs_gt_1.5": 0
+   },
+   "expert_agreement": {
+    "mean_abs_diff_first_step": [
+     0.6205,
+     0.7044,
+     0.2286,
+     0.4326,
+     0.6523,
+     0.8544
+    ],
+    "rmse_first_step": 0.7511,
+    "note": "diagnostic only: the weights were not trained on ZERITH, so this measures how far the predicted first action sits from the recorded expert action in normalised units"
+   },
+   "quantile_coverage": {
+    "frac_outside_train_q01_q99": 0.0819,
+    "per_dim_frac_outside": [
+     0.1167,
+     0.0,
+     0.125,
+     0.0167,
+     0.1083,
+     0.125
+    ],
+    "action_q01": [
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -0.42,
+     -1.0
+    ],
+    "action_q99": [
+     1.0,
+     1.0,
+     -0.637,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "gpu_after_load": [
+    {
+     "index": 0,
+     "used_MiB": 9423,
+     "util_pct": 13
+    },
+    {
+     "index": 1,
+     "used_MiB": 78809,
+     "util_pct": 0
+    }
+   ],
+   "gpu_after_infer": [
+    {
+     "index": 0,
+     "used_MiB": 9497,
+     "util_pct": 79
+    },
+    {
+     "index": 1,
+     "used_MiB": 78809,
+     "util_pct": 0
+    }
+   ]
+  },
+  "droid": {
+   "checkpoint": "/home/student4/experiments/pi05_bootstrap/model_cache/openpi-assets/checkpoints/pi05_droid",
+   "load_s": 5.0,
+   "first_call_s": 8.136,
+   "steady_call_s_mean": 0.0523,
+   "steady_infer_ms_mean": 35.34,
+   "action_stats": {
+    "shape": [
+     8,
+     15,
+     6
+    ],
+    "finite": true,
+    "min": -1.4103671434340477,
+    "max": 1.5545449312062263,
+    "mean": -0.06243894757513165,
+    "std": 0.6212407766075277,
+    "per_dim_mean": [
+     0.3133,
+     -0.0386,
+     -0.8833,
+     0.0644,
+     0.4657,
+     -0.2961
+    ],
+    "per_dim_std": [
+     0.737,
+     0.3165,
+     0.1146,
+     0.3383,
+     0.3831,
+     0.4824
+    ],
+    "per_dim_min": [
+     -1.1804,
+     -1.0427,
+     -1.0868,
+     -1.0397,
+     -0.3852,
+     -1.4104
+    ],
+    "per_dim_max": [
+     1.5545,
+     0.6761,
+     -0.6951,
+     0.7202,
+     1.163,
+     0.2128
+    ],
+    "mean_abs_step_diff": 0.0614,
+    "max_abs_step_diff": 1.9109,
+    "n_abs_gt_1": 82,
+    "frac_abs_gt_1": 0.1139,
+    "n_abs_gt_1.5": 2
+   },
+   "expert_agreement": {
+    "mean_abs_diff_first_step": [
+     0.9875,
+     0.8642,
+     0.1111,
+     0.6854,
+     0.4496,
+     0.6934
+    ],
+    "rmse_first_step": 0.7974,
+    "note": "diagnostic only: the weights were not trained on ZERITH, so this measures how far the predicted first action sits from the recorded expert action in normalised units"
+   },
+   "quantile_coverage": {
+    "frac_outside_train_q01_q99": 0.1139,
+    "per_dim_frac_outside": [
+     0.2083,
+     0.025,
+     0.2,
+     0.0333,
+     0.0667,
+     0.15
+    ],
+    "action_q01": [
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -0.42,
+     -1.0
+    ],
+    "action_q99": [
+     1.0,
+     1.0,
+     -0.637,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "gpu_after_load": [
+    {
+     "index": 0,
+     "used_MiB": 9423,
+     "util_pct": 0
+    },
+    {
+     "index": 1,
+     "used_MiB": 78809,
+     "util_pct": 0
+    }
+   ],
+   "gpu_after_infer": [
+    {
+     "index": 0,
+     "used_MiB": 9499,
+     "util_pct": 59
+    },
+    {
+     "index": 1,
+     "used_MiB": 78809,
+     "util_pct": 0
+    }
+   ]
+  }
+ }
+}

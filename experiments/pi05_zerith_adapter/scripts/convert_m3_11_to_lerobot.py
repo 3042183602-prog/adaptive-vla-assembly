@@ -49,6 +49,16 @@ def sha256_file(p: Path) -> str:
     return h.hexdigest()
 
 
+def pick_from_splits(splits_path: str):
+    """All successful episodes named by the split file, in a stable order with their split label."""
+    s = json.loads(Path(splits_path).read_text())
+    out = []
+    for name in ("train", "val", "test_heldout"):
+        for ep in s[name]:
+            out.append((ep, {"train": "train", "val": "val", "test_heldout": "test"}[name]))
+    return out
+
+
 def pick_episodes(stage: str, which: list[str] | None, n: int, success_only: bool):
     """Default: n successful episodes spread over the tilt bands, alternating blocks."""
     eps = sorted([p for p in (SRC / stage).glob("ep_*") if p.is_dir()])
@@ -83,6 +93,10 @@ def main():
     ap.add_argument("--use-videos", action="store_true",
                     help="store images as mp4 (default: PNG, lossless)")
     ap.add_argument("--overwrite", action="store_true")
+    ap.add_argument("--from-splits", default=None,
+                    help="convert exactly the successful episodes named by splits.json (train+val+test)")
+    ap.add_argument("--assets-root", default=None,
+                    help="unused placeholder; norm stats are written by compute_norm_stats.py")
     a = ap.parse_args()
 
     from lerobot.common.datasets.lerobot_dataset import LeRobotDataset
@@ -94,9 +108,20 @@ def main():
         import shutil
         shutil.rmtree(root)
 
-    eps = pick_episodes(a.stage, a.episodes, a.n, a.success_only)
+    if a.from_splits:
+        plan = pick_from_splits(a.from_splits)
+        eps = [SRC / a.stage / name for name, _split in plan]
+        split_of = {name: split for name, split in plan}
+        a.n = len(eps)
+        print("converting %d successful episodes from %s" % (len(eps), a.from_splits))
+    else:
+        eps = pick_episodes(a.stage, a.episodes, a.n, a.success_only)
+        split_of = {}
     if not eps:
         sys.exit("no episodes selected")
+    missing = [e.name for e in eps if not e.is_dir()]
+    if missing:
+        sys.exit("source episodes missing: %s" % missing[:5])
     first = np.load(eps[0] / "arrays.npz")
     H, W, C = load_rgb(eps[0] / "rgb/cam_a/f0000.jpg").shape
     s_dim = int(first["proprio"].shape[1])
@@ -143,7 +168,8 @@ def main():
         ds.save_episode()
         index["episodes"].append({
             "lerobot_episode_index": len(index["episodes"]),
-            "source_episode": ep.name, "steps": T, "success": bool(meta.get("success")),
+            "source_episode": ep.name, "split": split_of.get(ep.name),
+            "steps": T, "success": bool(meta.get("success")),
             "block": meta.get("block"), "band": meta.get("band"),
             "tilt_measured_deg": meta.get("tilt_measured_deg"),
             "offset_mm": meta.get("offset_mm_requested"),
@@ -156,6 +182,10 @@ def main():
                  meta.get("band")), flush=True)
     index["n_episodes"] = len(index["episodes"])
     index["n_frames"] = int(sum(e["steps"] for e in index["episodes"]))
+    index["episodes_per_split"] = {}
+    for e in index["episodes"]:
+        k = e.get("split") or "unassigned"
+        index["episodes_per_split"][k] = index["episodes_per_split"].get(k, 0) + 1
     meta_path = root.parent / (root.name + "_source_index.json")
     meta_path.write_text(json.dumps(index, indent=1), encoding="utf-8")
     print("WROTE", meta_path)

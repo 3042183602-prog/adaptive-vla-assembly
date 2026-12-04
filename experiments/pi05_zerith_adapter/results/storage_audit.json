@@ -1,0 +1,42 @@
+{
+ "schema": "pi05_zerith.storage_audit.v1",
+ "host": "student4@10.8.12.110 (m361-lab)",
+ "user": "uid=1004(student4), gid=1004, groups: student4, dl_users",
+ "command_output_summary": {
+  "df_hT": [
+   "tmpfs        25G  3.8M   25G   1% /run",
+   "/dev/nvme0n1p2 ext4 3.6T 3.4T 763M 100% /",
+   "tmpfs       125G  8.2G  117G   7% /dev/shm",
+   "tmpfs       5.0M  4.0K  5.0M   1% /run/lock",
+   "efivarfs    192K  160K   28K  86% /sys/firmware/efi/efivars",
+   "/dev/nvme0n1p1 vfat 511M 6.1M 505M   2% /boot/efi",
+   "tmpfs 25G x5  (/run/user/*, 其他用户的会话 tmpfs, 不属于本任务)"
+  ],
+  "lsblk": "只有一个真实块设备: nvme0n1 3.6T -> p1 512M vfat /boot/efi, p2 3.6T ext4 / ; 其余 20 个 loop 均为 squashfs snap 包(只读)",
+  "findmnt": "真实文件系统只有 / (ext4, 3.6T, 762MB 可用) 与 /boot/efi；无 NFS/CIFS、无独立数据盘；4 个 overlay 属于 /var/lib/docker(root)"
+ },
+ "conclusion": "NO_PERSISTENT_LOCATION_WITH_25GB",
+ "persistent_available_bytes": 799014912,
+ "ram_backed_available_bytes": 125627793408,
+ "requirement_measured": {
+  "dataset_79_episodes_MB": 2160,
+  "dataset_basis": "3 集 parquet = 81 MB -> 26.9 MB/集；另测 1 集 use_videos 模式同为 27.4 MB/集（lerobot 0.1.0 在该配置下仍把图像写进 parquet），故全量 79 集约 2.16 GB",
+  "pi05_base_weights_GB": 11.59,
+  "total_needed_GB": 13.8,
+  "recommended_headroom_GB": 16
+ },
+ "what_i_may_not_do": [
+  "删除其他用户文件（禁止）",
+  "删除已有模型 checkpoint（禁止；本用户 ~/models 45G、~/ComfyUI 42G、~/ComfyUI-MiniMaxH3 40G 均为图像模型）",
+  "删除 M3.8-M3.12 实验数据（禁止）",
+  "清理共享 GPU 或系统缓存（禁止）",
+  "修改分区或使用 sudo（禁止）",
+  "覆盖已有文件（禁止）"
+ ],
+ "observed_space_owners": {
+  "/home/student4 (本用户)": "251 GB：miniconda3 53G / ComfyUI 42G / models 45G / ComfyUI-MiniMaxH3 40G / IsaacLab 34G / microduck_rl 11G / adaptive_vla_assembly 8.9G / 其余零碎",
+  "其他": "du 只能统计到 310 GB；其余约 3.1 TB 位于无权限目录或 root 目录，本用户无权清理",
+  "note": "df 显示 3.4T 已用而 du 只见 310G，差值来自不可读目录/其他用户文件，也可能是被删除但仍被进程打开的文件（需 root 才能排查）"
+ },
+ "nothing_was_deleted_or_modified": true
+}
