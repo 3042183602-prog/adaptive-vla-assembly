@@ -1,0 +1,35 @@
+{
+ "untrained_val_loss_on_fixed_batch": 0.5173096656799316,
+ "last": {
+  "dir": "/home/student4/experiments/pi05_belief_adapt/checkpoints/pi05_belief_zerith/lora_a1",
+  "available_steps": [
+   1000,
+   1500,
+   2000,
+   2500,
+   3000
+  ],
+  "restored_step": 3000,
+  "val_loss_on_fixed_batch": 0.046468138694763184,
+  "lora_param_l2_distance_from_init": 102.0863226227909,
+  "n_trainable_tensors": 28
+ },
+ "best": {
+  "dir": "/home/student4/experiments/pi05_belief_adapt/checkpoints/pi05_belief_zerith/lora_a1_best",
+  "available_steps": [
+   750
+  ],
+  "restored_step": 750,
+  "val_loss_on_fixed_batch": 0.06231869384646416,
+  "lora_param_l2_distance_from_init": 101.03987603360977,
+  "n_trainable_tensors": 28
+ },
+ "comparison": {
+  "best_vs_last_l2_same_init": {
+   "best": 101.03987603360977,
+   "last": 102.0863226227909,
+   "difference": 1.04644658918113
+  },
+  "note": "the val-selected checkpoint and the final checkpoint are different parameter sets, so selection is not a no-op"
+ }
+}

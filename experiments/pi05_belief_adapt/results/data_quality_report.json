@@ -1,0 +1,759 @@
+{
+ "report_version": "PI05-BELIEF-ADAPT-0/T0.4",
+ "dataset": {
+  "source": "/home/student4/adaptive_vla_assembly/data/m3_11_0/raw/formal",
+  "n_episodes": 120,
+  "n_success": 79,
+  "n_failure": 41,
+  "frames_success": 11771,
+  "frames_failure": 6109,
+  "frames_total": 17880,
+  "transitions_total": 17760,
+  "control_hz": 15.0,
+  "step_dt_s": 0.06666666666666667,
+  "state_dim": 30,
+  "action_dim": 6,
+  "image_resolution_raw": [
+   384,
+   384
+  ],
+  "image_resolution_model": [
+   224,
+   224
+  ],
+  "splits": {
+   "train": 32,
+   "val": 8,
+   "test": 39,
+   "failures_excluded": 41
+  },
+  "unified": {
+   "n_episodes": 120,
+   "n_frames": 17880,
+   "n_transitions": 17760,
+   "episodes_per_split": {
+    "train": 32,
+    "failure": 41,
+    "val": 8,
+    "test": 39
+   }
+  }
+ },
+ "success_failure": {
+  "n_success": 79,
+  "n_failure": 41,
+  "success_rate": 0.6583333333333333,
+  "by_block": {
+   "A": {
+    "success": 40,
+    "failure": 20
+   },
+   "B": {
+    "success": 39,
+    "failure": 21
+   }
+  },
+  "by_band": {
+   "0": {
+    "success": 10,
+    "failure": 0
+   },
+   "1": {
+    "success": 10,
+    "failure": 0
+   },
+   "2": {
+    "success": 9,
+    "failure": 1
+   },
+   "3": {
+    "success": 9,
+    "failure": 1
+   },
+   "4": {
+    "success": 8,
+    "failure": 2
+   },
+   "5": {
+    "success": 9,
+    "failure": 1
+   },
+   "6": {
+    "success": 8,
+    "failure": 2
+   },
+   "7": {
+    "success": 6,
+    "failure": 4
+   },
+   "8": {
+    "success": 2,
+    "failure": 8
+   },
+   "9": {
+    "success": 4,
+    "failure": 6
+   },
+   "10": {
+    "success": 2,
+    "failure": 8
+   },
+   "11": {
+    "success": 2,
+    "failure": 8
+   }
+  },
+  "failure_stage_counts": {
+   "inside_bore_stall_near_bottom": 8,
+   "inside_bore_stall_mid": 20,
+   "inside_bore_stall_shallow": 13
+  },
+  "failure_depth_deficit_mm": {
+   "min": 1.545579444085444,
+   "median": 4.830773234030623,
+   "max": 10.811053790640019
+  },
+  "failure_max_depth_mm": {
+   "min": 14.188946209359981,
+   "median": 20.169226765969377,
+   "max": 23.454420555914556
+  },
+  "failure_all_entered_bore": true,
+  "failure_n_reached_bottom": 0,
+  "corr_depth_deficit_vs_tilt": 0.5491206576705844
+ },
+ "physical_params": {
+  "tilt_measured_deg": {
+   "train": {
+    "n": 32,
+    "min": 0.5744691344141444,
+    "median": 1.7913016881738266,
+    "max": 4.537624660672922,
+    "mean": 1.9834585895223829
+   },
+   "val": {
+    "n": 8,
+    "min": 0.457139000792498,
+    "median": 2.019634040342697,
+    "max": 3.9468673775036893,
+    "mean": 2.1341405107866276
+   },
+   "test": {
+    "n": 39,
+    "min": 0.3676161061103687,
+    "median": 1.9178688302838918,
+    "max": 4.4045136025969045,
+    "mean": 1.9701136255840532
+   },
+   "failure": {
+    "n": 41,
+    "min": 1.3494056286863536,
+    "median": 3.7290298457451883,
+    "max": 4.743652936813293,
+    "mean": 3.6977130285501523
+   }
+  },
+  "tilt_measured_deg_all": {
+   "min": 0.3676161061103687,
+   "max": 4.743652936813293
+  },
+  "offset_mm_requested": {
+   "3.0": 120
+  },
+  "unique_scene_seeds": 120,
+  "deployable": false,
+  "note": "tilt/offset/seed are supervision-only labels; they never enter a model input"
+ },
+ "tilt_band_distribution": {
+  "band_ranges_deg": {
+   "0": [
+    0.35,
+    0.7308333333333333
+   ],
+   "1": [
+    0.7308333333333333,
+    1.1116666666666668
+   ],
+   "2": [
+    1.1116666666666668,
+    1.4925000000000002
+   ],
+   "3": [
+    1.4925000000000002,
+    1.8733333333333335
+   ],
+   "4": [
+    1.8733333333333335,
+    2.254166666666667
+   ],
+   "5": [
+    2.254166666666667,
+    2.6350000000000002
+   ],
+   "6": [
+    2.6350000000000002,
+    3.0158333333333336
+   ],
+   "7": [
+    3.0158333333333336,
+    3.396666666666667
+   ],
+   "8": [
+    3.396666666666667,
+    3.7775000000000003
+   ],
+   "9": [
+    3.7775000000000003,
+    4.158333333333333
+   ],
+   "10": [
+    4.158333333333333,
+    4.539166666666667
+   ],
+   "11": [
+    4.539166666666667,
+    4.92
+   ]
+  },
+  "counts_per_band_per_split": {
+   "0": {
+    "train": 4,
+    "val": 1,
+    "test": 5
+   },
+   "1": {
+    "train": 4,
+    "val": 1,
+    "test": 5
+   },
+   "2": {
+    "train": 4,
+    "val": 1,
+    "test": 4,
+    "failure": 1
+   },
+   "3": {
+    "train": 4,
+    "val": 1,
+    "test": 4,
+    "failure": 1
+   },
+   "4": {
+    "train": 4,
+    "test": 4,
+    "failure": 2
+   },
+   "5": {
+    "train": 3,
+    "val": 1,
+    "test": 5,
+    "failure": 1
+   },
+   "6": {
+    "train": 3,
+    "val": 1,
+    "test": 4,
+    "failure": 2
+   },
+   "7": {
+    "train": 1,
+    "val": 1,
+    "test": 4,
+    "failure": 4
+   },
+   "8": {
+    "train": 1,
+    "test": 1,
+    "failure": 8
+   },
+   "9": {
+    "train": 2,
+    "val": 1,
+    "test": 1,
+    "failure": 6
+   },
+   "10": {
+    "test": 2,
+    "failure": 8
+   },
+   "11": {
+    "train": 2,
+    "failure": 8
+   }
+  }
+ },
+ "episode_lengths": {
+  "min": 149,
+  "max": 149,
+  "mean": 149.0,
+  "std": 0.0,
+  "unique": {
+   "149": 120
+  },
+  "note": "every episode is capped by the environment at max_steps=149 control steps; there is no early termination on success"
+ },
+ "action_statistics": {
+  "action_policy": {
+   "name": "action_policy",
+   "n_rows": 17880,
+   "mean": [
+    -0.18281511962413788,
+    -0.7823606729507446,
+    -0.9872879981994629,
+    -0.321727454662323,
+    0.6361648440361023,
+    0.271625280380249
+   ],
+   "std": [
+    0.5657771229743958,
+    0.5233944654464722,
+    0.10341938585042953,
+    0.5300986766815186,
+    0.3394930958747864,
+    0.6148186922073364
+   ],
+   "min": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "max": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "q01": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -0.658721963763237,
+    -1.0
+   ],
+   "q99": [
+    1.0,
+    1.0,
+    -0.5651547110080751,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "frac_abs_gt_0.99": [
+    0.2041387024608501,
+    0.8304809843400447,
+    0.9693512304250559,
+    0.10659955257270694,
+    0.14793064876957496,
+    0.32108501118568233
+   ],
+   "frac_abs_gt_0.999": [
+    0.20251677852348993,
+    0.8288031319910515,
+    0.9681767337807606,
+    0.10095078299776286,
+    0.14608501118568232,
+    0.3185682326621924
+   ],
+   "n_nonfinite": 0
+  },
+  "action_ema": {
+   "name": "action_ema",
+   "n_rows": 17880,
+   "mean": [
+    -0.17112085223197937,
+    -0.7490575909614563,
+    -0.953740656375885,
+    -0.3000296354293823,
+    0.6119136214256287,
+    0.265829861164093
+   ],
+   "std": [
+    0.4330444633960724,
+    0.4319191873073578,
+    0.14901915192604065,
+    0.47826114296913147,
+    0.2899223864078522,
+    0.5603761672973633
+   ],
+   "min": [
+    -0.9999998807907104,
+    -0.9999998807907104,
+    -0.9999998807907104,
+    -0.9999998807907104,
+    -0.7356733083724976,
+    -0.9996602535247803
+   ],
+   "max": [
+    0.883756160736084,
+    0.990805447101593,
+    0.002911306917667389,
+    0.9921185374259949,
+    0.9999998807907104,
+    0.9999998807907104
+   ],
+   "q01": [
+    -0.9999993443489075,
+    -0.9999998807907104,
+    -0.9999998807907104,
+    -0.9999979859590531,
+    -0.2942281836271286,
+    -0.9770687419176102
+   ],
+   "q99": [
+    0.754116461873054,
+    0.5577664697170254,
+    -0.20000000298023224,
+    0.8833832311630245,
+    0.9999982243776322,
+    0.9999856132268906
+   ],
+   "frac_abs_gt_0.99": [
+    0.0447427293064877,
+    0.6186241610738255,
+    0.7974272930648769,
+    0.06560402684563758,
+    0.04647651006711409,
+    0.09054809843400448
+   ],
+   "frac_abs_gt_0.999": [
+    0.031991051454138705,
+    0.5506152125279642,
+    0.7155480984340045,
+    0.043791946308724836,
+    0.03204697986577181,
+    0.03864653243847875
+   ],
+   "n_nonfinite": 0
+  },
+  "action_applied": {
+   "name": "action_applied",
+   "n_rows": 17760,
+   "mean": [
+    -0.1722770780324936,
+    -0.754118800163269,
+    -0.9601848721504211,
+    -0.30205684900283813,
+    0.6160481572151184,
+    0.267626017332077
+   ],
+   "std": [
+    0.43427595496177673,
+    0.4289577007293701,
+    0.12716974318027496,
+    0.47923290729522705,
+    0.2864886522293091,
+    0.5618383884429932
+   ],
+   "min": [
+    -0.9999998807907104,
+    -0.9999998807907104,
+    -0.9999998807907104,
+    -0.9999998807907104,
+    -0.7356733083724976,
+    -0.9996602535247803
+   ],
+   "max": [
+    0.883756160736084,
+    0.990805447101593,
+    0.002911306917667389,
+    0.9921185374259949,
+    0.9999998807907104,
+    0.9999998807907104
+   ],
+   "q01": [
+    -0.9999993443489075,
+    -0.9999998807907104,
+    -0.9999998807907104,
+    -0.9999980574846268,
+    -0.29672348469495774,
+    -0.9771037387847901
+   ],
+   "q99": [
+    0.7546590518951416,
+    0.5592851382493969,
+    -0.27722446978092274,
+    0.8839443045854568,
+    0.9999982959032059,
+    0.9999857544898987
+   ],
+   "frac_abs_gt_0.99": [
+    0.04504504504504504,
+    0.622804054054054,
+    0.8028153153153154,
+    0.0660472972972973,
+    0.04679054054054054,
+    0.09115990990990991
+   ],
+   "frac_abs_gt_0.999": [
+    0.032207207207207204,
+    0.5543355855855856,
+    0.7203828828828829,
+    0.04408783783783784,
+    0.03226351351351351,
+    0.038907657657657656
+   ],
+   "n_nonfinite": 0
+  },
+  "saturation_note": "|a|>0.99 is the RlGames clamp boundary: the frozen PPO policy saturates dim 1 (y) and dim 2 (z) for most of the episode. dims 3 (roll) and 4 (pitch) are overwritten by the environment every control step (the measured |a|>0.99 of those dims comes from the policy's own output, which has no authority) - both facts were established in M3.12.2/ADAPT-0 and are reproduced here"
+ },
+ "action_statistics_by_split": {
+  "train": {
+   "n_rows": 4768,
+   "mean": [
+    -0.10762734711170197,
+    -0.8322156071662903,
+    -0.9902556538581848,
+    -0.26242613792419434,
+    0.6275847554206848,
+    0.2581495940685272
+   ],
+   "std": [
+    0.5387342572212219,
+    0.47670966386795044,
+    0.07296939939260483,
+    0.5200179219245911,
+    0.2983287274837494,
+    0.6036357283592224
+   ],
+   "frac_abs_gt_0.99": [
+    0.15708892617449666,
+    0.8846476510067114,
+    0.9685402684563759,
+    0.06019295302013423,
+    0.09437919463087248,
+    0.31061241610738255
+   ]
+  },
+  "val": {
+   "n_rows": 1192,
+   "mean": [
+    -0.25551924109458923,
+    -0.7777856588363647,
+    -0.9811601042747498,
+    -0.30789005756378174,
+    0.6347411274909973,
+    0.3009268343448639
+   ],
+   "std": [
+    0.5954908132553101,
+    0.5492157936096191,
+    0.12262464314699173,
+    0.5321406722068787,
+    0.33200645446777344,
+    0.6395639777183533
+   ],
+   "frac_abs_gt_0.99": [
+    0.20302013422818793,
+    0.8464765100671141,
+    0.9463087248322147,
+    0.057885906040268456,
+    0.13758389261744966,
+    0.36661073825503354
+   ]
+  },
+  "test": {
+   "n_rows": 5811,
+   "mean": [
+    -0.11993812769651413,
+    -0.8466300964355469,
+    -0.990265965461731,
+    -0.2845506966114044,
+    0.6312606930732727,
+    0.24863407015800476
+   ],
+   "std": [
+    0.5349152684211731,
+    0.4599924087524414,
+    0.07811429351568222,
+    0.516708493232727,
+    0.2956300675868988,
+    0.5901586413383484
+   ],
+   "frac_abs_gt_0.99": [
+    0.1724315952503872,
+    0.8891757012562381,
+    0.9716055756324212,
+    0.06883496816382723,
+    0.08879710893133712,
+    0.2925486146962657
+   ]
+  },
+  "failure": {
+   "n_rows": 6109,
+   "mean": [
+    -0.2871211767196655,
+    -0.6832088232040405,
+    -0.9833363890647888,
+    -0.4060734808444977,
+    0.6478074193000793,
+    0.29829761385917664
+   ],
+   "std": [
+    0.5906798839569092,
+    0.5904068946838379,
+    0.1355217844247818,
+    0.5394272804260254,
+    0.40375882387161255,
+    0.6397321820259094
+   ],
+   "frac_abs_gt_0.99": [
+    0.2712391553445736,
+    0.7292519233917172,
+    0.9723358978556228,
+    0.18824684891144214,
+    0.2479947618268129,
+    0.3475200523817319
+   ]
+  }
+ },
+ "images": {
+  "source_files_present": 120,
+  "source_files_missing": 0,
+  "missing_rate": 0.0,
+  "datasets": {
+   "train": {
+    "repo_id": "zerith/m3_11_0_train",
+    "n_episodes": 32,
+    "n_frames": 4768,
+    "root": "/home/student4/experiments/pi05_zerith_workspace/datasets/zerith/zerith/m3_11_0_train"
+   },
+   "val": {
+    "repo_id": "zerith/m3_11_0_val",
+    "n_episodes": 8,
+    "n_frames": 1192,
+    "root": "/home/student4/experiments/pi05_zerith_workspace/datasets/zerith/zerith/m3_11_0_val"
+   },
+   "test": {
+    "repo_id": "zerith/m3_11_0_test",
+    "n_episodes": 39,
+    "n_frames": 5811,
+    "root": "/home/student4/experiments/pi05_zerith_workspace/datasets/zerith/zerith/m3_11_0_test"
+   },
+   "failure": {
+    "repo_id": "zerith/zerith_failure_m3_11_0",
+    "n_episodes": 41,
+    "n_frames": 6109,
+    "root": "/home/student4/experiments/pi05_zerith_workspace/datasets/zerith/zerith/zerith_failure_m3_11_0"
+   }
+  },
+  "decode_check": {
+   "train": {
+    "n_frames": 4768,
+    "n_sampled_frames": 1192,
+    "every": 4,
+    "min_pixel": 0.0,
+    "max_pixel": 0.9843137264251709,
+    "mean_pixel": 0.4938903441465141,
+    "n_blank_images": 0,
+    "missing_rate": 0.0
+   },
+   "val": {
+    "n_frames": 1192,
+    "n_sampled_frames": 298,
+    "every": 4,
+    "min_pixel": 0.0,
+    "max_pixel": 0.9921568632125854,
+    "mean_pixel": 0.5061916957965633,
+    "n_blank_images": 0,
+    "missing_rate": 0.0
+   },
+   "test": {
+    "n_frames": 5811,
+    "n_sampled_frames": 1453,
+    "every": 4,
+    "min_pixel": 0.0,
+    "max_pixel": 1.0,
+    "mean_pixel": 0.49353510894122327,
+    "n_blank_images": 0,
+    "missing_rate": 0.0
+   },
+   "failure": {
+    "n_frames": 6109,
+    "n_sampled_frames": 1528,
+    "every": 4,
+    "min_pixel": 0.0,
+    "max_pixel": 1.0,
+    "mean_pixel": 0.48811118462712977,
+    "n_blank_images": 0,
+    "missing_rate": 0.0
+   }
+  }
+ },
+ "time_alignment": {
+  "identities": {
+   "action_applied_equals_action_ema_next_step_max_abs": 0.0,
+   "next_proprio_equals_proprio_next_step_max_abs": 0.0,
+   "proprio_24_30_equals_action_ema_same_index_max_abs": 0.0,
+   "ema_recursion_0.2*policy[t-1]+0.8*ema[t-1]_equals_ema[t]_max_abs": 0.0
+  },
+  "n_episodes_checked": 120,
+  "n_episodes_with_bad_timestamps": 0,
+  "n_episodes_with_duplicate_proprio_rows": 0,
+  "timestamp_definition": "timestamp_s = t * step_dt with step_dt = 1/15 s (exact, no drift); wall_ts is a wall-clock stamp and is kept as provenance only",
+  "verdict": "action_applied is the action that produced the next observation (action_ema[t+1]); the behaviour-cloning target stays action_policy, so the environment EMA filter is never baked into the policy target",
+  "audit_cross_check": {
+   "ema_recursion_shift1_max_err_all_episodes": 7.152557368605983e-08,
+   "ema_recursion_shift0_max_err_all_episodes": 0.39549639225006095,
+   "prev_action_equals_ema_same_index_max_err": 0.0,
+   "prev_action_equals_ema_lag1_max_err": 0.3954963684082031,
+   "verdict": "action_ema[t] = 0.2*action_policy[t-1] + 0.8*action_ema[t-1] and proprio[24:30][t] == action_ema[t]; the applied action of step t is therefore action_ema[t+1]. The same-index recursion is off by O(1), so the shift is identified, not assumed.",
+   "step_dt_meta_deg_of_freedom": [
+    0.066666667
+   ],
+   "wall_dt_median_s_range": [
+    0.21595908550079912,
+    0.24201939743943512
+   ],
+   "note_wall_clock": "wall_ts is wall-clock, not the control clock: it includes the camera read + policy time (median ~0.23 s vs step_dt 0.0667 s). The physical timeline is step*step_dt; wall_ts is kept as provenance only."
+  }
+ },
+ "leakage": {
+  "episode_counts": {
+   "train": 32,
+   "failure": 41,
+   "val": 8,
+   "test": 39
+  },
+  "episode_overlap": {
+   "train_failure": [],
+   "train_val": [],
+   "train_test": [],
+   "failure_val": [],
+   "failure_test": [],
+   "val_test": []
+  },
+  "scene_seed_overlap": {
+   "train_failure": [],
+   "train_val": [],
+   "train_test": [],
+   "failure_val": [],
+   "failure_test": [],
+   "val_test": []
+  },
+  "repo_ids": {
+   "train": [
+    "zerith/m3_11_0_train"
+   ],
+   "failure": [
+    "zerith/zerith_failure_m3_11_0"
+   ],
+   "val": [
+    "zerith/m3_11_0_val"
+   ],
+   "test": [
+    "zerith/m3_11_0_test"
+   ]
+  },
+  "distinct_repos": 4,
+  "norm_stats_from_train_only": true,
+  "norm_stats_all_episodes_would_differ_by": 0.05239424903042211,
+  "frozen_split_file": "/home/student4/experiments/pi05_zerith_adapter/results/splits.json",
+  "verdict": "train/val/test are three physically separate LeRobot datasets with disjoint episodes and disjoint scene seeds; the test split is never opened by the trainer and the normalisation statistics were proven to use training frames only"
+ }
+}

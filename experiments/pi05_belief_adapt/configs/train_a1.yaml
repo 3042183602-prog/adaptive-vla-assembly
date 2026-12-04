@@ -1,0 +1,124 @@
+# =====================================================================================================
+# PI05-BELIEF-ADAPT-0 / T1 - run configuration of the fixed baseline A1
+#   pi05_base  +  official LoRA  +  ZERITH peg-in-hole expert data (32 training episodes)
+#
+# Every value below is either (a) fixed by the upstream official OpenPI recipe, (b) fixed by the
+# frozen data contract of PI05-ZERITH-ADAPT-0/1, or (c) measured on this machine before the run.
+# The source of each value is written next to it.  Nothing is invented.
+# =====================================================================================================
+meta:
+  run_id: lora_a1
+  milestone: PI05-BELIEF-ADAPT-0 / T1
+  purpose: >
+    First real pi0.5 fine-tune on the ZERITH peg-in-hole expert demonstrations. This is the fixed VLA
+    baseline A that every later experiment (history encoder, physical belief head, belief-conditioned
+    policy) will be compared against, so it is deliberately the plainest defensible recipe: official
+    OpenPI training path, LoRA only, no extra modules, no belief conditioning.
+  created: "2026-12-04"
+  code_repo_commit_base: 33268ec   # PI05-ZERITH-ADAPT-1
+
+initialisation:
+  checkpoint: /home/student4/experiments/pi05_zerith_workspace/checkpoints/openpi-assets/checkpoints/pi05_base
+  params_subdir: params
+  weight_loader: openpi.training.weight_loaders.CheckpointWeightLoader  # official
+  # decided in PI05-ZERITH-ADAPT-1 by a controlled comparison on identical ZERITH observations
+  choice_reason: >
+    pi05_base is the official multi-embodiment base. In the ADAPT-1 comparison it produced fewer
+    pathological artefacts on ZERITH observations than pi05_droid (6x smoother within-chunk steps,
+    no step change above 1.5, closer to the training quantile range) while pi05_droid showed DROID
+    8-D joint-velocity + gripper specialisation that has no counterpart in the 6-D ZERITH action.
+    The comparison was labelled prior + weak evidence; A1 is the experiment that can overturn it.
+  model_config:
+    kind: pi0_config.Pi0Config
+    pi05: true
+    action_horizon: 15          # frozen data contract: (15, 6) chunks at 15 Hz
+    action_dim: 32              # official PadStatesAndActions width; ZERITH uses the first 6
+    max_token_len: 200          # official pi05 default
+    dtype: bfloat16             # official pi05 default
+    paligemma_variant: gemma_2b_lora     # official LoRA recipe (pi0_libero_low_mem_finetune)
+    action_expert_variant: gemma_300m_lora
+  freeze_rule: >
+    Pi0Config.get_freeze_filter() (official helper): every base weight of both LLM stacks, including the
+    whole vision-language backbone, is frozen and bit-identical to pi05_base for the whole run; only
+    the LoRA factors (lora_a / lora_b) receive gradients. Verified in the preflight both by the
+    parameter count and by an elementwise comparison of all frozen tensors before and after a step.
+
+data:
+  train_repo: zerith/m3_11_0_train     # 32 episodes, 4768 frames - block A minus validation
+  val_repo: zerith/m3_11_0_val         # 8 episodes, 1192 frames  - block A hold-out, used ONLY for selection
+  test_repo: zerith/m3_11_0_test       # 39 episodes, 5811 frames - block B, opened once after freezing
+  failure_repo: zerith/zerith_failure_m3_11_0   # 41 episodes - NOT used as a behaviour-cloning target
+  split_source: /home/student4/experiments/pi05_zerith_adapter/results/splits.json  # frozen in ADAPT-1
+  split_checksum_sha256: 9da41b80a478fc0fb5025de40bfa06be447fa44ba6bacfb0b4c037440bdf29ee
+  norm_stats: /home/student4/experiments/pi05_zerith_workspace/assets/pi05_belief_zerith/zerith_m3_11_0/norm_stats.json
+  norm_stats_sha256: 7c730c6855d47beba70ed54a1aa9464301c8eb50c348eb16ba4083ef0e539e5a
+  norm_stats_source: >
+    computed by PI05-ZERITH-ADAPT-1 with the official RunningStats from the 32 TRAINING episodes only
+    (4768 frames). T0.1 re-proved this: recomputing train-only reproduces the file bit-exactly (0.0
+    max abs difference on mean/std/q01/q99) while recomputing on all 79 successes differs by up to
+    0.052. DROID's 8-D statistics are not used anywhere.
+  action_target: action_policy       # the expert PPO output; the environment EMA filter is NOT in the target
+  prompt: "insert the peg into the hole"   # single task, injected by the official PromptFromLeRobotTask
+
+optimisation:
+  method: LoRA (official variants, rank 16 attn + 16 ffn from openpi/models/gemma.py)
+  batch_size: 32
+  num_train_steps: 3000
+  warmup_steps: 300
+  peak_lr: 5.0e-5
+  decay_lr: 5.0e-6
+  lr_schedule: CosineDecaySchedule (optax.warmup_cosine_decay_schedule), official class
+  optimizer: AdamW(b1=0.9, b2=0.95, eps=1e-8, weight_decay=1e-10, clip_gradient_norm=1.0)  # official defaults
+  ema_decay: null                    # official: EMA is switched off for LoRA finetuning
+  seed: 42
+  num_workers: 8                     # 8 dataloader processes; the host has 32+ cores and the images
+                                     # are decoded from local parquet, so this keeps the GPU fed
+  epochs_equivalent: 20.1            # 3000 * 32 / 4768 frames
+  trainable_parameters: 52153376     # measured: 49,987,584 LoRA + 2,165,792 non-LLM modules = 1.53%
+  frozen_parameters: 3351268080      # measured; the SigLIP vision tower is frozen too
+
+budget:
+  # measured on GPU 0 (RTX PRO 6000 Blackwell, 97 GB) before the run, with the real loader and a real
+  # official train_step. Only GPU 0 is used; GPU 1 belongs to another user and is never touched.
+  gpu_visible: "0"
+  xla_preallocate: false
+  measured:                                   # real loader + real official train_step, GPU 0 only
+    bs8:  {step_time_s: 0.6169, frames_per_s: 12.97, jax_peak_gb: 20.07}
+    bs32: {step_time_s: 2.2172, frames_per_s: 14.43, jax_peak_gb: 23.14}
+    bs64: {step_time_s: 4.4914, frames_per_s: 14.25, jax_peak_gb: 34.21}
+    in_training_bs32: {step_time_s_median: 2.048, gpu_util_median_pct: 100,
+                       nvidia_smi_used_mib: 59478,
+                       source: "results/train_metrics_lora_a1.jsonl over 3000 steps"}
+    batch_size_reason: >
+      bs32 maximises the measured throughput: 14.43 frames/s against 12.97 at bs8 and 14.25 at bs64,
+      while using 23.1 GB of the 97 GB card. bs64 doubles the memory footprint and the step time for
+      LESS throughput, and bs8 has the lowest throughput of the three. The curve is flat between 32 and
+      64 because the cost is dominated by the 3.35B-parameter forward/backward, not by batch size.
+  expected_wall_time_min: 105                 # measured: 109.4 min for 3000 steps
+  checkpoint_policy:
+    content: LoRA factors + their AdamW state only  (the frozen 3.35B params are re-derived from pi05_base)
+    size_mb_per_checkpoint: 493.4              # measured (preflight check 10)
+    size_mb_best_slot: 185                     # parameters only, no AdamW moments
+    keep_last: 5
+    best_slot: single slot, replaced only when the validation loss improves
+    reason: >
+      the official saver writes the full 3.35B parameter tree (6.7 GB) at every checkpoint, which
+      cannot fit in the free space of this machine; storing only what training changes keeps every
+      checkpoint under a gigabyte and the resume path is verified to be bit-identical (preflight
+      check 10: restored LoRA parameters differ by exactly 0.0 and the next optimisation step
+      reproduces the uninterrupted loss).
+
+logging:
+  log_interval: 10
+  val_interval: 250
+  ckpt_interval: 500
+  val_batches: all 38 batches of the 8 validation episodes (1192 frames, fixed noise key per batch)
+  records: [train loss, grad norm, param norm, learning rate, step time, GPU utilisation, GPU memory,
+            validation loss, checkpoint steps, best checkpoint]
+
+safety:
+  no_test_in_training: true
+  no_failure_as_expert: true
+  no_upstream_edits: true
+  no_gpu1: true
+  no_push: true

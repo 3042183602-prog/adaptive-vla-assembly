@@ -1,0 +1,253 @@
+{
+ "batch_size": 32,
+ "jax_devices": [
+  "cuda:0"
+ ],
+ "checks": {
+  "5_norm_stats_source": {
+   "pass": true,
+   "detail": {
+    "action": "already present",
+    "source": "/home/student4/experiments/pi05_zerith_workspace/assets/pi05_zerith/zerith_m3_11_0/norm_stats.json",
+    "target": "/home/student4/experiments/pi05_zerith_workspace/assets/pi05_belief_zerith/zerith_m3_11_0/norm_stats.json",
+    "sha256_source": "7c730c6855d47beba70ed54a1aa9464301c8eb50c348eb16ba4083ef0e539e5a",
+    "sha256_target": "7c730c6855d47beba70ed54a1aa9464301c8eb50c348eb16ba4083ef0e539e5a",
+    "identical": true,
+    "loaded_by_official_data_config": true,
+    "use_quantile_norm": true,
+    "state_dim": 30,
+    "action_dim": 6,
+    "action_q01": [
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -0.4196,
+     -1.0
+    ],
+    "action_q99": [
+     0.9996,
+     0.9996,
+     -0.6368,
+     0.9996,
+     0.9996,
+     0.9996
+    ],
+    "note": "statistics computed by ADAPT-1 from the 32 training episodes only; T0.1 re-proved that (train-only recompute is bit-exact, all-79 recompute differs by up to 0.052)"
+   }
+  },
+  "2_dataloader_shapes": {
+   "pass": true,
+   "detail": {
+    "state": [
+     32,
+     32
+    ],
+    "actions": [
+     32,
+     15,
+     32
+    ],
+    "tokens": [
+     32,
+     200
+    ],
+    "images": {
+     "base_0_rgb": [
+      32,
+      224,
+      224,
+      3
+     ],
+     "left_wrist_0_rgb": [
+      32,
+      224,
+      224,
+      3
+     ],
+     "right_wrist_0_rgb": [
+      32,
+      224,
+      224,
+      3
+     ]
+    }
+   }
+  },
+  "3_dimensions_and_padding": {
+   "pass": true,
+   "detail": {
+    "state_pad_cols30_32_maxabs": 0.0,
+    "action_pad_cols6_32_maxabs": 0.0,
+    "action_horizon": 15,
+    "note": "32-D is the official PadStatesAndActions padding; ZERITH is 30-D state / 6-D action, these are NOT additional robot degrees of freedom"
+   }
+  },
+  "4_image_masks": {
+   "pass": true,
+   "detail": {
+    "masks_sum": {
+     "base_0_rgb": 32,
+     "left_wrist_0_rgb": 32,
+     "right_wrist_0_rgb": 0
+    },
+    "right_wrist_constant_value": -1.0,
+    "image_value_range": [
+     -1.0,
+     0.8823528289794922
+    ],
+    "note": "cam_a -> base_0_rgb, cam_b -> left_wrist_0_rgb (exterior view, reused slot), right_wrist_0_rgb zeroed and masked"
+   }
+  },
+  "6_no_nan_inf_batch": {
+   "pass": true,
+   "detail": {
+    "state_finite": true,
+    "action_finite": true,
+    "state_absmax": 2.846525192260742,
+    "action_absmax": 1.000562310218811,
+    "prompt_tokens_nonzero": 3921,
+    "prompt_mask_true": 3921,
+    "pixel_mean": -0.4287234842777252
+   }
+  },
+  "1_weights_loaded": {
+   "pass": true,
+   "detail": {
+    "init_seconds": 8.87,
+    "n_params_trainable_lora": 49987584,
+    "n_params_trainable_other": 2165792,
+    "n_tensors_trainable_other": 8,
+    "other_trainable_keys": [
+     "action_in_proj/bias",
+     "action_in_proj/kernel",
+     "action_out_proj/bias",
+     "action_out_proj/kernel",
+     "time_mlp_in/bias",
+     "time_mlp_in/kernel",
+     "time_mlp_out/bias",
+     "time_mlp_out/kernel"
+    ],
+    "n_vision_tower_tensors_trainable": 0,
+    "vision_tower_frozen": true,
+    "n_tensors_total": 71,
+    "n_tensors_trainable": 28,
+    "n_tensors_frozen": 43,
+    "n_params_trainable": 52153376,
+    "n_params_frozen": 3351268080,
+    "trainable_fraction": 0.015323807725328039,
+    "trainable_bytes_bf16": 104306752,
+    "n_lora_a": 10,
+    "n_lora_b": 10,
+    "all_trainable_are_lora": false,
+    "example_trainable_keys": [
+     "PaliGemma/llm/layers/attn/attn_vec_einsum/lora_a",
+     "PaliGemma/llm/layers/attn/attn_vec_einsum/lora_b",
+     "PaliGemma/llm/layers/attn/attn_vec_einsum_1/lora_a",
+     "PaliGemma/llm/layers/attn/attn_vec_einsum_1/lora_b",
+     "PaliGemma/llm/layers/attn/kv_einsum/lora_a",
+     "PaliGemma/llm/layers/attn/kv_einsum/lora_b"
+    ],
+    "lora_b_abs_mean": 0.007976933009922504,
+    "lora_a_abs_mean": 0.007977538648992777,
+    "weight_loader": "/home/student4/experiments/pi05_zerith_workspace/checkpoints/openpi-assets/checkpoints/pi05_base/params",
+    "note": "trainable = LoRA factors + the non-LLM modules the official filter leaves open (action projection, extra embedding, norms); the vision tower is additionally frozen by the A1 filter, which is why its trainable tensor count must be 0"
+   }
+  },
+  "1b_base_weights_bitwise": {
+   "pass": true,
+   "detail": {
+    "tensors_in_pi05_base": 51,
+    "tensors_compared": 51,
+    "missing_in_train_state": [],
+    "n_tensors_not_bf16_cast_equal": 0,
+    "max_fp32_vs_bf16_state_gap": 0.5948486328125,
+    "checkpoint_dtype": "float32",
+    "state_dtype": "bfloat16",
+    "base_reload_seconds": 4.1,
+    "note": "every tensor of the official pi05_base checkpoint is compared with the frozen part of the initialised training state; the official training path casts frozen parameters to bfloat16, so the equality that must hold bit-exactly is against that bf16 cast"
+   }
+  },
+  "9_forward_backward": {
+   "pass": true,
+   "detail": {
+    "loss": 0.5804668664932251,
+    "grad_norm": 1.5421885251998901,
+    "param_norm": 1803.2235107421875,
+    "max_lora_param_change": 1.7881393432617188e-07,
+    "n_lora_tensors_changed": 28,
+    "n_lora_tensors": 28,
+    "max_frozen_param_change": 0.0,
+    "first_step_seconds": 6.8,
+    "note": "one real optimisation step of the official train_step: loss finite, gradient finite, LoRA factors changed, frozen backbone bit-identical (no weight decay leak)"
+   }
+  },
+  "10_checkpoint_roundtrip": {
+   "pass": true,
+   "detail": {
+    "restored_step": 1,
+    "saved_step": 1,
+    "lora_params_max_abs_diff": 0.0,
+    "opt_state_max_abs_diff": 0.0,
+    "uninterrupted_losses_3_steps": [
+     0.5189287662506104,
+     0.5160612463951111,
+     0.5022782683372498
+    ],
+    "restored_losses_3_steps": [
+     0.5189287662506104,
+     0.5160612463951111,
+     0.5022782683372498
+    ],
+    "max_loss_gap_over_3_steps": 0.0,
+    "lora_params_after_3_more_steps_max_abs_diff": 0.0,
+    "checkpoint_size_mb": 493.4,
+    "save_seconds": 0.64,
+    "note": "LoRA-only checkpoint (frozen params are re-derived from pi05_base). The restored optimizer state is compared elementwise, and both trajectories are continued for three optimisation steps: losses and final parameters must coincide"
+   }
+  },
+  "7_gpu_memory": {
+   "pass": true,
+   "detail": {
+    "jax_bytes_in_use_gb": 15.55,
+    "jax_peak_bytes_in_use_gb": 25.21,
+    "jax_mem_reserved_gb": 0.0,
+    "nvidia_smi": [
+     {
+      "index": 0,
+      "used_mib": 51446,
+      "total_mib": 97887,
+      "util": 11
+     },
+     {
+      "index": 1,
+      "used_mib": 78809,
+      "total_mib": 97887,
+      "util": 0
+     }
+    ],
+    "val_loss": 0.5159873366355896,
+    "val_loss_seconds": 2.45,
+    "note": "only GPU 0 is visible to this process (CUDA_VISIBLE_DEVICES=0)"
+   }
+  },
+  "8_disk_budget": {
+   "pass": true,
+   "detail": {
+    "free_gb": 20.2,
+    "resume_checkpoint_mb": 493.4,
+    "planned_kept_resume_checkpoints": 5,
+    "total_planned_gb": 2.961,
+    "official_full_checkpoint_gb_avoided": 6.7,
+    "note": "the official saver writes the full 3.35B params per checkpoint (6.7 GB); with 26 GB free the run uses LoRA-only checkpoints instead"
+   }
+  }
+ },
+ "roundtrip_checkpoint_removed": true,
+ "summary": {
+  "n_checks": 11,
+  "n_pass": 11,
+  "n_fail": 0,
+  "failed": []
+ }
+}

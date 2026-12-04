@@ -1,0 +1,417 @@
+{
+ "checks": {
+  "dataset_opens": {
+   "pass": true,
+   "detail": {
+    "fps": 15,
+    "episodes": 79,
+    "frames": 11771,
+    "features": [
+     "action",
+     "episode_index",
+     "frame_index",
+     "index",
+     "observation.images.cam_a",
+     "observation.images.cam_b",
+     "observation.state",
+     "task_index",
+     "timestamp"
+    ],
+    "tasks": [
+     0
+    ]
+   }
+  },
+  "fps_is_15": {
+   "pass": true,
+   "detail": 15
+  },
+  "frame_count_matches_source": {
+   "pass": true,
+   "detail": {
+    "dataset": 11771,
+    "source": 11771
+   }
+  },
+  "state_shape": {
+   "pass": true,
+   "detail": [
+    30
+   ]
+  },
+  "action_shape": {
+   "pass": true,
+   "detail": [
+    6
+   ]
+  },
+  "image_shapes": {
+   "pass": true,
+   "detail": {
+    "cam_a": [
+     3,
+     384,
+     384
+    ],
+    "cam_b": [
+     3,
+     384,
+     384
+    ],
+    "dtype": "float32"
+   }
+  },
+  "image_matches_source_jpeg": {
+   "pass": true,
+   "detail": {
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0
+   }
+  },
+  "state_matches_source_proprio": {
+   "pass": true,
+   "detail": 0.0
+  },
+  "action_is_expert_policy_action": {
+   "pass": true,
+   "detail": {
+    "max_abs_diff_vs_action_policy": 0.0,
+    "max_abs_diff_vs_action_ema": 1.0
+   }
+  },
+  "episode_lengths": {
+   "pass": true,
+   "detail": {
+    "dataset": [
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149
+    ],
+    "source": [
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149,
+     149
+    ]
+   }
+  },
+  "episode_and_frame_index": {
+   "pass": true,
+   "detail": {
+    "episode_index": [
+     0,
+     0,
+     1,
+     78
+    ],
+    "frame_index": [
+     0,
+     148,
+     0,
+     148
+    ]
+   }
+  },
+  "prompt_is_the_instruction": {
+   "pass": true,
+   "detail": [
+    "insert the peg into the hole"
+   ]
+  },
+  "action_chunk_shape": {
+   "pass": true,
+   "detail": [
+    15,
+    6
+   ]
+  },
+  "action_chunk_padded_at_episode_end": {
+   "pass": true,
+   "detail": {
+    "n_pad_last_frame": 14,
+    "n_pad_first_frame": 0
+   }
+  },
+  "official_transform_chain_shapes": {
+   "pass": true,
+   "detail": {
+    "state": [
+     32
+    ],
+    "actions": [
+     15,
+     32
+    ],
+    "images": {
+     "base_0_rgb": [
+      224,
+      224,
+      3
+     ],
+     "left_wrist_0_rgb": [
+      224,
+      224,
+      3
+     ],
+     "right_wrist_0_rgb": [
+      224,
+      224,
+      3
+     ]
+    },
+    "image_mask": {
+     "base_0_rgb": true,
+     "left_wrist_0_rgb": true,
+     "right_wrist_0_rgb": false
+    },
+    "prompt_tokens": [
+     200
+    ]
+   }
+  },
+  "padding_is_official_and_zero": {
+   "pass": true,
+   "detail": {
+    "dims": 32,
+    "real": 30
+   }
+  },
+  "lerobot_home_symlink": {
+   "pass": true,
+   "detail": {
+    "link": "/home/student4/.cache/huggingface/lerobot/zerith/m3_11_0_peg_in_hole_full",
+    "target": "/home/student4/experiments/pi05_zerith_workspace/datasets/zerith/m3_11_0_peg_in_hole_full"
+   }
+  },
+  "official_data_loader_batch": {
+   "pass": true,
+   "detail": {
+    "obs_state": [
+     32,
+     32
+    ],
+    "obs_images": {
+     "base_0_rgb": [
+      32,
+      224,
+      224,
+      3
+     ],
+     "left_wrist_0_rgb": [
+      32,
+      224,
+      224,
+      3
+     ],
+     "right_wrist_0_rgb": [
+      32,
+      224,
+      224,
+      3
+     ]
+    },
+    "actions": [
+     32,
+     15,
+     32
+    ]
+   }
+  },
+  "real_inference_runs": {
+   "pass": true,
+   "detail": {
+    "load_s": 4.82,
+    "first_infer_s": 13.21,
+    "policy_timing_ms": 12925.51,
+    "actions_shape": [
+     15,
+     6
+    ]
+   }
+  },
+  "real_inference_output_shape": {
+   "pass": true,
+   "detail": [
+    15,
+    6
+   ]
+  },
+  "real_inference_finite": {
+   "pass": true,
+   "detail": {
+    "has_nan": false,
+    "has_inf": false,
+    "min": -1.026520822016418,
+    "max": 1.048954526716828,
+    "mean": -0.07981194825501944
+   }
+  }
+ },
+ "fail": [],
+ "inference_action_head": [
+  1.0161263089578152,
+  -0.8789664022263288,
+  -1.0227927612339258,
+  -0.7358050615388155,
+  0.9152240436879395,
+  0.25723249522060154
+ ],
+ "inference_action_range": [
+  -1.026520822016418,
+  1.048954526716828
+ ],
+ "second_infer_s": 0.104,
+ "second_infer_finite": true,
+ "PASS": true
+}

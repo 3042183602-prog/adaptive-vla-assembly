@@ -1,0 +1,100 @@
+{
+ "version": "zerith_unified_interaction/v1",
+ "unit": "per-episode npz + per-step rows",
+ "arrays": {
+  "t": {
+   "shape": "T",
+   "dtype": "int64",
+   "semantics": "control step index inside the episode"
+  },
+  "timestamp_s": {
+   "shape": "T",
+   "dtype": "float64",
+   "semantics": "physical time = t * step_dt (step_dt = 1/15 s, 15 Hz control)"
+  },
+  "wall_ts": {
+   "shape": "T",
+   "dtype": "float64",
+   "semantics": "wall clock of the collection host; provenance only, NOT the control clock"
+  },
+  "proprio": {
+   "shape": "T,30",
+   "dtype": "float32",
+   "semantics": "deployable 30-D proprio: joint_pos(7) joint_vel(7) fingertip_quat(4) ee_linvel(3) ee_angvel(3) prev_action_ema(6)"
+  },
+  "obs_policy": {
+   "shape": "T,19",
+   "dtype": "float32",
+   "semantics": "the frozen PPO policy's own 19-D observation (privileged relative pose included): stored for provenance, NOT deployable"
+  },
+  "privileged": {
+   "shape": "T,24",
+   "dtype": "float32",
+   "semantics": "simulator ground truth: hole pos(3) quat(4), peg pos(3) quat(4), fingertip pos(3) quat(4), fingertip-relative-to-hole(3) - supervision only, never an input"
+  },
+  "action_policy": {
+   "shape": "T,6",
+   "dtype": "float32",
+   "semantics": "expert PPO output at step t = the BEHAVIOUR CLONING TARGET"
+  },
+  "action_ema": {
+   "shape": "T,6",
+   "dtype": "float32",
+   "semantics": "environment EMA filter state at step t (alpha=0.2); equals proprio[24:30][t]; NOT a training target"
+  },
+  "action_applied": {
+   "shape": "T-1,6",
+   "dtype": "float32",
+   "semantics": "action_ema[t+1]: the action the environment consumed to move from observation t to observation t+1 - the TRANSITION label"
+  },
+  "next_proprio": {
+   "shape": "T-1,30",
+   "dtype": "float32",
+   "semantics": "proprio[t+1]"
+  },
+  "delta_proprio": {
+   "shape": "T-1,30",
+   "dtype": "float32",
+   "semantics": "proprio[t+1]-proprio[t]"
+  },
+  "insertion_depth_mm": {
+   "shape": "T",
+   "dtype": "float32",
+   "semantics": "privileged-derived outcome: peg tip past the bore entrance (25 mm = bore bottom = environment success criterion)"
+  },
+  "lateral_offset_mm": {
+   "shape": "T",
+   "dtype": "float32",
+   "semantics": "|perpendicular offset| of the peg tip from the bore axis"
+  },
+  "axis_error_tot_deg": {
+   "shape": "T",
+   "dtype": "float32",
+   "semantics": "angle between peg and hole axes"
+  },
+  "transition_valid": {
+   "shape": "T-1",
+   "dtype": "bool",
+   "semantics": "False for rows whose next observation does not exist"
+  }
+ },
+ "scalars": {
+  "episode_id": "source episode directory name (ep_XXX) - the frozen identifier",
+  "split": "train | val | test | failure",
+  "success": "the episode's own success flag from meta.json",
+  "failure_stage": "failure_stage/v1 label for failures, null for successes",
+  "scene_seed": "the environment seed of the scene (provenance / pairing study only)",
+  "step_dt": "control period in seconds",
+  "repo_id": "LeRobot dataset that holds the images of this episode",
+  "lerobot_episode_index": "episode index inside that LeRobot dataset",
+  "physical_params": "tilt_measured_deg, tilt_requested_deg, offset_mm_requested, offset_vec_m, tilt_axis, band - SUPERVISION ONLY (deployable=false)",
+  "contact_mode": "always null: the record has no contact force/torque channel"
+ },
+ "prohibited": [
+  "physical_params as a model input",
+  "obs_policy / privileged as a model input",
+  "action_applied as a behaviour-cloning target",
+  "any failure episode as an expert behaviour-cloning target",
+  "fitting the EMA filter into the BC target"
+ ]
+}

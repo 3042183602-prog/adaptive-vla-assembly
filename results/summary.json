@@ -1,0 +1,716 @@
+{
+ "milestone": "PI05-BELIEF-ADAPT-0",
+ "title": "T0 unified ZERITH data integration + T1 first real pi0.5 LoRA baseline (A1)",
+ "research_goal_unchanged": "Persistent Physical Belief for Adaptive VLA - can a robot form and update a persistent physical belief from cross-episode history, identify environment differences by active interaction, and use the belief to adapt a pretrained VLA's actions, lowering the adaptation cost in a new environment?",
+ "scope_of_this_milestone": "T0 + T1 only; no history encoder, no belief head, no active probing controller, no belief-conditioned policy",
+ "status": {
+  "T0_data_integration": "COMPLETE",
+  "T1_baseline_training": "COMPLETE",
+  "T1_baseline_evaluation": "COMPLETE"
+ },
+ "deliverables": {
+  "data": {
+   "success_dataset": "/home/student4/experiments/pi05_zerith_workspace/datasets/zerith/m3_11_0_train",
+   "val_dataset": "/home/student4/experiments/pi05_zerith_workspace/datasets/zerith/m3_11_0_val",
+   "test_dataset": "/home/student4/experiments/pi05_zerith_workspace/datasets/zerith/m3_11_0_test",
+   "failure_dataset": "/home/student4/experiments/pi05_zerith_workspace/datasets/zerith/zerith_failure_m3_11_0",
+   "unified_records": "/home/student4/experiments/pi05_belief_adapt/unified",
+   "contract": "/home/student4/experiments/pi05_belief_adapt/unified/UNIFIED_INTERACTION_CONTRACT.json",
+   "split_list": "/home/student4/experiments/pi05_zerith_adapter/results/splits.json",
+   "norm_stats": "/home/student4/experiments/pi05_zerith_workspace/assets/pi05_belief_zerith/zerith_m3_11_0/norm_stats.json",
+   "quality_report": "/home/student4/experiments/pi05_belief_adapt/results/data_quality_report.json"
+  },
+  "code": "/home/student4/experiments/pi05_belief_adapt/scripts",
+  "config": "/home/student4/experiments/pi05_belief_adapt/configs/train_a1.yaml",
+  "checkpoints": {
+   "last": "/home/student4/experiments/pi05_belief_adapt/checkpoints/pi05_belief_zerith/lora_a1",
+   "best": "/home/student4/experiments/pi05_belief_adapt/checkpoints/pi05_belief_zerith/lora_a1_best"
+  },
+  "figures": "/home/student4/experiments/pi05_belief_adapt/results/plots"
+ },
+ "key_numbers": {
+  "data": {
+   "n_episodes": 120,
+   "n_success": 79,
+   "n_failure": 41,
+   "success_rate": 0.6583333333333333,
+   "frames": 17880,
+   "transitions": 17760,
+   "splits": {
+    "train": 32,
+    "val": 8,
+    "test": 39,
+    "failures_excluded": 41
+   },
+   "leakage_free": true,
+   "tilt_deg_range": [
+    0.3676161061103687,
+    4.743652936813293
+   ],
+   "unique_scene_seeds": 120,
+   "images_complete_all_episodes": true,
+   "alignment": {
+    "ema_recursion_shift1_max_err_all_episodes": 7.152557368605983e-08,
+    "ema_recursion_shift0_max_err_all_episodes": 0.39549639225006095,
+    "prev_action_equals_ema_same_index_max_err": 0.0,
+    "prev_action_equals_ema_lag1_max_err": 0.3954963684082031,
+    "verdict": "action_ema[t] = 0.2*action_policy[t-1] + 0.8*action_ema[t-1] and proprio[24:30][t] == action_ema[t]; the applied action of step t is therefore action_ema[t+1]. The same-index recursion is off by O(1), so the shift is identified, not assumed.",
+    "step_dt_meta_deg_of_freedom": [
+     0.066666667
+    ],
+    "wall_dt_median_s_range": [
+     0.21595908550079912,
+     0.24201939743943512
+    ],
+    "note_wall_clock": "wall_ts is wall-clock, not the control clock: it includes the camera read + policy time (median ~0.23 s vs step_dt 0.0667 s). The physical timeline is step*step_dt; wall_ts is kept as provenance only."
+   },
+   "norm_stats_train_only": true,
+   "norm_stats_all_episodes_gap": 0.05239424903042211
+  },
+  "failure_modes": {
+   "n_failures": 41,
+   "stage_counts": {
+    "inside_bore_stall_near_bottom": 8,
+    "inside_bore_stall_mid": 20,
+    "inside_bore_stall_shallow": 13
+   },
+   "depth_deficit_mm": {
+    "min": 1.545579444085444,
+    "median": 4.830773234030623,
+    "max": 10.811053790640019
+   },
+   "max_insertion_depth_mm": {
+    "min": 14.188946209359981,
+    "median": 20.169226765969377,
+    "max": 23.454420555914556
+   },
+   "all_entered_bore": true,
+   "corr_deficit_vs_tilt": 0.5491206576705844,
+   "contact_mode": "UNAVAILABLE - no force/torque channel in the record"
+  },
+  "unified_dataset": {
+   "n_episodes": 120,
+   "n_frames": 17880,
+   "n_transitions": 17760,
+   "episodes_per_split": {
+    "train": 32,
+    "failure": 41,
+    "val": 8,
+    "test": 39
+   },
+   "n_episodes_with_history": 120,
+   "contract": "unified/UNIFIED_INTERACTION_CONTRACT.json"
+  },
+  "training": {
+   "run": {
+    "run_id": "lora_a1",
+    "config_yaml": "/home/student4/experiments/pi05_belief_adapt/configs/train_a1.yaml",
+    "config_yaml_sha256": "45f04bcc53bf66a5ecb8c16af18ceb7458f3db8edce6c9594d3067b5ea43858c",
+    "train_repo": "zerith/m3_11_0_train",
+    "val_repo": "zerith/m3_11_0_val",
+    "batch_size": 32,
+    "num_train_steps": 3000,
+    "final_step": 3000,
+    "best_val_loss": 0.050002847320253126,
+    "best_step": 750,
+    "best_checkpoint": "/home/student4/experiments/pi05_belief_adapt/checkpoints/pi05_belief_zerith/lora_a1_best",
+    "last_checkpoint": "/home/student4/experiments/pi05_belief_adapt/checkpoints/pi05_belief_zerith/lora_a1",
+    "metrics_jsonl": "/home/student4/experiments/pi05_belief_adapt/results/train_metrics_lora_a1.jsonl",
+    "trainable_params": 52153376,
+    "frozen_params": 3351268080,
+    "wall_minutes": 109.4
+   },
+   "n_logged_train_rows": 301,
+   "n_val_points": 13,
+   "train_loss_first": 0.552233,
+   "train_loss_last": 0.015966,
+   "train_loss_min": 0.009663,
+   "val_init": 0.5278686504614981,
+   "val_first": 0.06358319170478928,
+   "val_last": 0.05786566507365359,
+   "val_min": 0.050002847320253126,
+   "val_curve": [
+    {
+     "step": 0,
+     "val_loss": 0.5278686504614981
+    },
+    {
+     "step": 250,
+     "val_loss": 0.06358319170478928
+    },
+    {
+     "step": 500,
+     "val_loss": 0.05314351878079929
+    },
+    {
+     "step": 750,
+     "val_loss": 0.050002847320253126
+    },
+    {
+     "step": 1000,
+     "val_loss": 0.050058179197979995
+    },
+    {
+     "step": 1250,
+     "val_loss": 0.051866928464733064
+    },
+    {
+     "step": 1500,
+     "val_loss": 0.05307653033493185
+    },
+    {
+     "step": 1750,
+     "val_loss": 0.05267744564059142
+    },
+    {
+     "step": 2000,
+     "val_loss": 0.0547833906266054
+    },
+    {
+     "step": 2250,
+     "val_loss": 0.05563248651053168
+    },
+    {
+     "step": 2500,
+     "val_loss": 0.057160521551084364
+    },
+    {
+     "step": 2750,
+     "val_loss": 0.05756080385273028
+    },
+    {
+     "step": 3000,
+     "val_loss": 0.05786566507365359
+    }
+   ],
+   "step_time_s_median": 2.0483,
+   "gpu_util_median": 100.0,
+   "gpu_mem_mib_max": 68327.0
+  },
+  "evaluation": {
+   "evaluation": "test split (block B, 39 episodes) - used once, after freezing the model",
+   "test_repo": "zerith/m3_11_0_test",
+   "n_frames_evaluated": 5824,
+   "nominal_scale_per_unit": {
+    "pos_x": 0.02,
+    "pos_y": 0.02,
+    "pos_z": 0.02,
+    "rot_roll": 0.097,
+    "rot_pitch": 0.097,
+    "rot_yaw": 0.097
+   },
+   "dim_names": [
+    "pos_x",
+    "pos_y",
+    "pos_z",
+    "rot_roll",
+    "rot_pitch",
+    "rot_yaw"
+   ],
+   "sampling": {
+    "num_steps": 10,
+    "noise": "identical per-frame key for both models",
+    "key_rule": "jax.random.fold_in(key(12345+7919), batch_index)"
+   },
+   "checkpoint": {
+    "dir": "/home/student4/experiments/pi05_belief_adapt/checkpoints/pi05_belief_zerith/lora_a1_best",
+    "step": 750
+   },
+   "metrics": {
+    "A0": {
+     "name": "A0_pi05_base_zero_shot",
+     "n_frames": 5824,
+     "horizon": 15,
+     "mae_overall_physical": 0.5871331127957075,
+     "rmse_overall_physical": 0.7278672104982234,
+     "per_dim_mae_physical": [
+      0.46533687109578964,
+      0.9074462681248765,
+      0.2606715736415353,
+      0.6780679408972073,
+      0.5255747684931522,
+      0.6857012545216893
+     ],
+     "per_dim_rmse_physical": [
+      0.6185323905095728,
+      1.0194655401302064,
+      0.27087849247447804,
+      0.8124742056469454,
+      0.5907801609998624,
+      0.8211827201850003
+     ],
+     "per_dim_mae_normalized_units": [
+      23.26684355478948,
+      45.372313406243826,
+      13.033578682076765,
+      6.990391143270179,
+      5.418296582403631,
+      7.069085098161745
+     ],
+     "mae_overall_nominal_metres": 0.5444849042874005,
+     "chunk_mae_physical": [
+      0.5918233635468216,
+      0.5906706047474672,
+      0.589919986975994,
+      0.5890008544681063,
+      0.5885054995187016,
+      0.58767413337429,
+      0.5867510027487927,
+      0.5860584127083989,
+      0.5860703412655347,
+      0.58596981990933,
+      0.5856829417568319,
+      0.5855083946680335,
+      0.5852309974478439,
+      0.5846881533544365,
+      0.5834421854450286
+     ],
+     "chunk_rmse_physical": [
+      0.7330546988594449,
+      0.731663113675848,
+      0.730870704471132,
+      0.7295601567144235,
+      0.7289973170473932,
+      0.7278591639430523,
+      0.7271184444205662,
+      0.7265863110477322,
+      0.7269124027067088,
+      0.7267952958696478,
+      0.7266027186927339,
+      0.7266071524768766,
+      0.7260352459190856,
+      0.725391508828766,
+      0.7238940194947335
+     ],
+     "smoothness_mean_abs_delta": 0.011680587275966724,
+     "per_dim_mean": [
+      -0.35602510853260655,
+      -0.12565208127530283,
+      -0.7403871164264493,
+      -0.008211219819978627,
+      0.20357926669521353,
+      -0.19419877620378104
+     ],
+     "per_dim_std": [
+      0.30537149549174997,
+      0.5043358688257819,
+      0.06636904181403444,
+      0.5115855713440459,
+      0.2528070955588947,
+      0.43514979640152585
+     ],
+     "per_dim_min": [
+      -1.3958244853901267,
+      -1.8920408305450678,
+      -1.0483731955102682,
+      -1.41978065317142,
+      -0.34565856658783556,
+      -1.3865076350991725
+     ],
+     "per_dim_max": [
+      1.2343950191500186,
+      0.821798153245449,
+      -0.50650484624815,
+      0.9080434084070921,
+      1.197092157451868,
+      1.0944459662551878
+     ],
+     "frac_outside_train_q01_q99": 0.021146214896214897,
+     "frac_outside_train_q01_q99_per_dim": [
+      0.011744505494505494,
+      0.04068223443223443,
+      0.02338598901098901,
+      0.030940934065934067,
+      0.003228021978021978,
+      0.016895604395604395
+     ],
+     "has_nan": false,
+     "has_inf": false,
+     "expert_smoothness_mean_abs_delta": 0.055945033702769084,
+     "expert_per_dim_mean": [
+      -0.1431707226629689,
+      -0.8876903246696468,
+      -0.9939994608354189,
+      -0.3047105421157455,
+      0.6519255190397986,
+      0.29001364018474346
+     ],
+     "expert_per_dim_std": [
+      0.5052194420462401,
+      0.39089945056829006,
+      0.06506451619585464,
+      0.5133871181051097,
+      0.2693542976212018,
+      0.5400630752112152
+     ]
+    },
+    "A1": {
+     "name": "A1_lora_finetuned",
+     "n_frames": 5824,
+     "horizon": 15,
+     "mae_overall_physical": 0.15267523744763203,
+     "rmse_overall_physical": 0.3111850081645029,
+     "per_dim_mae_physical": [
+      0.2944064369067454,
+      0.12899444484858896,
+      0.013785351228193866,
+      0.22043938191116932,
+      0.13668536527576317,
+      0.12174044451532258
+     ],
+     "per_dim_rmse_physical": [
+      0.4672620927865526,
+      0.3467719688616256,
+      0.07308753111460661,
+      0.3360333712079829,
+      0.2510890606893852,
+      0.24723685794578218
+     ],
+     "per_dim_mae_normalized_units": [
+      14.720321845337269,
+      6.449722242429448,
+      0.6892675614096933,
+      2.272570947537828,
+      1.4091274770697233,
+      1.2550561290239441
+     ],
+     "mae_overall_nominal_metres": 0.14572874432784275,
+     "chunk_mae_physical": [
+      0.16910338377722264,
+      0.16276629073833912,
+      0.16174373954923582,
+      0.1599922531212925,
+      0.15805902711076378,
+      0.15691146284801394,
+      0.15350458962008984,
+      0.15038837385236772,
+      0.14949697514952587,
+      0.1485271825732565,
+      0.14590123513065062,
+      0.14435403251013962,
+      0.14357435350782016,
+      0.1424043173933277,
+      0.143401344832435
+     ],
+     "chunk_rmse_physical": [
+      0.3405438800657145,
+      0.3284982936243791,
+      0.3279894625228235,
+      0.3245684563160437,
+      0.32145603867333356,
+      0.3219185314087552,
+      0.31297488399611795,
+      0.3064737503419278,
+      0.3048329687067459,
+      0.3051574451429764,
+      0.2980413159627849,
+      0.2941595988650556,
+      0.29205520548617103,
+      0.29007972244151664,
+      0.29334016697188436
+     ],
+     "smoothness_mean_abs_delta": 0.0426844086560783,
+     "per_dim_mean": [
+      -0.12416294261005653,
+      -0.8875806642140569,
+      -0.9985627587038666,
+      -0.3303258728291954,
+      0.6725304166300534,
+      0.29581900981003123
+     ],
+     "per_dim_std": [
+      0.4138998180102913,
+      0.3568994481575988,
+      0.035373020008712876,
+      0.41453668041054154,
+      0.1934844575321806,
+      0.5152116257360646
+     ],
+     "per_dim_min": [
+      -2.940025409064293,
+      -2.018487834060192,
+      -1.0555293992191552,
+      -1.4141916871777176,
+      -1.0120359139642714,
+      -1.5621634741252661
+     ],
+     "per_dim_max": [
+      1.994344697296381,
+      2.3240690195248126,
+      0.2540224109778402,
+      1.3691623629295826,
+      1.4005471475743054,
+      1.593633963663578
+     ],
+     "frac_outside_train_q01_q99": 0.18144078144078143,
+     "frac_outside_train_q01_q99_per_dim": [
+      0.02110805860805861,
+      0.367342032967033,
+      0.5734317765567766,
+      0.0036515567765567766,
+      0.03229166666666667,
+      0.09081959706959707
+     ],
+     "has_nan": false,
+     "has_inf": false,
+     "expert_smoothness_mean_abs_delta": 0.055945033702769084,
+     "expert_per_dim_mean": [
+      -0.1431707226629689,
+      -0.8876903246696468,
+      -0.9939994608354189,
+      -0.3047105421157455,
+      0.6519255190397986,
+      0.29001364018474346
+     ],
+     "expert_per_dim_std": [
+      0.5052194420462401,
+      0.39089945056829006,
+      0.06506451619585464,
+      0.5133871181051097,
+      0.2693542976212018,
+      0.5400630752112152
+     ]
+    },
+    "baseline": {
+     "name": "baseline_train_mean_action",
+     "n_frames": 5824,
+     "horizon": 15,
+     "mae_overall_physical": 0.2711827045977841,
+     "rmse_overall_physical": 0.41916087253125156,
+     "per_dim_mae_physical": [
+      0.3899814061272721,
+      0.24567357060288295,
+      0.007704729077118162,
+      0.41907876543532696,
+      0.16831112716860458,
+      0.39634662917537955
+     ],
+     "per_dim_rmse_physical": [
+      0.5064557031540707,
+      0.3948114672514537,
+      0.06520193486997576,
+      0.5151134785435985,
+      0.28197314371423954,
+      0.5410171037705455
+     ],
+     "per_dim_mae_normalized_units": [
+      19.499070306363606,
+      12.283678530144147,
+      0.3852364538559081,
+      4.320399643663165,
+      1.7351662594701502,
+      4.086047723457521
+     ],
+     "mae_overall_nominal_metres": 0.21445323526909107,
+     "chunk_mae_physical": [
+      0.2934053374428283,
+      0.2903820873675553,
+      0.28751968427097724,
+      0.28469632635696707,
+      0.28161578621451594,
+      0.2782153040273924,
+      0.2747983061587331,
+      0.271342184624756,
+      0.26779662728064596,
+      0.26395407385439384,
+      0.2604915751119646,
+      0.2574723006882174,
+      0.25487229614339824,
+      0.25215179598757936,
+      0.24902688343683915
+     ],
+     "chunk_rmse_physical": [
+      0.4531678330373126,
+      0.4488136127279766,
+      0.44464456272417074,
+      0.4404309675804889,
+      0.43587585583240085,
+      0.4307151284491575,
+      0.4252371802028735,
+      0.4196257878306427,
+      0.41385731099000295,
+      0.40706947235762314,
+      0.40099424460858923,
+      0.3960876054820329,
+      0.39186391522748426,
+      0.3875038443530513,
+      0.38230495787365676
+     ],
+     "smoothness_mean_abs_delta": 0.0,
+     "per_dim_mean": [
+      -0.10780556133427018,
+      -0.8322492368461104,
+      -0.9982304232544263,
+      -0.2625731152719928,
+      0.7353348478283093,
+      0.25789851344623216
+     ],
+     "per_dim_std": [
+      1.3773704399255848e-13,
+      4.5075054799781356e-14,
+      6.328271240363392e-15,
+      1.176836406102666e-14,
+      6.827871601444713e-13,
+      2.844391389089651e-13
+     ],
+     "per_dim_min": [
+      -0.10780556133413244,
+      -0.8322492368461555,
+      -0.99823042325442,
+      -0.262573115271981,
+      0.735334847828992,
+      0.2578985134465166
+     ],
+     "per_dim_max": [
+      -0.10780556133413244,
+      -0.8322492368461555,
+      -0.99823042325442,
+      -0.262573115271981,
+      0.735334847828992,
+      0.2578985134465166
+     ],
+     "frac_outside_train_q01_q99": 0.0,
+     "frac_outside_train_q01_q99_per_dim": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "has_nan": false,
+     "has_inf": false,
+     "expert_smoothness_mean_abs_delta": 0.055945033702769084,
+     "expert_per_dim_mean": [
+      -0.1431707226629689,
+      -0.8876903246696468,
+      -0.9939994608354189,
+      -0.3047105421157455,
+      0.6519255190397986,
+      0.29001364018474346
+     ],
+     "expert_per_dim_std": [
+      0.5052194420462401,
+      0.39089945056829006,
+      0.06506451619585464,
+      0.5133871181051097,
+      0.2693542976212018,
+      0.5400630752112152
+     ]
+    }
+   },
+   "relative_improvement_A1_vs_A0_per_dim": [
+    -0.36732622065071263,
+    -0.8578489444723381,
+    -0.9471160163894552,
+    -0.674900745757884,
+    -0.7399316453724623,
+    -0.8224584777809067
+   ],
+   "relative_improvement_A1_vs_A0_overall": -0.7399648663645457,
+   "relative_improvement_A1_vs_baseline_overall": -0.43700230560765796,
+   "model_agreement_correlation_A0_A1": 0.3415516701469254,
+   "latency": {
+    "A0_first_s": 5.785605430603027,
+    "A1_first_s": 8.029738903045654,
+    "A0_steady_ms_per_batch": 689.002275466919,
+    "A1_steady_ms_per_batch": 793.5502529144287,
+    "A0_ms_per_observation": 21.531321108341217,
+    "A1_ms_per_observation": 24.798445403575897,
+    "A0_total_s": 130.7,
+    "A1_total_s": 151.8,
+    "note": "latency excludes data loading; it is the model.sample_actions call only"
+   },
+   "memory": {
+    "jax_inuse_gb": 24.74,
+    "jax_peak_gb": 28.8,
+    "note": "both models were resident in the same process"
+   },
+   "caveat": "these are open-loop action-prediction errors against the frozen PPO expert on the held-out block; they are NOT task success rates. No closed-loop deployment was run in T0/T1, so no robot success rate is reported."
+  }
+ },
+ "gates": {
+  "T0.1 data audit re-run": {
+   "status": "PASS",
+   "detail": {
+    "episodes": 120,
+    "images_complete": true,
+    "leakage_free": true
+   }
+  },
+  "T0.1 ADAPT-1 validation re-executed": {
+   "status": "PASS",
+   "detail": {
+    "n_checks": 21,
+    "n_pass": 21,
+    "failed": []
+   }
+  },
+  "T0.2 failure episodes converted": {
+   "status": "PASS",
+   "detail": {
+    "n_failures": 41,
+    "stage_counts": {
+     "inside_bore_stall_near_bottom": 8,
+     "inside_bore_stall_mid": 20,
+     "inside_bore_stall_shallow": 13
+    },
+    "contact_mode": "UNAVAILABLE (documented, not invented)"
+   }
+  },
+  "T0.3 unified interaction dataset": {
+   "status": "PASS",
+   "detail": {
+    "episodes": 120,
+    "transitions": 17760
+   }
+  },
+  "T0.4 data quality report": {
+   "status": "PASS",
+   "detail": {
+    "file": "results/data_quality_report.json"
+   }
+  },
+  "T1.3 pre-flight checks": {
+   "status": "PASS",
+   "detail": {
+    "n_checks": 11,
+    "n_pass": 11,
+    "n_fail": 0,
+    "failed": []
+   }
+  },
+  "T1.4 training completed": {
+   "status": "PASS",
+   "detail": {
+    "final_step": 3000,
+    "steps_planned": 3000,
+    "best_val_loss": 0.050002847320253126,
+    "best_step": 750
+   }
+  },
+  "T1 evaluation A0 vs A1": {
+   "status": "PASS",
+   "detail": {
+    "n_frames": 5824,
+    "A0_mae": 0.5871331127957075,
+    "A1_mae": 0.15267523744763203,
+    "relative_improvement": -0.7399648663645457,
+    "note": "open-loop action error only - no closed-loop deployment, so no success rate"
+   }
+  }
+ },
+ "next_milestone_inputs": {
+  "transition_records": "unified/episodes/*.npz - action_applied, next_proprio, delta_proprio",
+  "history_index": "unified/history_index.json - past episodes in collection order, window ranges",
+  "physical_labels": "unified/manifest.json -> per-episode physical_params (deployable=false)",
+  "outcome_labels": "unified/episodes/*.npz insertion_depth_mm + results/failure_analysis.json",
+  "policy_to_adapt": "checkpoints/pi05_belief_zerith/lora_a1_best (A1) and the A0 zero-shot baseline",
+  "forbidden": [
+   "physical_params as a model input",
+   "privileged / obs_policy as a model input",
+   "action_applied as a behaviour-cloning target",
+   "failure episodes as expert targets"
+  ]
+ }
+}
