@@ -1,0 +1,920 @@
+{
+ "stage": 2,
+ "level": "tight",
+ "target_usd": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/factory/hole_factory_tight.usd",
+ "expected_bore_radius_mm": 4.013,
+ "nominal_clearance_um": 20.0,
+ "spawn_usd_path_after_injection": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/factory/hole_factory_tight.usd",
+ "task_usd_path_after_injection": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/factory/hole_factory_tight.usd",
+ "spawn_matches_target": true,
+ "spawn_usd_path_after_reset": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/factory/hole_factory_tight.usd",
+ "spawn_still_matches": true,
+ "live_prim_count": 6,
+ "live_prims": [
+  {
+   "prim_path": "/World/envs/env_0/FixedAsset",
+   "type": "Xform",
+   "applied": [],
+   "rigid_body": false,
+   "articulation_root": false,
+   "collision_api": false,
+   "collision_enabled": null
+  },
+  {
+   "prim_path": "/World/envs/env_0/FixedAsset/forge_hole_8mm",
+   "type": "Xform",
+   "applied": [],
+   "rigid_body": false,
+   "articulation_root": false,
+   "collision_api": false,
+   "collision_enabled": null
+  },
+  {
+   "prim_path": "/World/envs/env_0/FixedAsset/forge_hole_8mm/forge_hole_8mm",
+   "type": "Xform",
+   "applied": [
+    "PhysicsMassAPI",
+    "PhysicsRigidBodyAPI",
+    "PhysxContactReportAPI",
+    "PhysxRigidBodyAPI"
+   ],
+   "rigid_body": true,
+   "articulation_root": false,
+   "collision_api": false,
+   "collision_enabled": null,
+   "mass": {
+    "mass": 0.05000000074505806,
+    "density": 0.0,
+    "diagonal_inertia": "(0, 0, 0)",
+    "center_of_mass": "(-inf, -inf, -inf)"
+   }
+  },
+  {
+   "prim_path": "/World/envs/env_0/FixedAsset/forge_hole_8mm/forge_hole_8mm/mesh",
+   "type": "Mesh",
+   "applied": [
+    "PhysicsCollisionAPI",
+    "PhysicsMeshCollisionAPI",
+    "PhysxCollisionAPI",
+    "PhysxConvexHullCollisionAPI",
+    "PhysxCookedDataAPI:convexHull",
+    "PhysxCookedDataAPI:triangleMesh",
+    "PhysxSDFMeshCollisionAPI"
+   ],
+   "rigid_body": false,
+   "articulation_root": false,
+   "collision_api": true,
+   "collision_enabled": false,
+   "n_points": 1897,
+   "n_faces": 3806,
+   "geometry_hash": "a5a8348dc27ac0dda92a9901041e7279a59bbaf612ddfeaae3d8bc915dc022da",
+   "r_vertex_min_mm": 4.499994354650432,
+   "r_vertex_median_inner_mm": 4.50000354796651,
+   "n_inner_vertices": 432,
+   "approximation": "sdf"
+  },
+  {
+   "prim_path": "/World/envs/env_0/FixedAsset/forge_hole_8mm/forge_hole_8mm/bore_collision",
+   "type": "Mesh",
+   "applied": [
+    "PhysicsCollisionAPI",
+    "PhysicsMeshCollisionAPI",
+    "PhysxCollisionAPI",
+    "PhysxSDFMeshCollisionAPI"
+   ],
+   "rigid_body": false,
+   "articulation_root": false,
+   "collision_api": true,
+   "collision_enabled": true,
+   "n_points": 1536,
+   "n_faces": 3072,
+   "geometry_hash": "fee48f90d9a0fe6961e69b717bbb57c16ca9f308f05098c33a19ed5069cf6408",
+   "r_vertex_min_mm": 4.01299986046823,
+   "r_vertex_median_inner_mm": 4.013000021081997,
+   "n_inner_vertices": 768,
+   "approximation": "sdf"
+  },
+  {
+   "prim_path": "/World/envs/env_0/FixedAsset/forge_hole_8mm/FixedJoint",
+   "type": "PhysicsFixedJoint",
+   "applied": [
+    "PhysicsArticulationRootAPI",
+    "PhysxArticulationAPI"
+   ],
+   "rigid_body": false,
+   "articulation_root": true,
+   "collision_api": false,
+   "collision_enabled": false
+  }
+ ],
+ "live_meshes": [
+  {
+   "prim_path": "/World/envs/env_0/FixedAsset/forge_hole_8mm/forge_hole_8mm/mesh",
+   "type": "Mesh",
+   "applied": [
+    "PhysicsCollisionAPI",
+    "PhysicsMeshCollisionAPI",
+    "PhysxCollisionAPI",
+    "PhysxConvexHullCollisionAPI",
+    "PhysxCookedDataAPI:convexHull",
+    "PhysxCookedDataAPI:triangleMesh",
+    "PhysxSDFMeshCollisionAPI"
+   ],
+   "n_points": 1897,
+   "n_faces": 3806,
+   "geometry_hash": "a5a8348dc27ac0dda92a9901041e7279a59bbaf612ddfeaae3d8bc915dc022da",
+   "collision_api": true,
+   "collision_enabled": false,
+   "approximation": "sdf",
+   "r_vertex_min_mm": 4.499994354650432,
+   "r_vertex_max_mm": 28.284270615259175,
+   "z_bounds_mm": [
+    -3.000000026077032,
+    25.00000037252903
+   ],
+   "r_vertex_median_inner_mm": 4.50000354796651,
+   "n_inner_vertices": 432
+  },
+  {
+   "prim_path": "/World/envs/env_0/FixedAsset/forge_hole_8mm/forge_hole_8mm/bore_collision",
+   "type": "Mesh",
+   "applied": [
+    "PhysicsCollisionAPI",
+    "PhysicsMeshCollisionAPI",
+    "PhysxCollisionAPI",
+    "PhysxSDFMeshCollisionAPI"
+   ],
+   "n_points": 1536,
+   "n_faces": 3072,
+   "geometry_hash": "fee48f90d9a0fe6961e69b717bbb57c16ca9f308f05098c33a19ed5069cf6408",
+   "collision_api": true,
+   "collision_enabled": true,
+   "approximation": "sdf",
+   "r_vertex_min_mm": 4.01299986046823,
+   "r_vertex_max_mm": 40.02224431670609,
+   "z_bounds_mm": [
+    -3.000000026077032,
+    25.00000037252903
+   ],
+   "r_vertex_median_inner_mm": 4.013000021081997,
+   "n_inner_vertices": 768
+  }
+ ],
+ "n_colliders": 1,
+ "n_visuals": 1,
+ "active_collider": {
+  "prim_path": "/World/envs/env_0/FixedAsset/forge_hole_8mm/forge_hole_8mm/bore_collision",
+  "type": "Mesh",
+  "applied": [
+   "PhysicsCollisionAPI",
+   "PhysicsMeshCollisionAPI",
+   "PhysxCollisionAPI",
+   "PhysxSDFMeshCollisionAPI"
+  ],
+  "n_points": 1536,
+  "n_faces": 3072,
+  "geometry_hash": "fee48f90d9a0fe6961e69b717bbb57c16ca9f308f05098c33a19ed5069cf6408",
+  "collision_api": true,
+  "collision_enabled": true,
+  "approximation": "sdf",
+  "r_vertex_min_mm": 4.01299986046823,
+  "r_vertex_max_mm": 40.02224431670609,
+  "z_bounds_mm": [
+   -3.000000026077032,
+   25.00000037252903
+  ],
+  "r_vertex_median_inner_mm": 4.013000021081997,
+  "n_inner_vertices": 768
+ },
+ "collider_points_1536": true,
+ "visual_points_1897": true,
+ "articulation_root_prims": [
+  "/World/envs/env_0/FixedAsset/forge_hole_8mm/FixedJoint"
+ ],
+ "rigid_body_prims": [
+  "/World/envs/env_0/FixedAsset/forge_hole_8mm/forge_hole_8mm"
+ ],
+ "active_collider_inner_radius_mm": 4.013000021081997,
+ "collider_radius_error_um": 2.1081997481076087e-05,
+ "collider_radius_within_2um": true,
+ "robot_fixed_mounting_bias_mm": 45.013038635253906,
+ "pose_at_reset": {
+  "fixed_pos": [
+   0.6396048069000244,
+   0.026879459619522095,
+   0.07440074533224106
+  ],
+  "held_pos": [
+   0.6479174494743347,
+   0.016933515667915344,
+   0.11750703305006027
+  ],
+  "fixed_quat_wxyz": [
+   -5.5002009891058634e-14,
+   9.331341173932431e-14,
+   0.9939637184143066,
+   0.10971002280712128
+  ],
+  "held_quat_wxyz": [
+   -5.6745873735053465e-05,
+   -0.00045659474562853575,
+   0.9863160848617554,
+   -0.1648644357919693
+  ],
+  "a_h": [
+   -8.886517148289109e-14,
+   1.975688349398591e-13,
+   1.0
+  ],
+  "a_p": [
+   3.8613734218417677e-05,
+   -0.0009194042366672768,
+   0.9999995766022881
+  ],
+  "delta": [
+   0.008312642574310303,
+   -0.00994594395160675,
+   0.043106287717819214
+  ],
+  "radial_vec": [
+   0.008312642574314133,
+   -0.009945943951615266,
+   2.706168622523819e-15
+  ],
+  "radial_offset_m": 0.012962323389615466,
+  "radial_offset_um": 12962.323389615467
+ },
+ "contact_sensor_state_at_reset": [
+  {
+   "name": "contact_sensor",
+   "net_force_n": 0.0,
+   "filtered_force_n": null,
+   "shape_net": [
+    1,
+    1,
+    3
+   ],
+   "shape_matrix": null,
+   "matrix_available": false
+  },
+  {
+   "name": "held_contact",
+   "net_force_n": 0.0001423556823283434,
+   "filtered_force_n": 0.0,
+   "shape_net": [
+    1,
+    1,
+    3
+   ],
+   "shape_matrix": [
+    1,
+    1,
+    1,
+    3
+   ],
+   "matrix_available": true
+  }
+ ],
+ "contact_sensor_body_names": {
+  "contact_sensor": [
+   "forge_hole_8mm"
+  ],
+  "held_contact": [
+   "forge_round_peg_8mm"
+  ]
+ },
+ "zero_action_steps": [
+  {
+   "step": 0,
+   "dpos_m": 0.0,
+   "dquat": 0.0,
+   "peg_contact": [
+    {
+     "name": "contact_sensor",
+     "net_force_n": 0.0,
+     "filtered_force_n": null,
+     "shape_net": [
+      1,
+      1,
+      3
+     ],
+     "shape_matrix": null,
+     "matrix_available": false
+    },
+    {
+     "name": "held_contact",
+     "net_force_n": 0.00010355949052609503,
+     "filtered_force_n": 0.0,
+     "shape_net": [
+      1,
+      1,
+      3
+     ],
+     "shape_matrix": [
+      1,
+      1,
+      1,
+      3
+     ],
+     "matrix_available": true
+    }
+   ]
+  },
+  {
+   "step": 1,
+   "dpos_m": 0.0,
+   "dquat": 0.0,
+   "peg_contact": [
+    {
+     "name": "contact_sensor",
+     "net_force_n": 0.0,
+     "filtered_force_n": null,
+     "shape_net": [
+      1,
+      1,
+      3
+     ],
+     "shape_matrix": null,
+     "matrix_available": false
+    },
+    {
+     "name": "held_contact",
+     "net_force_n": 4.609697134583257e-05,
+     "filtered_force_n": 0.0,
+     "shape_net": [
+      1,
+      1,
+      3
+     ],
+     "shape_matrix": [
+      1,
+      1,
+      1,
+      3
+     ],
+     "matrix_available": true
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "dpos_m": 0.0,
+   "dquat": 0.0,
+   "peg_contact": [
+    {
+     "name": "contact_sensor",
+     "net_force_n": 0.0,
+     "filtered_force_n": null,
+     "shape_net": [
+      1,
+      1,
+      3
+     ],
+     "shape_matrix": null,
+     "matrix_available": false
+    },
+    {
+     "name": "held_contact",
+     "net_force_n": 5.618154682451859e-05,
+     "filtered_force_n": 0.0,
+     "shape_net": [
+      1,
+      1,
+      3
+     ],
+     "shape_matrix": [
+      1,
+      1,
+      1,
+      3
+     ],
+     "matrix_available": true
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "dpos_m": 0.0,
+   "dquat": 0.0,
+   "peg_contact": [
+    {
+     "name": "contact_sensor",
+     "net_force_n": 0.0,
+     "filtered_force_n": null,
+     "shape_net": [
+      1,
+      1,
+      3
+     ],
+     "shape_matrix": null,
+     "matrix_available": false
+    },
+    {
+     "name": "held_contact",
+     "net_force_n": 8.240911120083183e-05,
+     "filtered_force_n": 0.0,
+     "shape_net": [
+      1,
+      1,
+      3
+     ],
+     "shape_matrix": [
+      1,
+      1,
+      1,
+      3
+     ],
+     "matrix_available": true
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "dpos_m": 0.0,
+   "dquat": 0.0,
+   "peg_contact": [
+    {
+     "name": "contact_sensor",
+     "net_force_n": 0.0,
+     "filtered_force_n": null,
+     "shape_net": [
+      1,
+      1,
+      3
+     ],
+     "shape_matrix": null,
+     "matrix_available": false
+    },
+    {
+     "name": "held_contact",
+     "net_force_n": 0.00010939579078694806,
+     "filtered_force_n": 0.0,
+     "shape_net": [
+      1,
+      1,
+      3
+     ],
+     "shape_matrix": [
+      1,
+      1,
+      1,
+      3
+     ],
+     "matrix_available": true
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "dpos_m": 0.0,
+   "dquat": 0.0,
+   "peg_contact": [
+    {
+     "name": "contact_sensor",
+     "net_force_n": 0.0,
+     "filtered_force_n": null,
+     "shape_net": [
+      1,
+      1,
+      3
+     ],
+     "shape_matrix": null,
+     "matrix_available": false
+    },
+    {
+     "name": "held_contact",
+     "net_force_n": 0.00010314184328308329,
+     "filtered_force_n": 0.0,
+     "shape_net": [
+      1,
+      1,
+      3
+     ],
+     "shape_matrix": [
+      1,
+      1,
+      1,
+      3
+     ],
+     "matrix_available": true
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "dpos_m": 0.0,
+   "dquat": 0.0,
+   "peg_contact": [
+    {
+     "name": "contact_sensor",
+     "net_force_n": 0.0,
+     "filtered_force_n": null,
+     "shape_net": [
+      1,
+      1,
+      3
+     ],
+     "shape_matrix": null,
+     "matrix_available": false
+    },
+    {
+     "name": "held_contact",
+     "net_force_n": 8.034874190343544e-05,
+     "filtered_force_n": 0.0,
+     "shape_net": [
+      1,
+      1,
+      3
+     ],
+     "shape_matrix": [
+      1,
+      1,
+      1,
+      3
+     ],
+     "matrix_available": true
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "dpos_m": 0.0,
+   "dquat": 0.0,
+   "peg_contact": [
+    {
+     "name": "contact_sensor",
+     "net_force_n": 0.0,
+     "filtered_force_n": null,
+     "shape_net": [
+      1,
+      1,
+      3
+     ],
+     "shape_matrix": null,
+     "matrix_available": false
+    },
+    {
+     "name": "held_contact",
+     "net_force_n": 6.093503179727122e-05,
+     "filtered_force_n": 0.0,
+     "shape_net": [
+      1,
+      1,
+      3
+     ],
+     "shape_matrix": [
+      1,
+      1,
+      1,
+      3
+     ],
+     "matrix_available": true
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "dpos_m": 0.0,
+   "dquat": 0.0,
+   "peg_contact": [
+    {
+     "name": "contact_sensor",
+     "net_force_n": 0.0,
+     "filtered_force_n": null,
+     "shape_net": [
+      1,
+      1,
+      3
+     ],
+     "shape_matrix": null,
+     "matrix_available": false
+    },
+    {
+     "name": "held_contact",
+     "net_force_n": 5.7042772823479027e-05,
+     "filtered_force_n": 0.0,
+     "shape_net": [
+      1,
+      1,
+      3
+     ],
+     "shape_matrix": [
+      1,
+      1,
+      1,
+      3
+     ],
+     "matrix_available": true
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "dpos_m": 0.0,
+   "dquat": 0.0,
+   "peg_contact": [
+    {
+     "name": "contact_sensor",
+     "net_force_n": 0.0,
+     "filtered_force_n": null,
+     "shape_net": [
+      1,
+      1,
+      3
+     ],
+     "shape_matrix": null,
+     "matrix_available": false
+    },
+    {
+     "name": "held_contact",
+     "net_force_n": 6.556887819897383e-05,
+     "filtered_force_n": 0.0,
+     "shape_net": [
+      1,
+      1,
+      3
+     ],
+     "shape_matrix": [
+      1,
+      1,
+      1,
+      3
+     ],
+     "matrix_available": true
+    }
+   ]
+  }
+ ],
+ "hole_pose_max_drift_m": 0.0,
+ "hole_quat_max_drift": 0.0,
+ "hole_pose_stable": true,
+ "contact_at_reset_any": false,
+ "contact_align_trace": [
+  {
+   "step": 0,
+   "radial_um": 10546.788638376855,
+   "vec_um": [
+    1486.8974685709836,
+    -10441.450402149709,
+    2.192690473634684e-09
+   ],
+   "held_z": 0.12041602283716202
+  },
+  {
+   "step": 5,
+   "radial_um": 7318.901988572384,
+   "vec_um": [
+    -334.3224525411079,
+    -7311.262190350972,
+    1.4155343563970746e-09
+   ],
+   "held_z": 0.12006685882806778
+  },
+  {
+   "step": 10,
+   "radial_um": 1555.3631735270385,
+   "vec_um": [
+    -1339.793205257212,
+    -790.0055497974092,
+    3.469446951953614e-11
+   ],
+   "held_z": 0.1196214035153389
+  },
+  {
+   "step": 15,
+   "radial_um": 4262.650305386843,
+   "vec_um": [
+    -1092.6723480184596,
+    4120.225086799308,
+    -9.089951014118469e-10
+   ],
+   "held_z": 0.1194286197423935
+  },
+  {
+   "step": 20,
+   "radial_um": 4746.971667368054,
+   "vec_um": [
+    260.59150696200294,
+    4739.813506594359,
+    -9.159339953157541e-10
+   ],
+   "held_z": 0.11935758590698242
+  },
+  {
+   "step": 25,
+   "radial_um": 2572.7679350296635,
+   "vec_um": [
+    1643.1808471719498,
+    1979.6695560128398,
+    -2.42861286636753e-10
+   ],
+   "held_z": 0.11919853091239929
+  },
+  {
+   "step": 30,
+   "radial_um": 2574.522786001879,
+   "vec_um": [
+    2298.5935211221217,
+    -1159.5841497270835,
+    4.3021142204224816e-10
+   ],
+   "held_z": 0.11893688887357712
+  },
+  {
+   "step": 35,
+   "radial_um": 3105.5454471899075,
+   "vec_um": [
+    1846.7307090798615,
+    -2496.7975914565754,
+    6.591949208711867e-10
+   ],
+   "held_z": 0.11866574734449387
+  },
+  {
+   "step": 40,
+   "radial_um": 1816.628834333297,
+   "vec_um": [
+    690.3409957924939,
+    -1680.3480684844376,
+    3.95516952522712e-10
+   ],
+   "held_z": 0.11850893497467041
+  },
+  {
+   "step": 45,
+   "radial_um": 339.45534036171017,
+   "vec_um": [
+    -339.4484519919295,
+    2.1625310095418615,
+    -2.7755575615628914e-11
+   ],
+   "held_z": 0.11851336807012558
+  },
+  {
+   "step": 50,
+   "radial_um": 1373.899323062354,
+   "vec_um": [
+    -845.6707000693119,
+    1082.7928781422022,
+    -2.914335439641036e-10
+   ],
+   "held_z": 0.11862783879041672
+  },
+  {
+   "step": 55,
+   "radial_um": 1176.0908485405266,
+   "vec_um": [
+    -462.83006667695986,
+    1081.1928659589723,
+    -2.5673907444456745e-10
+   ],
+   "held_z": 0.11883113533258438
+  }
+ ],
+ "contact_descent_trace": [
+  {
+   "step": 0,
+   "held_z": 0.11891335994005203,
+   "radial_um": 382.27028204571144,
+   "force_n": 0.0
+  },
+  {
+   "step": 5,
+   "held_z": 0.116742342710495,
+   "radial_um": 733.6384154048455,
+   "force_n": 0.0
+  },
+  {
+   "step": 10,
+   "held_z": 0.11106957495212555,
+   "radial_um": 910.2440526149887,
+   "force_n": 0.0
+  },
+  {
+   "step": 15,
+   "held_z": 0.1032930538058281,
+   "radial_um": 765.246187479176,
+   "force_n": 0.0
+  },
+  {
+   "step": 20,
+   "held_z": 0.09937996417284012,
+   "radial_um": 462.329116575032,
+   "force_n": 0.19478575885295868
+  }
+ ],
+ "contact_reachability": {
+  "first_contact_step": 19,
+  "max_contact_force_n": 0.46533578634262085,
+  "contact_samples": [
+   {
+    "step": 19,
+    "force_n": 0.0811053067445755,
+    "radial_offset_um": 214.410318781816,
+    "held_z": 0.09945116937160492
+   },
+   {
+    "step": 20,
+    "force_n": 0.19478575885295868,
+    "radial_offset_um": 253.8156503200855,
+    "held_z": 0.09929516911506653
+   },
+   {
+    "step": 21,
+    "force_n": 0.46533578634262085,
+    "radial_offset_um": 462.329116575032,
+    "held_z": 0.09937996417284012
+   }
+  ],
+  "reached": true,
+  "final_pose": {
+   "fixed_pos": [
+    0.6396048069000244,
+    0.026879459619522095,
+    0.07440074533224106
+   ],
+   "held_pos": [
+    0.6401801109313965,
+    0.026990432292222977,
+    0.09941405802965164
+   ],
+   "fixed_quat_wxyz": [
+    -5.5002009891058634e-14,
+    9.331341173932431e-14,
+    0.9939637184143066,
+    0.10971002280712128
+   ],
+   "held_quat_wxyz": [
+    0.0007065437384881079,
+    -0.00043346211896277964,
+    0.9862486720085144,
+    -0.165266215801239
+   ],
+   "a_h": [
+    -8.886517148289109e-14,
+    1.975688349398591e-13,
+    1.0
+   ],
+   "a_p": [
+    0.0015369289357879852,
+    -0.0006214672584700966,
+    0.9999986258130741
+   ],
+   "delta": [
+    0.0005753040313720703,
+    0.00011097267270088196,
+    0.025013312697410583
+   ],
+   "radial_vec": [
+    0.0005753040313742931,
+    0.00011097267269594011,
+    2.7755575615628914e-17
+   ],
+   "radial_offset_m": 0.0005859092614055473,
+   "radial_offset_um": 585.9092614055473
+  },
+  "z_target": 0.09740074533224105
+ },
+ "contact_sensor_state_after_motion": [
+  {
+   "name": "contact_sensor",
+   "net_force_n": 0.0,
+   "filtered_force_n": null,
+   "shape_net": [
+    1,
+    1,
+    3
+   ],
+   "shape_matrix": null,
+   "matrix_available": false
+  },
+  {
+   "name": "held_contact",
+   "net_force_n": 8.195435657398775e-05,
+   "filtered_force_n": 0.0,
+   "shape_net": [
+    1,
+    1,
+    3
+   ],
+   "shape_matrix": [
+    1,
+    1,
+    1,
+    3
+   ],
+   "matrix_available": true
+  }
+ ],
+ "checks": {
+  "spawn_matches_target": true,
+  "collider_points_1536": true,
+  "visual_points_1897": true,
+  "one_articulation_root_on_fixed_joint": true,
+  "one_rigid_body": true,
+  "collider_radius_within_2um": true,
+  "hole_pose_stable_10_steps": true,
+  "peg_hole_contact_reachable": true
+ },
+ "gate": "PASS"
+}

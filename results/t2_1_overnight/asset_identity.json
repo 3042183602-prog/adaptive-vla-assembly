@@ -1,0 +1,552 @@
+{
+ "stage": 1,
+ "generated_utc": "2026-12-05T16:18:49.534011Z",
+ "original_usd": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+ "original_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+ "original_default_prim": "/Root",
+ "original_mesh_prim": "/Root/forge_hole_8mm/forge_hole_8mm/mesh",
+ "original_visual_points": 1897,
+ "original_visual_geometry_hash": "a5a8348dc27ac0dda92a9901041e7279a59bbaf612ddfeaae3d8bc915dc022da",
+ "frozen": {
+  "tight": {
+   "path": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/frozen/hole_pilot_tight.usd",
+   "sha256": "dc4a9671d7bbfc5cf83f2c0fd8c779588dc9dd3c9f399270cbd401b9eaf2dd98",
+   "n_points": 1536
+  },
+  "nominal": {
+   "path": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/frozen/hole_pilot_nominal.usd",
+   "sha256": "fa639d11b0a27d81c1c20449aab93844bf083901c50e7b068fec5d1983813042",
+   "n_points": 1536
+  },
+  "loose": {
+   "path": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/frozen/hole_pilot_loose.usd",
+   "sha256": "59906dfcee956a9918eb43dbc4a7d36cae673d25391d3fcfb5693a420acb969c",
+   "n_points": 1536
+  }
+ },
+ "outputs": {
+  "tight": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/factory/hole_factory_tight.usd",
+  "nominal": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/factory/hole_factory_nominal.usd",
+  "loose": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/factory/hole_factory_loose.usd"
+ },
+ "verification": {
+  "tight": {
+   "path": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/factory/hole_factory_tight.usd",
+   "sha256": "f56e2c72d1fcdf7e7a689631ce94932c9040567571e78290bf92e50e1185b988",
+   "default_prim": "/Root",
+   "n_prims": 6,
+   "prims": [
+    {
+     "path": "/Root",
+     "type": "Xform",
+     "applied": [],
+     "rigid_body": false,
+     "articulation_root": false,
+     "collision_api": false,
+     "collision_enabled": null
+    },
+    {
+     "path": "/Root/forge_hole_8mm",
+     "type": "Xform",
+     "applied": [],
+     "rigid_body": false,
+     "articulation_root": false,
+     "collision_api": false,
+     "collision_enabled": null
+    },
+    {
+     "path": "/Root/forge_hole_8mm/forge_hole_8mm",
+     "type": "Xform",
+     "applied": [
+      "PhysicsMassAPI",
+      "PhysicsRigidBodyAPI"
+     ],
+     "rigid_body": true,
+     "articulation_root": false,
+     "collision_api": false,
+     "collision_enabled": null,
+     "mass": {
+      "mass": 0.0,
+      "diagonal_inertia": "(0, 0, 0)",
+      "center_of_mass": "(-inf, -inf, -inf)"
+     }
+    },
+    {
+     "path": "/Root/forge_hole_8mm/forge_hole_8mm/mesh",
+     "type": "Mesh",
+     "applied": [
+      "PhysicsCollisionAPI",
+      "PhysicsMeshCollisionAPI"
+     ],
+     "rigid_body": false,
+     "articulation_root": false,
+     "collision_api": true,
+     "collision_enabled": false,
+     "n_points": 1897,
+     "n_faces": 3806,
+     "geometry_hash": "a5a8348dc27ac0dda92a9901041e7279a59bbaf612ddfeaae3d8bc915dc022da",
+     "r_vertex_min_mm": 4.499994354650432,
+     "z_bounds_mm": [
+      -3.000000026077032,
+      25.00000037252903
+     ],
+     "approx": "sdf"
+    },
+    {
+     "path": "/Root/forge_hole_8mm/forge_hole_8mm/bore_collision",
+     "type": "Mesh",
+     "applied": [
+      "PhysicsCollisionAPI",
+      "PhysicsMeshCollisionAPI"
+     ],
+     "rigid_body": false,
+     "articulation_root": false,
+     "collision_api": true,
+     "collision_enabled": true,
+     "n_points": 1536,
+     "n_faces": 3072,
+     "geometry_hash": "fee48f90d9a0fe6961e69b717bbb57c16ca9f308f05098c33a19ed5069cf6408",
+     "r_vertex_min_mm": 4.01299986046823,
+     "z_bounds_mm": [
+      -3.000000026077032,
+      25.00000037252903
+     ],
+     "approx": "sdf"
+    },
+    {
+     "path": "/Root/forge_hole_8mm/FixedJoint",
+     "type": "PhysicsFixedJoint",
+     "applied": [
+      "PhysicsArticulationRootAPI"
+     ],
+     "rigid_body": false,
+     "articulation_root": true,
+     "collision_api": false,
+     "collision_enabled": false,
+     "joint": {
+      "body0": [],
+      "body1": [
+       "/Root/forge_hole_8mm/forge_hole_8mm"
+      ]
+     }
+    }
+   ],
+   "visual": [
+    {
+     "path": "/Root/forge_hole_8mm/forge_hole_8mm/mesh",
+     "type": "Mesh",
+     "applied": [
+      "PhysicsCollisionAPI",
+      "PhysicsMeshCollisionAPI"
+     ],
+     "rigid_body": false,
+     "articulation_root": false,
+     "collision_api": true,
+     "collision_enabled": false,
+     "n_points": 1897,
+     "n_faces": 3806,
+     "geometry_hash": "a5a8348dc27ac0dda92a9901041e7279a59bbaf612ddfeaae3d8bc915dc022da",
+     "r_vertex_min_mm": 4.499994354650432,
+     "z_bounds_mm": [
+      -3.000000026077032,
+      25.00000037252903
+     ],
+     "approx": "sdf"
+    }
+   ],
+   "collision": [
+    {
+     "path": "/Root/forge_hole_8mm/forge_hole_8mm/bore_collision",
+     "type": "Mesh",
+     "applied": [
+      "PhysicsCollisionAPI",
+      "PhysicsMeshCollisionAPI"
+     ],
+     "rigid_body": false,
+     "articulation_root": false,
+     "collision_api": true,
+     "collision_enabled": true,
+     "n_points": 1536,
+     "n_faces": 3072,
+     "geometry_hash": "fee48f90d9a0fe6961e69b717bbb57c16ca9f308f05098c33a19ed5069cf6408",
+     "r_vertex_min_mm": 4.01299986046823,
+     "z_bounds_mm": [
+      -3.000000026077032,
+      25.00000037252903
+     ],
+     "approx": "sdf"
+    }
+   ],
+   "checks": {
+    "visual_points_1897": true,
+    "collision_points_1536": true,
+    "visual_collision_disabled": true,
+    "collision_collision_enabled": true,
+    "one_rigid_body": true,
+    "articulation_root_on_joint": true,
+    "visual_hash_matches_original": true,
+    "visual_and_collider_are_siblings": true,
+    "collider_is_sdf": true
+   }
+  },
+  "nominal": {
+   "path": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/factory/hole_factory_nominal.usd",
+   "sha256": "9a64f78e2b283a7dcf7d1265c7fbd32db3cc3e8e62f50fa2326061eeb517d57e",
+   "default_prim": "/Root",
+   "n_prims": 6,
+   "prims": [
+    {
+     "path": "/Root",
+     "type": "Xform",
+     "applied": [],
+     "rigid_body": false,
+     "articulation_root": false,
+     "collision_api": false,
+     "collision_enabled": null
+    },
+    {
+     "path": "/Root/forge_hole_8mm",
+     "type": "Xform",
+     "applied": [],
+     "rigid_body": false,
+     "articulation_root": false,
+     "collision_api": false,
+     "collision_enabled": null
+    },
+    {
+     "path": "/Root/forge_hole_8mm/forge_hole_8mm",
+     "type": "Xform",
+     "applied": [
+      "PhysicsMassAPI",
+      "PhysicsRigidBodyAPI"
+     ],
+     "rigid_body": true,
+     "articulation_root": false,
+     "collision_api": false,
+     "collision_enabled": null,
+     "mass": {
+      "mass": 0.0,
+      "diagonal_inertia": "(0, 0, 0)",
+      "center_of_mass": "(-inf, -inf, -inf)"
+     }
+    },
+    {
+     "path": "/Root/forge_hole_8mm/forge_hole_8mm/mesh",
+     "type": "Mesh",
+     "applied": [
+      "PhysicsCollisionAPI",
+      "PhysicsMeshCollisionAPI"
+     ],
+     "rigid_body": false,
+     "articulation_root": false,
+     "collision_api": true,
+     "collision_enabled": false,
+     "n_points": 1897,
+     "n_faces": 3806,
+     "geometry_hash": "a5a8348dc27ac0dda92a9901041e7279a59bbaf612ddfeaae3d8bc915dc022da",
+     "r_vertex_min_mm": 4.499994354650432,
+     "z_bounds_mm": [
+      -3.000000026077032,
+      25.00000037252903
+     ],
+     "approx": "sdf"
+    },
+    {
+     "path": "/Root/forge_hole_8mm/forge_hole_8mm/bore_collision",
+     "type": "Mesh",
+     "applied": [
+      "PhysicsCollisionAPI",
+      "PhysicsMeshCollisionAPI"
+     ],
+     "rigid_body": false,
+     "articulation_root": false,
+     "collision_api": true,
+     "collision_enabled": true,
+     "n_points": 1536,
+     "n_faces": 3072,
+     "geometry_hash": "3e9e91ac3aa88d21724881de27aafd65bc1e5c880669cf0ab594f6546dfc68ab",
+     "r_vertex_min_mm": 4.04999977448506,
+     "z_bounds_mm": [
+      -3.000000026077032,
+      25.00000037252903
+     ],
+     "approx": "sdf"
+    },
+    {
+     "path": "/Root/forge_hole_8mm/FixedJoint",
+     "type": "PhysicsFixedJoint",
+     "applied": [
+      "PhysicsArticulationRootAPI"
+     ],
+     "rigid_body": false,
+     "articulation_root": true,
+     "collision_api": false,
+     "collision_enabled": false,
+     "joint": {
+      "body0": [],
+      "body1": [
+       "/Root/forge_hole_8mm/forge_hole_8mm"
+      ]
+     }
+    }
+   ],
+   "visual": [
+    {
+     "path": "/Root/forge_hole_8mm/forge_hole_8mm/mesh",
+     "type": "Mesh",
+     "applied": [
+      "PhysicsCollisionAPI",
+      "PhysicsMeshCollisionAPI"
+     ],
+     "rigid_body": false,
+     "articulation_root": false,
+     "collision_api": true,
+     "collision_enabled": false,
+     "n_points": 1897,
+     "n_faces": 3806,
+     "geometry_hash": "a5a8348dc27ac0dda92a9901041e7279a59bbaf612ddfeaae3d8bc915dc022da",
+     "r_vertex_min_mm": 4.499994354650432,
+     "z_bounds_mm": [
+      -3.000000026077032,
+      25.00000037252903
+     ],
+     "approx": "sdf"
+    }
+   ],
+   "collision": [
+    {
+     "path": "/Root/forge_hole_8mm/forge_hole_8mm/bore_collision",
+     "type": "Mesh",
+     "applied": [
+      "PhysicsCollisionAPI",
+      "PhysicsMeshCollisionAPI"
+     ],
+     "rigid_body": false,
+     "articulation_root": false,
+     "collision_api": true,
+     "collision_enabled": true,
+     "n_points": 1536,
+     "n_faces": 3072,
+     "geometry_hash": "3e9e91ac3aa88d21724881de27aafd65bc1e5c880669cf0ab594f6546dfc68ab",
+     "r_vertex_min_mm": 4.04999977448506,
+     "z_bounds_mm": [
+      -3.000000026077032,
+      25.00000037252903
+     ],
+     "approx": "sdf"
+    }
+   ],
+   "checks": {
+    "visual_points_1897": true,
+    "collision_points_1536": true,
+    "visual_collision_disabled": true,
+    "collision_collision_enabled": true,
+    "one_rigid_body": true,
+    "articulation_root_on_joint": true,
+    "visual_hash_matches_original": true,
+    "visual_and_collider_are_siblings": true,
+    "collider_is_sdf": true
+   }
+  },
+  "loose": {
+   "path": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/factory/hole_factory_loose.usd",
+   "sha256": "f9d78bf83efb1f8d0179747afa8535bff95fd4afc1acdee83979f63414c284fc",
+   "default_prim": "/Root",
+   "n_prims": 6,
+   "prims": [
+    {
+     "path": "/Root",
+     "type": "Xform",
+     "applied": [],
+     "rigid_body": false,
+     "articulation_root": false,
+     "collision_api": false,
+     "collision_enabled": null
+    },
+    {
+     "path": "/Root/forge_hole_8mm",
+     "type": "Xform",
+     "applied": [],
+     "rigid_body": false,
+     "articulation_root": false,
+     "collision_api": false,
+     "collision_enabled": null
+    },
+    {
+     "path": "/Root/forge_hole_8mm/forge_hole_8mm",
+     "type": "Xform",
+     "applied": [
+      "PhysicsMassAPI",
+      "PhysicsRigidBodyAPI"
+     ],
+     "rigid_body": true,
+     "articulation_root": false,
+     "collision_api": false,
+     "collision_enabled": null,
+     "mass": {
+      "mass": 0.0,
+      "diagonal_inertia": "(0, 0, 0)",
+      "center_of_mass": "(-inf, -inf, -inf)"
+     }
+    },
+    {
+     "path": "/Root/forge_hole_8mm/forge_hole_8mm/mesh",
+     "type": "Mesh",
+     "applied": [
+      "PhysicsCollisionAPI",
+      "PhysicsMeshCollisionAPI"
+     ],
+     "rigid_body": false,
+     "articulation_root": false,
+     "collision_api": true,
+     "collision_enabled": false,
+     "n_points": 1897,
+     "n_faces": 3806,
+     "geometry_hash": "a5a8348dc27ac0dda92a9901041e7279a59bbaf612ddfeaae3d8bc915dc022da",
+     "r_vertex_min_mm": 4.499994354650432,
+     "z_bounds_mm": [
+      -3.000000026077032,
+      25.00000037252903
+     ],
+     "approx": "sdf"
+    },
+    {
+     "path": "/Root/forge_hole_8mm/forge_hole_8mm/bore_collision",
+     "type": "Mesh",
+     "applied": [
+      "PhysicsCollisionAPI",
+      "PhysicsMeshCollisionAPI"
+     ],
+     "rigid_body": false,
+     "articulation_root": false,
+     "collision_api": true,
+     "collision_enabled": true,
+     "n_points": 1536,
+     "n_faces": 3072,
+     "geometry_hash": "6ee28268fa7dd549b4282179e7e8ac05da0577deaf34578d8be8aac97406ad9f",
+     "r_vertex_min_mm": 4.142999883922699,
+     "z_bounds_mm": [
+      -3.000000026077032,
+      25.00000037252903
+     ],
+     "approx": "sdf"
+    },
+    {
+     "path": "/Root/forge_hole_8mm/FixedJoint",
+     "type": "PhysicsFixedJoint",
+     "applied": [
+      "PhysicsArticulationRootAPI"
+     ],
+     "rigid_body": false,
+     "articulation_root": true,
+     "collision_api": false,
+     "collision_enabled": false,
+     "joint": {
+      "body0": [],
+      "body1": [
+       "/Root/forge_hole_8mm/forge_hole_8mm"
+      ]
+     }
+    }
+   ],
+   "visual": [
+    {
+     "path": "/Root/forge_hole_8mm/forge_hole_8mm/mesh",
+     "type": "Mesh",
+     "applied": [
+      "PhysicsCollisionAPI",
+      "PhysicsMeshCollisionAPI"
+     ],
+     "rigid_body": false,
+     "articulation_root": false,
+     "collision_api": true,
+     "collision_enabled": false,
+     "n_points": 1897,
+     "n_faces": 3806,
+     "geometry_hash": "a5a8348dc27ac0dda92a9901041e7279a59bbaf612ddfeaae3d8bc915dc022da",
+     "r_vertex_min_mm": 4.499994354650432,
+     "z_bounds_mm": [
+      -3.000000026077032,
+      25.00000037252903
+     ],
+     "approx": "sdf"
+    }
+   ],
+   "collision": [
+    {
+     "path": "/Root/forge_hole_8mm/forge_hole_8mm/bore_collision",
+     "type": "Mesh",
+     "applied": [
+      "PhysicsCollisionAPI",
+      "PhysicsMeshCollisionAPI"
+     ],
+     "rigid_body": false,
+     "articulation_root": false,
+     "collision_api": true,
+     "collision_enabled": true,
+     "n_points": 1536,
+     "n_faces": 3072,
+     "geometry_hash": "6ee28268fa7dd549b4282179e7e8ac05da0577deaf34578d8be8aac97406ad9f",
+     "r_vertex_min_mm": 4.142999883922699,
+     "z_bounds_mm": [
+      -3.000000026077032,
+      25.00000037252903
+     ],
+     "approx": "sdf"
+    }
+   ],
+   "checks": {
+    "visual_points_1897": true,
+    "collision_points_1536": true,
+    "visual_collision_disabled": true,
+    "collision_collision_enabled": true,
+    "one_rigid_body": true,
+    "articulation_root_on_joint": true,
+    "visual_hash_matches_original": true,
+    "visual_and_collider_are_siblings": true,
+    "collider_is_sdf": true
+   }
+  }
+ },
+ "summary": {
+  "visual_hashes": {
+   "tight": "a5a8348dc27ac0dda92a9901041e7279a59bbaf612ddfeaae3d8bc915dc022da",
+   "nominal": "a5a8348dc27ac0dda92a9901041e7279a59bbaf612ddfeaae3d8bc915dc022da",
+   "loose": "a5a8348dc27ac0dda92a9901041e7279a59bbaf612ddfeaae3d8bc915dc022da"
+  },
+  "collision_hashes": {
+   "tight": "fee48f90d9a0fe6961e69b717bbb57c16ca9f308f05098c33a19ed5069cf6408",
+   "nominal": "3e9e91ac3aa88d21724881de27aafd65bc1e5c880669cf0ab594f6546dfc68ab",
+   "loose": "6ee28268fa7dd549b4282179e7e8ac05da0577deaf34578d8be8aac97406ad9f"
+  },
+  "collision_vertex_r_min_mm": {
+   "tight": 4.01299986046823,
+   "nominal": 4.04999977448506,
+   "loose": 4.142999883922699
+  },
+  "expected_bore_r_mm": {
+   "tight": 4.013,
+   "nominal": 4.05,
+   "loose": 4.143
+  }
+ },
+ "checks": {
+  "visual_points_1897": true,
+  "collision_points_1536": true,
+  "visual_collision_disabled": true,
+  "collision_collision_enabled": true,
+  "one_rigid_body": true,
+  "articulation_root_on_joint": true,
+  "visual_hash_matches_original": true,
+  "visual_and_collider_are_siblings": true,
+  "collider_is_sdf": true,
+  "visual_hash_identical_across_levels": true,
+  "collision_hash_distinct_across_levels": true,
+  "collision_radius_within_2um": true,
+  "frozen_assets_unchanged": true,
+  "original_unchanged": true,
+  "no_output_under_frozen": true,
+  "all_stage1_checks": true
+ },
+ "gate": "PASS"
+}

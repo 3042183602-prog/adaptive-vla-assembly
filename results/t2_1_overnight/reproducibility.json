@@ -1,0 +1,102 @@
+{
+ "generated_utc": "2026-12-05T16:41:20.731409+00:00",
+ "host": "shanghai-System-Product-Name",
+ "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+ "python": "3.12.13 (main, Aug  5 2026, 15:44:22) [Clang 22.1.3 ]",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition (CUDA_VISIBLE_DEVICES=0)",
+ "git_head_at_collection": "a381a0ce432d63fd1695d2ee20099f8d79d12082",
+ "isaac_python": "/home/student4/IsaacLab/env_isaaclab/bin/python",
+ "torch": "2.11.0+cu128",
+ "asset_inputs": {
+  "original_usd": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+  "original_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+  "frozen": {
+   "tight": {
+    "path": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/frozen/hole_pilot_tight.usd",
+    "sha256": "dc4a9671d7bbfc5cf83f2c0fd8c779588dc9dd3c9f399270cbd401b9eaf2dd98",
+    "n_points": 1536
+   },
+   "nominal": {
+    "path": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/frozen/hole_pilot_nominal.usd",
+    "sha256": "fa639d11b0a27d81c1c20449aab93844bf083901c50e7b068fec5d1983813042",
+    "n_points": 1536
+   },
+   "loose": {
+    "path": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/frozen/hole_pilot_loose.usd",
+    "sha256": "59906dfcee956a9918eb43dbc4a7d36cae673d25391d3fcfb5693a420acb969c",
+    "n_points": 1536
+   }
+  }
+ },
+ "asset_outputs": {
+  "tight": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/factory/hole_factory_tight.usd",
+  "nominal": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/factory/hole_factory_nominal.usd",
+  "loose": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/factory/hole_factory_loose.usd"
+ },
+ "asset_output_sha256": {
+  "tight": "f56e2c72d1fcdf7e7a689631ce94932c9040567571e78290bf92e50e1185b988",
+  "nominal": "9a64f78e2b283a7dcf7d1265c7fbd32db3cc3e8e62f50fa2326061eeb517d57e",
+  "loose": "f9d78bf83efb1f8d0179747afa8535bff95fd4afc1acdee83979f63414c284fc"
+ },
+ "stage2_commands": {
+  "tight": "CUDA_VISIBLE_DEVICES=0 python validate_factory_stage.py tight",
+  "nominal": "CUDA_VISIBLE_DEVICES=0 python validate_factory_stage.py nominal",
+  "loose": "CUDA_VISIBLE_DEVICES=0 python validate_factory_stage.py loose"
+ },
+ "stage3_commands": {
+  "tight": "CUDA_VISIBLE_DEVICES=0 python physx_discrimination_matrix.py --level tight",
+  "nominal": "CUDA_VISIBLE_DEVICES=0 python physx_discrimination_matrix.py --level nominal",
+  "loose": "CUDA_VISIBLE_DEVICES=0 python physx_discrimination_matrix.py --level loose"
+ },
+ "stage3_seeds": [
+  1101,
+  1102,
+  1103
+ ],
+ "stage3_note": "direct pose placement fallback; arm-driven attempt documented as failed",
+ "environment_note": "A runaway cloudflared_guard cron loop (same student4 account, 850 stuck cron/sh/pgrep processes) was cleaned up during the night; it was not an experiment process and no other user's process was touched.",
+ "result_files": [
+  "SHA256SUMS.txt",
+  "asset_identity.json",
+  "physx_matrix.csv",
+  "physx_matrix.json",
+  "physx_matrix_loose.csv",
+  "physx_matrix_loose.json",
+  "physx_matrix_nominal.csv",
+  "physx_matrix_nominal.json",
+  "physx_matrix_tight.csv",
+  "physx_matrix_tight.json",
+  "physx_matrix_tight_dec1.csv",
+  "physx_matrix_tight_dec1.json",
+  "physx_matrix_tight_directprobe.csv",
+  "physx_matrix_tight_directprobe.json",
+  "physx_matrix_tight_directprobe2.csv",
+  "physx_matrix_tight_directprobe2.json",
+  "physx_matrix_tight_directprobe3.csv",
+  "physx_matrix_tight_directprobe3.json",
+  "physx_matrix_tight_directprobe4.csv",
+  "physx_matrix_tight_directprobe4.json",
+  "physx_matrix_tight_directprobe5.csv",
+  "physx_matrix_tight_directprobe5.json",
+  "physx_matrix_tight_directprobe6.csv",
+  "physx_matrix_tight_directprobe6.json",
+  "physx_matrix_tight_directprobe7.csv",
+  "physx_matrix_tight_directprobe7.json",
+  "physx_matrix_tight_hires1.csv",
+  "physx_matrix_tight_hires1.json",
+  "physx_matrix_tight_probe.csv",
+  "physx_matrix_tight_probe.json",
+  "recovery_summary.json",
+  "reproducibility.json",
+  "stage_validation.json",
+  "stage_validation_loose.json",
+  "stage_validation_nominal.json",
+  "stage_validation_tight.json"
+ ],
+ "script_sha256": {
+  "rebuild_factory_asset.py": "1f73e6db5aa0e6fd7121e6f433ed0f468c076be7953b0d081bb44494266e64e7",
+  "validate_factory_stage.py": "b74789eee41be22d2d942628ffb8acb6a9b67a3b290fd4d689c3f1817811e066",
+  "physx_discrimination_matrix.py": "3104186d1d62df82447aed99e43d0bf20da6779a7616ed6ec353574201193926",
+  "collect_overnight_results.py": "c01f91b7440a50a33db9b8e99b85e285eb6149e382385f07731a3265dbee43f8"
+ }
+}
