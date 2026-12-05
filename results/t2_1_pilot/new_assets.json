@@ -1,0 +1,132 @@
+{
+ "decisions": {
+  "D1_new_asset": true,
+  "D2_legacy_label": "nominal_config_unverified"
+ },
+ "assets": {
+  "tight": {
+   "asset_id": "hole_pilot_tight",
+   "asset_version": "t2_1_pilot/v1",
+   "level": "tight",
+   "nominal_clearance_m": 2e-05,
+   "bore_radius_m": 0.004013,
+   "visual_mesh_hash": "599093d9495fc0738d0311711e3f3b52",
+   "collision_mesh_hash": "a62096718793f163beafdd5190ae7b8c",
+   "visual_collision_enabled": false,
+   "collision_collision_enabled": true,
+   "n_visual_points": 1897,
+   "n_collision_points": 1112,
+   "n_collision_tris": 1832,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/hole_pilot_tight.usd",
+   "usd_bytes": 49667,
+   "provenance": {
+    "visual": "original factory_hole_8mm.usd mesh, copied unmodified",
+    "collision": "procedural square block 0.0283 m half-size, z -0.0030..0.0250, circular through bore",
+    "peg_diameter_m": 0.007986,
+    "original_usd_modified": false
+   },
+   "validation": {
+    "through_hole_coverage_min": 0.0,
+    "through_hole": false,
+    "per_section_min_radius_m": [
+     0.0040119,
+     0.0040119,
+     0.0040119,
+     0.0040119,
+     0.0040119,
+     0.0040119,
+     0.0040119
+    ],
+    "measured_bore_radius_m": 0.004011925622862142,
+    "measured_clearance_m": 1.892562286214157e-05,
+    "abs_error_m": 1.074377137858483e-06,
+    "within_2um": true
+   }
+  },
+  "nominal": {
+   "asset_id": "hole_pilot_nominal",
+   "asset_version": "t2_1_pilot/v1",
+   "level": "nominal",
+   "nominal_clearance_m": 5.7e-05,
+   "bore_radius_m": 0.00405,
+   "visual_mesh_hash": "599093d9495fc0738d0311711e3f3b52",
+   "collision_mesh_hash": "30abcb4eec8430b52cf5ea23faf93b9f",
+   "visual_collision_enabled": false,
+   "collision_collision_enabled": true,
+   "n_visual_points": 1897,
+   "n_collision_points": 1112,
+   "n_collision_tris": 1832,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/hole_pilot_nominal.usd",
+   "usd_bytes": 49667,
+   "provenance": {
+    "visual": "original factory_hole_8mm.usd mesh, copied unmodified",
+    "collision": "procedural square block 0.0283 m half-size, z -0.0030..0.0250, circular through bore",
+    "peg_diameter_m": 0.007986,
+    "original_usd_modified": false
+   },
+   "validation": {
+    "through_hole_coverage_min": 0.0,
+    "through_hole": false,
+    "per_section_min_radius_m": [
+     0.0040489,
+     0.0040489,
+     0.0040489,
+     0.0040489,
+     0.0040489,
+     0.0040489,
+     0.0040489
+    ],
+    "measured_bore_radius_m": 0.004048915717067449,
+    "measured_clearance_m": 5.591571706744895e-05,
+    "abs_error_m": 1.0842829325508063e-06,
+    "within_2um": true
+   }
+  },
+  "loose": {
+   "asset_id": "hole_pilot_loose",
+   "asset_version": "t2_1_pilot/v1",
+   "level": "loose",
+   "nominal_clearance_m": 0.00015,
+   "bore_radius_m": 0.004143,
+   "visual_mesh_hash": "599093d9495fc0738d0311711e3f3b52",
+   "collision_mesh_hash": "69989fc838645b56376e13811a40df3b",
+   "visual_collision_enabled": false,
+   "collision_collision_enabled": true,
+   "n_visual_points": 1897,
+   "n_collision_points": 1112,
+   "n_collision_tris": 1832,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/hole_pilot_loose.usd",
+   "usd_bytes": 49667,
+   "provenance": {
+    "visual": "original factory_hole_8mm.usd mesh, copied unmodified",
+    "collision": "procedural square block 0.0283 m half-size, z -0.0030..0.0250, circular through bore",
+    "peg_diameter_m": 0.007986,
+    "original_usd_modified": false
+   },
+   "validation": {
+    "through_hole_coverage_min": 0.0,
+    "through_hole": false,
+    "per_section_min_radius_m": [
+     0.0041419,
+     0.0041419,
+     0.0041419,
+     0.0041419,
+     0.0041419,
+     0.0041419,
+     0.0041419
+    ],
+    "measured_bore_radius_m": 0.004141890818718628,
+    "measured_clearance_m": 0.0001488908187186281,
+    "abs_error_m": 1.109181281371864e-06,
+    "within_2um": true
+   }
+  }
+ },
+ "checks": {
+  "visual_hashes_identical": true,
+  "collision_hashes_distinct": true,
+  "all_within_2um": true,
+  "all_through_hole": false,
+  "original_usd_untouched": true
+ }
+}
