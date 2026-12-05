@@ -1,0 +1,117 @@
+{
+ "milestone": "T2.0",
+ "purpose": "confirm the A1 baseline before any belief work",
+ "a1_run": {
+  "run_id": "lora_a1",
+  "config_yaml": "/home/student4/experiments/pi05_belief_adapt/configs/train_a1.yaml",
+  "config_yaml_sha256": "45f04bcc53bf66a5ecb8c16af18ceb7458f3db8edce6c9594d3067b5ea43858c",
+  "train_repo": "zerith/m3_11_0_train",
+  "val_repo": "zerith/m3_11_0_val",
+  "batch_size": 32,
+  "num_train_steps": 3000,
+  "final_step": 3000,
+  "best_val_loss": 0.050002847320253126,
+  "best_step": 750,
+  "best_checkpoint": "/home/student4/experiments/pi05_belief_adapt/checkpoints/pi05_belief_zerith/lora_a1_best",
+  "last_checkpoint": "/home/student4/experiments/pi05_belief_adapt/checkpoints/pi05_belief_zerith/lora_a1",
+  "metrics_jsonl": "/home/student4/experiments/pi05_belief_adapt/results/train_metrics_lora_a1.jsonl",
+  "trainable_params": 52153376,
+  "frozen_params": 3351268080,
+  "wall_minutes": 109.4
+ },
+ "checkpoint": {
+  "dir": "/home/student4/experiments/pi05_belief_adapt/checkpoints/pi05_belief_zerith/lora_a1_best",
+  "exists": true,
+  "files": [
+   {
+    "path": "750/_CHECKPOINT_METADATA",
+    "bytes": 275,
+    "sha256": "1519dfa3a126af382366caa71e7f5868c96e96a7981822a4bc4ae6a81c0850c3"
+   },
+   {
+    "path": "750/default/_METADATA",
+    "bytes": 7766,
+    "sha256": "ec14109562c85e136f935f5aa613392fd47688cbc2d7825416af3d4eae211266"
+   },
+   {
+    "path": "750/default/d/11d3cc5c514a779de295a4a6df21c150",
+    "bytes": 1287,
+    "sha256": "2ae3915a013ecf6c465d82481059d28f77bd7d19038bc2acb3f75df1ab40110d"
+   },
+   {
+    "path": "750/default/manifest.ocdbt",
+    "bytes": 116,
+    "sha256": "1be6c55deddef4f17f8207ff804ef75661974e17713fdecc1c45e096a092a2b1"
+   },
+   {
+    "path": "750/default/ocdbt.process_0/d/04265e07df61090d1ed75c0b15c0aaff",
+    "bytes": 703,
+    "sha256": "2673b84af4ab37c3f1e386ddc6a19dd6c659a774d54530fbedf5f897158f1ffa"
+   },
+   {
+    "path": "750/default/ocdbt.process_0/d/2ce719aa0f93b44200e2e73426696163",
+    "bytes": 112278343,
+    "sha256": "444fd5d92ecafdb1d8b2e3fa88bcfa0a8dc8fb55b6fae82a5037c3a5528bf8df"
+   },
+   {
+    "path": "750/default/ocdbt.process_0/d/3442c32cee8ecd3db471c3ae273bb21c",
+    "bytes": 78597561,
+    "sha256": "c5b20264aaadf1604434d7d1c6fb5a2eaa395e40fb844e17cf4fda8a7f8dc726"
+   },
+   {
+    "path": "750/default/ocdbt.process_0/d/ab12a6eec5a5044caeb24013c950e613",
+    "bytes": 2183674,
+    "sha256": "b42092e0ef1ab056078912e1562e8c4f4324c57566e90b3f7adc8036347ae8f5"
+   },
+   {
+    "path": "750/default/ocdbt.process_0/d/d2eb30370eff4038aed2a73b6021c112",
+    "bytes": 225,
+    "sha256": "ea1921def678ca68500aa39985d03dc52cd4d832d6e4cca5c54bc3a9ce1674c6"
+   },
+   {
+    "path": "750/default/ocdbt.process_0/manifest.ocdbt",
+    "bytes": 311,
+    "sha256": "069725aa5865f5cf2449e3eeeb1e34795040b747a801364742a8b5ec2fdab948"
+   }
+  ],
+  "n_files": 10,
+  "total_bytes": 193070261
+ },
+ "freeze_configuration": {
+  "freeze_filter": "Any(All(PathRegex(pattern=re.compile('.*llm.*'), sep='/'), Not(PathRegex(pattern=re.compile('.*lora.*'), sep='/'))), PathRegex(pattern=re.compile('.*PaliGemma/img.*'), sep='/'))",
+  "model": "Pi0Config(action_dim=32, action_horizon=15, max_token_len=200, dtype='bfloat16', paligemma_variant='gemma_2b_lora', action_expert_variant='gemma_300m_lora', pi05=True, discrete_state_input=True, pytorch_compile_mode='max-autotune')",
+  "trainable_parameters": 52153376,
+  "frozen_parameters": 3351268080,
+  "trainable_fraction": 0.015323807725328039,
+  "lora_parameters": 49987584,
+  "other_trainable_parameters": 2165792,
+  "vision_tower_frozen": true,
+  "n_vision_tower_tensors_trainable": 0
+ },
+ "restore": {
+  "available_steps": [
+   750
+  ],
+  "restored_step": 750,
+  "matches_reported_best_step": true
+ },
+ "inference": {
+  "actions_shape": [
+   32,
+   15,
+   32
+  ],
+  "has_nan": false,
+  "has_inf": false,
+  "min": -1.472569227218628,
+  "max": 1.5076171159744263,
+  "first_action_head": [
+   1.002902626991272,
+   0.758987307548523,
+   -0.9460805058479309,
+   0.23218359053134918,
+   -0.22874101996421814,
+   -0.8968420624732971
+  ]
+ }
+}

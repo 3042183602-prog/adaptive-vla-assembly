@@ -1,0 +1,359 @@
+{
+ "milestone": "PI05-BELIEF-ADAPT-T2.0",
+ "title": "Persistent Physical Belief - feasibility judgement and frozen experiment design",
+ "research_goal": "can a robot, in an environment that looks like the ones it has seen but is physically different, use its own past interactions to form and update a persistent physical belief, obtain missing information by acting, and change its behaviour accordingly?",
+ "A1_baseline_confirmed": {
+  "checkpoint": "/home/student4/experiments/pi05_belief_adapt/checkpoints/pi05_belief_zerith/lora_a1_best",
+  "n_files": 10,
+  "total_bytes": 193070261,
+  "restored_step": 750,
+  "trainable_parameters": 52153376,
+  "vision_tower_frozen": true,
+  "inference_finite": true
+ },
+ "findings": {
+  "F1_environment_identity": {
+   "n_episodes": 120,
+   "n_distinct_environments": 120,
+   "n_environments_with_more_than_one_episode": 0,
+   "realised_min_pairwise_mm": 0.7225992946861962,
+   "n_near_degenerate_pairs_0.1mm_0.1deg": 0,
+   "conclusion": "each of the 120 episodes is a DIFFERENT physical environment; no environment was visited twice, so no within-environment accumulation exists",
+   "source": "results/env_identity.json, results/physics_outcome.json"
+  },
+  "F2_what_varies": {
+   "tilt_deg": {
+    "success_mean": 1.9900491934949962,
+    "failure_mean": 3.6922303143144344,
+    "overlap": [
+     1.3232109329482367,
+     4.537167488499472
+    ]
+   },
+   "lateral_offset_mm": "3.00 in every episode (requested); realised magnitude varies with the settle",
+   "clearance_mm": "0.057 CONSTANT (frozen assets) - not learnable",
+   "friction": "NOT RECORDED - UNKNOWN",
+   "contact_force": "NO CHANNEL in the record",
+   "source": "results/env_identity.json, results/physics_outcome.json"
+  },
+  "F3_outcome_is_not_determined_by_the_recorded_physics": {
+   "auc_tilt_only": 0.8761963569002779,
+   "auc_leave_band_out_3_features": 0.8592158073479469,
+   "accuracy_leave_band_out": 0.7666666666666667,
+   "base_rate": 0.6583333333333333,
+   "success_rate_by_tilt_band": {
+    "0": {
+     "n": 10,
+     "success_rate": 1.0
+    },
+    "1": {
+     "n": 10,
+     "success_rate": 1.0
+    },
+    "2": {
+     "n": 10,
+     "success_rate": 0.9
+    },
+    "3": {
+     "n": 10,
+     "success_rate": 0.9
+    },
+    "4": {
+     "n": 10,
+     "success_rate": 0.8
+    },
+    "5": {
+     "n": 10,
+     "success_rate": 0.9
+    },
+    "6": {
+     "n": 10,
+     "success_rate": 0.8
+    },
+    "7": {
+     "n": 10,
+     "success_rate": 0.6
+    },
+    "8": {
+     "n": 10,
+     "success_rate": 0.2
+    },
+    "9": {
+     "n": 10,
+     "success_rate": 0.4
+    },
+    "10": {
+     "n": 10,
+     "success_rate": 0.2
+    },
+    "11": {
+     "n": 10,
+     "success_rate": 0.2
+    }
+   },
+   "conclusion": "the recorded physics explains a lot of the outcome but not all of it: there is residual uncertainty. Its source is NOT in the record and is confounded with the robot reset (the same seed drives both)",
+   "source": "results/physics_outcome.json"
+  },
+  "F4_frozen_split_cannot_evaluate_success": {
+   "success_rate_train_val_test": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "success_rate_failures": 0.0,
+   "conclusion": "train/val/test are success-only by construction; no A/B/C success-rate experiment can be run on the frozen split",
+   "source": "results/physics_outcome.json"
+  },
+  "F5_information_ladder": {
+   "cells": [
+    {
+     "t0": 0,
+     "target": "realised_tilt_deg",
+     "A": -0.00026105493497552423,
+     "C": -0.00026197038610487056,
+     "D": 0.0004181888371954656,
+     "E": -0.00026197038610487056,
+     "D_minus_C": 0.0006801592233003362,
+     "E_minus_C": 0.0,
+     "permutation_mean": -0.000887968665308736
+    },
+    {
+     "t0": 0,
+     "target": "offset_dir_cos",
+     "A": 0.6359407299754827,
+     "C": 0.5755564073849481,
+     "D": 0.5322941789198008,
+     "E": 0.5755564073849491,
+     "D_minus_C": -0.04326222846514727,
+     "E_minus_C": 9.992007221626409e-16,
+     "permutation_mean": -0.7374135985510673
+    },
+    {
+     "t0": 0,
+     "target": "offset_dir_sin",
+     "A": -0.13304339982341307,
+     "C": -0.13276987158129705,
+     "D": -0.13252184265100864,
+     "E": -0.13276987158129705,
+     "D_minus_C": 0.0002480289302884131,
+     "E_minus_C": 0.0,
+     "permutation_mean": -0.14138064238160217
+    },
+    {
+     "t0": 0,
+     "target": "offset_mag_mm",
+     "A": 0.743145684262942,
+     "C": 0.7555317399739305,
+     "D": 0.5972288431278119,
+     "E": 0.7555317399739302,
+     "D_minus_C": -0.15830289684611865,
+     "E_minus_C": -3.3306690738754696e-16,
+     "permutation_mean": -1.252452063909042
+    },
+    {
+     "t0": 30,
+     "target": "realised_tilt_deg",
+     "A": -1.2524404216330884,
+     "C": -0.8934149519477192,
+     "D": 0.007419489521018785,
+     "E": -0.8954729688796434,
+     "D_minus_C": 0.900834441468738,
+     "E_minus_C": -0.0020580169319242003,
+     "permutation_mean": -1.446726227136573
+    },
+    {
+     "t0": 30,
+     "target": "offset_dir_cos",
+     "A": 0.8371977728923026,
+     "C": 0.8430600973710816,
+     "D": 0.8515862014680076,
+     "E": 0.8435242221487614,
+     "D_minus_C": 0.008526104096926002,
+     "E_minus_C": 0.00046412477767987514,
+     "permutation_mean": -0.38172232071339157
+    },
+    {
+     "t0": 30,
+     "target": "offset_dir_sin",
+     "A": -0.13016896988109483,
+     "C": -0.13030054516694967,
+     "D": -0.13022733063087055,
+     "E": -0.13030394883898833,
+     "D_minus_C": 7.321453607911366e-05,
+     "E_minus_C": -3.4036720386598773e-06,
+     "permutation_mean": -0.14127857424561846
+    },
+    {
+     "t0": 30,
+     "target": "offset_mag_mm",
+     "A": 0.9505917828450463,
+     "C": 0.7046016882994922,
+     "D": 0.5984998962791179,
+     "E": 0.6997894991271439,
+     "D_minus_C": -0.10610179202037429,
+     "E_minus_C": -0.004812189172348269,
+     "permutation_mean": -2.3155565730697645
+    },
+    {
+     "t0": 60,
+     "target": "realised_tilt_deg",
+     "A": 0.003943898629824916,
+     "C": 0.003978578949851097,
+     "D": 0.005306923516824602,
+     "E": 0.003979485838393693,
+     "D_minus_C": 0.001328344566973505,
+     "E_minus_C": 9.068885425955742e-07,
+     "permutation_mean": -0.0016816930582920831
+    },
+    {
+     "t0": 60,
+     "target": "offset_dir_cos",
+     "A": 0.5404300588552131,
+     "C": 0.774416619254984,
+     "D": 0.7619352032839825,
+     "E": 0.5968814219076537,
+     "D_minus_C": -0.012481415971001497,
+     "E_minus_C": -0.17753519734733025,
+     "permutation_mean": -0.8349360764588374
+    },
+    {
+     "t0": 60,
+     "target": "offset_dir_sin",
+     "A": -0.7303870596677138,
+     "C": -0.6858951334111962,
+     "D": -0.1307058352931738,
+     "E": -0.6878552805874436,
+     "D_minus_C": 0.5551892981180224,
+     "E_minus_C": -0.0019601471762473732,
+     "permutation_mean": -1.6101276355396217
+    },
+    {
+     "t0": 60,
+     "target": "offset_mag_mm",
+     "A": 0.9744817082185558,
+     "C": 0.9593769702228157,
+     "D": 0.624687393051036,
+     "E": 0.9589527651032869,
+     "D_minus_C": -0.3346895771717796,
+     "E_minus_C": -0.0004242051195287866,
+     "permutation_mean": -2.133417384039377
+    }
+   ],
+   "n_cells": 12,
+   "n_cells_D_minus_C_positive": 7,
+   "n_cells_where_C_is_informative_R2_ge_0.5": 6,
+   "n_informative_cells_where_D_is_worse": 5,
+   "D_minus_C_in_informative_cells": [
+    -0.04326222846514727,
+    -0.15830289684611865,
+    0.008526104096926002,
+    -0.10610179202037429,
+    -0.012481415971001497,
+    -0.3346895771717796
+   ],
+   "D_minus_C_in_cells_where_C_is_broken": [
+    0.0006801592233003362,
+    0.0002480289302884131,
+    0.900834441468738,
+    7.321453607911366e-05,
+    0.5551892981180224
+   ],
+   "interpretation": "the only positive D-C values occur where C is already broken (R2 < 0) and D merely regresses toward zero; in 5 of the 6 cells where C reaches R2 >= 0.5, cross-episode history makes the prediction worse (D-C between -0.013 and -0.335)",
+   "max_E_minus_C": 0.00046412477767987514,
+   "best_single_observation_R2": {
+    "offset_mag_mm_t0_60": 0.9744817082185558,
+    "offset_dir_cos_t0_30": 0.8371977728923026,
+    "realised_tilt_deg_t0_60": 0.003943898629824916
+   },
+   "conclusion": "cross-episode history never helps (0/12 cells); the current observation already carries the visible geometry; realised tilt is not recovered by a linear probe on 32 training environments",
+   "source": "results/history_value.json"
+  },
+  "F6_power": {
+   "min_envs_A_vs_C_0.25_to_0.50": 60,
+   "min_envs_A_vs_B_0.30_to_0.40": null,
+   "conclusion": "a realistic first experiment must target >= 0.25 absolute success improvement, or use the continuous depth-deficit endpoint",
+   "source": "results/power_analysis.json"
+  },
+  "F7_inherited_negatives": {
+   "M3.11.1": "deployable context improves the tilt observer by 40% (0.429->0.279 deg A->B, 0.467->0.348 B->A) but the prediction innovation adds nothing (D vs E, zero-innovation E is better in one direction); one contiguous evidence block per episode, 0/120 with >=2 blocks",
+   "M3.12.0": "no spectral feature adds to the static visual prior: static 2 features R2 0.978/0.959, +cross-spectrum 0.337/0.634, pre-registered dR2 0.10 FAIL, time-shift control better",
+   "M3.12.1": "the PRBS probe genuinely executed (48/48) and produced a measurable differential response (x 16.9 mm/unit, z 164.3 mm/unit, FIR R2 0.15) but no method reached +10% over the visual prior",
+   "M3.12.2": "stepped-sine probing is real, coherent and cycle-repeatable (coherence 0.51-0.97), yet carries no environment information beyond the visual prior (dR2 +0.0022/-0.0001, CI upper bounds <= 0.0056/0.0094) and the spectrum-preserving surrogate is BETTER than the real response",
+   "hard_constraint": "only action[0] is probeable; [1],[2] are pinned at the clamp on 83%/97% of seated steps, [3],[4] are overwritten every step",
+   "source": "experiments/pi05_belief_adapt/t2_0/notes/negative_results_synthesis.md"
+  }
+ },
+ "answers_to_task5": {
+  "Q1_enough_data_for_history_encoder": {
+   "answer": "NO",
+   "why": "120 episodes but 120 environments: no environment is visited twice, so there is no history whose accumulation could be learned or validated. Window history WITHIN an episode exists (17,760 transitions) but feature set C adds <= 0.004 R2 over B in every cell."
+  },
+  "Q2_enough_data_for_belief_head": {
+   "answer": "NO",
+   "why": "the labels that a belief head would predict (clearance, friction) are CONSTANT or NOT RECORDED; the only varying labels (offset, tilt) are already visible to the current observation or are static geometry."
+  },
+  "Q3_enough_data_for_cross_episode_belief_validation": {
+   "answer": "NO",
+   "why": "measured: no repeated environment, so a paired before/after belief update inside one environment cannot be constructed even once."
+  },
+  "Q4_enough_data_for_ABC": {
+   "answer": "NO",
+   "why": "the frozen train/val/test split has success rate 1.00, i.e. no failures to improve on; a new environment-level split with outcome balance is required."
+  },
+  "Q5_what_is_missing": [
+   "an environment property that varies, is invisible from the sensors, and matters physically (radial clearance is the only candidate in this task, and it is currently frozen)",
+   ">= 3 episodes per environment (multi-episode accumulation)",
+   "outcome balance inside the evaluation environments",
+   "a decoupled robot reset",
+   "an environment-level split"
+  ],
+  "Q6_minimum_new_data": {
+   "environments": 60,
+   "episodes_per_environment": 3,
+   "arms": 3,
+   "episodes_total": 540,
+   "simulated_wall_time_h": 5.47,
+   "clearance_levels": 3,
+   "replicates_note": "1 replicate per arm per environment is what the power calculation assumes",
+   "source": "results/power_analysis.json + the measured 36.5 s/episode"
+  },
+  "Q7_first_variable_to_learn": {
+   "answer": "radial clearance (hole/peg diameter scale)",
+   "why": "sub-pixel in the observations (0.05-0.30 mm vs 0.56 mm/px), physically decisive for jamming, and readable through the interaction signal that already exists"
+  },
+  "Q8_next_step": {
+   "answer": "Stage 0: obtain authorisation for ONE collection-time hook that randomises radial clearance at reset, then collect the 60 x 3 x 3 dataset. No model work before that."
+  }
+ },
+ "decision": {
+  "GO_NO_GO_for_training_on_existing_data": "NO-GO",
+  "GO_NO_GO_for_the_project": "GO, conditional on Stage 0",
+  "conditional_on": "authorised clearance randomisation in the collector",
+  "fallback_if_refused": "run A/B/C with tilt as the latent variable: it tests H2/H3 mechanics (multi-hypothesis belief -> action) but CANNOT test H1 (invisible physics), because tilt is visible geometry and M3.12.0-12.2 already showed interaction adds nothing to the visual prior on it"
+ },
+ "artefacts": {
+  "figures/t2_fig1_environment_vs_episode.png": "5b8e14745f0d476f4d7753709de80f0944467c2ea07cc46ab164814c53cabf54",
+  "figures/t2_fig2_parameter_distributions.png": "ee406d6b2749245b25105e612b430566ac2198b2f283474c6874f666105da18c",
+  "figures/t2_fig3_history_increment.png": "15cf88add2795e8eee841eef35394b0dea8c333b3ecbcc5331e55c0c3a2008f5",
+  "figures/t2_fig4_cross_episode_history.png": "ba6c83e32d4b0424928e2d21ee330780c674e92e79615bda84c28dc35a3ba081",
+  "figures/t2_fig5_abc_architecture.png": "25eb4f09f9c6839a59cff5316ffb734abfe579dcbb29b490aae6504593f28fe2",
+  "figures/t2_fig6_pipeline_and_power.png": "71cffec50b795ded3582b2bca42dac3ddaae6217e6f2179445f72fbc42cc0d4e",
+  "results/a1_checkpoint_verification.json": "d51ee345d01ce35f2dfe69fd613bb7277e8522ef0205a7e14d397ea2939ad732",
+  "results/env_identity.csv": "40bc4f7120bbc7b2d57cae2fc3d7acd374a7462dc843acc404e0cead1b420b65",
+  "results/env_identity.json": "26e6b4cd2e018a4c18adc9341b9d5a0df18ff8dfcafc0916e23644618d390005",
+  "results/feasibility_summary.json": "56a37eed11154e416413f52e163ab274febc32da39f6564218fd34b1489f518f",
+  "results/history_value.json": "bb6c77e822326396695ab08628316732698e2f801be68fce69aae4c12b542d53",
+  "results/physics_outcome.json": "7f1b74d46742945bbc21ddf4c0b9d80fd473112b06d202d6d4631668b0116426",
+  "results/power_analysis.json": "47eac73a765cfe742eef69db93324ef4fcd713c61379f29c7c4485d2a02d154e",
+  "scripts/digest_dc.py": "813c18686b30c03fd87ddab1e0e604fc0cd0e22067c3f70980dc1e81023d5ec5",
+  "scripts/digest_env.py": "7b7f2f48c63ca8695a4bb878ba00a92894855990df6ae953b9668556291529ff",
+  "scripts/digest_phys.py": "c9785222dcc5eb7ff0149f95be5c882e2b3e708d87f6933e2b78723c9941f5c5",
+  "scripts/env_identity.py": "37a4e38955d546f78aae33100d0741741dd5a52d34f0f9c3172262193c55a233",
+  "scripts/feasibility_summary.py": "f5fd9400fd4bae502da8c88d10c0d8a2ced40780f59d8fe696dea9762a017fff",
+  "scripts/history_value.py": "7e177106b007e3a01511ec49a3aea2cedac526114a79ac4865d6c5e083a2ac83",
+  "scripts/make_figures_t2.py": "6813b992980aeeb94e5a15c03ecd29780a8048d482f3719bdd4738ce12eabde2",
+  "scripts/physics_outcome.py": "ede41b6676efb4cbb9c93f08dd11eda83fd2d91f6b8190a360909c63466cff79",
+  "scripts/power_analysis.py": "481a264b1c42f62e058dc530498d793850a3b0699145711c4de7fd32553f7142",
+  "scripts/verify_a1.py": "105072deddaba63e046acab3ebf8586a16dcf004e2d00e8d6f44d087f67e6a6f"
+ }
+}

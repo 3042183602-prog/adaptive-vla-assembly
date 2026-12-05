@@ -1,0 +1,126 @@
+# =====================================================================================================
+# T2.0 / A-B-C experiment design  (frozen framework - arms may not be changed)
+# =====================================================================================================
+meta:
+  version: t2_0/experiment_abc/v1
+  created: "2026-12-04"
+  baseline:
+    model: A1 = pi05_base + LoRA (step 750, val loss 0.050003)
+    checkpoint: ~/experiments/pi05_belief_adapt/checkpoints/pi05_belief_zerith/lora_a1_best
+    frozen: true            # never retrained, never modified in any arm
+    trainable_parameters: 52153376
+    vision_tower_frozen: true
+    probeable_action_channels: [0]      # action[1],[2] pinned at the clamp, [3],[4] overwritten by the env
+
+arms:
+  A_fixed_policy:
+    policy: A1, unmodified
+    inputs: [current observation, proprio]
+    belief: none
+    probing: none
+    purpose: the reference; every cost of B and C is charged against this arm
+  B_probe_and_estimate:
+    policy: A1, unmodified action path
+    inputs: [current observation, proprio, history context]
+    probing: shared probe protocol (identical to C)
+    belief: formed and updated, logged, NEVER enters the action path
+    purpose: can the robot form a usable physical belief at all
+  C_probe_estimate_and_adapt:
+    policy: A1 + belief conditioning (residual gate initialised so that g = 0 reproduces A1 exactly)
+    inputs: [current observation, proprio, history context, belief]
+    probing: byte-identical probe protocol to B
+    belief: enters the action path
+    purpose: does the belief improve behaviour
+
+fairness:
+  same_environment_set: true
+  same_task_distribution: true
+  same_robot_reset_per_environment: true     # reset seed derived from (environment_id, replicate), identical across arms
+  same_evaluation_budget: true
+  same_model_initialisation: true            # one A1 checkpoint for all three arms
+  same_success_criterion: true               # the environment's own _get_curr_successes
+  same_probe_budget: "B and C identical (same waveform, same trigger, same amplitude, same duration)"
+  probe_cost_accounting: "charged to B and C, reported separately from task time; A reports task time only"
+  pairing: by physical environment
+  randomisation: arm order within an environment drawn from a fixed seed; replicate order randomised
+  test_environments: unseen in training of the Belief Head (environment-level split)
+
+# ---------------------------------------------------------------------------------------------------
+# endpoints
+# ---------------------------------------------------------------------------------------------------
+endpoints:
+  primary:
+    - name: success_rate
+      definition: the environment's own success flag per episode
+      comparison: paired McNemar across environments (A vs C, A vs B, B vs C)
+    - name: depth_deficit_mm
+      definition: 25.0 - max insertion depth; continuous, much better powered than a binary outcome
+      comparison: paired test across environments; this is the recommended PRIMARY endpoint
+  secondary:
+    - intervention_count          # human/teacher interventions; 0 in simulation, recorded for real-robot use
+    - task_time_s                 # wall time from start to success or timeout
+    - probe_cost                  # extra steps and wall time spent probing
+    - contact_peak                # NOT AVAILABLE in the current record (no force channel); must be added
+    - failure_recovery_rate
+    - adaptation_cost_episodes    # episodes needed inside one environment before the belief stabilises
+  belief_metrics:
+    - hypothesis_identification_accuracy   # is the true clearance hypothesis in the retained set
+    - calibration                          # coverage of the credible interval over clearance
+    - history_information_gain             # mutual information between belief update and true latent
+    - belief_update_effectiveness          # does a probe actually shrink the interval
+    - belief_influence_on_action           # measured change in the action distribution, with the gate on vs off
+
+# ---------------------------------------------------------------------------------------------------
+# power (measured, results/power_analysis.json)
+# ---------------------------------------------------------------------------------------------------
+power:
+  model: >
+    paired by environment, McNemar two-sided alpha 0.05, latent-environment probit with a shared
+    environment effect (rho = 0.5), 1500 simulated replications per cell
+  results:
+    "A vs C, 0.25 -> 0.50": {min_environments_80pct: 60}
+    "A vs C, 0.30 -> 0.45": {min_environments_80pct: ">150"}
+    "A vs B, 0.30 -> 0.40": {min_environments_80pct: ">150"}
+    "B vs C, 0.40 -> 0.50": {min_environments_80pct: ">150"}
+  consequences:
+    - "the success-rate endpoint can only detect a LARGE effect (>= 0.25 absolute) with n = 60 environments"
+    - "a +0.10 effect needs >150 environments and is therefore not a realistic first target"
+    - "the continuous depth-deficit endpoint is the primary endpoint: at n = 60 the paired test resolves a
+       shift of ~0.36 standard deviations of the paired difference"
+    - "cost: 60 environments x 3 arms x 1 replicate x 36.5 s/episode = 1.83 h of simulation wall time,
+       plus the probe budget in B and C"
+
+# ---------------------------------------------------------------------------------------------------
+# decision rules (fixed before the experiment)
+# ---------------------------------------------------------------------------------------------------
+decision_rules:
+  A_vs_B:
+    interpretation: "B establishes that a usable belief can be formed; it cannot on its own justify C"
+    go_to_C_if: "belief identification accuracy above chance on held-out environments AND calibration coverage within 0.85-0.95"
+  B_vs_C:
+    interpretation: "the ONLY comparison that can show that a belief changes behaviour for the better"
+    success_if: "depth deficit improves with a paired 95% CI excluding 0, and the belief-influence control (gate on/off) shows a non-zero action change"
+  A_vs_C:
+    interpretation: "the headline claim of the project"
+    success_if: "success rate up by >= 0.15 absolute with a paired CI excluding 0, or deficit down by >= 0.36 SD"
+  falsification:
+    - "if B's belief is calibrated but B vs C shows no action change, the belief is not usable -> the
+       conditioning interface, not the belief, is the problem"
+    - "if B's belief is uninformative despite an authorised probe budget, the latent variable is not
+       identifiable by interaction in this task -> report that as the finding, do not add modules"
+    - "if A vs C shows a gain that disappears when the probe is time-shifted (the M3.12.1/12.2 control),
+       the gain is not information-driven"
+
+risks:
+  - risk: environment must be modified to randomise clearance
+    severity: blocking
+    note: "needs explicit authorisation; it is a collection-time asset scale, not a change to the task code"
+  - risk: robot reset and environment are coupled in the current acquisition (same seed drives both)
+    severity: high
+    mitigation: "derive the reset seed from (environment_id, replicate) and use it identically in all arms"
+  - risk: no force/torque channel
+    severity: medium
+    mitigation: "either add a force reading to the collection record (new sensor field) or drop contact_peak"
+  - risk: success-only frozen split
+    severity: high for evaluation
+    mitigation: "build a new environment-level split with outcome balance; the frozen split stays as-is"

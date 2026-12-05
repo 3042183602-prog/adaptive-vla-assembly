@@ -1,0 +1,226 @@
+# =====================================================================================================
+# T2.0 / belief data contract  --  PERSISTENT PHYSICAL BELIEF
+#   Every field states: where it comes from, when it is available, whether it may be a deployment input,
+#   whether a new sensor is needed, and whether human annotation is needed.
+#   A field that cannot be produced by the current acquisition is marked NOT_AVAILABLE rather than invented.
+# =====================================================================================================
+meta:
+  version: t2_0/belief_contract/v1
+  created: "2026-12-04"
+  inherits: PI05-BELIEF-ADAPT-0 (commit 8aad74a)
+  refs:
+    env_identity: ../results/env_identity.json
+    realised_geometry_and_outcome: ../results/physics_outcome.json
+    history_increment: ../results/history_value.json
+    a1_checkpoint: ../results/a1_checkpoint_verification.json
+
+# ---------------------------------------------------------------------------------------------------
+# 1. Fields that exist TODAY (M3.11.0 acquisition) and are deployable
+# ---------------------------------------------------------------------------------------------------
+fields:
+  environment_id:
+    type: string
+    definition: >
+      NOT the seed and NOT the episode name. The identity of the realised physical environment:
+      hash of (realised hole position x,y at frame 0 rounded to 1e-6 m, realised tilt magnitude to 1e-6 deg,
+      realised hole axis horizontal component to 1e-6). Verified in results/env_identity.json:
+      120 distinct identities for 120 episodes, 0 with more than one episode.
+    source: computed from privileged[0:7] of frame 0 (hole pose)
+    available_at: episode start
+    deployable_input: false        # it is a bookkeeping key, never an input
+    needs_new_sensor: false
+    needs_human_label: false
+    current_status: AVAILABLE (120/120 unique)
+
+  episode_id:
+    type: string
+    definition: source directory name (ep_XXX), the frozen identifier
+    source: filesystem
+    available_at: episode start
+    deployable_input: false
+    needs_new_sensor: false
+    needs_human_label: false
+    current_status: AVAILABLE
+
+  timestep / timestamp_s:
+    type: int64 / float64
+    definition: control step and physical time = t * step_dt, step_dt = 1/15 s (measured, single value)
+    source: acquisition record
+    available_at: online
+    deployable_input: true
+    needs_new_sensor: false
+    needs_human_label: false
+    current_status: AVAILABLE
+
+  current_observation:
+    type: "{cam_a: uint8[384,384,3], cam_b: uint8[384,384,3], proprio: float32[30]}"
+    definition: the deployable 30-D proprio (joint pos/vel, fingertip quat, ee lin/ang vel, prev EMA action)
+                and the two EXTERIOR camera views. cam_b is NOT a wrist camera.
+    source: environment
+    available_at: online (15 Hz)
+    deployable_input: true
+    needs_new_sensor: false
+    needs_human_label: false
+    current_status: AVAILABLE
+    resolution_warning: >
+      at the target distance the cameras resolve 0.56 mm per pixel (measured, meta.intrinsics
+      metres_per_pixel_at_target = 0.000564 m). A radial clearance difference of 0.05-0.30 mm is
+      therefore SUB-PIXEL: clearance is not recoverable from these RGB views by construction.
+
+  history_context:
+    type: "{window_len: int, past_obs: [K,30], past_action_applied: [K,6], past_delta_proprio: [K,30],
+            past_outcomes: [K_outcome] }"
+    definition: the robot's own recent interaction record, plus the outcome of its previous EPISODES
+    source: unified transition records (experiments/pi05_belief_adapt/unified/)
+    available_at: online (causal: only earlier steps and earlier episodes)
+    deployable_input: true
+    needs_new_sensor: false
+    needs_human_label: false
+    current_status: >
+      AVAILABLE within an episode (windows 1/4/8 verified). ACROSS episodes it is available only as a
+      prior over the task distribution: measured effect on predicting the current environment is
+      NEGATIVE in all 36 cells (results/history_value.json, feature set D vs C).
+
+  action:
+    type: float32[6]
+    definition: world-frame position-target increment; 0.02 m and 0.097 rad per unit; no gripper channel.
+                Dims 3 (roll) and 4 (pitch) are overwritten by the environment every control step.
+    source: policy
+    available_at: online
+    deployable_input: true
+    needs_new_sensor: false
+    needs_human_label: false
+    current_status: AVAILABLE
+
+  action_applied:
+    type: float32[6]
+    definition: action_ema[t+1] - the action the environment consumed to produce the next observation
+    source: unified transition record
+    available_at: after the step
+    deployable_input: true (as a history feature, never as a behaviour-cloning target)
+    needs_new_sensor: false
+    needs_human_label: false
+    current_status: AVAILABLE
+
+  next_observation:
+    type: same as current_observation
+    definition: proprio[t+1] (+ images[t+1])
+    source: environment
+    available_at: one step later
+    deployable_input: true
+    needs_new_sensor: false
+    needs_human_label: false
+    current_status: AVAILABLE (17,760 transitions)
+
+  interaction_outcome:
+    type: "float32 (achieved / commanded motion ratio) [+ optional 25-mm depth deficit]"
+    definition: >
+      deployable form: achieved fingertip motion per unit of commanded motion over a window - a compliance /
+      jamming signal. Supervision form: insertion depth deficit = 25.0 mm - max insertion depth, computed
+      from the privileged geometry (the environment's own success criterion).
+    source: deployable form from proprio + action; supervision form from privileged
+    available_at: deployable immediately; supervision only in simulation
+    deployable_input: true (deployable form only)
+    needs_new_sensor: false
+    needs_human_label: false
+    current_status: >
+      AVAILABLE, but measured to be present already inside the in-episode window aggregates: adding it
+      separately (feature set E) changes R2 by <= 0.004 in 12 of 12 cells.
+
+  success:
+    type: bool
+    definition: the environment's own success flag (|tip_xy - target_xy| < 2.5 mm and tip_z - target_z < 1 mm)
+    source: environment
+    available_at: episode end
+    deployable_input: false (label)
+    needs_new_sensor: false
+    needs_human_label: false
+    current_status: AVAILABLE (79/120) - but 0 failures exist inside the frozen train/val/test split
+    split_warning: >
+      train 32 / val 8 / test 39 are SUCCESS-ONLY by construction, success rate 1.00 in each. The frozen
+      split therefore cannot be used to evaluate success prediction or success rate (results/physics_outcome.json).
+
+# ---------------------------------------------------------------------------------------------------
+# 2. Supervision-only fields (training labels; FORBIDDEN as deployment inputs)
+# ---------------------------------------------------------------------------------------------------
+supervision_only:
+  physical_condition:
+    fields: [realised_tilt_deg, lateral_offset_vec_m (x,y), hole_axis_unit, lateral_offset_mag_mm]
+    source: privileged[0:14] of frame 0 through the frozen geometry contract
+    available_at: simulation only
+    deployable_input: false
+    needs_new_sensor: false
+    needs_human_label: false
+    current_status: AVAILABLE
+    measured_visibility:
+      offset_mag_mm: "held-out R2 0.97 from the current observation alone (t0=60) - ALREADY VISIBLE"
+      offset_dir_cos: "held-out R2 0.84"
+      offset_dir_sin: "held-out R2 -0.73 .. -0.13 - not recovered by the linear probe"
+      realised_tilt_deg: "held-out R2 0.004 - not recovered by the linear probe (42-170 features, 32 train envs)"
+    requested_vs_realised:
+      tilt_max_abs_difference_deg: 0.6685
+      tilt_median_abs_difference_deg: 0.0158
+      note: the block resettles, so the instructed tilt is not the realised tilt
+
+  clearance_mm:
+    value_current: 0.057
+    source: frozen assets (Hole8mm dia 8.100 mm, Peg8mm dia 7.986 mm), geometry.py constants
+    available_at: simulation only
+    deployable_input: false
+    needs_new_sensor: false
+    needs_human_label: false
+    current_status: CONSTANT - it does NOT vary across the 120 episodes, so it cannot be learned or identified
+
+  friction:
+    value_current: NOT_RECORDED
+    current_status: >
+      NOT_AVAILABLE. Friction is not in the privileged record, not in the meta.json, and not in any
+      acquisition. Whether it varies at all in this simulator configuration is UNKNOWN.
+
+  contact_mode / contact_force:
+    current_status: >
+      NOT_AVAILABLE. The record contains no force/torque channel (privileged is 24-D of poses; the 19-D
+      policy observation is pose + twist + previous action). M3.12.1's 'wrench' is a controller PD
+      command, not a measured force. This field stays null; no proxy is substituted.
+
+  belief_state (future):
+    type: "K x dim(theta) means + weights + covariance"
+    source: produced by the Belief Head, not measured
+    available_at: online once the head exists
+    deployable_input: false (it is the output, not an input)
+    needs_new_sensor: false
+    needs_human_label: false
+    current_status: NOT_AVAILABLE (no belief head exists yet)
+
+  uncertainty (future):
+    type: "per-hypothesis variance + total predictive entropy"
+    current_status: NOT_AVAILABLE
+
+# ---------------------------------------------------------------------------------------------------
+# 3. What the belief is allowed to be about, given the measurements
+# ---------------------------------------------------------------------------------------------------
+latent_variable_decision:
+  rejected:
+    - variable: lateral offset magnitude
+      why: already recovered from vision at R2 0.97; a belief about it is redundant
+    - variable: lateral offset direction (cos)
+      why: recovered at R2 0.84; nothing left for interaction to add
+    - variable: realised tilt
+      why: >
+        static geometry, visible in principle (M3.11.1's deployable observer reached 0.279-0.348 deg 2-D
+        RMSE = 40-47% better than the geometric baseline); our linear probe does not recover it, but that
+        is a model limitation, not an information limit, and the M3.12.0-12.2 controls already showed no
+        interaction signal adds to the visual prior (preregistered dR2 0.10 excluded, CI upper bounds
+        <= 0.0056 / 0.0094)
+  selected:
+    variable: radial_clearance_mm
+    why:
+      - it is the only physically consequential quantity in this task that is provably SUB-PIXEL in the
+        observations that exist (0.05-0.30 mm against 0.56 mm/px)
+      - it changes the outcome physically (it is what a peg jams on inside an 8 mm bore)
+      - it is measurable through interaction (insertion stall depth), which is exactly the signal that
+        does exist in the record
+    blocked_by: >
+      clearance is fixed by the frozen assets. Making it vary requires ONE authorised collection-time hook
+      (a scale factor on the hole/peg asset at reset). Until that hook exists, the latent is UNKNOWN and
+      the belief project cannot start.
