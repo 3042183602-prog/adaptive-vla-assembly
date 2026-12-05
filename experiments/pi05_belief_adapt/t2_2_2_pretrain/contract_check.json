@@ -1,0 +1,179 @@
+{
+  "source_manifest": "/home/student4/experiments/pi05_belief_adapt/unified/manifest.json",
+  "source_manifest_sha256": "c2a42a6cd37fe619f7559837bb0dba28133ca3cf5216bcbc870fbfe147adf4d0",
+  "source_manifest_declared": {
+    "n_episodes": 120,
+    "n_frames": 17880,
+    "n_transitions": 17760,
+    "episodes_per_split": {
+      "train": 32,
+      "failure": 41,
+      "val": 8,
+      "test": 39
+    }
+  },
+  "episode_checked": "ep_000",
+  "steps_T": 149,
+  "transitions_T_minus_1": 148,
+  "arrays": {
+    "t": [
+      [
+        149
+      ],
+      "int64"
+    ],
+    "timestamp_s": [
+      [
+        149
+      ],
+      "float64"
+    ],
+    "wall_ts": [
+      [
+        149
+      ],
+      "float64"
+    ],
+    "proprio": [
+      [
+        149,
+        30
+      ],
+      "float32"
+    ],
+    "obs_policy": [
+      [
+        149,
+        19
+      ],
+      "float32"
+    ],
+    "privileged": [
+      [
+        149,
+        24
+      ],
+      "float32"
+    ],
+    "action_policy": [
+      [
+        149,
+        6
+      ],
+      "float32"
+    ],
+    "action_ema": [
+      [
+        149,
+        6
+      ],
+      "float32"
+    ],
+    "action_applied": [
+      [
+        148,
+        6
+      ],
+      "float32"
+    ],
+    "next_proprio": [
+      [
+        148,
+        30
+      ],
+      "float32"
+    ],
+    "delta_proprio": [
+      [
+        148,
+        30
+      ],
+      "float32"
+    ],
+    "insertion_depth_mm": [
+      [
+        149
+      ],
+      "float32"
+    ],
+    "lateral_offset_mm": [
+      [
+        149
+      ],
+      "float32"
+    ],
+    "axis_error_tot_deg": [
+      [
+        149
+      ],
+      "float32"
+    ],
+    "transition_valid": [
+      [
+        148
+      ],
+      "bool"
+    ]
+  },
+  "residuals": {
+    "action_ema_recursion_shift1_max_abs": 7.152557368605983e-08,
+    "proprio_24_30_eq_action_ema_same_index_max_abs": 0.0,
+    "action_applied_eq_action_ema_t_plus_1_max_abs": 0.0,
+    "action_applied_eq_next_proprio_24_30_max_abs": 0.0,
+    "next_proprio_eq_proprio_t_plus_1_max_abs": 0.0,
+    "delta_proprio_eq_proprio_diff_max_abs": 1.4901161193847656e-08,
+    "next_proprio_eq_proprio_plus_delta_max_abs": 1.4901161193847656e-08
+  },
+  "residual_tolerance": 1e-05,
+  "residual_ok": {
+    "action_ema_recursion_shift1_max_abs": true,
+    "proprio_24_30_eq_action_ema_same_index_max_abs": true,
+    "action_applied_eq_action_ema_t_plus_1_max_abs": true,
+    "action_applied_eq_next_proprio_24_30_max_abs": true,
+    "next_proprio_eq_proprio_t_plus_1_max_abs": true,
+    "delta_proprio_eq_proprio_diff_max_abs": true,
+    "next_proprio_eq_proprio_plus_delta_max_abs": true
+  },
+  "shape_length_ok": {
+    "t": true,
+    "timestamp_s": true,
+    "wall_ts": true,
+    "proprio": true,
+    "obs_policy": true,
+    "privileged": true,
+    "action_policy": true,
+    "action_ema": true,
+    "action_applied": true,
+    "next_proprio": true,
+    "delta_proprio": true,
+    "insertion_depth_mm": true,
+    "lateral_offset_mm": true,
+    "axis_error_tot_deg": true,
+    "transition_valid": true
+  },
+  "environment_identity": {
+    "n_episodes": 120,
+    "n_distinct_episode_ids": 120,
+    "n_distinct_scene_seeds": 120,
+    "n_distinct_physical_params": 120,
+    "one_episode_per_environment": true,
+    "manifest_steps_all_149": true,
+    "manifest_n_transitions_sum": 17760,
+    "manifest_n_frames_sum": 17880
+  },
+  "source_manifest_split_counts_NOT_USED_BY_T2_2_2": {
+    "failure": 41,
+    "test": 39,
+    "train": 32,
+    "val": 8
+  },
+  "all_120_npz_files_ok": true,
+  "n_invalid_transitions_total": 0,
+  "checks": {
+    "all_residuals_within_tolerance": true,
+    "all_expected_lengths_ok": true,
+    "one_episode_per_environment": true,
+    "all_npz_files_ok": true
+  },
+  "verdict": "PASS"
+}

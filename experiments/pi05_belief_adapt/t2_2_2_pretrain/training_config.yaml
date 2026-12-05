@@ -1,0 +1,48 @@
+stage: T2.2.2_pretrain
+seed: 0
+device: cpu
+cuda_used: false
+cpu_threads: 8
+torch_version: 2.7.1+cu126
+numpy_version: 1.26.4
+data:
+  dataset_npz: /home/student4/experiments/pi05_belief_adapt/t2_2_2_pretrain/dataset.npz
+  train_transitions: 12432
+  val_transitions: 1776
+  test_transitions: NOT LOADED BY train.py; evaluated once by evaluate.py
+  context_len: 32
+  context_dim: 42
+  decision_dim: 36
+  target_dim: 30
+  normalization: per-dim train-fold-only mean/std; see dataset_manifest.json
+optimization:
+  optimizer: Adam
+  lr: 0.001
+  betas:
+  - 0.9
+  - 0.999
+  eps: 1.0e-08
+  batch_size: 64
+  max_epochs: 100
+  early_stopping_monitor: validation normalised MSE
+  early_stopping_patience: 15
+  checkpoint_selection: best validation loss
+models:
+  history_dynamics:
+    encoder: GRU(input=42, hidden=64, batch_first=True) + masked mean+last pooling
+      -> Linear(128,64)+Tanh
+    head: Linear(70,128)+ReLU -> Linear(128,128)+ReLU -> Linear(128,30)
+    n_params: 58462
+    best_epoch: 26
+    best_val_loss: 0.12803310359920467
+    epochs_run: 41
+  mlp_baseline:
+    history: zeros(64) (no history at all)
+    head: identical Linear(70,128)+ReLU -> Linear(128,128)+ReLU -> Linear(128,30)
+    n_params: 29470
+    best_epoch: 29
+    best_val_loss: 0.5108588645408103
+    epochs_run: 44
+training_history_csv: /home/student4/experiments/pi05_belief_adapt/t2_2_2_pretrain/training_history.csv
+note: All tensors are CPU float32. No GPU is touched. Test fold is evaluated exactly
+  once by evaluate.py.
