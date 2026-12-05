@@ -1,0 +1,5215 @@
+{
+ "milestone": "PI05-BELIEF-ADAPT-T2.2.1 / Stage 0 preparation",
+ "executed_collection": false,
+ "inherits": {
+  "clearance_levels_m": {
+   "tight": 2e-05,
+   "nominal": 5.7e-05,
+   "loose": 0.00015
+  },
+  "source": "configs/t2_1/persistent_environment_contract.yaml (frozen in T2.0/T2.1)",
+  "measured_seconds_per_episode": 36.5
+ },
+ "formal": {
+  "n_environments": 60,
+  "episodes_per_environment": 3,
+  "arms": 3,
+  "n_episodes": 540,
+  "est_wall_hours": 5.47,
+  "environments_per_clearance_level": {
+   "tight": 20,
+   "nominal": 20,
+   "loose": 20
+  },
+  "environments_per_split": {
+   "train": 42,
+   "val": 6,
+   "test": 12
+  },
+  "split_unit": "environment_id",
+  "note": "power: 60 paired environments gives 80% power for a +0.25 absolute success difference (results/t2_0/power_analysis.json)"
+ },
+ "pilot": {
+  "n_environments": 4,
+  "episodes_per_environment": 3,
+  "arms": 3,
+  "n_episodes": 36,
+  "est_wall_hours": 0.36,
+  "purpose": "dry run of the 3-arm protocol on 4 environments; not a result"
+ },
+ "vision": {
+  "vision_free": true,
+  "reason": "no image feature provider is connected yet",
+  "hook": "image_feature_provider(env, episode, t) -> np.ndarray | None; the encoder already accepts it and refuses to run half-configured"
+ },
+ "data_format": {
+  "store_root": "~/experiments/pi05_zenith_stage0_history",
+  "layout": "<environment_id>/episodes/<NNNN_episode_id>.jsonl + manifest.json",
+  "schema": "t2_1/persistent_history/v1",
+  "per_transition": [
+   "environment_id",
+   "episode_id",
+   "timestep",
+   "timestamp_s",
+   "observation",
+   "proprio",
+   "image_refs",
+   "action_policy",
+   "action_ema",
+   "action_applied",
+   "next_observation",
+   "interaction_outcome",
+   "success",
+   "failure_stage",
+   "physical_params(deployable=false)",
+   "contact_mode(null)"
+  ],
+  "per_episode_header": [
+   "environment_id",
+   "episode_id",
+   "episode_index",
+   "environment_seed",
+   "robot_reset_seed",
+   "episode_seed",
+   "seed_streams",
+   "episode_random_factors",
+   "initial_robot_state",
+   "clearance_m"
+  ]
+ },
+ "allocation_checks": {
+  "every_environment_has_3_episodes_per_arm": true,
+  "no_episode_id_collision": true,
+  "robot_and_episode_seeds_independent": true,
+  "all_three_clearance_levels_used": true,
+  "splits_are_environment_level": true
+ },
+ "environments": [
+  {
+   "environment_id": "envS0_000",
+   "environment_seed": 3648573080,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 7,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_001",
+   "environment_seed": 2504107111,
+   "clearance_level": "nominal",
+   "clearance_m": 5.7e-05,
+   "tilt_band": 1,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_002",
+   "environment_seed": 1833638739,
+   "clearance_level": "loose",
+   "clearance_m": 0.00015,
+   "tilt_band": 2,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_003",
+   "environment_seed": 1204389792,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 10,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_004",
+   "environment_seed": 378129623,
+   "clearance_level": "nominal",
+   "clearance_m": 5.7e-05,
+   "tilt_band": 4,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_005",
+   "environment_seed": 3236057145,
+   "clearance_level": "loose",
+   "clearance_m": 0.00015,
+   "tilt_band": 5,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_006",
+   "environment_seed": 3800165500,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 8,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_007",
+   "environment_seed": 2803045461,
+   "clearance_level": "nominal",
+   "clearance_m": 5.7e-05,
+   "tilt_band": 1,
+   "split": "val"
+  },
+  {
+   "environment_id": "envS0_008",
+   "environment_seed": 2631441052,
+   "clearance_level": "loose",
+   "clearance_m": 0.00015,
+   "tilt_band": 2,
+   "split": "test"
+  },
+  {
+   "environment_id": "envS0_009",
+   "environment_seed": 3924228332,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 11,
+   "split": "test"
+  },
+  {
+   "environment_id": "envS0_010",
+   "environment_seed": 3371494533,
+   "clearance_level": "nominal",
+   "clearance_m": 5.7e-05,
+   "tilt_band": 4,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_011",
+   "environment_seed": 1757739230,
+   "clearance_level": "loose",
+   "clearance_m": 0.00015,
+   "tilt_band": 5,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_012",
+   "environment_seed": 2699760314,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 9,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_013",
+   "environment_seed": 2897278023,
+   "clearance_level": "nominal",
+   "clearance_m": 5.7e-05,
+   "tilt_band": 1,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_014",
+   "environment_seed": 265748405,
+   "clearance_level": "loose",
+   "clearance_m": 0.00015,
+   "tilt_band": 2,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_015",
+   "environment_seed": 954590513,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 7,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_016",
+   "environment_seed": 3613422133,
+   "clearance_level": "nominal",
+   "clearance_m": 5.7e-05,
+   "tilt_band": 4,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_017",
+   "environment_seed": 1512263588,
+   "clearance_level": "loose",
+   "clearance_m": 0.00015,
+   "tilt_band": 5,
+   "split": "val"
+  },
+  {
+   "environment_id": "envS0_018",
+   "environment_seed": 4221587992,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 10,
+   "split": "test"
+  },
+  {
+   "environment_id": "envS0_019",
+   "environment_seed": 3420740009,
+   "clearance_level": "nominal",
+   "clearance_m": 5.7e-05,
+   "tilt_band": 1,
+   "split": "test"
+  },
+  {
+   "environment_id": "envS0_020",
+   "environment_seed": 639222165,
+   "clearance_level": "loose",
+   "clearance_m": 0.00015,
+   "tilt_band": 2,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_021",
+   "environment_seed": 2806803349,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 8,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_022",
+   "environment_seed": 3879542379,
+   "clearance_level": "nominal",
+   "clearance_m": 5.7e-05,
+   "tilt_band": 4,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_023",
+   "environment_seed": 442474505,
+   "clearance_level": "loose",
+   "clearance_m": 0.00015,
+   "tilt_band": 5,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_024",
+   "environment_seed": 759035581,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 11,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_025",
+   "environment_seed": 4053058897,
+   "clearance_level": "nominal",
+   "clearance_m": 5.7e-05,
+   "tilt_band": 1,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_026",
+   "environment_seed": 3995378996,
+   "clearance_level": "loose",
+   "clearance_m": 0.00015,
+   "tilt_band": 2,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_027",
+   "environment_seed": 3506536247,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 9,
+   "split": "val"
+  },
+  {
+   "environment_id": "envS0_028",
+   "environment_seed": 297300802,
+   "clearance_level": "nominal",
+   "clearance_m": 5.7e-05,
+   "tilt_band": 4,
+   "split": "test"
+  },
+  {
+   "environment_id": "envS0_029",
+   "environment_seed": 1762133195,
+   "clearance_level": "loose",
+   "clearance_m": 0.00015,
+   "tilt_band": 5,
+   "split": "test"
+  },
+  {
+   "environment_id": "envS0_030",
+   "environment_seed": 2122645046,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 7,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_031",
+   "environment_seed": 3131180952,
+   "clearance_level": "nominal",
+   "clearance_m": 5.7e-05,
+   "tilt_band": 1,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_032",
+   "environment_seed": 1895506478,
+   "clearance_level": "loose",
+   "clearance_m": 0.00015,
+   "tilt_band": 2,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_033",
+   "environment_seed": 1609676054,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 10,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_034",
+   "environment_seed": 3741433595,
+   "clearance_level": "nominal",
+   "clearance_m": 5.7e-05,
+   "tilt_band": 4,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_035",
+   "environment_seed": 890008077,
+   "clearance_level": "loose",
+   "clearance_m": 0.00015,
+   "tilt_band": 5,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_036",
+   "environment_seed": 2034410913,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 8,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_037",
+   "environment_seed": 3802061699,
+   "clearance_level": "nominal",
+   "clearance_m": 5.7e-05,
+   "tilt_band": 1,
+   "split": "val"
+  },
+  {
+   "environment_id": "envS0_038",
+   "environment_seed": 3388367080,
+   "clearance_level": "loose",
+   "clearance_m": 0.00015,
+   "tilt_band": 2,
+   "split": "test"
+  },
+  {
+   "environment_id": "envS0_039",
+   "environment_seed": 2762914147,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 11,
+   "split": "test"
+  },
+  {
+   "environment_id": "envS0_040",
+   "environment_seed": 2642870753,
+   "clearance_level": "nominal",
+   "clearance_m": 5.7e-05,
+   "tilt_band": 4,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_041",
+   "environment_seed": 359651530,
+   "clearance_level": "loose",
+   "clearance_m": 0.00015,
+   "tilt_band": 5,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_042",
+   "environment_seed": 2729023044,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 9,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_043",
+   "environment_seed": 2875295469,
+   "clearance_level": "nominal",
+   "clearance_m": 5.7e-05,
+   "tilt_band": 1,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_044",
+   "environment_seed": 3314734391,
+   "clearance_level": "loose",
+   "clearance_m": 0.00015,
+   "tilt_band": 2,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_045",
+   "environment_seed": 1660114497,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 7,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_046",
+   "environment_seed": 4106808236,
+   "clearance_level": "nominal",
+   "clearance_m": 5.7e-05,
+   "tilt_band": 4,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_047",
+   "environment_seed": 1368620647,
+   "clearance_level": "loose",
+   "clearance_m": 0.00015,
+   "tilt_band": 5,
+   "split": "val"
+  },
+  {
+   "environment_id": "envS0_048",
+   "environment_seed": 3500303577,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 10,
+   "split": "test"
+  },
+  {
+   "environment_id": "envS0_049",
+   "environment_seed": 4038432062,
+   "clearance_level": "nominal",
+   "clearance_m": 5.7e-05,
+   "tilt_band": 1,
+   "split": "test"
+  },
+  {
+   "environment_id": "envS0_050",
+   "environment_seed": 4019838014,
+   "clearance_level": "loose",
+   "clearance_m": 0.00015,
+   "tilt_band": 2,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_051",
+   "environment_seed": 2661018593,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 8,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_052",
+   "environment_seed": 4071501071,
+   "clearance_level": "nominal",
+   "clearance_m": 5.7e-05,
+   "tilt_band": 4,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_053",
+   "environment_seed": 1216597766,
+   "clearance_level": "loose",
+   "clearance_m": 0.00015,
+   "tilt_band": 5,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_054",
+   "environment_seed": 2585641438,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 11,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_055",
+   "environment_seed": 2419641409,
+   "clearance_level": "nominal",
+   "clearance_m": 5.7e-05,
+   "tilt_band": 1,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_056",
+   "environment_seed": 577985372,
+   "clearance_level": "loose",
+   "clearance_m": 0.00015,
+   "tilt_band": 2,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_057",
+   "environment_seed": 2984776113,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 9,
+   "split": "val"
+  },
+  {
+   "environment_id": "envS0_058",
+   "environment_seed": 3519589299,
+   "clearance_level": "nominal",
+   "clearance_m": 5.7e-05,
+   "tilt_band": 4,
+   "split": "test"
+  },
+  {
+   "environment_id": "envS0_059",
+   "environment_seed": 3019544093,
+   "clearance_level": "loose",
+   "clearance_m": 0.00015,
+   "tilt_band": 5,
+   "split": "test"
+  }
+ ],
+ "episodes": [
+  {
+   "episode_id": "envS0_000_ep001_A",
+   "environment_id": "envS0_000",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 962909915,
+   "episode_seed": 1386269229
+  },
+  {
+   "episode_id": "envS0_000_ep001_B",
+   "environment_id": "envS0_000",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 2508739763,
+   "episode_seed": 3277731719
+  },
+  {
+   "episode_id": "envS0_000_ep001_C",
+   "environment_id": "envS0_000",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 4024887712,
+   "episode_seed": 2572513032
+  },
+  {
+   "episode_id": "envS0_000_ep002_A",
+   "environment_id": "envS0_000",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 4161996560,
+   "episode_seed": 276988544
+  },
+  {
+   "episode_id": "envS0_000_ep002_B",
+   "environment_id": "envS0_000",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 3829754436,
+   "episode_seed": 1382664581
+  },
+  {
+   "episode_id": "envS0_000_ep002_C",
+   "environment_id": "envS0_000",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 3173993957,
+   "episode_seed": 2086723207
+  },
+  {
+   "episode_id": "envS0_000_ep003_A",
+   "environment_id": "envS0_000",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 1287781349,
+   "episode_seed": 3776804671
+  },
+  {
+   "episode_id": "envS0_000_ep003_B",
+   "environment_id": "envS0_000",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 230962506,
+   "episode_seed": 4040506993
+  },
+  {
+   "episode_id": "envS0_000_ep003_C",
+   "environment_id": "envS0_000",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 2286874724,
+   "episode_seed": 3532301769
+  },
+  {
+   "episode_id": "envS0_001_ep001_A",
+   "environment_id": "envS0_001",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 1039255757,
+   "episode_seed": 2332515510
+  },
+  {
+   "episode_id": "envS0_001_ep001_B",
+   "environment_id": "envS0_001",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 2398972956,
+   "episode_seed": 3376314638
+  },
+  {
+   "episode_id": "envS0_001_ep001_C",
+   "environment_id": "envS0_001",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 4256632780,
+   "episode_seed": 2096184922
+  },
+  {
+   "episode_id": "envS0_001_ep002_A",
+   "environment_id": "envS0_001",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 784441026,
+   "episode_seed": 2601385381
+  },
+  {
+   "episode_id": "envS0_001_ep002_B",
+   "environment_id": "envS0_001",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 1589556151,
+   "episode_seed": 3198337883
+  },
+  {
+   "episode_id": "envS0_001_ep002_C",
+   "environment_id": "envS0_001",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 2359407428,
+   "episode_seed": 1050737903
+  },
+  {
+   "episode_id": "envS0_001_ep003_A",
+   "environment_id": "envS0_001",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 3799611778,
+   "episode_seed": 2314999512
+  },
+  {
+   "episode_id": "envS0_001_ep003_B",
+   "environment_id": "envS0_001",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 3761866333,
+   "episode_seed": 4151363767
+  },
+  {
+   "episode_id": "envS0_001_ep003_C",
+   "environment_id": "envS0_001",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 140265752,
+   "episode_seed": 2434914936
+  },
+  {
+   "episode_id": "envS0_002_ep001_A",
+   "environment_id": "envS0_002",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 4042416172,
+   "episode_seed": 543190829
+  },
+  {
+   "episode_id": "envS0_002_ep001_B",
+   "environment_id": "envS0_002",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 4054632916,
+   "episode_seed": 4054958445
+  },
+  {
+   "episode_id": "envS0_002_ep001_C",
+   "environment_id": "envS0_002",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 401659528,
+   "episode_seed": 2459066612
+  },
+  {
+   "episode_id": "envS0_002_ep002_A",
+   "environment_id": "envS0_002",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 1655832571,
+   "episode_seed": 3828063126
+  },
+  {
+   "episode_id": "envS0_002_ep002_B",
+   "environment_id": "envS0_002",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 1729290001,
+   "episode_seed": 4044743805
+  },
+  {
+   "episode_id": "envS0_002_ep002_C",
+   "environment_id": "envS0_002",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 2451305234,
+   "episode_seed": 842093614
+  },
+  {
+   "episode_id": "envS0_002_ep003_A",
+   "environment_id": "envS0_002",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 2985570009,
+   "episode_seed": 157345911
+  },
+  {
+   "episode_id": "envS0_002_ep003_B",
+   "environment_id": "envS0_002",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 2281310724,
+   "episode_seed": 1469447287
+  },
+  {
+   "episode_id": "envS0_002_ep003_C",
+   "environment_id": "envS0_002",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 763068036,
+   "episode_seed": 1296617572
+  },
+  {
+   "episode_id": "envS0_003_ep001_A",
+   "environment_id": "envS0_003",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 2649184092,
+   "episode_seed": 1740723291
+  },
+  {
+   "episode_id": "envS0_003_ep001_B",
+   "environment_id": "envS0_003",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 15110073,
+   "episode_seed": 3395874718
+  },
+  {
+   "episode_id": "envS0_003_ep001_C",
+   "environment_id": "envS0_003",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 2059703284,
+   "episode_seed": 343580088
+  },
+  {
+   "episode_id": "envS0_003_ep002_A",
+   "environment_id": "envS0_003",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 536018710,
+   "episode_seed": 4250082568
+  },
+  {
+   "episode_id": "envS0_003_ep002_B",
+   "environment_id": "envS0_003",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 3452183434,
+   "episode_seed": 1882451803
+  },
+  {
+   "episode_id": "envS0_003_ep002_C",
+   "environment_id": "envS0_003",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 1648950255,
+   "episode_seed": 1796475496
+  },
+  {
+   "episode_id": "envS0_003_ep003_A",
+   "environment_id": "envS0_003",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 4190176900,
+   "episode_seed": 2383339839
+  },
+  {
+   "episode_id": "envS0_003_ep003_B",
+   "environment_id": "envS0_003",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 4131810268,
+   "episode_seed": 1481610876
+  },
+  {
+   "episode_id": "envS0_003_ep003_C",
+   "environment_id": "envS0_003",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 2203995904,
+   "episode_seed": 69750236
+  },
+  {
+   "episode_id": "envS0_004_ep001_A",
+   "environment_id": "envS0_004",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 1768893288,
+   "episode_seed": 2940808328
+  },
+  {
+   "episode_id": "envS0_004_ep001_B",
+   "environment_id": "envS0_004",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 2986858567,
+   "episode_seed": 2920922838
+  },
+  {
+   "episode_id": "envS0_004_ep001_C",
+   "environment_id": "envS0_004",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 3037605174,
+   "episode_seed": 3032363024
+  },
+  {
+   "episode_id": "envS0_004_ep002_A",
+   "environment_id": "envS0_004",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 1181940143,
+   "episode_seed": 3490953053
+  },
+  {
+   "episode_id": "envS0_004_ep002_B",
+   "environment_id": "envS0_004",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 2958366647,
+   "episode_seed": 88482092
+  },
+  {
+   "episode_id": "envS0_004_ep002_C",
+   "environment_id": "envS0_004",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 3883700195,
+   "episode_seed": 549967397
+  },
+  {
+   "episode_id": "envS0_004_ep003_A",
+   "environment_id": "envS0_004",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 821651791,
+   "episode_seed": 3298274440
+  },
+  {
+   "episode_id": "envS0_004_ep003_B",
+   "environment_id": "envS0_004",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 448186526,
+   "episode_seed": 2220500753
+  },
+  {
+   "episode_id": "envS0_004_ep003_C",
+   "environment_id": "envS0_004",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 305095168,
+   "episode_seed": 1704078666
+  },
+  {
+   "episode_id": "envS0_005_ep001_A",
+   "environment_id": "envS0_005",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 1510465040,
+   "episode_seed": 2140856933
+  },
+  {
+   "episode_id": "envS0_005_ep001_B",
+   "environment_id": "envS0_005",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 825761339,
+   "episode_seed": 203218081
+  },
+  {
+   "episode_id": "envS0_005_ep001_C",
+   "environment_id": "envS0_005",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 516777054,
+   "episode_seed": 2883395462
+  },
+  {
+   "episode_id": "envS0_005_ep002_A",
+   "environment_id": "envS0_005",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 2829253672,
+   "episode_seed": 51587443
+  },
+  {
+   "episode_id": "envS0_005_ep002_B",
+   "environment_id": "envS0_005",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 1454109089,
+   "episode_seed": 2744345217
+  },
+  {
+   "episode_id": "envS0_005_ep002_C",
+   "environment_id": "envS0_005",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 274015852,
+   "episode_seed": 2059264031
+  },
+  {
+   "episode_id": "envS0_005_ep003_A",
+   "environment_id": "envS0_005",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 795583322,
+   "episode_seed": 782765906
+  },
+  {
+   "episode_id": "envS0_005_ep003_B",
+   "environment_id": "envS0_005",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 3001442310,
+   "episode_seed": 2477942108
+  },
+  {
+   "episode_id": "envS0_005_ep003_C",
+   "environment_id": "envS0_005",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 2616045469,
+   "episode_seed": 1123131675
+  },
+  {
+   "episode_id": "envS0_006_ep001_A",
+   "environment_id": "envS0_006",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 2955996685,
+   "episode_seed": 4035400002
+  },
+  {
+   "episode_id": "envS0_006_ep001_B",
+   "environment_id": "envS0_006",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 235094106,
+   "episode_seed": 2895383618
+  },
+  {
+   "episode_id": "envS0_006_ep001_C",
+   "environment_id": "envS0_006",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 1472616360,
+   "episode_seed": 128834439
+  },
+  {
+   "episode_id": "envS0_006_ep002_A",
+   "environment_id": "envS0_006",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 1714844150,
+   "episode_seed": 3603156358
+  },
+  {
+   "episode_id": "envS0_006_ep002_B",
+   "environment_id": "envS0_006",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 1713904592,
+   "episode_seed": 3155654176
+  },
+  {
+   "episode_id": "envS0_006_ep002_C",
+   "environment_id": "envS0_006",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 3788879850,
+   "episode_seed": 2828179453
+  },
+  {
+   "episode_id": "envS0_006_ep003_A",
+   "environment_id": "envS0_006",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 3678028339,
+   "episode_seed": 1257430969
+  },
+  {
+   "episode_id": "envS0_006_ep003_B",
+   "environment_id": "envS0_006",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 3665447674,
+   "episode_seed": 5887731
+  },
+  {
+   "episode_id": "envS0_006_ep003_C",
+   "environment_id": "envS0_006",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 2454828015,
+   "episode_seed": 1195490958
+  },
+  {
+   "episode_id": "envS0_007_ep001_A",
+   "environment_id": "envS0_007",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 1117024196,
+   "episode_seed": 3659717986
+  },
+  {
+   "episode_id": "envS0_007_ep001_B",
+   "environment_id": "envS0_007",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 3198357079,
+   "episode_seed": 1637332390
+  },
+  {
+   "episode_id": "envS0_007_ep001_C",
+   "environment_id": "envS0_007",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 4111637679,
+   "episode_seed": 2596430195
+  },
+  {
+   "episode_id": "envS0_007_ep002_A",
+   "environment_id": "envS0_007",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 354547125,
+   "episode_seed": 992751011
+  },
+  {
+   "episode_id": "envS0_007_ep002_B",
+   "environment_id": "envS0_007",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 3807494382,
+   "episode_seed": 2148312530
+  },
+  {
+   "episode_id": "envS0_007_ep002_C",
+   "environment_id": "envS0_007",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 1758958227,
+   "episode_seed": 3538740054
+  },
+  {
+   "episode_id": "envS0_007_ep003_A",
+   "environment_id": "envS0_007",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 797737005,
+   "episode_seed": 4132675781
+  },
+  {
+   "episode_id": "envS0_007_ep003_B",
+   "environment_id": "envS0_007",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 2475485784,
+   "episode_seed": 1492804354
+  },
+  {
+   "episode_id": "envS0_007_ep003_C",
+   "environment_id": "envS0_007",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 644190673,
+   "episode_seed": 650171758
+  },
+  {
+   "episode_id": "envS0_008_ep001_A",
+   "environment_id": "envS0_008",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 686619067,
+   "episode_seed": 4278307913
+  },
+  {
+   "episode_id": "envS0_008_ep001_B",
+   "environment_id": "envS0_008",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 228682446,
+   "episode_seed": 1996703560
+  },
+  {
+   "episode_id": "envS0_008_ep001_C",
+   "environment_id": "envS0_008",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 183894662,
+   "episode_seed": 926652493
+  },
+  {
+   "episode_id": "envS0_008_ep002_A",
+   "environment_id": "envS0_008",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 1929906228,
+   "episode_seed": 2292638063
+  },
+  {
+   "episode_id": "envS0_008_ep002_B",
+   "environment_id": "envS0_008",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 795489956,
+   "episode_seed": 771349346
+  },
+  {
+   "episode_id": "envS0_008_ep002_C",
+   "environment_id": "envS0_008",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 3242333518,
+   "episode_seed": 3782408848
+  },
+  {
+   "episode_id": "envS0_008_ep003_A",
+   "environment_id": "envS0_008",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 872666600,
+   "episode_seed": 3150405951
+  },
+  {
+   "episode_id": "envS0_008_ep003_B",
+   "environment_id": "envS0_008",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 1626442626,
+   "episode_seed": 4091207754
+  },
+  {
+   "episode_id": "envS0_008_ep003_C",
+   "environment_id": "envS0_008",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 2345130990,
+   "episode_seed": 3631127258
+  },
+  {
+   "episode_id": "envS0_009_ep001_A",
+   "environment_id": "envS0_009",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 3919855732,
+   "episode_seed": 3013292674
+  },
+  {
+   "episode_id": "envS0_009_ep001_B",
+   "environment_id": "envS0_009",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 1930814903,
+   "episode_seed": 1194304042
+  },
+  {
+   "episode_id": "envS0_009_ep001_C",
+   "environment_id": "envS0_009",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 3958748372,
+   "episode_seed": 429098557
+  },
+  {
+   "episode_id": "envS0_009_ep002_A",
+   "environment_id": "envS0_009",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 4072639007,
+   "episode_seed": 1880653246
+  },
+  {
+   "episode_id": "envS0_009_ep002_B",
+   "environment_id": "envS0_009",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 2197536518,
+   "episode_seed": 3215946712
+  },
+  {
+   "episode_id": "envS0_009_ep002_C",
+   "environment_id": "envS0_009",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 3100787011,
+   "episode_seed": 3400835157
+  },
+  {
+   "episode_id": "envS0_009_ep003_A",
+   "environment_id": "envS0_009",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 2369443946,
+   "episode_seed": 3616169335
+  },
+  {
+   "episode_id": "envS0_009_ep003_B",
+   "environment_id": "envS0_009",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 1202730642,
+   "episode_seed": 1034380693
+  },
+  {
+   "episode_id": "envS0_009_ep003_C",
+   "environment_id": "envS0_009",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 3189010355,
+   "episode_seed": 1192546213
+  },
+  {
+   "episode_id": "envS0_010_ep001_A",
+   "environment_id": "envS0_010",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 2594405928,
+   "episode_seed": 3357913628
+  },
+  {
+   "episode_id": "envS0_010_ep001_B",
+   "environment_id": "envS0_010",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 3100367397,
+   "episode_seed": 3982704347
+  },
+  {
+   "episode_id": "envS0_010_ep001_C",
+   "environment_id": "envS0_010",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 2035135623,
+   "episode_seed": 2786780292
+  },
+  {
+   "episode_id": "envS0_010_ep002_A",
+   "environment_id": "envS0_010",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 3364680809,
+   "episode_seed": 773709637
+  },
+  {
+   "episode_id": "envS0_010_ep002_B",
+   "environment_id": "envS0_010",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 1514264729,
+   "episode_seed": 3612413579
+  },
+  {
+   "episode_id": "envS0_010_ep002_C",
+   "environment_id": "envS0_010",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 230721123,
+   "episode_seed": 3435858612
+  },
+  {
+   "episode_id": "envS0_010_ep003_A",
+   "environment_id": "envS0_010",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 932550732,
+   "episode_seed": 3181303160
+  },
+  {
+   "episode_id": "envS0_010_ep003_B",
+   "environment_id": "envS0_010",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 791418887,
+   "episode_seed": 2583443232
+  },
+  {
+   "episode_id": "envS0_010_ep003_C",
+   "environment_id": "envS0_010",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 2751687663,
+   "episode_seed": 2657542418
+  },
+  {
+   "episode_id": "envS0_011_ep001_A",
+   "environment_id": "envS0_011",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 1859863923,
+   "episode_seed": 644431927
+  },
+  {
+   "episode_id": "envS0_011_ep001_B",
+   "environment_id": "envS0_011",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 160353687,
+   "episode_seed": 417555523
+  },
+  {
+   "episode_id": "envS0_011_ep001_C",
+   "environment_id": "envS0_011",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 2615726302,
+   "episode_seed": 1243424526
+  },
+  {
+   "episode_id": "envS0_011_ep002_A",
+   "environment_id": "envS0_011",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 1968547293,
+   "episode_seed": 3790969865
+  },
+  {
+   "episode_id": "envS0_011_ep002_B",
+   "environment_id": "envS0_011",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 242856487,
+   "episode_seed": 71386672
+  },
+  {
+   "episode_id": "envS0_011_ep002_C",
+   "environment_id": "envS0_011",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 3146794689,
+   "episode_seed": 1074740982
+  },
+  {
+   "episode_id": "envS0_011_ep003_A",
+   "environment_id": "envS0_011",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 2959176506,
+   "episode_seed": 3698778880
+  },
+  {
+   "episode_id": "envS0_011_ep003_B",
+   "environment_id": "envS0_011",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 3339442843,
+   "episode_seed": 1496020617
+  },
+  {
+   "episode_id": "envS0_011_ep003_C",
+   "environment_id": "envS0_011",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 74000265,
+   "episode_seed": 411884427
+  },
+  {
+   "episode_id": "envS0_012_ep001_A",
+   "environment_id": "envS0_012",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 1579857992,
+   "episode_seed": 1103693325
+  },
+  {
+   "episode_id": "envS0_012_ep001_B",
+   "environment_id": "envS0_012",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 2463686534,
+   "episode_seed": 2581237077
+  },
+  {
+   "episode_id": "envS0_012_ep001_C",
+   "environment_id": "envS0_012",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 119814572,
+   "episode_seed": 264403278
+  },
+  {
+   "episode_id": "envS0_012_ep002_A",
+   "environment_id": "envS0_012",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 3239632109,
+   "episode_seed": 819666343
+  },
+  {
+   "episode_id": "envS0_012_ep002_B",
+   "environment_id": "envS0_012",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 4255483972,
+   "episode_seed": 3469351385
+  },
+  {
+   "episode_id": "envS0_012_ep002_C",
+   "environment_id": "envS0_012",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 1605061490,
+   "episode_seed": 4257860903
+  },
+  {
+   "episode_id": "envS0_012_ep003_A",
+   "environment_id": "envS0_012",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 1532084425,
+   "episode_seed": 305552445
+  },
+  {
+   "episode_id": "envS0_012_ep003_B",
+   "environment_id": "envS0_012",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 971051412,
+   "episode_seed": 2532676951
+  },
+  {
+   "episode_id": "envS0_012_ep003_C",
+   "environment_id": "envS0_012",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 2611973867,
+   "episode_seed": 3949770834
+  },
+  {
+   "episode_id": "envS0_013_ep001_A",
+   "environment_id": "envS0_013",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 3981254478,
+   "episode_seed": 2524686744
+  },
+  {
+   "episode_id": "envS0_013_ep001_B",
+   "environment_id": "envS0_013",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 1463093492,
+   "episode_seed": 514268747
+  },
+  {
+   "episode_id": "envS0_013_ep001_C",
+   "environment_id": "envS0_013",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 3116516049,
+   "episode_seed": 4263950519
+  },
+  {
+   "episode_id": "envS0_013_ep002_A",
+   "environment_id": "envS0_013",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 1898084275,
+   "episode_seed": 3075626375
+  },
+  {
+   "episode_id": "envS0_013_ep002_B",
+   "environment_id": "envS0_013",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 992280166,
+   "episode_seed": 3960452757
+  },
+  {
+   "episode_id": "envS0_013_ep002_C",
+   "environment_id": "envS0_013",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 286975377,
+   "episode_seed": 2538643696
+  },
+  {
+   "episode_id": "envS0_013_ep003_A",
+   "environment_id": "envS0_013",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 1091955283,
+   "episode_seed": 3967037573
+  },
+  {
+   "episode_id": "envS0_013_ep003_B",
+   "environment_id": "envS0_013",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 440150082,
+   "episode_seed": 3530602953
+  },
+  {
+   "episode_id": "envS0_013_ep003_C",
+   "environment_id": "envS0_013",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 2250619596,
+   "episode_seed": 3501971281
+  },
+  {
+   "episode_id": "envS0_014_ep001_A",
+   "environment_id": "envS0_014",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 547634974,
+   "episode_seed": 3356614053
+  },
+  {
+   "episode_id": "envS0_014_ep001_B",
+   "environment_id": "envS0_014",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 4032764996,
+   "episode_seed": 4115385055
+  },
+  {
+   "episode_id": "envS0_014_ep001_C",
+   "environment_id": "envS0_014",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 1986266252,
+   "episode_seed": 1633189098
+  },
+  {
+   "episode_id": "envS0_014_ep002_A",
+   "environment_id": "envS0_014",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 1298145764,
+   "episode_seed": 3492262349
+  },
+  {
+   "episode_id": "envS0_014_ep002_B",
+   "environment_id": "envS0_014",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 3448403365,
+   "episode_seed": 4187194008
+  },
+  {
+   "episode_id": "envS0_014_ep002_C",
+   "environment_id": "envS0_014",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 1547456147,
+   "episode_seed": 3351946024
+  },
+  {
+   "episode_id": "envS0_014_ep003_A",
+   "environment_id": "envS0_014",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 428011288,
+   "episode_seed": 3365760111
+  },
+  {
+   "episode_id": "envS0_014_ep003_B",
+   "environment_id": "envS0_014",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 404239735,
+   "episode_seed": 2610081428
+  },
+  {
+   "episode_id": "envS0_014_ep003_C",
+   "environment_id": "envS0_014",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 2093036482,
+   "episode_seed": 1527220787
+  },
+  {
+   "episode_id": "envS0_015_ep001_A",
+   "environment_id": "envS0_015",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 489231795,
+   "episode_seed": 1886355704
+  },
+  {
+   "episode_id": "envS0_015_ep001_B",
+   "environment_id": "envS0_015",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 1179936204,
+   "episode_seed": 3213301109
+  },
+  {
+   "episode_id": "envS0_015_ep001_C",
+   "environment_id": "envS0_015",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 647691400,
+   "episode_seed": 1165883892
+  },
+  {
+   "episode_id": "envS0_015_ep002_A",
+   "environment_id": "envS0_015",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 2119462349,
+   "episode_seed": 3573692133
+  },
+  {
+   "episode_id": "envS0_015_ep002_B",
+   "environment_id": "envS0_015",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 182494507,
+   "episode_seed": 1332396877
+  },
+  {
+   "episode_id": "envS0_015_ep002_C",
+   "environment_id": "envS0_015",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 538092916,
+   "episode_seed": 673437763
+  },
+  {
+   "episode_id": "envS0_015_ep003_A",
+   "environment_id": "envS0_015",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 1238467236,
+   "episode_seed": 2913489910
+  },
+  {
+   "episode_id": "envS0_015_ep003_B",
+   "environment_id": "envS0_015",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 81779016,
+   "episode_seed": 3279398241
+  },
+  {
+   "episode_id": "envS0_015_ep003_C",
+   "environment_id": "envS0_015",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 3372486383,
+   "episode_seed": 651641033
+  },
+  {
+   "episode_id": "envS0_016_ep001_A",
+   "environment_id": "envS0_016",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 2943369011,
+   "episode_seed": 766368233
+  },
+  {
+   "episode_id": "envS0_016_ep001_B",
+   "environment_id": "envS0_016",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 238737308,
+   "episode_seed": 1740599013
+  },
+  {
+   "episode_id": "envS0_016_ep001_C",
+   "environment_id": "envS0_016",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 4062954433,
+   "episode_seed": 1146041721
+  },
+  {
+   "episode_id": "envS0_016_ep002_A",
+   "environment_id": "envS0_016",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 3305801537,
+   "episode_seed": 2268593854
+  },
+  {
+   "episode_id": "envS0_016_ep002_B",
+   "environment_id": "envS0_016",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 2976105810,
+   "episode_seed": 3845105247
+  },
+  {
+   "episode_id": "envS0_016_ep002_C",
+   "environment_id": "envS0_016",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 4072227837,
+   "episode_seed": 3769941274
+  },
+  {
+   "episode_id": "envS0_016_ep003_A",
+   "environment_id": "envS0_016",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 1574369197,
+   "episode_seed": 1000109876
+  },
+  {
+   "episode_id": "envS0_016_ep003_B",
+   "environment_id": "envS0_016",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 2561979311,
+   "episode_seed": 2569224600
+  },
+  {
+   "episode_id": "envS0_016_ep003_C",
+   "environment_id": "envS0_016",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 1109917073,
+   "episode_seed": 3549356145
+  },
+  {
+   "episode_id": "envS0_017_ep001_A",
+   "environment_id": "envS0_017",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 2283904572,
+   "episode_seed": 797359160
+  },
+  {
+   "episode_id": "envS0_017_ep001_B",
+   "environment_id": "envS0_017",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 386073075,
+   "episode_seed": 2292930955
+  },
+  {
+   "episode_id": "envS0_017_ep001_C",
+   "environment_id": "envS0_017",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 2400171020,
+   "episode_seed": 223424311
+  },
+  {
+   "episode_id": "envS0_017_ep002_A",
+   "environment_id": "envS0_017",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 1044712483,
+   "episode_seed": 874241669
+  },
+  {
+   "episode_id": "envS0_017_ep002_B",
+   "environment_id": "envS0_017",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 189993588,
+   "episode_seed": 1615586030
+  },
+  {
+   "episode_id": "envS0_017_ep002_C",
+   "environment_id": "envS0_017",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 2376971399,
+   "episode_seed": 2677264770
+  },
+  {
+   "episode_id": "envS0_017_ep003_A",
+   "environment_id": "envS0_017",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 1547669850,
+   "episode_seed": 2342091664
+  },
+  {
+   "episode_id": "envS0_017_ep003_B",
+   "environment_id": "envS0_017",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 3117452662,
+   "episode_seed": 3207732257
+  },
+  {
+   "episode_id": "envS0_017_ep003_C",
+   "environment_id": "envS0_017",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 2480037170,
+   "episode_seed": 703551023
+  },
+  {
+   "episode_id": "envS0_018_ep001_A",
+   "environment_id": "envS0_018",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 3302307780,
+   "episode_seed": 2972620113
+  },
+  {
+   "episode_id": "envS0_018_ep001_B",
+   "environment_id": "envS0_018",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 3472603464,
+   "episode_seed": 2518180109
+  },
+  {
+   "episode_id": "envS0_018_ep001_C",
+   "environment_id": "envS0_018",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 3084343664,
+   "episode_seed": 3757396681
+  },
+  {
+   "episode_id": "envS0_018_ep002_A",
+   "environment_id": "envS0_018",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 2768348797,
+   "episode_seed": 4170965742
+  },
+  {
+   "episode_id": "envS0_018_ep002_B",
+   "environment_id": "envS0_018",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 2959728145,
+   "episode_seed": 946406172
+  },
+  {
+   "episode_id": "envS0_018_ep002_C",
+   "environment_id": "envS0_018",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 2051105369,
+   "episode_seed": 3004673002
+  },
+  {
+   "episode_id": "envS0_018_ep003_A",
+   "environment_id": "envS0_018",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 2723360082,
+   "episode_seed": 1708202400
+  },
+  {
+   "episode_id": "envS0_018_ep003_B",
+   "environment_id": "envS0_018",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 3385453103,
+   "episode_seed": 11879569
+  },
+  {
+   "episode_id": "envS0_018_ep003_C",
+   "environment_id": "envS0_018",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 552463156,
+   "episode_seed": 1266981417
+  },
+  {
+   "episode_id": "envS0_019_ep001_A",
+   "environment_id": "envS0_019",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 121964168,
+   "episode_seed": 1916608520
+  },
+  {
+   "episode_id": "envS0_019_ep001_B",
+   "environment_id": "envS0_019",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 1180434981,
+   "episode_seed": 4147140028
+  },
+  {
+   "episode_id": "envS0_019_ep001_C",
+   "environment_id": "envS0_019",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 1875103743,
+   "episode_seed": 2861579201
+  },
+  {
+   "episode_id": "envS0_019_ep002_A",
+   "environment_id": "envS0_019",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 687129581,
+   "episode_seed": 2326195773
+  },
+  {
+   "episode_id": "envS0_019_ep002_B",
+   "environment_id": "envS0_019",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 1353649870,
+   "episode_seed": 3544674597
+  },
+  {
+   "episode_id": "envS0_019_ep002_C",
+   "environment_id": "envS0_019",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 1060687885,
+   "episode_seed": 4112154989
+  },
+  {
+   "episode_id": "envS0_019_ep003_A",
+   "environment_id": "envS0_019",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 479008297,
+   "episode_seed": 1809078959
+  },
+  {
+   "episode_id": "envS0_019_ep003_B",
+   "environment_id": "envS0_019",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 3497978392,
+   "episode_seed": 744237089
+  },
+  {
+   "episode_id": "envS0_019_ep003_C",
+   "environment_id": "envS0_019",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 610215670,
+   "episode_seed": 2685646226
+  },
+  {
+   "episode_id": "envS0_020_ep001_A",
+   "environment_id": "envS0_020",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 2877960124,
+   "episode_seed": 817942157
+  },
+  {
+   "episode_id": "envS0_020_ep001_B",
+   "environment_id": "envS0_020",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 2744932704,
+   "episode_seed": 980619447
+  },
+  {
+   "episode_id": "envS0_020_ep001_C",
+   "environment_id": "envS0_020",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 2556614241,
+   "episode_seed": 3711384837
+  },
+  {
+   "episode_id": "envS0_020_ep002_A",
+   "environment_id": "envS0_020",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 23137829,
+   "episode_seed": 3194889436
+  },
+  {
+   "episode_id": "envS0_020_ep002_B",
+   "environment_id": "envS0_020",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 2242736568,
+   "episode_seed": 707270048
+  },
+  {
+   "episode_id": "envS0_020_ep002_C",
+   "environment_id": "envS0_020",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 3623308945,
+   "episode_seed": 371493169
+  },
+  {
+   "episode_id": "envS0_020_ep003_A",
+   "environment_id": "envS0_020",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 2247593669,
+   "episode_seed": 6709038
+  },
+  {
+   "episode_id": "envS0_020_ep003_B",
+   "environment_id": "envS0_020",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 4087505562,
+   "episode_seed": 693493282
+  },
+  {
+   "episode_id": "envS0_020_ep003_C",
+   "environment_id": "envS0_020",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 1325553317,
+   "episode_seed": 655414596
+  },
+  {
+   "episode_id": "envS0_021_ep001_A",
+   "environment_id": "envS0_021",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 413930640,
+   "episode_seed": 2402976692
+  },
+  {
+   "episode_id": "envS0_021_ep001_B",
+   "environment_id": "envS0_021",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 4095666793,
+   "episode_seed": 948738986
+  },
+  {
+   "episode_id": "envS0_021_ep001_C",
+   "environment_id": "envS0_021",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 1551986493,
+   "episode_seed": 4164015917
+  },
+  {
+   "episode_id": "envS0_021_ep002_A",
+   "environment_id": "envS0_021",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 37785797,
+   "episode_seed": 4037714939
+  },
+  {
+   "episode_id": "envS0_021_ep002_B",
+   "environment_id": "envS0_021",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 878603815,
+   "episode_seed": 2777092470
+  },
+  {
+   "episode_id": "envS0_021_ep002_C",
+   "environment_id": "envS0_021",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 2300613833,
+   "episode_seed": 891415374
+  },
+  {
+   "episode_id": "envS0_021_ep003_A",
+   "environment_id": "envS0_021",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 2826610749,
+   "episode_seed": 1324336772
+  },
+  {
+   "episode_id": "envS0_021_ep003_B",
+   "environment_id": "envS0_021",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 133693259,
+   "episode_seed": 3960745199
+  },
+  {
+   "episode_id": "envS0_021_ep003_C",
+   "environment_id": "envS0_021",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 1365859279,
+   "episode_seed": 1171773680
+  },
+  {
+   "episode_id": "envS0_022_ep001_A",
+   "environment_id": "envS0_022",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 4055997604,
+   "episode_seed": 2227335002
+  },
+  {
+   "episode_id": "envS0_022_ep001_B",
+   "environment_id": "envS0_022",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 3888078433,
+   "episode_seed": 1240130337
+  },
+  {
+   "episode_id": "envS0_022_ep001_C",
+   "environment_id": "envS0_022",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 3853912699,
+   "episode_seed": 81875422
+  },
+  {
+   "episode_id": "envS0_022_ep002_A",
+   "environment_id": "envS0_022",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 3211475581,
+   "episode_seed": 2905709050
+  },
+  {
+   "episode_id": "envS0_022_ep002_B",
+   "environment_id": "envS0_022",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 1077759090,
+   "episode_seed": 3183766304
+  },
+  {
+   "episode_id": "envS0_022_ep002_C",
+   "environment_id": "envS0_022",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 2611122796,
+   "episode_seed": 2089018788
+  },
+  {
+   "episode_id": "envS0_022_ep003_A",
+   "environment_id": "envS0_022",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 1722784548,
+   "episode_seed": 3996635935
+  },
+  {
+   "episode_id": "envS0_022_ep003_B",
+   "environment_id": "envS0_022",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 956368819,
+   "episode_seed": 1947311335
+  },
+  {
+   "episode_id": "envS0_022_ep003_C",
+   "environment_id": "envS0_022",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 2662185428,
+   "episode_seed": 1608748462
+  },
+  {
+   "episode_id": "envS0_023_ep001_A",
+   "environment_id": "envS0_023",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 3451659944,
+   "episode_seed": 1618511727
+  },
+  {
+   "episode_id": "envS0_023_ep001_B",
+   "environment_id": "envS0_023",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 3871984145,
+   "episode_seed": 1562262426
+  },
+  {
+   "episode_id": "envS0_023_ep001_C",
+   "environment_id": "envS0_023",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 129110413,
+   "episode_seed": 2543098808
+  },
+  {
+   "episode_id": "envS0_023_ep002_A",
+   "environment_id": "envS0_023",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 475977274,
+   "episode_seed": 4099380821
+  },
+  {
+   "episode_id": "envS0_023_ep002_B",
+   "environment_id": "envS0_023",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 1043336,
+   "episode_seed": 3731312499
+  },
+  {
+   "episode_id": "envS0_023_ep002_C",
+   "environment_id": "envS0_023",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 336045563,
+   "episode_seed": 3575959494
+  },
+  {
+   "episode_id": "envS0_023_ep003_A",
+   "environment_id": "envS0_023",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 3690543937,
+   "episode_seed": 2968519994
+  },
+  {
+   "episode_id": "envS0_023_ep003_B",
+   "environment_id": "envS0_023",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 1278574766,
+   "episode_seed": 3614465992
+  },
+  {
+   "episode_id": "envS0_023_ep003_C",
+   "environment_id": "envS0_023",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 1627296559,
+   "episode_seed": 1946935727
+  },
+  {
+   "episode_id": "envS0_024_ep001_A",
+   "environment_id": "envS0_024",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 215197374,
+   "episode_seed": 3413563461
+  },
+  {
+   "episode_id": "envS0_024_ep001_B",
+   "environment_id": "envS0_024",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 3394953751,
+   "episode_seed": 614772932
+  },
+  {
+   "episode_id": "envS0_024_ep001_C",
+   "environment_id": "envS0_024",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 2938043620,
+   "episode_seed": 937843969
+  },
+  {
+   "episode_id": "envS0_024_ep002_A",
+   "environment_id": "envS0_024",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 3164262091,
+   "episode_seed": 2021863773
+  },
+  {
+   "episode_id": "envS0_024_ep002_B",
+   "environment_id": "envS0_024",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 877310151,
+   "episode_seed": 1264308628
+  },
+  {
+   "episode_id": "envS0_024_ep002_C",
+   "environment_id": "envS0_024",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 750250161,
+   "episode_seed": 2769910358
+  },
+  {
+   "episode_id": "envS0_024_ep003_A",
+   "environment_id": "envS0_024",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 3789856210,
+   "episode_seed": 1841750322
+  },
+  {
+   "episode_id": "envS0_024_ep003_B",
+   "environment_id": "envS0_024",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 2892048439,
+   "episode_seed": 2031110462
+  },
+  {
+   "episode_id": "envS0_024_ep003_C",
+   "environment_id": "envS0_024",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 1235165263,
+   "episode_seed": 1808608631
+  },
+  {
+   "episode_id": "envS0_025_ep001_A",
+   "environment_id": "envS0_025",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 3608474268,
+   "episode_seed": 3907288209
+  },
+  {
+   "episode_id": "envS0_025_ep001_B",
+   "environment_id": "envS0_025",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 4009678932,
+   "episode_seed": 293801783
+  },
+  {
+   "episode_id": "envS0_025_ep001_C",
+   "environment_id": "envS0_025",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 664851252,
+   "episode_seed": 244209611
+  },
+  {
+   "episode_id": "envS0_025_ep002_A",
+   "environment_id": "envS0_025",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 386092903,
+   "episode_seed": 528841875
+  },
+  {
+   "episode_id": "envS0_025_ep002_B",
+   "environment_id": "envS0_025",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 363763997,
+   "episode_seed": 3195695730
+  },
+  {
+   "episode_id": "envS0_025_ep002_C",
+   "environment_id": "envS0_025",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 1176010239,
+   "episode_seed": 3362328457
+  },
+  {
+   "episode_id": "envS0_025_ep003_A",
+   "environment_id": "envS0_025",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 3694278579,
+   "episode_seed": 2011155308
+  },
+  {
+   "episode_id": "envS0_025_ep003_B",
+   "environment_id": "envS0_025",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 3730236566,
+   "episode_seed": 1065629816
+  },
+  {
+   "episode_id": "envS0_025_ep003_C",
+   "environment_id": "envS0_025",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 2722220525,
+   "episode_seed": 3295515884
+  },
+  {
+   "episode_id": "envS0_026_ep001_A",
+   "environment_id": "envS0_026",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 1642552907,
+   "episode_seed": 228797219
+  },
+  {
+   "episode_id": "envS0_026_ep001_B",
+   "environment_id": "envS0_026",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 2403449177,
+   "episode_seed": 633900230
+  },
+  {
+   "episode_id": "envS0_026_ep001_C",
+   "environment_id": "envS0_026",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 2177942460,
+   "episode_seed": 4232344929
+  },
+  {
+   "episode_id": "envS0_026_ep002_A",
+   "environment_id": "envS0_026",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 1551796437,
+   "episode_seed": 1529124197
+  },
+  {
+   "episode_id": "envS0_026_ep002_B",
+   "environment_id": "envS0_026",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 2585582476,
+   "episode_seed": 2689973764
+  },
+  {
+   "episode_id": "envS0_026_ep002_C",
+   "environment_id": "envS0_026",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 1393330937,
+   "episode_seed": 2502050070
+  },
+  {
+   "episode_id": "envS0_026_ep003_A",
+   "environment_id": "envS0_026",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 2405453070,
+   "episode_seed": 3244277254
+  },
+  {
+   "episode_id": "envS0_026_ep003_B",
+   "environment_id": "envS0_026",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 1932769943,
+   "episode_seed": 2835119879
+  },
+  {
+   "episode_id": "envS0_026_ep003_C",
+   "environment_id": "envS0_026",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 1640209041,
+   "episode_seed": 2113867689
+  },
+  {
+   "episode_id": "envS0_027_ep001_A",
+   "environment_id": "envS0_027",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 3630035169,
+   "episode_seed": 1221808310
+  },
+  {
+   "episode_id": "envS0_027_ep001_B",
+   "environment_id": "envS0_027",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 196180738,
+   "episode_seed": 3640432727
+  },
+  {
+   "episode_id": "envS0_027_ep001_C",
+   "environment_id": "envS0_027",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 4136192046,
+   "episode_seed": 1689986218
+  },
+  {
+   "episode_id": "envS0_027_ep002_A",
+   "environment_id": "envS0_027",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 1062104330,
+   "episode_seed": 1509289064
+  },
+  {
+   "episode_id": "envS0_027_ep002_B",
+   "environment_id": "envS0_027",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 3904658728,
+   "episode_seed": 2698574174
+  },
+  {
+   "episode_id": "envS0_027_ep002_C",
+   "environment_id": "envS0_027",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 486283584,
+   "episode_seed": 4205362348
+  },
+  {
+   "episode_id": "envS0_027_ep003_A",
+   "environment_id": "envS0_027",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 198887996,
+   "episode_seed": 3269423342
+  },
+  {
+   "episode_id": "envS0_027_ep003_B",
+   "environment_id": "envS0_027",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 2420927825,
+   "episode_seed": 2955259186
+  },
+  {
+   "episode_id": "envS0_027_ep003_C",
+   "environment_id": "envS0_027",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 2208774602,
+   "episode_seed": 4033343436
+  },
+  {
+   "episode_id": "envS0_028_ep001_A",
+   "environment_id": "envS0_028",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 1915650727,
+   "episode_seed": 4185386565
+  },
+  {
+   "episode_id": "envS0_028_ep001_B",
+   "environment_id": "envS0_028",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 2810449873,
+   "episode_seed": 1109505461
+  },
+  {
+   "episode_id": "envS0_028_ep001_C",
+   "environment_id": "envS0_028",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 2327052363,
+   "episode_seed": 4278147012
+  },
+  {
+   "episode_id": "envS0_028_ep002_A",
+   "environment_id": "envS0_028",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 3222338824,
+   "episode_seed": 646992378
+  },
+  {
+   "episode_id": "envS0_028_ep002_B",
+   "environment_id": "envS0_028",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 922796804,
+   "episode_seed": 375480756
+  },
+  {
+   "episode_id": "envS0_028_ep002_C",
+   "environment_id": "envS0_028",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 3265925767,
+   "episode_seed": 2567650723
+  },
+  {
+   "episode_id": "envS0_028_ep003_A",
+   "environment_id": "envS0_028",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 1563161862,
+   "episode_seed": 3970948558
+  },
+  {
+   "episode_id": "envS0_028_ep003_B",
+   "environment_id": "envS0_028",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 2582358397,
+   "episode_seed": 3147538553
+  },
+  {
+   "episode_id": "envS0_028_ep003_C",
+   "environment_id": "envS0_028",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 1034083737,
+   "episode_seed": 2913070974
+  },
+  {
+   "episode_id": "envS0_029_ep001_A",
+   "environment_id": "envS0_029",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 2194953206,
+   "episode_seed": 3578705788
+  },
+  {
+   "episode_id": "envS0_029_ep001_B",
+   "environment_id": "envS0_029",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 385243004,
+   "episode_seed": 3597194939
+  },
+  {
+   "episode_id": "envS0_029_ep001_C",
+   "environment_id": "envS0_029",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 1445965490,
+   "episode_seed": 1434668276
+  },
+  {
+   "episode_id": "envS0_029_ep002_A",
+   "environment_id": "envS0_029",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 2244250601,
+   "episode_seed": 2884285973
+  },
+  {
+   "episode_id": "envS0_029_ep002_B",
+   "environment_id": "envS0_029",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 1823606684,
+   "episode_seed": 2021288251
+  },
+  {
+   "episode_id": "envS0_029_ep002_C",
+   "environment_id": "envS0_029",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 4267811950,
+   "episode_seed": 1377494629
+  },
+  {
+   "episode_id": "envS0_029_ep003_A",
+   "environment_id": "envS0_029",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 2917461669,
+   "episode_seed": 1771616633
+  },
+  {
+   "episode_id": "envS0_029_ep003_B",
+   "environment_id": "envS0_029",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 2879861588,
+   "episode_seed": 1491860237
+  },
+  {
+   "episode_id": "envS0_029_ep003_C",
+   "environment_id": "envS0_029",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 98613861,
+   "episode_seed": 1238547328
+  },
+  {
+   "episode_id": "envS0_030_ep001_A",
+   "environment_id": "envS0_030",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 1235978346,
+   "episode_seed": 328387554
+  },
+  {
+   "episode_id": "envS0_030_ep001_B",
+   "environment_id": "envS0_030",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 3860805048,
+   "episode_seed": 2576087843
+  },
+  {
+   "episode_id": "envS0_030_ep001_C",
+   "environment_id": "envS0_030",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 1231650084,
+   "episode_seed": 717382420
+  },
+  {
+   "episode_id": "envS0_030_ep002_A",
+   "environment_id": "envS0_030",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 2523468947,
+   "episode_seed": 2274949395
+  },
+  {
+   "episode_id": "envS0_030_ep002_B",
+   "environment_id": "envS0_030",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 3282817429,
+   "episode_seed": 4215524601
+  },
+  {
+   "episode_id": "envS0_030_ep002_C",
+   "environment_id": "envS0_030",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 3525295490,
+   "episode_seed": 1612875573
+  },
+  {
+   "episode_id": "envS0_030_ep003_A",
+   "environment_id": "envS0_030",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 2199795023,
+   "episode_seed": 2744995002
+  },
+  {
+   "episode_id": "envS0_030_ep003_B",
+   "environment_id": "envS0_030",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 1364095421,
+   "episode_seed": 3897795332
+  },
+  {
+   "episode_id": "envS0_030_ep003_C",
+   "environment_id": "envS0_030",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 3610277299,
+   "episode_seed": 1954107556
+  },
+  {
+   "episode_id": "envS0_031_ep001_A",
+   "environment_id": "envS0_031",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 3007821596,
+   "episode_seed": 194082026
+  },
+  {
+   "episode_id": "envS0_031_ep001_B",
+   "environment_id": "envS0_031",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 3132745166,
+   "episode_seed": 2571348770
+  },
+  {
+   "episode_id": "envS0_031_ep001_C",
+   "environment_id": "envS0_031",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 730952133,
+   "episode_seed": 1407110104
+  },
+  {
+   "episode_id": "envS0_031_ep002_A",
+   "environment_id": "envS0_031",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 431598139,
+   "episode_seed": 2346892752
+  },
+  {
+   "episode_id": "envS0_031_ep002_B",
+   "environment_id": "envS0_031",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 1873717655,
+   "episode_seed": 1950926268
+  },
+  {
+   "episode_id": "envS0_031_ep002_C",
+   "environment_id": "envS0_031",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 1440101409,
+   "episode_seed": 2535368006
+  },
+  {
+   "episode_id": "envS0_031_ep003_A",
+   "environment_id": "envS0_031",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 3539619313,
+   "episode_seed": 18128271
+  },
+  {
+   "episode_id": "envS0_031_ep003_B",
+   "environment_id": "envS0_031",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 1413311161,
+   "episode_seed": 1009391679
+  },
+  {
+   "episode_id": "envS0_031_ep003_C",
+   "environment_id": "envS0_031",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 4006505311,
+   "episode_seed": 213444416
+  },
+  {
+   "episode_id": "envS0_032_ep001_A",
+   "environment_id": "envS0_032",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 2716707526,
+   "episode_seed": 2982121141
+  },
+  {
+   "episode_id": "envS0_032_ep001_B",
+   "environment_id": "envS0_032",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 2939520488,
+   "episode_seed": 711488313
+  },
+  {
+   "episode_id": "envS0_032_ep001_C",
+   "environment_id": "envS0_032",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 2708451852,
+   "episode_seed": 2499623600
+  },
+  {
+   "episode_id": "envS0_032_ep002_A",
+   "environment_id": "envS0_032",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 966528744,
+   "episode_seed": 2880214044
+  },
+  {
+   "episode_id": "envS0_032_ep002_B",
+   "environment_id": "envS0_032",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 447591634,
+   "episode_seed": 1576971634
+  },
+  {
+   "episode_id": "envS0_032_ep002_C",
+   "environment_id": "envS0_032",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 1474948044,
+   "episode_seed": 4281462775
+  },
+  {
+   "episode_id": "envS0_032_ep003_A",
+   "environment_id": "envS0_032",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 1945631865,
+   "episode_seed": 4244875383
+  },
+  {
+   "episode_id": "envS0_032_ep003_B",
+   "environment_id": "envS0_032",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 214281640,
+   "episode_seed": 1691586762
+  },
+  {
+   "episode_id": "envS0_032_ep003_C",
+   "environment_id": "envS0_032",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 3483867061,
+   "episode_seed": 1990906958
+  },
+  {
+   "episode_id": "envS0_033_ep001_A",
+   "environment_id": "envS0_033",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 3689509371,
+   "episode_seed": 3780713456
+  },
+  {
+   "episode_id": "envS0_033_ep001_B",
+   "environment_id": "envS0_033",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 3138395116,
+   "episode_seed": 579194396
+  },
+  {
+   "episode_id": "envS0_033_ep001_C",
+   "environment_id": "envS0_033",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 706304581,
+   "episode_seed": 3976937112
+  },
+  {
+   "episode_id": "envS0_033_ep002_A",
+   "environment_id": "envS0_033",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 3800472944,
+   "episode_seed": 2215458883
+  },
+  {
+   "episode_id": "envS0_033_ep002_B",
+   "environment_id": "envS0_033",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 1067413944,
+   "episode_seed": 2271352737
+  },
+  {
+   "episode_id": "envS0_033_ep002_C",
+   "environment_id": "envS0_033",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 2667853612,
+   "episode_seed": 1037169510
+  },
+  {
+   "episode_id": "envS0_033_ep003_A",
+   "environment_id": "envS0_033",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 103463895,
+   "episode_seed": 3239947522
+  },
+  {
+   "episode_id": "envS0_033_ep003_B",
+   "environment_id": "envS0_033",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 1346284207,
+   "episode_seed": 300288087
+  },
+  {
+   "episode_id": "envS0_033_ep003_C",
+   "environment_id": "envS0_033",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 2487864158,
+   "episode_seed": 1373728026
+  },
+  {
+   "episode_id": "envS0_034_ep001_A",
+   "environment_id": "envS0_034",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 584302630,
+   "episode_seed": 3340426244
+  },
+  {
+   "episode_id": "envS0_034_ep001_B",
+   "environment_id": "envS0_034",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 1536349673,
+   "episode_seed": 3758372626
+  },
+  {
+   "episode_id": "envS0_034_ep001_C",
+   "environment_id": "envS0_034",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 3110224172,
+   "episode_seed": 1755062177
+  },
+  {
+   "episode_id": "envS0_034_ep002_A",
+   "environment_id": "envS0_034",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 2924816438,
+   "episode_seed": 2008999921
+  },
+  {
+   "episode_id": "envS0_034_ep002_B",
+   "environment_id": "envS0_034",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 2412452830,
+   "episode_seed": 2858413221
+  },
+  {
+   "episode_id": "envS0_034_ep002_C",
+   "environment_id": "envS0_034",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 3773067447,
+   "episode_seed": 912294684
+  },
+  {
+   "episode_id": "envS0_034_ep003_A",
+   "environment_id": "envS0_034",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 3805655625,
+   "episode_seed": 116343150
+  },
+  {
+   "episode_id": "envS0_034_ep003_B",
+   "environment_id": "envS0_034",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 3467681393,
+   "episode_seed": 2450323379
+  },
+  {
+   "episode_id": "envS0_034_ep003_C",
+   "environment_id": "envS0_034",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 2616509344,
+   "episode_seed": 1529429872
+  },
+  {
+   "episode_id": "envS0_035_ep001_A",
+   "environment_id": "envS0_035",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 3150098262,
+   "episode_seed": 3033443205
+  },
+  {
+   "episode_id": "envS0_035_ep001_B",
+   "environment_id": "envS0_035",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 1695331419,
+   "episode_seed": 2668480678
+  },
+  {
+   "episode_id": "envS0_035_ep001_C",
+   "environment_id": "envS0_035",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 59015140,
+   "episode_seed": 1641545809
+  },
+  {
+   "episode_id": "envS0_035_ep002_A",
+   "environment_id": "envS0_035",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 1125178244,
+   "episode_seed": 4182223345
+  },
+  {
+   "episode_id": "envS0_035_ep002_B",
+   "environment_id": "envS0_035",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 2004014277,
+   "episode_seed": 2019940519
+  },
+  {
+   "episode_id": "envS0_035_ep002_C",
+   "environment_id": "envS0_035",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 1898845963,
+   "episode_seed": 3858030990
+  },
+  {
+   "episode_id": "envS0_035_ep003_A",
+   "environment_id": "envS0_035",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 665322602,
+   "episode_seed": 85805561
+  },
+  {
+   "episode_id": "envS0_035_ep003_B",
+   "environment_id": "envS0_035",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 2729271677,
+   "episode_seed": 1569981476
+  },
+  {
+   "episode_id": "envS0_035_ep003_C",
+   "environment_id": "envS0_035",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 3686556091,
+   "episode_seed": 3894899038
+  },
+  {
+   "episode_id": "envS0_036_ep001_A",
+   "environment_id": "envS0_036",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 1735702190,
+   "episode_seed": 3774104058
+  },
+  {
+   "episode_id": "envS0_036_ep001_B",
+   "environment_id": "envS0_036",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 2407515086,
+   "episode_seed": 3183707374
+  },
+  {
+   "episode_id": "envS0_036_ep001_C",
+   "environment_id": "envS0_036",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 4064628111,
+   "episode_seed": 1186186479
+  },
+  {
+   "episode_id": "envS0_036_ep002_A",
+   "environment_id": "envS0_036",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 2121088077,
+   "episode_seed": 2740976713
+  },
+  {
+   "episode_id": "envS0_036_ep002_B",
+   "environment_id": "envS0_036",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 1629884888,
+   "episode_seed": 446865366
+  },
+  {
+   "episode_id": "envS0_036_ep002_C",
+   "environment_id": "envS0_036",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 2386815317,
+   "episode_seed": 1912087202
+  },
+  {
+   "episode_id": "envS0_036_ep003_A",
+   "environment_id": "envS0_036",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 1992548000,
+   "episode_seed": 2596243251
+  },
+  {
+   "episode_id": "envS0_036_ep003_B",
+   "environment_id": "envS0_036",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 3575934136,
+   "episode_seed": 479390689
+  },
+  {
+   "episode_id": "envS0_036_ep003_C",
+   "environment_id": "envS0_036",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 1835636754,
+   "episode_seed": 1062702958
+  },
+  {
+   "episode_id": "envS0_037_ep001_A",
+   "environment_id": "envS0_037",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 336008731,
+   "episode_seed": 1803634131
+  },
+  {
+   "episode_id": "envS0_037_ep001_B",
+   "environment_id": "envS0_037",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 2754265643,
+   "episode_seed": 757507001
+  },
+  {
+   "episode_id": "envS0_037_ep001_C",
+   "environment_id": "envS0_037",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 2954602607,
+   "episode_seed": 972261723
+  },
+  {
+   "episode_id": "envS0_037_ep002_A",
+   "environment_id": "envS0_037",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 965432657,
+   "episode_seed": 2815643810
+  },
+  {
+   "episode_id": "envS0_037_ep002_B",
+   "environment_id": "envS0_037",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 2399217247,
+   "episode_seed": 724854964
+  },
+  {
+   "episode_id": "envS0_037_ep002_C",
+   "environment_id": "envS0_037",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 1368255260,
+   "episode_seed": 2139294561
+  },
+  {
+   "episode_id": "envS0_037_ep003_A",
+   "environment_id": "envS0_037",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 1476617457,
+   "episode_seed": 3633074267
+  },
+  {
+   "episode_id": "envS0_037_ep003_B",
+   "environment_id": "envS0_037",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 1475876564,
+   "episode_seed": 1777095237
+  },
+  {
+   "episode_id": "envS0_037_ep003_C",
+   "environment_id": "envS0_037",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 1347153751,
+   "episode_seed": 3981331499
+  },
+  {
+   "episode_id": "envS0_038_ep001_A",
+   "environment_id": "envS0_038",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 2452113457,
+   "episode_seed": 4079863928
+  },
+  {
+   "episode_id": "envS0_038_ep001_B",
+   "environment_id": "envS0_038",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 2139936989,
+   "episode_seed": 2916964261
+  },
+  {
+   "episode_id": "envS0_038_ep001_C",
+   "environment_id": "envS0_038",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 4203644997,
+   "episode_seed": 2218474199
+  },
+  {
+   "episode_id": "envS0_038_ep002_A",
+   "environment_id": "envS0_038",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 3814233685,
+   "episode_seed": 1051798108
+  },
+  {
+   "episode_id": "envS0_038_ep002_B",
+   "environment_id": "envS0_038",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 191544166,
+   "episode_seed": 3123813789
+  },
+  {
+   "episode_id": "envS0_038_ep002_C",
+   "environment_id": "envS0_038",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 494719973,
+   "episode_seed": 1517811251
+  },
+  {
+   "episode_id": "envS0_038_ep003_A",
+   "environment_id": "envS0_038",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 3231019240,
+   "episode_seed": 4222197511
+  },
+  {
+   "episode_id": "envS0_038_ep003_B",
+   "environment_id": "envS0_038",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 1976118384,
+   "episode_seed": 406057695
+  },
+  {
+   "episode_id": "envS0_038_ep003_C",
+   "environment_id": "envS0_038",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 3645569446,
+   "episode_seed": 1831848246
+  },
+  {
+   "episode_id": "envS0_039_ep001_A",
+   "environment_id": "envS0_039",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 3965484752,
+   "episode_seed": 424415931
+  },
+  {
+   "episode_id": "envS0_039_ep001_B",
+   "environment_id": "envS0_039",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 462066514,
+   "episode_seed": 4282526082
+  },
+  {
+   "episode_id": "envS0_039_ep001_C",
+   "environment_id": "envS0_039",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 3184206991,
+   "episode_seed": 1802669431
+  },
+  {
+   "episode_id": "envS0_039_ep002_A",
+   "environment_id": "envS0_039",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 3033480409,
+   "episode_seed": 1789315348
+  },
+  {
+   "episode_id": "envS0_039_ep002_B",
+   "environment_id": "envS0_039",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 1599353269,
+   "episode_seed": 2705970592
+  },
+  {
+   "episode_id": "envS0_039_ep002_C",
+   "environment_id": "envS0_039",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 1301435697,
+   "episode_seed": 2723593477
+  },
+  {
+   "episode_id": "envS0_039_ep003_A",
+   "environment_id": "envS0_039",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 4142560858,
+   "episode_seed": 4067537726
+  },
+  {
+   "episode_id": "envS0_039_ep003_B",
+   "environment_id": "envS0_039",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 1302353700,
+   "episode_seed": 2794256817
+  },
+  {
+   "episode_id": "envS0_039_ep003_C",
+   "environment_id": "envS0_039",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 3807591454,
+   "episode_seed": 4070794403
+  },
+  {
+   "episode_id": "envS0_040_ep001_A",
+   "environment_id": "envS0_040",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 84752021,
+   "episode_seed": 2204207084
+  },
+  {
+   "episode_id": "envS0_040_ep001_B",
+   "environment_id": "envS0_040",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 322720262,
+   "episode_seed": 2154560372
+  },
+  {
+   "episode_id": "envS0_040_ep001_C",
+   "environment_id": "envS0_040",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 243832158,
+   "episode_seed": 3318854250
+  },
+  {
+   "episode_id": "envS0_040_ep002_A",
+   "environment_id": "envS0_040",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 1532226285,
+   "episode_seed": 1216938717
+  },
+  {
+   "episode_id": "envS0_040_ep002_B",
+   "environment_id": "envS0_040",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 1338026505,
+   "episode_seed": 2705042753
+  },
+  {
+   "episode_id": "envS0_040_ep002_C",
+   "environment_id": "envS0_040",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 451279733,
+   "episode_seed": 1153877156
+  },
+  {
+   "episode_id": "envS0_040_ep003_A",
+   "environment_id": "envS0_040",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 1875521082,
+   "episode_seed": 2176037127
+  },
+  {
+   "episode_id": "envS0_040_ep003_B",
+   "environment_id": "envS0_040",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 691722302,
+   "episode_seed": 1834020396
+  },
+  {
+   "episode_id": "envS0_040_ep003_C",
+   "environment_id": "envS0_040",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 2278201786,
+   "episode_seed": 2478905474
+  },
+  {
+   "episode_id": "envS0_041_ep001_A",
+   "environment_id": "envS0_041",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 1504951282,
+   "episode_seed": 1707767408
+  },
+  {
+   "episode_id": "envS0_041_ep001_B",
+   "environment_id": "envS0_041",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 2549409925,
+   "episode_seed": 3516820955
+  },
+  {
+   "episode_id": "envS0_041_ep001_C",
+   "environment_id": "envS0_041",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 3616401397,
+   "episode_seed": 2931818909
+  },
+  {
+   "episode_id": "envS0_041_ep002_A",
+   "environment_id": "envS0_041",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 176852021,
+   "episode_seed": 1874992711
+  },
+  {
+   "episode_id": "envS0_041_ep002_B",
+   "environment_id": "envS0_041",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 150859896,
+   "episode_seed": 238168805
+  },
+  {
+   "episode_id": "envS0_041_ep002_C",
+   "environment_id": "envS0_041",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 940981072,
+   "episode_seed": 3711666779
+  },
+  {
+   "episode_id": "envS0_041_ep003_A",
+   "environment_id": "envS0_041",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 1990251304,
+   "episode_seed": 1391591782
+  },
+  {
+   "episode_id": "envS0_041_ep003_B",
+   "environment_id": "envS0_041",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 2290502321,
+   "episode_seed": 3042729539
+  },
+  {
+   "episode_id": "envS0_041_ep003_C",
+   "environment_id": "envS0_041",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 3698097442,
+   "episode_seed": 3061259159
+  },
+  {
+   "episode_id": "envS0_042_ep001_A",
+   "environment_id": "envS0_042",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 315475419,
+   "episode_seed": 2353785884
+  },
+  {
+   "episode_id": "envS0_042_ep001_B",
+   "environment_id": "envS0_042",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 3572317617,
+   "episode_seed": 2389102401
+  },
+  {
+   "episode_id": "envS0_042_ep001_C",
+   "environment_id": "envS0_042",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 2445018601,
+   "episode_seed": 2257439173
+  },
+  {
+   "episode_id": "envS0_042_ep002_A",
+   "environment_id": "envS0_042",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 1347970121,
+   "episode_seed": 3553680168
+  },
+  {
+   "episode_id": "envS0_042_ep002_B",
+   "environment_id": "envS0_042",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 475706679,
+   "episode_seed": 254592628
+  },
+  {
+   "episode_id": "envS0_042_ep002_C",
+   "environment_id": "envS0_042",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 586139909,
+   "episode_seed": 490563863
+  },
+  {
+   "episode_id": "envS0_042_ep003_A",
+   "environment_id": "envS0_042",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 2377899860,
+   "episode_seed": 2856788827
+  },
+  {
+   "episode_id": "envS0_042_ep003_B",
+   "environment_id": "envS0_042",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 3708469873,
+   "episode_seed": 1188914288
+  },
+  {
+   "episode_id": "envS0_042_ep003_C",
+   "environment_id": "envS0_042",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 690697764,
+   "episode_seed": 4103596940
+  },
+  {
+   "episode_id": "envS0_043_ep001_A",
+   "environment_id": "envS0_043",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 1575861529,
+   "episode_seed": 3672354881
+  },
+  {
+   "episode_id": "envS0_043_ep001_B",
+   "environment_id": "envS0_043",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 1791948012,
+   "episode_seed": 4290139009
+  },
+  {
+   "episode_id": "envS0_043_ep001_C",
+   "environment_id": "envS0_043",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 720325400,
+   "episode_seed": 2158533831
+  },
+  {
+   "episode_id": "envS0_043_ep002_A",
+   "environment_id": "envS0_043",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 1841698080,
+   "episode_seed": 2501066505
+  },
+  {
+   "episode_id": "envS0_043_ep002_B",
+   "environment_id": "envS0_043",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 2534234479,
+   "episode_seed": 4176986836
+  },
+  {
+   "episode_id": "envS0_043_ep002_C",
+   "environment_id": "envS0_043",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 2570502359,
+   "episode_seed": 848118349
+  },
+  {
+   "episode_id": "envS0_043_ep003_A",
+   "environment_id": "envS0_043",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 2650374065,
+   "episode_seed": 3352180748
+  },
+  {
+   "episode_id": "envS0_043_ep003_B",
+   "environment_id": "envS0_043",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 119209403,
+   "episode_seed": 1788308978
+  },
+  {
+   "episode_id": "envS0_043_ep003_C",
+   "environment_id": "envS0_043",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 41598860,
+   "episode_seed": 1083975201
+  },
+  {
+   "episode_id": "envS0_044_ep001_A",
+   "environment_id": "envS0_044",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 3467498756,
+   "episode_seed": 222270236
+  },
+  {
+   "episode_id": "envS0_044_ep001_B",
+   "environment_id": "envS0_044",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 1541271656,
+   "episode_seed": 326014089
+  },
+  {
+   "episode_id": "envS0_044_ep001_C",
+   "environment_id": "envS0_044",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 1827624043,
+   "episode_seed": 3559169041
+  },
+  {
+   "episode_id": "envS0_044_ep002_A",
+   "environment_id": "envS0_044",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 201099344,
+   "episode_seed": 2475934464
+  },
+  {
+   "episode_id": "envS0_044_ep002_B",
+   "environment_id": "envS0_044",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 918509074,
+   "episode_seed": 903856325
+  },
+  {
+   "episode_id": "envS0_044_ep002_C",
+   "environment_id": "envS0_044",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 1219466303,
+   "episode_seed": 448897898
+  },
+  {
+   "episode_id": "envS0_044_ep003_A",
+   "environment_id": "envS0_044",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 2923115447,
+   "episode_seed": 1045472523
+  },
+  {
+   "episode_id": "envS0_044_ep003_B",
+   "environment_id": "envS0_044",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 1237631070,
+   "episode_seed": 4163581481
+  },
+  {
+   "episode_id": "envS0_044_ep003_C",
+   "environment_id": "envS0_044",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 4293108152,
+   "episode_seed": 1532796227
+  },
+  {
+   "episode_id": "envS0_045_ep001_A",
+   "environment_id": "envS0_045",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 4000708219,
+   "episode_seed": 2547413656
+  },
+  {
+   "episode_id": "envS0_045_ep001_B",
+   "environment_id": "envS0_045",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 1760939453,
+   "episode_seed": 3778163259
+  },
+  {
+   "episode_id": "envS0_045_ep001_C",
+   "environment_id": "envS0_045",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 2212649327,
+   "episode_seed": 139549046
+  },
+  {
+   "episode_id": "envS0_045_ep002_A",
+   "environment_id": "envS0_045",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 2831074139,
+   "episode_seed": 248319225
+  },
+  {
+   "episode_id": "envS0_045_ep002_B",
+   "environment_id": "envS0_045",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 1004574135,
+   "episode_seed": 582446024
+  },
+  {
+   "episode_id": "envS0_045_ep002_C",
+   "environment_id": "envS0_045",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 1539682101,
+   "episode_seed": 2692713896
+  },
+  {
+   "episode_id": "envS0_045_ep003_A",
+   "environment_id": "envS0_045",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 1092917697,
+   "episode_seed": 2083421103
+  },
+  {
+   "episode_id": "envS0_045_ep003_B",
+   "environment_id": "envS0_045",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 589737202,
+   "episode_seed": 3886209341
+  },
+  {
+   "episode_id": "envS0_045_ep003_C",
+   "environment_id": "envS0_045",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 50680232,
+   "episode_seed": 807103643
+  },
+  {
+   "episode_id": "envS0_046_ep001_A",
+   "environment_id": "envS0_046",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 2682287391,
+   "episode_seed": 3106769125
+  },
+  {
+   "episode_id": "envS0_046_ep001_B",
+   "environment_id": "envS0_046",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 2429378825,
+   "episode_seed": 2068819123
+  },
+  {
+   "episode_id": "envS0_046_ep001_C",
+   "environment_id": "envS0_046",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 1366494141,
+   "episode_seed": 132023970
+  },
+  {
+   "episode_id": "envS0_046_ep002_A",
+   "environment_id": "envS0_046",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 654728820,
+   "episode_seed": 3064234265
+  },
+  {
+   "episode_id": "envS0_046_ep002_B",
+   "environment_id": "envS0_046",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 1023579527,
+   "episode_seed": 2372401010
+  },
+  {
+   "episode_id": "envS0_046_ep002_C",
+   "environment_id": "envS0_046",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 2669610700,
+   "episode_seed": 3035879629
+  },
+  {
+   "episode_id": "envS0_046_ep003_A",
+   "environment_id": "envS0_046",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 1508500737,
+   "episode_seed": 1467894433
+  },
+  {
+   "episode_id": "envS0_046_ep003_B",
+   "environment_id": "envS0_046",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 596602906,
+   "episode_seed": 1361353027
+  },
+  {
+   "episode_id": "envS0_046_ep003_C",
+   "environment_id": "envS0_046",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 690082463,
+   "episode_seed": 2157683567
+  },
+  {
+   "episode_id": "envS0_047_ep001_A",
+   "environment_id": "envS0_047",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 1771164543,
+   "episode_seed": 29627112
+  },
+  {
+   "episode_id": "envS0_047_ep001_B",
+   "environment_id": "envS0_047",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 4039336660,
+   "episode_seed": 1513259640
+  },
+  {
+   "episode_id": "envS0_047_ep001_C",
+   "environment_id": "envS0_047",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 1704480277,
+   "episode_seed": 2039299651
+  },
+  {
+   "episode_id": "envS0_047_ep002_A",
+   "environment_id": "envS0_047",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 3459482992,
+   "episode_seed": 1796876405
+  },
+  {
+   "episode_id": "envS0_047_ep002_B",
+   "environment_id": "envS0_047",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 1388327314,
+   "episode_seed": 2083449723
+  },
+  {
+   "episode_id": "envS0_047_ep002_C",
+   "environment_id": "envS0_047",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 1252336599,
+   "episode_seed": 2242997385
+  },
+  {
+   "episode_id": "envS0_047_ep003_A",
+   "environment_id": "envS0_047",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 3664829837,
+   "episode_seed": 4099767337
+  },
+  {
+   "episode_id": "envS0_047_ep003_B",
+   "environment_id": "envS0_047",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 2990132745,
+   "episode_seed": 2800266929
+  },
+  {
+   "episode_id": "envS0_047_ep003_C",
+   "environment_id": "envS0_047",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 3154425968,
+   "episode_seed": 3701373566
+  },
+  {
+   "episode_id": "envS0_048_ep001_A",
+   "environment_id": "envS0_048",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 2485670831,
+   "episode_seed": 1243645530
+  },
+  {
+   "episode_id": "envS0_048_ep001_B",
+   "environment_id": "envS0_048",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 642416807,
+   "episode_seed": 2464612331
+  },
+  {
+   "episode_id": "envS0_048_ep001_C",
+   "environment_id": "envS0_048",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 319440303,
+   "episode_seed": 1009781382
+  },
+  {
+   "episode_id": "envS0_048_ep002_A",
+   "environment_id": "envS0_048",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 1430882190,
+   "episode_seed": 3356440772
+  },
+  {
+   "episode_id": "envS0_048_ep002_B",
+   "environment_id": "envS0_048",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 3033074019,
+   "episode_seed": 2391882781
+  },
+  {
+   "episode_id": "envS0_048_ep002_C",
+   "environment_id": "envS0_048",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 3605606795,
+   "episode_seed": 326455517
+  },
+  {
+   "episode_id": "envS0_048_ep003_A",
+   "environment_id": "envS0_048",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 2531560861,
+   "episode_seed": 1106534441
+  },
+  {
+   "episode_id": "envS0_048_ep003_B",
+   "environment_id": "envS0_048",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 3945537419,
+   "episode_seed": 2950637656
+  },
+  {
+   "episode_id": "envS0_048_ep003_C",
+   "environment_id": "envS0_048",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 2104155287,
+   "episode_seed": 2405238584
+  },
+  {
+   "episode_id": "envS0_049_ep001_A",
+   "environment_id": "envS0_049",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 522451288,
+   "episode_seed": 3869568438
+  },
+  {
+   "episode_id": "envS0_049_ep001_B",
+   "environment_id": "envS0_049",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 2403058546,
+   "episode_seed": 3926489777
+  },
+  {
+   "episode_id": "envS0_049_ep001_C",
+   "environment_id": "envS0_049",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 996225821,
+   "episode_seed": 604022238
+  },
+  {
+   "episode_id": "envS0_049_ep002_A",
+   "environment_id": "envS0_049",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 2830198661,
+   "episode_seed": 54359805
+  },
+  {
+   "episode_id": "envS0_049_ep002_B",
+   "environment_id": "envS0_049",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 3869480468,
+   "episode_seed": 3190940058
+  },
+  {
+   "episode_id": "envS0_049_ep002_C",
+   "environment_id": "envS0_049",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 1226789904,
+   "episode_seed": 4051471572
+  },
+  {
+   "episode_id": "envS0_049_ep003_A",
+   "environment_id": "envS0_049",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 1498351213,
+   "episode_seed": 2148435660
+  },
+  {
+   "episode_id": "envS0_049_ep003_B",
+   "environment_id": "envS0_049",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 3806876289,
+   "episode_seed": 2636932584
+  },
+  {
+   "episode_id": "envS0_049_ep003_C",
+   "environment_id": "envS0_049",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 1323447978,
+   "episode_seed": 1709533946
+  },
+  {
+   "episode_id": "envS0_050_ep001_A",
+   "environment_id": "envS0_050",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 587244189,
+   "episode_seed": 3248071313
+  },
+  {
+   "episode_id": "envS0_050_ep001_B",
+   "environment_id": "envS0_050",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 168167147,
+   "episode_seed": 3828688913
+  },
+  {
+   "episode_id": "envS0_050_ep001_C",
+   "environment_id": "envS0_050",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 1855831368,
+   "episode_seed": 3020429155
+  },
+  {
+   "episode_id": "envS0_050_ep002_A",
+   "environment_id": "envS0_050",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 4199414319,
+   "episode_seed": 1940728097
+  },
+  {
+   "episode_id": "envS0_050_ep002_B",
+   "environment_id": "envS0_050",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 3695906127,
+   "episode_seed": 988512125
+  },
+  {
+   "episode_id": "envS0_050_ep002_C",
+   "environment_id": "envS0_050",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 1407260271,
+   "episode_seed": 3840792633
+  },
+  {
+   "episode_id": "envS0_050_ep003_A",
+   "environment_id": "envS0_050",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 3648628865,
+   "episode_seed": 533511957
+  },
+  {
+   "episode_id": "envS0_050_ep003_B",
+   "environment_id": "envS0_050",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 2558908455,
+   "episode_seed": 3562769796
+  },
+  {
+   "episode_id": "envS0_050_ep003_C",
+   "environment_id": "envS0_050",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 2447625841,
+   "episode_seed": 3467673536
+  },
+  {
+   "episode_id": "envS0_051_ep001_A",
+   "environment_id": "envS0_051",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 1442618028,
+   "episode_seed": 3933928994
+  },
+  {
+   "episode_id": "envS0_051_ep001_B",
+   "environment_id": "envS0_051",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 1996170803,
+   "episode_seed": 3893988327
+  },
+  {
+   "episode_id": "envS0_051_ep001_C",
+   "environment_id": "envS0_051",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 1137207853,
+   "episode_seed": 782871931
+  },
+  {
+   "episode_id": "envS0_051_ep002_A",
+   "environment_id": "envS0_051",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 4000801709,
+   "episode_seed": 1319067076
+  },
+  {
+   "episode_id": "envS0_051_ep002_B",
+   "environment_id": "envS0_051",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 3625270717,
+   "episode_seed": 3802247671
+  },
+  {
+   "episode_id": "envS0_051_ep002_C",
+   "environment_id": "envS0_051",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 723752982,
+   "episode_seed": 301799016
+  },
+  {
+   "episode_id": "envS0_051_ep003_A",
+   "environment_id": "envS0_051",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 3357330829,
+   "episode_seed": 3605948798
+  },
+  {
+   "episode_id": "envS0_051_ep003_B",
+   "environment_id": "envS0_051",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 2263153633,
+   "episode_seed": 569566472
+  },
+  {
+   "episode_id": "envS0_051_ep003_C",
+   "environment_id": "envS0_051",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 1367390036,
+   "episode_seed": 1972601901
+  },
+  {
+   "episode_id": "envS0_052_ep001_A",
+   "environment_id": "envS0_052",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 218867914,
+   "episode_seed": 1275891362
+  },
+  {
+   "episode_id": "envS0_052_ep001_B",
+   "environment_id": "envS0_052",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 553812660,
+   "episode_seed": 2640113624
+  },
+  {
+   "episode_id": "envS0_052_ep001_C",
+   "environment_id": "envS0_052",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 1286239448,
+   "episode_seed": 187224811
+  },
+  {
+   "episode_id": "envS0_052_ep002_A",
+   "environment_id": "envS0_052",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 1476238830,
+   "episode_seed": 3803315150
+  },
+  {
+   "episode_id": "envS0_052_ep002_B",
+   "environment_id": "envS0_052",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 2845269088,
+   "episode_seed": 2715766883
+  },
+  {
+   "episode_id": "envS0_052_ep002_C",
+   "environment_id": "envS0_052",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 3835595585,
+   "episode_seed": 601566604
+  },
+  {
+   "episode_id": "envS0_052_ep003_A",
+   "environment_id": "envS0_052",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 3616793181,
+   "episode_seed": 3559134358
+  },
+  {
+   "episode_id": "envS0_052_ep003_B",
+   "environment_id": "envS0_052",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 3149033357,
+   "episode_seed": 606655333
+  },
+  {
+   "episode_id": "envS0_052_ep003_C",
+   "environment_id": "envS0_052",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 3823172246,
+   "episode_seed": 4258847023
+  },
+  {
+   "episode_id": "envS0_053_ep001_A",
+   "environment_id": "envS0_053",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 3115910515,
+   "episode_seed": 3121006194
+  },
+  {
+   "episode_id": "envS0_053_ep001_B",
+   "environment_id": "envS0_053",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 457442429,
+   "episode_seed": 1534366682
+  },
+  {
+   "episode_id": "envS0_053_ep001_C",
+   "environment_id": "envS0_053",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 2741632955,
+   "episode_seed": 264562997
+  },
+  {
+   "episode_id": "envS0_053_ep002_A",
+   "environment_id": "envS0_053",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 1514674615,
+   "episode_seed": 2563743484
+  },
+  {
+   "episode_id": "envS0_053_ep002_B",
+   "environment_id": "envS0_053",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 2718671784,
+   "episode_seed": 2609234234
+  },
+  {
+   "episode_id": "envS0_053_ep002_C",
+   "environment_id": "envS0_053",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 467097288,
+   "episode_seed": 1031098449
+  },
+  {
+   "episode_id": "envS0_053_ep003_A",
+   "environment_id": "envS0_053",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 532352988,
+   "episode_seed": 3783538389
+  },
+  {
+   "episode_id": "envS0_053_ep003_B",
+   "environment_id": "envS0_053",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 632735936,
+   "episode_seed": 984017599
+  },
+  {
+   "episode_id": "envS0_053_ep003_C",
+   "environment_id": "envS0_053",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 781011697,
+   "episode_seed": 2459517210
+  },
+  {
+   "episode_id": "envS0_054_ep001_A",
+   "environment_id": "envS0_054",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 1124367574,
+   "episode_seed": 2298807146
+  },
+  {
+   "episode_id": "envS0_054_ep001_B",
+   "environment_id": "envS0_054",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 3391768806,
+   "episode_seed": 791263224
+  },
+  {
+   "episode_id": "envS0_054_ep001_C",
+   "environment_id": "envS0_054",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 416247243,
+   "episode_seed": 312246471
+  },
+  {
+   "episode_id": "envS0_054_ep002_A",
+   "environment_id": "envS0_054",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 1562775489,
+   "episode_seed": 509117412
+  },
+  {
+   "episode_id": "envS0_054_ep002_B",
+   "environment_id": "envS0_054",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 1222365091,
+   "episode_seed": 907408931
+  },
+  {
+   "episode_id": "envS0_054_ep002_C",
+   "environment_id": "envS0_054",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 2127337133,
+   "episode_seed": 1555292525
+  },
+  {
+   "episode_id": "envS0_054_ep003_A",
+   "environment_id": "envS0_054",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 1482152523,
+   "episode_seed": 2267870400
+  },
+  {
+   "episode_id": "envS0_054_ep003_B",
+   "environment_id": "envS0_054",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 1149799020,
+   "episode_seed": 469406670
+  },
+  {
+   "episode_id": "envS0_054_ep003_C",
+   "environment_id": "envS0_054",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 2977423886,
+   "episode_seed": 2180534369
+  },
+  {
+   "episode_id": "envS0_055_ep001_A",
+   "environment_id": "envS0_055",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 3450433787,
+   "episode_seed": 1374146006
+  },
+  {
+   "episode_id": "envS0_055_ep001_B",
+   "environment_id": "envS0_055",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 4093423306,
+   "episode_seed": 3022043781
+  },
+  {
+   "episode_id": "envS0_055_ep001_C",
+   "environment_id": "envS0_055",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 3831983139,
+   "episode_seed": 677182550
+  },
+  {
+   "episode_id": "envS0_055_ep002_A",
+   "environment_id": "envS0_055",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 4126423879,
+   "episode_seed": 1159989373
+  },
+  {
+   "episode_id": "envS0_055_ep002_B",
+   "environment_id": "envS0_055",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 2127568019,
+   "episode_seed": 1942229322
+  },
+  {
+   "episode_id": "envS0_055_ep002_C",
+   "environment_id": "envS0_055",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 2592412349,
+   "episode_seed": 2308848126
+  },
+  {
+   "episode_id": "envS0_055_ep003_A",
+   "environment_id": "envS0_055",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 2060760311,
+   "episode_seed": 1918183894
+  },
+  {
+   "episode_id": "envS0_055_ep003_B",
+   "environment_id": "envS0_055",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 4148423954,
+   "episode_seed": 3246242988
+  },
+  {
+   "episode_id": "envS0_055_ep003_C",
+   "environment_id": "envS0_055",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 1268368618,
+   "episode_seed": 2752839664
+  },
+  {
+   "episode_id": "envS0_056_ep001_A",
+   "environment_id": "envS0_056",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 2653397078,
+   "episode_seed": 2844328561
+  },
+  {
+   "episode_id": "envS0_056_ep001_B",
+   "environment_id": "envS0_056",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 2388995968,
+   "episode_seed": 268347989
+  },
+  {
+   "episode_id": "envS0_056_ep001_C",
+   "environment_id": "envS0_056",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 1218240793,
+   "episode_seed": 2041856425
+  },
+  {
+   "episode_id": "envS0_056_ep002_A",
+   "environment_id": "envS0_056",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 3026513057,
+   "episode_seed": 3394036756
+  },
+  {
+   "episode_id": "envS0_056_ep002_B",
+   "environment_id": "envS0_056",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 3221891155,
+   "episode_seed": 1137956692
+  },
+  {
+   "episode_id": "envS0_056_ep002_C",
+   "environment_id": "envS0_056",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 919434680,
+   "episode_seed": 3108923592
+  },
+  {
+   "episode_id": "envS0_056_ep003_A",
+   "environment_id": "envS0_056",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 2088147712,
+   "episode_seed": 2214932559
+  },
+  {
+   "episode_id": "envS0_056_ep003_B",
+   "environment_id": "envS0_056",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 1484281256,
+   "episode_seed": 220993045
+  },
+  {
+   "episode_id": "envS0_056_ep003_C",
+   "environment_id": "envS0_056",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 537781171,
+   "episode_seed": 448292227
+  },
+  {
+   "episode_id": "envS0_057_ep001_A",
+   "environment_id": "envS0_057",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 3354734185,
+   "episode_seed": 2772677141
+  },
+  {
+   "episode_id": "envS0_057_ep001_B",
+   "environment_id": "envS0_057",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 3995773733,
+   "episode_seed": 1997050218
+  },
+  {
+   "episode_id": "envS0_057_ep001_C",
+   "environment_id": "envS0_057",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 2528482746,
+   "episode_seed": 2568854687
+  },
+  {
+   "episode_id": "envS0_057_ep002_A",
+   "environment_id": "envS0_057",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 4220654227,
+   "episode_seed": 735833850
+  },
+  {
+   "episode_id": "envS0_057_ep002_B",
+   "environment_id": "envS0_057",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 1276724200,
+   "episode_seed": 972499961
+  },
+  {
+   "episode_id": "envS0_057_ep002_C",
+   "environment_id": "envS0_057",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 680181017,
+   "episode_seed": 2211154372
+  },
+  {
+   "episode_id": "envS0_057_ep003_A",
+   "environment_id": "envS0_057",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 147830759,
+   "episode_seed": 1910541022
+  },
+  {
+   "episode_id": "envS0_057_ep003_B",
+   "environment_id": "envS0_057",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 1004630922,
+   "episode_seed": 1610719867
+  },
+  {
+   "episode_id": "envS0_057_ep003_C",
+   "environment_id": "envS0_057",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 1727188997,
+   "episode_seed": 3714565418
+  },
+  {
+   "episode_id": "envS0_058_ep001_A",
+   "environment_id": "envS0_058",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 3529813738,
+   "episode_seed": 1927364529
+  },
+  {
+   "episode_id": "envS0_058_ep001_B",
+   "environment_id": "envS0_058",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 854737289,
+   "episode_seed": 952558874
+  },
+  {
+   "episode_id": "envS0_058_ep001_C",
+   "environment_id": "envS0_058",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 1746227505,
+   "episode_seed": 1556490261
+  },
+  {
+   "episode_id": "envS0_058_ep002_A",
+   "environment_id": "envS0_058",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 106353539,
+   "episode_seed": 2272784282
+  },
+  {
+   "episode_id": "envS0_058_ep002_B",
+   "environment_id": "envS0_058",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 3695226870,
+   "episode_seed": 578669204
+  },
+  {
+   "episode_id": "envS0_058_ep002_C",
+   "environment_id": "envS0_058",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 1450214703,
+   "episode_seed": 435554485
+  },
+  {
+   "episode_id": "envS0_058_ep003_A",
+   "environment_id": "envS0_058",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 4248583306,
+   "episode_seed": 2079098565
+  },
+  {
+   "episode_id": "envS0_058_ep003_B",
+   "environment_id": "envS0_058",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 3187951130,
+   "episode_seed": 604169381
+  },
+  {
+   "episode_id": "envS0_058_ep003_C",
+   "environment_id": "envS0_058",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 646369049,
+   "episode_seed": 1756942668
+  },
+  {
+   "episode_id": "envS0_059_ep001_A",
+   "environment_id": "envS0_059",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 318134010,
+   "episode_seed": 3962633394
+  },
+  {
+   "episode_id": "envS0_059_ep001_B",
+   "environment_id": "envS0_059",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 2184929734,
+   "episode_seed": 2495278798
+  },
+  {
+   "episode_id": "envS0_059_ep001_C",
+   "environment_id": "envS0_059",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 2238518315,
+   "episode_seed": 4004575548
+  },
+  {
+   "episode_id": "envS0_059_ep002_A",
+   "environment_id": "envS0_059",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 2545647667,
+   "episode_seed": 1310324156
+  },
+  {
+   "episode_id": "envS0_059_ep002_B",
+   "environment_id": "envS0_059",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 549848194,
+   "episode_seed": 3142043719
+  },
+  {
+   "episode_id": "envS0_059_ep002_C",
+   "environment_id": "envS0_059",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 2611386968,
+   "episode_seed": 4027900573
+  },
+  {
+   "episode_id": "envS0_059_ep003_A",
+   "environment_id": "envS0_059",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 1738384714,
+   "episode_seed": 2962857459
+  },
+  {
+   "episode_id": "envS0_059_ep003_B",
+   "environment_id": "envS0_059",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 3363506710,
+   "episode_seed": 1912690713
+  },
+  {
+   "episode_id": "envS0_059_ep003_C",
+   "environment_id": "envS0_059",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 3249563764,
+   "episode_seed": 1070286232
+  }
+ ],
+ "pilot_environments": [
+  {
+   "environment_id": "envS0_000",
+   "environment_seed": 3648573080,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 7,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_001",
+   "environment_seed": 2504107111,
+   "clearance_level": "nominal",
+   "clearance_m": 5.7e-05,
+   "tilt_band": 1,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_002",
+   "environment_seed": 1833638739,
+   "clearance_level": "loose",
+   "clearance_m": 0.00015,
+   "tilt_band": 2,
+   "split": "train"
+  },
+  {
+   "environment_id": "envS0_003",
+   "environment_seed": 1204389792,
+   "clearance_level": "tight",
+   "clearance_m": 2e-05,
+   "tilt_band": 10,
+   "split": "train"
+  }
+ ],
+ "pilot_episodes": [
+  {
+   "episode_id": "envS0_000_ep001_A",
+   "environment_id": "envS0_000",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 962909915,
+   "episode_seed": 1386269229
+  },
+  {
+   "episode_id": "envS0_000_ep001_B",
+   "environment_id": "envS0_000",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 2508739763,
+   "episode_seed": 3277731719
+  },
+  {
+   "episode_id": "envS0_000_ep001_C",
+   "environment_id": "envS0_000",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 4024887712,
+   "episode_seed": 2572513032
+  },
+  {
+   "episode_id": "envS0_000_ep002_A",
+   "environment_id": "envS0_000",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 4161996560,
+   "episode_seed": 276988544
+  },
+  {
+   "episode_id": "envS0_000_ep002_B",
+   "environment_id": "envS0_000",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 3829754436,
+   "episode_seed": 1382664581
+  },
+  {
+   "episode_id": "envS0_000_ep002_C",
+   "environment_id": "envS0_000",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 3173993957,
+   "episode_seed": 2086723207
+  },
+  {
+   "episode_id": "envS0_000_ep003_A",
+   "environment_id": "envS0_000",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 1287781349,
+   "episode_seed": 3776804671
+  },
+  {
+   "episode_id": "envS0_000_ep003_B",
+   "environment_id": "envS0_000",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 230962506,
+   "episode_seed": 4040506993
+  },
+  {
+   "episode_id": "envS0_000_ep003_C",
+   "environment_id": "envS0_000",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 2286874724,
+   "episode_seed": 3532301769
+  },
+  {
+   "episode_id": "envS0_001_ep001_A",
+   "environment_id": "envS0_001",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 1039255757,
+   "episode_seed": 2332515510
+  },
+  {
+   "episode_id": "envS0_001_ep001_B",
+   "environment_id": "envS0_001",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 2398972956,
+   "episode_seed": 3376314638
+  },
+  {
+   "episode_id": "envS0_001_ep001_C",
+   "environment_id": "envS0_001",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 4256632780,
+   "episode_seed": 2096184922
+  },
+  {
+   "episode_id": "envS0_001_ep002_A",
+   "environment_id": "envS0_001",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 784441026,
+   "episode_seed": 2601385381
+  },
+  {
+   "episode_id": "envS0_001_ep002_B",
+   "environment_id": "envS0_001",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 1589556151,
+   "episode_seed": 3198337883
+  },
+  {
+   "episode_id": "envS0_001_ep002_C",
+   "environment_id": "envS0_001",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 2359407428,
+   "episode_seed": 1050737903
+  },
+  {
+   "episode_id": "envS0_001_ep003_A",
+   "environment_id": "envS0_001",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 3799611778,
+   "episode_seed": 2314999512
+  },
+  {
+   "episode_id": "envS0_001_ep003_B",
+   "environment_id": "envS0_001",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 3761866333,
+   "episode_seed": 4151363767
+  },
+  {
+   "episode_id": "envS0_001_ep003_C",
+   "environment_id": "envS0_001",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 140265752,
+   "episode_seed": 2434914936
+  },
+  {
+   "episode_id": "envS0_002_ep001_A",
+   "environment_id": "envS0_002",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 4042416172,
+   "episode_seed": 543190829
+  },
+  {
+   "episode_id": "envS0_002_ep001_B",
+   "environment_id": "envS0_002",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 4054632916,
+   "episode_seed": 4054958445
+  },
+  {
+   "episode_id": "envS0_002_ep001_C",
+   "environment_id": "envS0_002",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 401659528,
+   "episode_seed": 2459066612
+  },
+  {
+   "episode_id": "envS0_002_ep002_A",
+   "environment_id": "envS0_002",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 1655832571,
+   "episode_seed": 3828063126
+  },
+  {
+   "episode_id": "envS0_002_ep002_B",
+   "environment_id": "envS0_002",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 1729290001,
+   "episode_seed": 4044743805
+  },
+  {
+   "episode_id": "envS0_002_ep002_C",
+   "environment_id": "envS0_002",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 2451305234,
+   "episode_seed": 842093614
+  },
+  {
+   "episode_id": "envS0_002_ep003_A",
+   "environment_id": "envS0_002",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 2985570009,
+   "episode_seed": 157345911
+  },
+  {
+   "episode_id": "envS0_002_ep003_B",
+   "environment_id": "envS0_002",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 2281310724,
+   "episode_seed": 1469447287
+  },
+  {
+   "episode_id": "envS0_002_ep003_C",
+   "environment_id": "envS0_002",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 763068036,
+   "episode_seed": 1296617572
+  },
+  {
+   "episode_id": "envS0_003_ep001_A",
+   "environment_id": "envS0_003",
+   "episode_index": 1,
+   "arm": "A",
+   "robot_reset_seed": 2649184092,
+   "episode_seed": 1740723291
+  },
+  {
+   "episode_id": "envS0_003_ep001_B",
+   "environment_id": "envS0_003",
+   "episode_index": 1,
+   "arm": "B",
+   "robot_reset_seed": 15110073,
+   "episode_seed": 3395874718
+  },
+  {
+   "episode_id": "envS0_003_ep001_C",
+   "environment_id": "envS0_003",
+   "episode_index": 1,
+   "arm": "C",
+   "robot_reset_seed": 2059703284,
+   "episode_seed": 343580088
+  },
+  {
+   "episode_id": "envS0_003_ep002_A",
+   "environment_id": "envS0_003",
+   "episode_index": 2,
+   "arm": "A",
+   "robot_reset_seed": 536018710,
+   "episode_seed": 4250082568
+  },
+  {
+   "episode_id": "envS0_003_ep002_B",
+   "environment_id": "envS0_003",
+   "episode_index": 2,
+   "arm": "B",
+   "robot_reset_seed": 3452183434,
+   "episode_seed": 1882451803
+  },
+  {
+   "episode_id": "envS0_003_ep002_C",
+   "environment_id": "envS0_003",
+   "episode_index": 2,
+   "arm": "C",
+   "robot_reset_seed": 1648950255,
+   "episode_seed": 1796475496
+  },
+  {
+   "episode_id": "envS0_003_ep003_A",
+   "environment_id": "envS0_003",
+   "episode_index": 3,
+   "arm": "A",
+   "robot_reset_seed": 4190176900,
+   "episode_seed": 2383339839
+  },
+  {
+   "episode_id": "envS0_003_ep003_B",
+   "environment_id": "envS0_003",
+   "episode_index": 3,
+   "arm": "B",
+   "robot_reset_seed": 4131810268,
+   "episode_seed": 1481610876
+  },
+  {
+   "episode_id": "envS0_003_ep003_C",
+   "environment_id": "envS0_003",
+   "episode_index": 3,
+   "arm": "C",
+   "robot_reset_seed": 2203995904,
+   "episode_seed": 69750236
+  }
+ ]
+}

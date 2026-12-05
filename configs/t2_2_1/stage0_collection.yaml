@@ -1,0 +1,19 @@
+# T2.2.1 / Stage 0 collection preparation (NOT executed in this milestone)
+stage0:
+  executed: false
+  formal:   {n_environments: 60, episodes_per_environment: 3, arms: [A, B, C], n_episodes: 540}
+  pilot:    {n_environments: 4,  episodes_per_environment: 3, arms: [A, B, C], n_episodes: 36}
+  wall_time: {measured_s_per_episode: 36.5, formal_hours: 5.48, pilot_hours: 0.37}
+  clearance:
+    levels_m: {tight: 0.00002, nominal: 0.000057, loose: 0.00015}   # inherited, never re-chosen
+    per_environment: fixed at creation, never re-randomised by an episode reset
+    measurement_required: true            # measured_clearance must be MEASURED before a run counts
+  tilt: {failure_bands: [7, 8, 9, 10, 11], base_success_rate_in_those_bands: [0.6, 0.2, 0.4, 0.2, 0.2]}
+  episodes_per_environment: 3             # the minimum for cross-episode belief
+  splitting: {unit: environment_id, schedule: {train: 0.7, val: 0.1, test: 0.2}, leakage: forbidden}
+  vision:
+    vision_free: true
+    hook: "image_feature_provider(env, episode, timestep) -> np.ndarray | None"
+  seeds: {environment_seed: independent, robot_reset_seed: independent, episode_seed: independent}
+  launch_script: experiments/pi05_belief_adapt/t2_2_1/launch_stage0.sh   # present, refuses to run
+  integrity_check: experiments/pi05_belief_adapt/t2_2_1/check_stage0_data.py

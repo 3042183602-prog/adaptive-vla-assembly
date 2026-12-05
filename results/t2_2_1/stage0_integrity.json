@@ -1,0 +1,42 @@
+{
+ "store_root": "/home/student4/results/t2_2_1/_causal_store",
+ "n_environments": 2,
+ "environments": {
+  "envC0": {
+   "clearance_m": 0.00015,
+   "clearance_level": "loose",
+   "measurement_status": "BLOCKED",
+   "n_episodes": 3,
+   "integrity_ok": false,
+   "integrity_sha256": "25dedd587d9e7143697ac56f257aa0790c3ebf7660f1935857376fd6f1216d0a",
+   "contact_mode": null
+  },
+  "envC1": {
+   "clearance_m": 2e-05,
+   "clearance_level": "tight",
+   "measurement_status": "BLOCKED",
+   "n_episodes": 3,
+   "integrity_ok": true,
+   "integrity_sha256": "62b9f4269c4e02f5a37548f010a2b7d4a3db00c1dc3a4c23ef474cf29984a7c4",
+   "contact_mode": null
+  }
+ },
+ "problems": [
+  "envC0: file hash mismatch ['0002_envC0_ep002.jsonl']",
+  "envC0: clearance is 'BLOCKED', not MEASURED",
+  "envC0/envC0_ep001 t=4: invalid transition carries an action_applied",
+  "envC0/envC0_ep002 t=3: invalid transition carries an action_applied",
+  "envC0/envC0_ep003 t=5: invalid transition carries an action_applied",
+  "envC1: clearance is 'BLOCKED', not MEASURED",
+  "envC1/envC1_ep001 t=4: invalid transition carries an action_applied",
+  "envC1/envC1_ep002 t=3: invalid transition carries an action_applied",
+  "envC1/envC1_ep003 t=5: invalid transition carries an action_applied",
+  "clearance levels present ['loose', 'tight'] do not cover ['tight', 'nominal', 'loose']"
+ ],
+ "clearance_levels_present": [
+  "loose",
+  "tight"
+ ],
+ "levels_complete": false,
+ "ok": false
+}

@@ -1,0 +1,116 @@
+{
+ "milestone": "PI05-BELIEF-ADAPT-T2.2.1",
+ "title": "Causal persistent belief contexts, belief-to-action conditioning, Stage 0 preparation",
+ "tests": {
+  "milestone": "T2.2.1",
+  "n": 12,
+  "n_pass": 12,
+  "synthetic_fixture_used": true,
+  "tests": {
+   "e1": true,
+   "e2": true,
+   "e3": true,
+   "e4": true,
+   "e5": true,
+   "e6": true,
+   "e7": true,
+   "e8": true,
+   "e9": true,
+   "e10": true,
+   "e11": true,
+   "e12": true
+  }
+ },
+ "causal_contexts": {
+  "episode_level": "episodes 1..k-1 only",
+  "step_level": "episodes 1..k-1 + episode k timesteps < t",
+  "excluded_at_t": [
+   "action_policy[t]",
+   "action_applied[t]",
+   "next_observation[t]",
+   "interaction_outcome[t]",
+   "all timesteps > t"
+  ],
+  "alignment_note": "action_applied[t] = action_ema[t+1] and proprio[24:30][t] == action_ema[t], so the newest causal action feedback is transition t-1 and proprio[t] carries it without leaking the current decision",
+  "truncation": "keeps the MOST RECENT max_len rows; padding is exactly zero and masked"
+ },
+ "vla_conditioning": {
+  "model_facts": {
+   "paligemma_width": 2048,
+   "action_expert_width": 1024,
+   "action_expert_depth": 18,
+   "action_dim": 32,
+   "horizon": 15
+  },
+  "route_I_prefix_token": "BLOCKED (needs an upstream edit to embed_prefix)",
+  "route_II_adarms_cond": "BLOCKED (needs an upstream edit to embed_suffix)",
+  "route_III_action_residual_gate": "IMPLEMENTED; g=0 at init => bit-identical to A1; correction bounded by max_step=0.05; only the first 6 channels are touched; gate off reproduces A1 exactly",
+  "abc_modes": {
+   "A": "adapter disabled (equal to A1)",
+   "B": "belief computed, gate off",
+   "C": "belief applied"
+  },
+  "a1_untouched": true
+ },
+ "stage0": {
+  "executed": false,
+  "formal": {
+   "n_environments": 60,
+   "episodes_per_environment": 3,
+   "arms": 3,
+   "n_episodes": 540,
+   "est_wall_hours": 5.47,
+   "environments_per_clearance_level": {
+    "tight": 20,
+    "nominal": 20,
+    "loose": 20
+   },
+   "environments_per_split": {
+    "train": 42,
+    "val": 6,
+    "test": 12
+   },
+   "split_unit": "environment_id",
+   "note": "power: 60 paired environments gives 80% power for a +0.25 absolute success difference (results/t2_0/power_analysis.json)"
+  },
+  "pilot": {
+   "n_environments": 4,
+   "episodes_per_environment": 3,
+   "arms": 3,
+   "n_episodes": 36,
+   "est_wall_hours": 0.36,
+   "purpose": "dry run of the 3-arm protocol on 4 environments; not a result"
+  },
+  "vision": {
+   "vision_free": true,
+   "reason": "no image feature provider is connected yet",
+   "hook": "image_feature_provider(env, episode, t) -> np.ndarray | None; the encoder already accepts it and refuses to run half-configured"
+  },
+  "allocation_checks": {
+   "every_environment_has_3_episodes_per_arm": true,
+   "no_episode_id_collision": true,
+   "robot_and_episode_seeds_independent": true,
+   "all_three_clearance_levels_used": true,
+   "splits_are_environment_level": true
+  },
+  "integrity_checker": {
+   "exists": true,
+   "ran_on_synthetic_store": true,
+   "ok": false,
+   "problems_found": 10,
+   "note": "the checker refuses the synthetic store, exactly as it must: clearance is BLOCKED (not MEASURED), the clearance levels are incomplete, and an invalid transition carries an action_applied"
+  },
+  "launcher": {
+   "path": "experiments/pi05_belief_adapt/t2_2_1/launch_stage0.sh",
+   "exit_code_when_invoked": 2,
+   "refuses_to_run": true
+  }
+ },
+ "blocked": {
+  "training_any_model": "no clearance-labelled multi-episode data exists",
+  "in_model_conditioning": "forbidden to edit upstream; documented with exact tensor shapes",
+  "measured_clearance": "no simulator (NVML mismatch) and no local assets",
+  "vision_conditioning": "no image feature provider yet; configuration is vision_free"
+ },
+ "synthetic_disclosure": "every history fixture in these tests is synthetic (2 envs x 3 episodes, values encode environment+episode+step). No number here is a model result."
+}
