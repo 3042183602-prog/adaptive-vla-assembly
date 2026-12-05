@@ -1,0 +1,18 @@
+{
+ "pass": false,
+ "status": "BLOCKED",
+ "detail": {
+  "reason": "rendering two clearance levels from the same robot pose and camera needs the simulator, and the GPU driver is in NVML driver/library mismatch",
+  "reopen_command": "python experiments/pi05_belief_adapt/t2_1/pe_lib/validation_tests.py --only f",
+  "what_is_known_now": {
+   "metres_per_pixel_at_target": 0.0005636851785817401,
+   "inner_radius_delta_um": {
+    "tight": -37.0,
+    "nominal": 0.0,
+    "loose": 93.0
+   },
+   "all_levels_sub_pixel": true
+  },
+  "claim": "the geometry difference is sub-pixel by construction (<= 93 um against a 563.7 um pixel), but NO pixel-level claim is made until images exist"
+ }
+}

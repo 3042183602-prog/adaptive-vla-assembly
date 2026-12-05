@@ -1,0 +1,75 @@
+# T2.1 - Persistent Environment contract (frozen)
+meta:
+  version: t2_1/persistent_environment/v1
+  created: "2026-12-04"
+  inherits: [T0/T1 8aad74a, T2.0 3967213, T2.0-fix 3478971]
+  unified_record_contract: experiments/pi05_belief_adapt/unified/UNIFIED_INTERACTION_CONTRACT.json
+
+identity:
+  environment_id:
+    rule: one fixed physical environment; created ONCE from environment_seed
+    owns: [clearance_m, hole_diameter_effective_m, inner_radius_delta_m, visual_scale, collision_mesh_hash]
+    never_changes_during: episode reset
+  episode_id:
+    rule: one robot attempt inside an environment; format <environment_id>_epNNN
+  randomisation:
+    environment_seed: clearance ONLY        # physical identity
+    robot_reset_seed: robot initial state ONLY
+    episode_seed: derived from robot_reset_seed (episode_id-scoped); may drive dither/noise only
+    forbidden: one seed driving both the physical environment and the robot reset
+
+clearance:
+  definition: c = (D_hole - D_peg) / 2
+  peg_diameter_m: 0.007986
+  hole_diameter_nominal_m: 0.008100
+  nominal_clearance_m: 0.000057
+  levels_m: {tight: 0.00002, nominal: 0.000057, loose: 0.00015}   # inherited from T2.0, not re-chosen
+  application: hole inner wall, collision geometry only, visual_scale kept at 1.0
+  verification:
+    measured_clearance_m: BLOCKED   # USD assets not on local disk + NVML driver mismatch
+    tolerance_m: 0.000002           # 2 um = the resolution the asset diameters are specified at
+    status: must be MEASURED before any A/B/C run may claim a gap change
+
+history_store:
+  api: [create_environment, append_transition, get_history, get_recent_history,
+        save_environment_state, load_environment_state, clear_environment]
+  persistence: on disk, one directory per environment_id, JSONL per episode + manifest.json with SHA256
+  isolation: a write for an episode not registered in that environment raises HistoryIsolationError
+  robot_reset_clears: episode-local state only, never the store
+  environment_switch: changes the namespace; A cannot read B
+  default_read: include_privileged=false  # physical_params/privileged are training-time only
+
+record_fields:
+  environment_id:        {source: lifecycle,     deployable: false, new_sensor: false, human_label: false}
+  episode_id:            {source: lifecycle,     deployable: false, new_sensor: false, human_label: false}
+  timestep:              {source: env,           deployable: true,  new_sensor: false, human_label: false}
+  timestamp_s:           {source: t/15,          deployable: true,  new_sensor: false, human_label: false}
+  observation:           {source: env,           deployable: true,  new_sensor: false, human_label: false}
+  proprio:               {source: env,           deployable: true,  new_sensor: false, human_label: false}
+  image_refs:            {source: env,           deployable: true,  new_sensor: false, human_label: false}
+  action_policy:         {source: policy,        deployable: true,  new_sensor: false, human_label: false,
+                          semantics: expert target; NOT what was applied}
+  action_ema:            {source: env filter,    deployable: true,  new_sensor: false, human_label: false,
+                          semantics: equals proprio[24:30][t]}
+  action_applied:        {source: recorder,      deployable: true,  new_sensor: false, human_label: false,
+                          semantics: action_ema[t+1]; the action that produced the transition}
+  next_observation:      {source: env,           deployable: true,  new_sensor: false, human_label: false}
+  interaction_outcome:   {source: proprio+action,deployable: true,  new_sensor: false, human_label: false}
+  success:               {source: env,           deployable: false, new_sensor: false, human_label: false}
+  failure_stage:         {source: analysis,      deployable: false, new_sensor: false, human_label: false}
+  physical_params:       {source: lifecycle,     deployable: FALSE, new_sensor: false, human_label: false,
+                          note: supervision only; stripped by get_history(include_privileged=false)}
+  contact_mode:          {value: null,           deployable: false, new_sensor: TRUE, human_label: false,
+                          note: no force/torque channel exists; never invented}
+
+collection_interface:
+  records: [environment_id, episode_id, episode_index, nominal_clearance, measured_clearance,
+            environment_seed, robot_reset_seed, initial_robot_state, observation, action,
+            next_observation, episode_outcome, success, failure_stage, execution_time]
+  time_index: single control index t at 15 Hz shared by images, state and action
+  episode_order: preserved by episode_index and by manifest order
+  reconstructable:
+    - what happened at interaction 1
+    - what history the robot already had when interaction 2 started
+    - what changed in the environment belief after interaction 3
+  dry_run_only_in_this_milestone: true

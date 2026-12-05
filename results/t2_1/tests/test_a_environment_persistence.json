@@ -1,0 +1,36 @@
+{
+ "pass": false,
+ "status": "PARTIAL",
+ "detail": {
+  "clearance_per_episode_m": [
+   0.00015,
+   0.00015,
+   0.00015
+  ],
+  "params_hash_per_episode": [
+   "0db0c60e5e06fdcb0c5cbccfa0e5fc42ddfdfbef7569027bc590b9eee2aedbb5",
+   "0db0c60e5e06fdcb0c5cbccfa0e5fc42ddfdfbef7569027bc590b9eee2aedbb5",
+   "0db0c60e5e06fdcb0c5cbccfa0e5fc42ddfdfbef7569027bc590b9eee2aedbb5"
+  ],
+  "clearance_identical": true,
+  "params_hash_identical": true,
+  "measured_clearance": {
+   "status": "BLOCKED",
+   "measured_clearance_m": null,
+   "nominal_clearance_m": 0.00014999999999999996,
+   "measured_hole_radius_m": null,
+   "collision_mesh_hash": null,
+   "visual_mesh_hash": null,
+   "reason": "no simulation backend: GPU driver is in NVML driver/library mismatch and the USD assets are not on local disk, so the collision geometry cannot be spawned or read"
+  },
+  "gap_verification": {
+   "verified": false,
+   "status": "BLOCKED",
+   "target_m": 0.00015,
+   "measured_m": null,
+   "abs_error_m": null,
+   "reason": "no simulation backend: GPU driver is in NVML driver/library mismatch and the USD assets are not on local disk, so the collision geometry cannot be spawned or read"
+  },
+  "note": "the SPEC-level persistence is verified (identical clearance and identical physical-parameter hash across the three episodes); the MEASURED clearance from the collision mesh is BLOCKED, so this test is PARTIAL, not PASS, until a backend can spawn the assets"
+ }
+}

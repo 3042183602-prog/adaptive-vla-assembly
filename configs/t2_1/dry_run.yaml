@@ -1,0 +1,21 @@
+# T2.1 run configuration - dry run only, no formal collection
+run:
+  mode: dry_run
+  n_environments: 2          # a dry run: environment persistence, not statistical power
+  episodes_per_environment: 3
+  gpu: only GPU 0, and it is currently BLOCKED (NVML driver/library mismatch)
+  forbidden_in_this_milestone: [formal collection (540 episodes), pilot (36), History Encoder training,
+                                Belief Head training, any change to A1, any push]
+clearance:
+  source_of_truth: configs/t2_1/persistent_environment_contract.yaml
+  levels_m: {tight: 0.00002, nominal: 0.000057, loose: 0.00015}
+  mapping_from_environment_seed: sha256("clearance|<seed>") mod 3 over sorted(levels)
+persistence:
+  store_root: ~/experiments/pi05_belief_zenith_history   # replaced by tests/_work in the dry run
+  schema: t2_1/persistent_history/v1
+tests:
+  required: [a_environment_persistence, b_robot_reset_independence, c_history_persistence,
+             d_environment_isolation, e_restart_recovery, f_visual_geometric_consistency,
+             g_frozen_asset_protection]
+  rerun: python experiments/pi05_belief_adapt/t2_1/pe_lib/validation_tests.py
+  reopen_when_gpu_returns: python experiments/pi05_belief_adapt/t2_1/pe_lib/validation_tests.py --only f

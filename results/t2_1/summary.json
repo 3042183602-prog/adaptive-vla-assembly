@@ -1,0 +1,184 @@
+{
+ "milestone": "PI05-BELIEF-ADAPT-T2.1",
+ "title": "Persistent Environment - engineering implementation and dry run",
+ "gpu_status": {
+  "nvidia_smi": "Failed to initialize NVML: Driver/library version mismatch",
+  "blocked": [
+   "measured clearance from the spawned collision mesh",
+   "test F visual/geometric consistency",
+   "any simulator-backed dry run"
+  ],
+  "not_attempted": [
+   "restart",
+   "driver change",
+   "GPU 1",
+   "killing other processes"
+  ]
+ },
+ "clearance": {
+  "nominal_m": 5.7e-05,
+  "levels": {
+   "tight": {
+    "target_clearance_m": 2e-05,
+    "target_clearance_um": 20.0,
+    "hole_diameter_effective_m": 0.008026,
+    "inner_radius_delta_m": -3.699999999999971e-05,
+    "inner_radius_delta_um": -37.0,
+    "sub_pixel_vs_1px": true,
+    "spec_hash": "6e0a11151a0e6bd0"
+   },
+   "nominal": {
+    "target_clearance_m": 5.699999999999976e-05,
+    "target_clearance_um": 57.0,
+    "hole_diameter_effective_m": 0.0081,
+    "inner_radius_delta_m": 0.0,
+    "inner_radius_delta_um": 0.0,
+    "sub_pixel_vs_1px": true,
+    "spec_hash": "f60ad38b5da8aead"
+   },
+   "loose": {
+    "target_clearance_m": 0.00015,
+    "target_clearance_um": 150.0,
+    "hole_diameter_effective_m": 0.008286,
+    "inner_radius_delta_m": 9.30000000000002e-05,
+    "inner_radius_delta_um": 93.0,
+    "sub_pixel_vs_1px": true,
+    "spec_hash": "afdb0096d41942eb"
+   }
+  },
+  "measured": {
+   "status": "BLOCKED",
+   "measured_clearance_m": null,
+   "nominal_clearance_m": 0.00014999999999999996,
+   "measured_hole_radius_m": null,
+   "collision_mesh_hash": null,
+   "visual_mesh_hash": null,
+   "reason": "no simulation backend: GPU driver is in NVML driver/library mismatch and the USD assets are not on local disk, so the collision geometry cannot be spawned or read"
+  },
+  "verification": {
+   "verified": false,
+   "status": "BLOCKED",
+   "target_m": 0.00015,
+   "measured_m": null,
+   "abs_error_m": null,
+   "reason": "no simulation backend: GPU driver is in NVML driver/library mismatch and the USD assets are not on local disk, so the collision geometry cannot be spawned or read"
+  }
+ },
+ "tests": {
+  "n": 7,
+  "n_pass": 5,
+  "n_partial": 1,
+  "n_blocked": 1,
+  "tests": {
+   "a": {
+    "pass": false,
+    "status": "PARTIAL"
+   },
+   "b": {
+    "pass": true,
+    "status": "PASS"
+   },
+   "c": {
+    "pass": true,
+    "status": "PASS"
+   },
+   "d": {
+    "pass": true,
+    "status": "PASS"
+   },
+   "e": {
+    "pass": true,
+    "status": "PASS"
+   },
+   "f": {
+    "pass": false,
+    "status": "BLOCKED"
+   },
+   "g": {
+    "pass": true,
+    "status": "PASS"
+   }
+  }
+ },
+ "test_records": {
+  "test_a_environment_persistence": {
+   "pass": false,
+   "status": "PARTIAL"
+  },
+  "test_b_robot_reset_independence": {
+   "pass": true,
+   "status": "PASS"
+  },
+  "test_c_history_persistence": {
+   "pass": true,
+   "status": "PASS"
+  },
+  "test_d_environment_isolation": {
+   "pass": true,
+   "status": "PASS"
+  },
+  "test_e_restart_recovery": {
+   "pass": true,
+   "status": "PASS"
+  },
+  "test_f_visual_geometric_consistency": {
+   "pass": false,
+   "status": "BLOCKED"
+  },
+  "test_g_frozen_asset_protection": {
+   "pass": true,
+   "status": "PASS"
+  }
+ },
+ "acceptance": {
+  "1_clearance_levels_generatable": {
+   "met": true,
+   "evidence": "three levels 20/57/150 um, deterministic from environment_seed, spec hashes recorded"
+  },
+  "2_measured_clearance_verified": {
+   "met": false,
+   "status": "BLOCKED",
+   "evidence": "no simulation backend: GPU driver is in NVML driver/library mismatch and the USD assets are not on local disk, so the collision geometry cannot be spawned or read"
+  },
+  "3_multi_episode_per_environment": {
+   "met": true,
+   "evidence": "test A: identical clearance and identical physical-parameter hash across 3 episodes"
+  },
+  "4_reset_does_not_change_physics": {
+   "met": true
+  },
+  "5_history_persists_across_episodes": {
+   "met": true
+  },
+  "6_history_isolated_between_environments": {
+   "met": true
+  },
+  "7_history_recoverable_after_restart": {
+   "met": true
+  },
+  "8_frozen_assets_unchanged": {
+   "met": true
+  },
+  "9_visual_geometric_consistency": {
+   "met": false,
+   "status": "BLOCKED"
+  }
+ },
+ "deliverables": {
+  "code": [
+   "pe_lib/gap_randomizer.py",
+   "pe_lib/persistent_environment.py",
+   "pe_lib/persistent_history_store.py",
+   "pe_lib/environment_lifecycle.py",
+   "pe_lib/interaction_recorder (inside environment_lifecycle.py)",
+   "pe_lib/validation_tests.py"
+  ],
+  "configs": [
+   "configs/t2_1/persistent_environment_contract.yaml",
+   "configs/t2_1/dry_run.yaml"
+  ],
+  "report": "docs/T2.1_PERSISTENT_ENVIRONMENT_REPORT.md"
+ },
+ "n_met": 7,
+ "n_blocked": 2
+}
