@@ -1,0 +1,18 @@
+{
+ "pass": true,
+ "detail": {
+  "n_episodes": 120,
+  "n_envs_inferred": 120,
+  "episodes_per_environment": 1,
+  "usable_for": [
+   "pipeline compatibility: sequence building, padding, masking, encoder forward",
+   "action-alignment regression"
+  ],
+  "not_usable_for": [
+   "cross-episode persistent belief evidence (no repeated environment)",
+   "belief head training on clearance (clearance is constant)",
+   "success-rate evaluation (the frozen split is success-only)"
+  ],
+  "source": "/home/student4/experiments/pi05_belief_adapt/unified/manifest.json"
+ }
+}

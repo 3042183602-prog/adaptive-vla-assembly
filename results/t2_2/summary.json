@@ -1,0 +1,39 @@
+{
+ "milestone": "PI05-BELIEF-ADAPT-T2.2-PREP",
+ "workstream": "B / belief data and model interfaces",
+ "scope": "interfaces only: NO model training, NO formal collection, A1 untouched",
+ "modules": {
+  "history_sequence": "env -> episode -> timestep ordering, variable length, padding, attention mask, episode boundaries, deployable allowlist",
+  "history_encoder": "masked GRU + attention pooling -> z_history (64-D); vision-free by default, image features only via a caller provider",
+  "belief_head": "per-attribute mean/std/confidence, multi-attribute ready, privileged labels supervision-only, predictions tagged predicted=true and never called measurements",
+  "belief_dataset": "grouping by environment_id, environment-level split, leakage assertion"
+ },
+ "tests": {
+  "workstream": "B / T2.2-PREP",
+  "n": 10,
+  "n_pass": 10,
+  "synthetic_fixture_used": true,
+  "tests": {
+   "order": true,
+   "bounds": true,
+   "isolation": true,
+   "privileged": true,
+   "alignment": true,
+   "variable": true,
+   "encoder": true,
+   "head": true,
+   "dataset": true,
+   "real": true
+  }
+ },
+ "important_caveats": [
+  "all sequences in these tests come from a SYNTHETIC fixture (2 envs x 3 episodes); they test the machinery, not a belief",
+  "the 120 M3.11.0 episodes are 120 environments with 1 episode each: pipeline compatibility only",
+  "the belief head in b8 is fitted on 3 synthetic samples to prove the interface; its residual is ~1e-6 and must not be read as an estimation result",
+  "no image features exist in the store beyond references, so the encoder ran vision-free"
+ ],
+ "blocked": {
+  "belief head training on real data": "needs clearance-labelled multi-episode environments (Stage 0 collection)",
+  "visual conditioning": "needs an image feature provider fed by the real datasets"
+ }
+}

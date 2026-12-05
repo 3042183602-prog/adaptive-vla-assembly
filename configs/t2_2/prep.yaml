@@ -1,0 +1,21 @@
+# T2.2-PREP - history encoder / belief head interfaces (baseline, NOT frozen)
+history_encoder:
+  name: masked_gru_attention_v0
+  hidden: 32
+  out_dim: 64                # [h_last ; attention-pooled h]
+  input: allowlist only -- proprio(30) + action_policy(6) + action_applied(6) + interaction_outcome(1)
+         + episode_boundary(1) = 45 dims; vision is OPTIONAL and only via a provider
+  vision_free_allowed: true  # the encoder must run with no visual input at all
+belief_head:
+  name: linear_gaussian_belief_v0
+  attributes: [clearance_m]  # first supervised target; the interface accepts more
+  output: per-attribute mean / std / confidence, tagged predicted=true
+  supervised_only: true      # labels enter through fit(labels=...) and nowhere else
+  measurement_is_not_prediction: true
+dataset:
+  split_unit: environment_id
+  env_level_split_required: true
+  max_len: 64
+  label_key: clearance_m
+  real_m3_120_data: pipeline compatibility ONLY (120 envs x 1 episode, clearance constant)
+  synthetic_fixtures: allowed, must be labelled synthetic=true
