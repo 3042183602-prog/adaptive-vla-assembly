@@ -20,15 +20,64 @@ import hashlib
 import json
 from dataclasses import asdict, dataclass, field
 
+import numpy as np
+
 from .gap_randomizer import ClearanceSpec, measure_clearance, spec_from_seed, verify_gap
+
+# Domain-separation tags. Each random stream is keyed by (its own seed, ITS OWN tag) only.
+# A stream therefore never depends on any other seed: that is what makes the three sources independent
+# (T2.1.1 requirement D), and it is why changing environment_seed cannot move the robot reset stream.
+_TAG_ENV = 0x5EED1E
+_TAG_ROBOT = 0x5EED2E
+_TAG_EPISODE = 0x5EED3E
 
 
 class EnvironmentError_(RuntimeError):
     pass
 
 
-def _derive(seed: int, tag: str) -> int:
-    return int(hashlib.sha256(("%s|%d" % (tag, int(seed))).encode()).hexdigest()[:12], 16)
+def streams(environment_seed: int, robot_reset_seed: int, episode_seed: int) -> dict:
+    """The three independent SeedSequence sub-streams of one episode.
+
+    environment : physical environment (clearance etc.). Keyed by environment_seed + its own tag.
+    robot_reset : the robot's initial state. Keyed by robot_reset_seed + its own tag.
+    episode     : every other allowed per-episode randomness (dither, camera noise). Keyed by
+                  episode_seed + its own tag.
+
+    No stream is derived from another stream, and none of them mixes two seeds.
+    """
+    return {"environment": np.random.SeedSequence([int(environment_seed), _TAG_ENV]),
+            "robot_reset": np.random.SeedSequence([int(robot_reset_seed), _TAG_ROBOT]),
+            "episode": np.random.SeedSequence([int(episode_seed), _TAG_EPISODE])}
+
+
+def generators(environment_seed: int, robot_reset_seed: int, episode_seed: int):
+    s = streams(environment_seed, robot_reset_seed, episode_seed)
+    return {k: np.random.default_rng(v) for k, v in s.items()}
+
+
+def episode_random_factors(environment_seed: int, robot_reset_seed: int, episode_seed: int) -> dict:
+    """Everything an episode is allowed to randomise BESIDES the environment and the robot reset.
+
+    Drawn from the episode stream ONLY, so these values change when episode_seed changes and are
+    unchanged when robot_reset_seed or environment_seed changes.
+    """
+    g = generators(environment_seed, robot_reset_seed, episode_seed)
+    r = g["episode"]
+    return {"action_dither_sigma": round(float(r.uniform(0.0, 0.01)), 9),
+            "camera_noise_sigma": round(float(r.uniform(0.0, 0.02)), 9),
+            "target_yaw_dither_rad": round(float(r.normal(0.0, 0.002)), 9),
+            "stream": "episode"}
+
+
+def episode_seed_from_index(episode_index: int) -> int:
+    """Fallback episode seed that depends on NOTHING but the episode index.
+
+    It is independent of environment_seed and robot_reset_seed, so the three streams stay disjoint even
+    when the caller does not supply an explicit episode_seed.
+    """
+    import hashlib as _h
+    return int(_h.sha256(("episode_index|%d" % int(episode_index)).encode()).hexdigest()[:12], 16)
 
 
 @dataclass
@@ -72,31 +121,53 @@ class PersistentEnvironment:
 
     # ---------------------------------------------------------------- episodes
     def next_episode(self, robot_reset_seed: int, episode_seed: int | None = None) -> dict:
-        """Start an episode. Only robot-side randomness is drawn here."""
+        """Start an episode.
+
+        T2.1.1: episode_seed is NO LONGER derived from robot_reset_seed.  If the caller does not supply
+        one it falls back to a value that depends only on the episode index, so the three random streams
+        stay disjoint in every case.
+        """
         before = self.params_hash()
         self.episodes_started += 1
         episode_id = "%s_ep%03d" % (self.environment_id, self.episodes_started)
-        ep_seed = _derive(robot_reset_seed, "episode") if episode_seed is None else int(episode_seed)
+        ep_seed = (episode_seed_from_index(self.episodes_started) if episode_seed is None
+                   else int(episode_seed))
+        s = streams(self.environment_seed, int(robot_reset_seed), ep_seed)
         rec = {"environment_id": self.environment_id, "episode_id": episode_id,
                "episode_index": self.episodes_started,
                "environment_seed": self.environment_seed, "robot_reset_seed": int(robot_reset_seed),
                "episode_seed": ep_seed,
-               "initial_robot_state": self._initial_state(int(robot_reset_seed)),
+               "seed_streams": {k: {"entropy": [int(x) for x in v.entropy],
+                                    "spawn_key": [int(x) for x in v.spawn_key],
+                                    "pool_size": int(len(v.pool))} for k, v in s.items()},
+               "initial_robot_state": self.initial_robot_state(int(robot_reset_seed)),
+               "episode_random_factors": episode_random_factors(self.environment_seed,
+                                                               int(robot_reset_seed), ep_seed),
                "clearance_m": self.clearance.target_clearance_m,
                "physical_params_hash_before_reset": before}
         if self.params_hash() != before:
             raise EnvironmentError_("physical parameters changed during robot reset")
         return rec
 
-    def _initial_state(self, robot_reset_seed: int) -> dict:
-        """Deterministic function of robot_reset_seed ONLY (a stand-in with the right independence
-        structure while the simulator is unavailable: 7 joint offsets + a lateral placement offset)."""
-        h = hashlib.sha256(("robot|%d" % robot_reset_seed).encode()).digest()
-        u = [(h[i] / 255.0) * 2.0 - 1.0 for i in range(8)]
+    def initial_robot_state(self, robot_reset_seed: int) -> dict:
+        """Robot initial state: a function of robot_reset_seed ONLY.
+
+        It is drawn from the robot_reset stream, which is keyed by (robot_reset_seed, robot tag) and by
+        nothing else - in particular not by environment_seed, so moving to another environment leaves
+        the robot-reset mechanism untouched (T2.1.1 requirement D).
+        """
+        ss = streams(0, int(robot_reset_seed), 0)["robot_reset"]
+        r = np.random.default_rng(ss)
         s = self.robot_pose_ranges
-        return {"joint_pos_offset_rad": [round(u[i] * s["joint_pos_sigma"], 6) for i in range(7)],
-                "target_xy_offset_m": [round(u[7] * s["target_xy_sigma_m"], 9), 0.0],
-                "source": "derived from robot_reset_seed only"}
+        joints = r.normal(0.0, s["joint_pos_sigma"], 7)
+        target = r.normal(0.0, s["target_xy_sigma_m"], 2)
+        return {"joint_pos_offset_rad": [round(float(x), 9) for x in joints],
+                "target_xy_offset_m": [round(float(x), 12) for x in target],
+                "source": "robot_reset stream = SeedSequence([robot_reset_seed, TAG_ROBOT]), no other seed"}
+
+    # back-compatible alias (T2.1 called it _initial_state)
+    def _initial_state(self, robot_reset_seed: int) -> dict:
+        return self.initial_robot_state(robot_reset_seed)
 
     def factory(self) -> dict:
         return {"environment_id": self.environment_id, "environment_seed": self.environment_seed,

@@ -132,36 +132,39 @@
  },
  "acceptance": {
   "1_clearance_levels_generatable": {
+   "status": "PASS",
    "met": true,
    "evidence": "three levels 20/57/150 um, deterministic from environment_seed, spec hashes recorded"
   },
   "2_measured_clearance_verified": {
-   "met": false,
    "status": "BLOCKED",
+   "met": false,
    "evidence": "no simulation backend: GPU driver is in NVML driver/library mismatch and the USD assets are not on local disk, so the collision geometry cannot be spawned or read"
   },
   "3_multi_episode_per_environment": {
-   "met": true,
-   "evidence": "test A: identical clearance and identical physical-parameter hash across 3 episodes"
+   "status": "PARTIAL",
+   "met": false,
+   "evidence": "test A: clearance and physical-parameter hash identical across 3 episodes (spec level verified); the MEASURED clearance half is BLOCKED, and until it runs the criterion is not fully met"
   },
   "4_reset_does_not_change_physics": {
+   "status": "PASS",
    "met": true
   },
   "5_history_persists_across_episodes": {
+   "status": "PASS",
    "met": true
   },
   "6_history_isolated_between_environments": {
+   "status": "PASS",
    "met": true
   },
   "7_history_recoverable_after_restart": {
+   "status": "PASS",
    "met": true
   },
   "8_frozen_assets_unchanged": {
+   "status": "PASS",
    "met": true
-  },
-  "9_visual_geometric_consistency": {
-   "met": false,
-   "status": "BLOCKED"
   }
  },
  "deliverables": {
@@ -179,6 +182,33 @@
   ],
   "report": "docs/T2.1_PERSISTENT_ENVIRONMENT_REPORT.md"
  },
- "n_met": 7,
- "n_blocked": 2
+ "acceptance_counts": {
+  "n_criteria_total": 8,
+  "n_pass": 6,
+  "n_partial": 1,
+  "n_blocked": 1,
+  "n_fail": 0,
+  "rule": "PASS only when fully met; PARTIAL and BLOCKED are not counted as PASS"
+ },
+ "test_counts": {
+  "t2_1_tests_A_to_G": {
+   "n_total": 7,
+   "n_pass": 5,
+   "n_partial": 1,
+   "n_blocked": 1
+  },
+  "t2_1_1_rng_tests": {
+   "n_total": 5,
+   "n_pass": 5,
+   "label": "A..E of T2.1.1 (vary robot seed / vary episode seed / reproducibility / environment does not touch the robot stream / default episode seed independence)"
+  },
+  "t2_1_1_action_alignment": {
+   "n_total": 1,
+   "n_pass": 1,
+   "verdict": "PASS: EMA shift-1 recursion 7.153e-08, proprio[24:30]==action_ema 0.000e+00, dry-run max elementwise error 0.000e+00 (tol 1e-12)"
+  },
+  "note": "test F (visual/geometric consistency) belongs to the tests, NOT to the acceptance criteria"
+ },
+ "n_met": 6,
+ "n_blocked": 1
 }

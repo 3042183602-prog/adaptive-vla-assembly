@@ -1,0 +1,201 @@
+{
+ "status": "PASS",
+ "pass": true,
+ "sample_1_real_old_episode": {
+  "path": "/home/student4/adaptive_vla_assembly/data/m3_11_0/raw/formal/ep_000/arrays.npz",
+  "n_steps": 149,
+  "ema_recursion_shift1_max_abs_err": 7.152557368605983e-08,
+  "ema_recursion_same_index_max_abs_err": 0.28604841232299805,
+  "proprio_24_30_equals_action_ema_max_abs_err": 0.0,
+  "action_applied_equals_ema_next_step": "by definition; see indices below",
+  "index_table": [
+   {
+    "t": 0,
+    "action_policy[t]": [
+     -1.0,
+     -0.330881,
+     -1.0
+    ],
+    "action_ema[t]": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "proprio[24:30][t][:3]": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "action_ema[t+1] (= action_applied[t])": [
+     -0.2,
+     -0.066176,
+     -0.2
+    ]
+   },
+   {
+    "t": 1,
+    "action_policy[t]": [
+     -1.0,
+     -0.755054,
+     -1.0
+    ],
+    "action_ema[t]": [
+     -0.2,
+     -0.066176,
+     -0.2
+    ],
+    "proprio[24:30][t][:3]": [
+     -0.2,
+     -0.066176,
+     -0.2
+    ],
+    "action_ema[t+1] (= action_applied[t])": [
+     -0.36,
+     -0.203952,
+     -0.36
+    ]
+   },
+   {
+    "t": 2,
+    "action_policy[t]": [
+     -0.872868,
+     -1.0,
+     -1.0
+    ],
+    "action_ema[t]": [
+     -0.36,
+     -0.203952,
+     -0.36
+    ],
+    "proprio[24:30][t][:3]": [
+     -0.36,
+     -0.203952,
+     -0.36
+    ],
+    "action_ema[t+1] (= action_applied[t])": [
+     -0.462574,
+     -0.363161,
+     -0.488
+    ]
+   },
+   {
+    "t": 147,
+    "action_policy[t]": [
+     -0.226798,
+     -1.0,
+     -1.0
+    ],
+    "action_ema[t]": [
+     -0.194926,
+     -1.0,
+     -1.0
+    ],
+    "proprio[24:30][t][:3]": [
+     -0.194926,
+     -1.0,
+     -1.0
+    ],
+    "action_ema[t+1] (= action_applied[t])": [
+     -0.201301,
+     -1.0,
+     -1.0
+    ]
+   }
+  ]
+ },
+ "sample_2_new_dry_run": {
+  "store_root": "/home/student4/results/t2_1/_dryrun_store",
+  "environment_id": "envDry",
+  "episode_id": "envDry_ep001",
+  "n_transitions_written": 5,
+  "timesteps": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "worst_abs_error_vs_source": {
+   "policy": 0.0,
+   "ema": 0.0,
+   "applied_vs_ema_next": 0.0,
+   "proprio": 0.0,
+   "next_proprio": 0.0
+  },
+  "action_applied_index_rule": "action_applied[t] == action_ema[t+1] (checked elementwise)",
+  "sample_rows": [
+   {
+    "t": 0,
+    "action_policy[t][:3]": [
+     -1.0,
+     -0.33088135719299316,
+     -1.0
+    ],
+    "action_ema[t][:3]": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "action_applied[t][:3]": [
+     -0.20000000298023224,
+     -0.06617627292871475,
+     -0.20000000298023224
+    ],
+    "action_ema[t+1][:3]": [
+     -0.2,
+     -0.06617627,
+     -0.2
+    ]
+   },
+   {
+    "t": 1,
+    "action_policy[t][:3]": [
+     -1.0,
+     -0.7550536394119263,
+     -1.0
+    ],
+    "action_ema[t][:3]": [
+     -0.20000000298023224,
+     -0.06617627292871475,
+     -0.20000000298023224
+    ],
+    "action_applied[t][:3]": [
+     -0.36000001430511475,
+     -0.20395176112651825,
+     -0.36000001430511475
+    ],
+    "action_ema[t+1][:3]": [
+     -0.36000001,
+     -0.20395176,
+     -0.36000001
+    ]
+   },
+   {
+    "t": 2,
+    "action_policy[t][:3]": [
+     -0.8728676438331604,
+     -1.0,
+     -1.0
+    ],
+    "action_ema[t][:3]": [
+     -0.36000001430511475,
+     -0.20395176112651825,
+     -0.36000001430511475
+    ],
+    "action_applied[t][:3]": [
+     -0.4625735282897949,
+     -0.3631614148616791,
+     -0.4880000352859497
+    ],
+    "action_ema[t+1][:3]": [
+     -0.46257353,
+     -0.36316141,
+     -0.48800004
+    ]
+   }
+  ]
+ },
+ "conclusion": "the new pipeline stores the three action arrays with their original meanings and the original index: action_policy[t] and action_ema[t] at index t, and action_applied[t] = action_ema[t+1]. Nothing was re-indexed, reordered or re-filtered, and the EMA filter is not baked into any target.",
+ "verdict": "PASS: EMA shift-1 recursion 7.153e-08, proprio[24:30]==action_ema 0.000e+00, dry-run max elementwise error 0.000e+00 (tol 1e-12)",
+ "tolerance_m": 1e-12
+}
