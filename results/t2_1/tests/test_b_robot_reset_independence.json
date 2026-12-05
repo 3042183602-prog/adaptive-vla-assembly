@@ -12,19 +12,19 @@
   "seed_decoupling": "environment_seed -> clearance only; robot_reset_seed -> initial state only; episode_seed derived from robot_reset_seed",
   "sample_state": {
    "joint_pos_offset_rad": [
-    -0.004784,
-    0.019686,
-    -0.012157,
-    -0.016078,
-    -0.00949,
-    0.014824,
-    -0.001647
+    -0.023130324,
+    0.017995099,
+    0.022642394,
+    -0.011870657,
+    -0.001438923,
+    -0.030119273,
+    -0.020798579
    ],
    "target_xy_offset_m": [
-    -0.000429412,
-    0.0
+    0.000446967427,
+    -0.000306117219
    ],
-   "source": "derived from robot_reset_seed only"
+   "source": "robot_reset stream = SeedSequence([robot_reset_seed, TAG_ROBOT]), no other seed"
   }
  }
 }
