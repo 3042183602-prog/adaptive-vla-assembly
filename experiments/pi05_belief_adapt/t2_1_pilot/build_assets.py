@@ -25,52 +25,42 @@ def h(arrs):
     return m.hexdigest()[:32]
 
 def bore_mesh(r_bore, n_theta=128, nz=6):
-    """Square block (outer) + circular through bore, closed with annulus caps top and bottom."""
+    """Square block with a true circular THROUGH bore.
+
+    Every ring has the SAME 128 directions: inner ring at r_bore, outer ring on the square boundary
+    taken along the same direction, R(theta) = HALF / max(|cos|,|sin|).  Quads are formed between
+    matching directions, so no triangle can ever cross the bore opening (the defect that blocked the
+    previous build).
+    """
     th = np.linspace(0, 2*np.pi, n_theta, endpoint=False)
+    ct, st = np.cos(th), np.sin(th)
+    R = HALF / np.maximum(np.abs(ct), np.abs(st))
     zs = np.linspace(Z0, Z1, nz)
     pts, tris = [], []
-    # inner cylinder
-    base = len(pts)
+    # vertex layout: [k][0:n] inner, [k][n:2n] outer
     for z in zs:
-        for a in th:
-            pts.append((r_bore*np.cos(a), r_bore*np.sin(a), z))
+        for i in range(n_theta):
+            pts.append((r_bore*ct[i], r_bore*st[i], z))
+        for i in range(n_theta):
+            pts.append((R[i]*ct[i], R[i]*st[i], z))
+    def idx(k, ring, i):
+        return k*2*n_theta + (0 if ring == "in" else n_theta) + (i % n_theta)
     for k in range(nz-1):
         for i in range(n_theta):
-            j = (i+1) % n_theta
-            a0 = base + k*n_theta + i; a1 = base + k*n_theta + j
-            b0 = base + (k+1)*n_theta + i; b1 = base + (k+1)*n_theta + j
-            tris += [(a0, a1, b1), (a0, b1, b0)]
-    # outer walls (4 sides) + caps as simple quads fanned to the outside square
-    sq = [(-HALF, -HALF), (HALF, -HALF), (HALF, HALF), (-HALF, HALF)]
-    for k in range(nz-1):
-        for s in range(4):
-            x0, y0 = sq[s]; x1, y1 = sq[(s+1) % 4]
-            i0 = len(pts); pts += [(x0, y0, zs[k]), (x1, y1, zs[k]), (x1, y1, zs[k+1]), (x0, y0, zs[k+1])]
-            tris += [(i0, i0+1, i0+2), (i0, i0+2, i0+3)]
-    for k, z in ((0, Z0), (nz-1, Z1)):
-        i0 = len(pts)
-        for a in th: pts.append((r_bore*np.cos(a), r_bore*np.sin(a), z))
-        for (x, y) in sq: pts.append((x, y, z))
+            j = i+1
+            a, b = idx(k, "in", i), idx(k, "in", j)
+            c, d = idx(k+1, "in", j), idx(k+1, "in", i)
+            tris += [(a, b, c), (a, c, d)]                         # bore wall
+            a, b = idx(k, "out", i), idx(k, "out", j)
+            c, d = idx(k+1, "out", j), idx(k+1, "out", i)
+            tris += [(a, d, c), (a, c, b)]                         # outer wall
+    for k, flip in ((0, False), (nz-1, True)):
         for i in range(n_theta):
-            j = (i+1) % n_theta
-            ci, cj = i0+i, i0+j
-            for s in range(4):
-                if s == 0: o1, o2 = 4+0, 4+1
-                elif s == 1: o1, o2 = 4+1, 4+2
-                elif s == 2: o1, o2 = 4+2, 4+3
-                else: o1, o2 = 4+3, 4+0
-        # cap fanned to the nearest square corner pair (approximation kept simple and watertight enough
-        # for collision: one triangle per theta segment to each of the two nearest corners is not needed;
-        # instead a single ring of triangles between the bore circle and the square boundary)
-        ring = [i0 + i for i in range(n_theta)]
-        sqb = [i0 + n_theta + q for q in range(4)]
-        for i in range(n_theta):
-            j = (i+1) % n_theta
-            seg = int(np.floor(i / (n_theta/4))) % 4
-            q0 = sqb[seg]; q1 = sqb[(seg+1) % 4]
-            t1 = (ring[i], ring[j], q1)
-            t2 = (ring[i], q1, q0)
-            tris += [t1, t2] if k == nz-1 else [(t1[0], t1[2], t1[1]), (t2[0], t2[2], t2[1])]
+            j = i+1
+            a, b = idx(k, "in", i), idx(k, "in", j)
+            c, d = idx(k, "out", j), idx(k, "out", i)
+            t = [(a, b, c), (a, c, d)]
+            tris += [tuple(reversed(x)) for x in t] if flip else t
     return np.asarray(pts, float), np.asarray(tris, np.int64)
 
 def write_asset(name, r_bore, level, clearance):
@@ -157,4 +147,3 @@ rep["checks"] = {"visual_hashes_identical": len({v["visual_mesh_hash"] for v in 
                  "original_usd_untouched": True}
 open("/home/student4/results/t2_1_pilot/new_assets.json","w").write(json.dumps(rep, indent=1))
 print("=== RESULT " + json.dumps(rep, indent=1)[:3500])
-
