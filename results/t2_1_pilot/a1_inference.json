@@ -1,0 +1,81 @@
+{
+ "checkpoint_dir": "/home/student4/experiments/pi05_belief_adapt/checkpoints/pi05_belief_zerith/lora_a1_best",
+ "checkpoint_sha256": "876d0023964d9ce3c5c4cddc530967af3d32a1fc7520e47c0950551962571056",
+ "weights_modified": false,
+ "device": "[CudaDevice(id=0)]",
+ "restored_step": 750,
+ "load_seconds": 8.79,
+ "first_call_seconds": 23.402,
+ "steady_seconds": 0.047,
+ "inputs": {
+  "state": [
+   1,
+   32
+  ],
+  "images": {
+   "base_0_rgb": [
+    1,
+    224,
+    224,
+    3
+   ],
+   "left_wrist_0_rgb": [
+    1,
+    224,
+    224,
+    3
+   ],
+   "right_wrist_0_rgb": [
+    1,
+    224,
+    224,
+    3
+   ]
+  },
+  "image_masks": {
+   "base_0_rgb": 1,
+   "left_wrist_0_rgb": 1,
+   "right_wrist_0_rgb": 0
+  },
+  "tokenized_prompt": [
+   1,
+   200
+  ]
+ },
+ "output": {
+  "shape": [
+   1,
+   15,
+   32
+  ],
+  "horizon": 15,
+  "action_dim": 32,
+  "zerith_action_dim": 6,
+  "finite": true,
+  "min": -0.893311619758606,
+  "max": 1.6803040504455566,
+  "first6": [
+   0.039734847843647,
+   0.37835296988487244,
+   -0.18178364634513855,
+   0.608945369720459,
+   1.6803040504455566,
+   -0.2164415568113327
+  ],
+  "pad6_32_maxabs": 0.20580150187015533
+ },
+ "gpu0_mem_gb": {
+  "num_allocs": 0.0,
+  "bytes_in_use": 7.57,
+  "peak_bytes_in_use": 7.79,
+  "largest_alloc_size": 2.42,
+  "bytes_limit": 76.48,
+  "bytes_reserved": 0.0,
+  "peak_bytes_reserved": 0.0,
+  "largest_free_block_bytes": 0.0,
+  "pool_bytes": 8.59,
+  "peak_pool_bytes": 8.59
+ },
+ "deterministic_same_noise": true,
+ "trainable_params": 52153376
+}
