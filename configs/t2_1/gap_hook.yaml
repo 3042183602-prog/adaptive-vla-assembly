@@ -1,0 +1,16 @@
+# T2.1.2 / Workstream A - gap randomisation hook configuration
+# The switch is OFF by default. With it off, environment creation is bit-for-bit the stock behaviour and
+# the clearance is recorded as NOMINAL_ONLY.
+gap_hook:
+  enabled: false                 # <-- explicit switch; requires an authorised collection run to be True
+  backend: isaac                 # isaac | usd_file
+  levels_source: configs/t2_1/persistent_environment_contract.yaml
+  tolerance_m: 0.000002          # 2 um = the resolution the asset diameters are specified at
+  collision_only: true           # only the hole inner wall collision geometry may be touched
+  visual_scale: 1.0              # appearance untouched
+  touch_peg: false               # forbidden to be true
+  assert_source_unmodified: true # hash the source USD before/after and fail if it changed
+  note: >
+    The hook modifies the INSTANTIATED stage (runtime prim transform on the hole's collision API prims),
+    never the USD file on disk. It never touches the visual mesh, the peg, the robot or any other
+    physical parameter.

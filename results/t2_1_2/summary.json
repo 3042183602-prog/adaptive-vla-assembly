@@ -1,0 +1,52 @@
+{
+ "milestone": "PI05-BELIEF-ADAPT-T2.1.2",
+ "workstream": "A / gap randomisation hook",
+ "scope": "code integration + CPU tests + dry run; NO formal collection, NO pilot",
+ "hook": {
+  "config_file": "configs/t2_1/gap_hook.yaml",
+  "enabled_by_default": false,
+  "what_it_mutates": "hole inner-wall COLLISION geometry on the instantiated stage only",
+  "what_it_never_touches": [
+   "source USD file on disk",
+   "visual mesh (scale 1.0)",
+   "the peg",
+   "the robot",
+   "any other physical parameter"
+  ],
+  "guards": [
+   "touch_peg must stay false",
+   "collision_only must stay true",
+   "source USD SHA256 recorded before/after and compared"
+  ]
+ },
+ "tests": {
+  "workstream": "A / gap randomisation hook",
+  "n": 8,
+  "n_pass": 8,
+  "tests": {
+   "off": true,
+   "blocked": true,
+   "tight": true,
+   "nominal": true,
+   "loose": true,
+   "sim": true,
+   "geom": true,
+   "forbid": true
+  },
+  "simulator_dependent": {
+   "real_measurement_from_spawned_geometry": "BLOCKED",
+   "synthetic_measurement_path": "PASS (labelled test double)"
+  }
+ },
+ "clearance_path": {
+  "nominal": "always available",
+  "measured": "BLOCKED without a spawnable collision mesh (NVML driver mismatch + assets not on local disk); measured_clearance stays null and verification.verified stays false",
+  "measurement_math": "pe_lib.gap_hook.measure_inner_radius_from_points (pure function, 2nd percentile of the radial profile inside the middle z band)"
+ },
+ "status": {
+  "n_tests": 8,
+  "n_pass": 8,
+  "real_measurement": "BLOCKED",
+  "synthetic_measurement_path": "PASS"
+ }
+}
