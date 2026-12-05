@@ -1,0 +1,65 @@
+{
+ "milestone": "T2.1 pilot gate (executed 2026-12-04)",
+ "verdict": "PILOT NOT STARTED - one external blocker",
+ "checks": {
+  "1_torch_cuda_is_available": {
+   "ok": true,
+   "torch": "2.7.1+cu126 (/dev/shm/pi05_venv)",
+   "note": "NVML warning only; driver usable"
+  },
+  "1b_torch_kernel_pi05_venv": {
+   "ok": false,
+   "error": "sm_120 not in torch 2.7.1+cu126 build (<=sm_90)",
+   "consequence": "the pi0.5 venv cannot run CUDA kernels on this card; the Isaac venv can"
+  },
+  "1c_torch_isaac_venv": {
+   "ok": true,
+   "torch": "2.11.0+cu128",
+   "cuda": "12.8",
+   "device": "NVIDIA RTX PRO 6000 Blackwell"
+  },
+  "2_cuda_kernel_executes": {
+   "ok": true,
+   "evidence": "512x512 matmul on cuda:0, sum=1248.9769287109375, torch.cuda.synchronize() ok"
+  },
+  "3_isaac_headless_min_sim": {
+   "ok": true,
+   "evidence": "AppLauncher(headless, device=cuda:0) + IsaacContrib-Factory-PegInsert-Direct + env.reset() + 3 env.step()",
+   "step_dt": 0.06666666666666667
+  },
+  "4_usd_assets_accessible": {
+   "ok": true,
+   "hole": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "peg": ".../factory_peg_8mm.usd",
+   "stage_prim": "/World/envs/env_0/FixedAsset"
+  },
+  "5_collision_geometry_readable": {
+   "ok": true,
+   "mesh_prim": "/World/envs/env_0/FixedAsset/forge_hole_8mm/forge_hole_8mm/mesh",
+   "n_points": 1897,
+   "collision_api": true,
+   "r_max_m": 0.028284270615259174,
+   "r_min_m": 2.755460112566604e-19
+  },
+  "6_visual_collision_separable": {
+   "ok": false,
+   "evidence": "the fixed asset contains exactly ONE Mesh prim and it carries CollisionAPI: tree = [forge_hole_8mm > forge_hole_8mm > mesh[CollisionAPI][Mesh], FixedJoint]. There is no separate collision-only prim.",
+   "consequence": "scaling the bore to change clearance also changes the rendered appearance; the frozen contract requires the visual mesh to stay independent"
+  }
+ },
+ "blocker": {
+  "id": "B-visual-collision-coupled",
+  "what": "the frozen factory_hole_8mm.usd has one mesh serving both visual and collision",
+  "who_must_provide": "project owner / asset maintainer",
+  "options": [
+   "A) authorise a collision-only replacement mesh prim (disable collision on the visual mesh, spawn a procedural bore-wall collider with the target radius). This changes how the environment instantiates the asset, i.e. it is an environment modification and needs explicit permission.",
+   "B) provide a hole asset with separate visual and collision geometry at the three clearance levels (20/57/150 um)."
+  ]
+ },
+ "not_started_for_this_reason": "36-episode pilot; running it without a verifiable step change in clearance would produce 36 episodes that are all the SAME physical environment at the nominal 57 um, which is exactly what T2.0 proved cannot support cross-episode belief.",
+ "preserved": [
+  "/tmp/t21_probe.log",
+  "/tmp/t21_probe2.log",
+  "/home/student4/IsaacLab/logs (untouched)"
+ ]
+}
