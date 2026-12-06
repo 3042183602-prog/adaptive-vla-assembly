@@ -1,0 +1,146 @@
+{
+ "stage": "T2.1.3",
+ "fixture": "frozen Factory hole assets + derived convex-hull peg",
+ "measurement_source": "live Isaac Sim stage after env reset; collision mesh points transformed by measured body pose",
+ "shared_world_pose": {
+  "pos_w": [
+   0.5684826970100403,
+   -0.01813623309135437,
+   0.07985081523656845
+  ],
+  "quat_xyzw": [
+   8.324330807996105e-14,
+   1.8608812407672204e-14,
+   0.11295120418071747,
+   -0.993600606918335
+  ]
+ },
+ "axes": {
+  "a_h": [
+   -1.817459082934899e-14,
+   1.6962497839991778e-13,
+   1.0
+  ],
+  "a_p_controlled": [
+   -1.817459082934899e-14,
+   1.6962497839991778e-13,
+   1.0
+  ],
+  "a_p_at_reset_before_placement": [
+   -0.008806244341112181,
+   0.007359374834146531,
+   0.9999341426627333
+  ]
+ },
+ "peg_tip": {
+  "world_pos_w": [
+   0.5684826970100401,
+   -0.018136233091352504,
+   0.0908508156090975
+  ],
+  "axial_m": 0.01100000037252904
+ },
+ "bore_bottom_plane": {
+  "point_w": [
+   0.5684826970100403,
+   -0.01813623309135488,
+   0.0768508152104914
+  ],
+  "normal": [
+   -1.817459082934899e-14,
+   1.6962497839991778e-13,
+   1.0
+  ],
+  "axial_m": -0.0030000000260770395
+ },
+ "bore_top_plane": {
+  "point_w": [
+   0.5684826970100398,
+   -0.01813623309135013,
+   0.1048508156090975
+  ],
+  "normal": [
+   -1.817459082934899e-14,
+   1.6962497839991778e-13,
+   1.0
+  ],
+  "axial_m": 0.02500000037252904
+ },
+ "axial": {
+  "bore_length_m": 0.02800000039860608,
+  "insertion_depth_m": 0.014,
+  "measured_tip_axial_m": 0.011000014841556549,
+  "measured_bottom_gap_m": 0.014000014867633588,
+  "measured_wall_overlap_m": 0.013999985530972491,
+  "peg_length_m": 0.050076878245010614,
+  "gap_exceeds_1mm": true,
+  "overlap_exceeds_1mm": true
+ },
+ "per_level": {
+  "tight": {
+   "hole_usd": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/factory/hole_factory_tight.usd",
+   "hole_sha256": "f56e2c72d1fcdf7e7a689631ce94932c9040567571e78290bf92e50e1185b988",
+   "bore_radius_mm": 4.013,
+   "nominal_clearance_um": 20.0,
+   "hole_mesh_points": 1536,
+   "hole_geom_sha256": "fee48f90d9a0fe6961e69b717bbb57c16ca9f308f05098c33a19ed5069cf6408",
+   "live_sdf_resolution": [
+    "8192"
+   ],
+   "live_sdf_margin": [
+    "0.0"
+   ],
+   "gate": "PASS"
+  },
+  "nominal": {
+   "hole_usd": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/factory/hole_factory_nominal.usd",
+   "hole_sha256": "9a64f78e2b283a7dcf7d1265c7fbd32db3cc3e8e62f50fa2326061eeb517d57e",
+   "bore_radius_mm": 4.05,
+   "nominal_clearance_um": 57.0,
+   "hole_mesh_points": 1536,
+   "hole_geom_sha256": "3e9e91ac3aa88d21724881de27aafd65bc1e5c880669cf0ab594f6546dfc68ab",
+   "live_sdf_resolution": [
+    "8192"
+   ],
+   "live_sdf_margin": [
+    "0.0"
+   ],
+   "gate": "PASS"
+  },
+  "loose": {
+   "hole_usd": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/factory/hole_factory_loose.usd",
+   "hole_sha256": "f9d78bf83efb1f8d0179747afa8535bff95fd4afc1acdee83979f63414c284fc",
+   "bore_radius_mm": 4.143,
+   "nominal_clearance_um": 150.0,
+   "hole_mesh_points": 1536,
+   "hole_geom_sha256": "6ee28268fa7dd549b4282179e7e8ac05da0577deaf34578d8be8aac97406ad9f",
+   "live_sdf_resolution": [
+    "8192"
+   ],
+   "live_sdf_margin": [
+    "0.0"
+   ],
+   "gate": "PASS"
+  }
+ },
+ "live_collision_provenance": {
+  "hole": "frozen file; live collider SDF resolution 8192, margin 0.0, 1536 points",
+  "peg": "derived from stock factory_peg_8mm.usd; 1154 mesh points identical; collision approximation convexHull",
+  "stock_peg_live_sdf": {
+   "resolution": [
+    "256"
+   ],
+   "margin": [
+    "0.009999999776482582"
+   ],
+   "why_it_matters": "stock peg SDF at 256 / 0.01 cannot resolve 20-57 um; diagnosed cause of old zero-offset contact"
+  }
+ },
+ "frozen_assets_unchanged": {
+  "tight_sha256": "f56e2c72d1fcdf7e7a689631ce94932c9040567571e78290bf92e50e1185b988",
+  "nominal_sha256": "9a64f78e2b283a7dcf7d1265c7fbd32db3cc3e8e62f50fa2326061eeb517d57e",
+  "loose_sha256": "f9d78bf83efb1f8d0179747afa8535bff95fd4afc1acdee83979f63414c284fc",
+  "stock_peg_sha256": "b5040c8c639f3dc0731adfb6022c0d63383b7550354e413dc24e7417b600869d"
+ },
+ "axes_note": "a_p_controlled is the peg axis after deterministic placement; it is the hole axis. a_p_at_reset_before_placement is the stock held pose at reset and is not used by the matrix."
+}
