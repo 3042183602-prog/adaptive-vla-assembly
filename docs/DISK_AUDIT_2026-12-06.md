@@ -178,3 +178,15 @@ find ~/.cache/huggingface/datasets/parquet -size 514311024c -print0 | xargs -0 m
   **不能用前者外推后者** —— 开跑前必须实测单集墙钟。
 - 风险：这台机是 **99%、14 用户共享**的盘。我们的 55 GB 随时可能被别人吃掉，
   所以"够"不等于"稳"。若要让它稳，删 `ComfyUI-MiniMaxH3`（40 GB）→ **95 GB**，即对 D 规模也有 3.5 倍余量。
+
+### 8.1 已执行（2026-12-06 第二轮，经用户明确授权）
+
+| 操作 | 结果 |
+|---|---|
+| 删除 `/home/student4/ComfyUI-MiniMaxH3` | 释放 **42,122,989,568 B = 39.2 GiB** |
+| 删除前保全 | `output/`（4 文件）、`input/`（1）、`user/`（2）、`custom_nodes/`（3）共 **7.5 MB / 10 文件** → `/home/student4/comfyui_minimaxh3_removed_2026-12-06/`，`diff -r` 四目录逐一比对 **全部 OK** 后才删除 |
+| 删除前确认 | 无 8188 端口监听；`models/` 40 GB = diffusion 20 GB + text_encoders 15 GB + vae 3.2 GB + loras 1.9 GB，均为公开权重；`custom_nodes` 只有上游示例（`websocket_image_save.py`、`example_node.py.example`） |
+| 未删除 | `/home/student4/comfyui-h3-venv`（803 MB，未获授权，仍然存在） |
+
+**磁盘状态累计：14 GB → 55 GB → 94 GB 可用（98%）；`/home/student4` 230 GB → 148 GB。**
+两轮合计释放 **83.0 GiB**。以第 9 节最激进的 D 规模（2000 集含 RGB+depth = 26.8 GB）计，仍有 **3.5 倍余量**。
