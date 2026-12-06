@@ -1,0 +1,85 @@
+{
+  "stage": "T2.2.4_history_content_control",
+  "fold": "validation",
+  "test_used": false,
+  "rows": [
+    {
+      "seed": 0,
+      "weights": "A_no_history",
+      "content": "repeat_current",
+      "val_mse_normalized": 0.1069024088862422
+    },
+    {
+      "seed": 0,
+      "weights": "A_no_history",
+      "content": "history",
+      "val_mse_normalized": 0.13393369451299444
+    },
+    {
+      "seed": 0,
+      "weights": "B_history",
+      "content": "repeat_current",
+      "val_mse_normalized": 0.11268441369225671
+    },
+    {
+      "seed": 0,
+      "weights": "B_history",
+      "content": "history",
+      "val_mse_normalized": 0.10610669683049749
+    },
+    {
+      "seed": 1,
+      "weights": "A_no_history",
+      "content": "repeat_current",
+      "val_mse_normalized": 0.10569545241805527
+    },
+    {
+      "seed": 1,
+      "weights": "A_no_history",
+      "content": "history",
+      "val_mse_normalized": 0.13295117054615652
+    },
+    {
+      "seed": 1,
+      "weights": "B_history",
+      "content": "repeat_current",
+      "val_mse_normalized": 0.11078371214079069
+    },
+    {
+      "seed": 1,
+      "weights": "B_history",
+      "content": "history",
+      "val_mse_normalized": 0.10395771461922128
+    },
+    {
+      "seed": 2,
+      "weights": "A_no_history",
+      "content": "repeat_current",
+      "val_mse_normalized": 0.10436549659247871
+    },
+    {
+      "seed": 2,
+      "weights": "A_no_history",
+      "content": "history",
+      "val_mse_normalized": 0.13031491230915976
+    },
+    {
+      "seed": 2,
+      "weights": "B_history",
+      "content": "repeat_current",
+      "val_mse_normalized": 0.11252472737171987
+    },
+    {
+      "seed": 2,
+      "weights": "B_history",
+      "content": "history",
+      "val_mse_normalized": 0.10460958738584776
+    }
+  ],
+  "b_weights_delta_history_minus_repeat_current": {
+    "0": -0.006577716861759217,
+    "1": -0.006825997521569413,
+    "2": -0.007915139985872108
+  },
+  "interpretation": "Negative B delta means B weights do better with real history than with current-token repetition on validation; this confirms the history path is used even though test gains are not significant."
+}

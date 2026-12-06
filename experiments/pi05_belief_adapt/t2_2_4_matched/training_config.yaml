@@ -1,0 +1,131 @@
+stage: T2.2.4_matched_history_ablation
+single_question: After strict architecture matching, does causal history j<t still
+  add anything to next_proprio prediction beyond current proprio_t and action_applied_t?
+seeds:
+- 0
+- 1
+- 2
+device: cpu
+cuda_used: false
+cpu_threads: 8
+torch_version: 2.7.1+cu126
+numpy_version: 1.26.4
+data:
+  dataset_npz: /home/student4/experiments/pi05_belief_adapt/t2_2_2_pretrain/dataset.npz
+  dataset_npz_sha256: 4768d09985f94176f046784ec2944320f01829d836c1fa7a3813a5c6710fe7f7
+  dataset_manifest: /home/student4/experiments/pi05_belief_adapt/t2_2_4_matched/dataset_manifest.json
+  train_transitions: 12432
+  val_transitions: 1776
+  test_transitions: NOT LOADED BY train.py; evaluated once per seed by evaluate.py
+  history_window: 32
+  sequence_length: 33
+  token_dim: 96
+  decision_dim: 36
+  target_dim: 30
+  normalization: per-dim train-fold-only mean/std; verified in dataset_manifest.json
+split:
+  reused_t2_2_2: true
+  seed: 0
+  unit: environment_id (== episode_id)
+  counts:
+    train: 84
+    val: 12
+    test: 24
+  no_re_randomisation: true
+optimization:
+  optimizer: Adam
+  lr: 0.001
+  betas:
+  - 0.9
+  - 0.999
+  eps: 1.0e-08
+  batch_size: 64
+  max_epochs: 100
+  early_stopping_monitor: validation normalised MSE
+  early_stopping_patience: 15
+  checkpoint_selection: best validation loss
+strict_architecture_matching:
+  shared_modules: E_proprio(30->64)+ReLU; E_action(6->32)+ReLU; GRU(96->64); head(64->128->30)
+  same_initial_weights_per_seed: true
+  state_dict_key_sets_identical: true
+  parameter_counts_exactly_equal: true
+  n_params_a: 45502
+  n_params_b: 45502
+  sequence_length: 33
+  mask: identical mask tensor for A and B; 1 on valid 0..m-1
+  difference: token content only
+models:
+  A_no_history:
+    label: 'Model A: current token repeated, no history content'
+    architecture: E_proprio 30->64+ReLU; E_action 6->32+ReLU; token 96; GRU(96->64);
+      head 64->128+ReLU->30; sequence length 33; valid steps are current_token repeated,
+      no history
+    n_params: 45502
+    seeds:
+    - 0
+    - 1
+    - 2
+    best_epoch_by_seed:
+      '0': 21
+      '1': 24
+      '2': 20
+    best_val_loss_by_seed:
+      '0': 0.1069024088862422
+      '1': 0.10569545241805527
+      '2': 0.10436549659247871
+    epochs_run_by_seed:
+      '0': 36
+      '1': 39
+      '2': 35
+    wall_time_s_by_seed:
+      '0': 41.759
+      '1': 44.817
+      '2': 40.696
+    checkpoint_sha256_by_seed:
+      '0': fae37b42ff432d58e2d6353777f02c2bfdeab760d73772fd9c9520639a580eb7
+      '1': fe1596ce2d6b25535413661726da82a1cd8d06f80e33cdd71fc0dde0fc6b10c5
+      '2': 937ca6bd38ae9949a17f8a456bc793add6ca89c21712e738ce5c2355ba682cd9
+  B_history:
+    label: 'Model B: strict causal history j<t plus current token'
+    architecture: E_proprio 30->64+ReLU; E_action 6->32+ReLU; token 96; GRU(96->64);
+      head 64->128+ReLU->30; sequence length 33; positions 0..m-2 are strict history
+      j<t, then current_token
+    n_params: 45502
+    seeds:
+    - 0
+    - 1
+    - 2
+    best_epoch_by_seed:
+      '0': 24
+      '1': 17
+      '2': 20
+    best_val_loss_by_seed:
+      '0': 0.10610669683049749
+      '1': 0.10395771461922128
+      '2': 0.10460958738584776
+    epochs_run_by_seed:
+      '0': 39
+      '1': 32
+      '2': 35
+    wall_time_s_by_seed:
+      '0': 47.091
+      '1': 40.07
+      '2': 42.295
+    checkpoint_sha256_by_seed:
+      '0': f04b1f9ca56ff8060b06ca6e2f23898d85182a944da59a17460193344501f8fd
+      '1': c4708cb05ef77022c2299e8dbfbe60434eb1dc1cba83a31204412bf2a3594e36
+      '2': 6dc14925fed7de266a7b8597cfa80c1d417845324bace2bc1c813b390c62fdb6
+wall_clock_training_seconds:
+  per_run:
+    A_no_history_seed0: 41.759
+    B_history_seed0: 47.091
+    A_no_history_seed1: 44.817
+    B_history_seed1: 40.07
+    A_no_history_seed2: 40.696
+    B_history_seed2: 42.295
+  total_all_runs: 256.728
+training_history_csv: /home/student4/experiments/pi05_belief_adapt/t2_2_4_matched/training_history.csv
+training_runs_json: /home/student4/experiments/pi05_belief_adapt/t2_2_4_matched/training_runs.json
+architecture_check_json: /home/student4/experiments/pi05_belief_adapt/t2_2_4_matched/architecture_check.json
+test_policy: The T2.2.2 test environments are never loaded by train.py; test metrics
+  are produced exactly once per seed by evaluate.py and are not used for selection.

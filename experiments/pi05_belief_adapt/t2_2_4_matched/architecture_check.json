@@ -1,0 +1,190 @@
+{
+  "stage": "T2.2.4_architecture_check",
+  "seeds": {
+    "0": {
+      "state_dict_key_sets_identical": true,
+      "state_dict_keys": [
+        "proprio_encoder.0.weight",
+        "proprio_encoder.0.bias",
+        "action_encoder.0.weight",
+        "action_encoder.0.bias",
+        "gru.weight_ih_l0",
+        "gru.weight_hh_l0",
+        "gru.bias_ih_l0",
+        "gru.bias_hh_l0",
+        "head.0.weight",
+        "head.0.bias",
+        "head.2.weight",
+        "head.2.bias"
+      ],
+      "n_params_a": 45502,
+      "n_params_b": 45502,
+      "parameter_counts_exactly_equal": true,
+      "initial_state_dict_max_abs_diff": 0.0,
+      "initial_weights_identical": true,
+      "sequence_shape_a": [
+        64,
+        33,
+        96
+      ],
+      "sequence_shape_b": [
+        64,
+        33,
+        96
+      ],
+      "sequence_shapes_identical": true,
+      "mask_shape_a": [
+        64,
+        33
+      ],
+      "mask_shape_b": [
+        64,
+        33
+      ],
+      "masks_elementwise_identical": true,
+      "lengths_identical": true,
+      "valid_steps_min": 1,
+      "valid_steps_max": 33,
+      "padded_positions_exactly_zero_a": true,
+      "padded_positions_exactly_zero_b": true,
+      "n_samples_with_different_token_content": 63,
+      "n_samples_with_history": 63,
+      "output_shape_a": [
+        64,
+        30
+      ],
+      "output_shape_b": [
+        64,
+        30
+      ],
+      "output_shapes_identical": true,
+      "outputs_finite": true,
+      "passed": true
+    },
+    "1": {
+      "state_dict_key_sets_identical": true,
+      "state_dict_keys": [
+        "proprio_encoder.0.weight",
+        "proprio_encoder.0.bias",
+        "action_encoder.0.weight",
+        "action_encoder.0.bias",
+        "gru.weight_ih_l0",
+        "gru.weight_hh_l0",
+        "gru.bias_ih_l0",
+        "gru.bias_hh_l0",
+        "head.0.weight",
+        "head.0.bias",
+        "head.2.weight",
+        "head.2.bias"
+      ],
+      "n_params_a": 45502,
+      "n_params_b": 45502,
+      "parameter_counts_exactly_equal": true,
+      "initial_state_dict_max_abs_diff": 0.0,
+      "initial_weights_identical": true,
+      "sequence_shape_a": [
+        64,
+        33,
+        96
+      ],
+      "sequence_shape_b": [
+        64,
+        33,
+        96
+      ],
+      "sequence_shapes_identical": true,
+      "mask_shape_a": [
+        64,
+        33
+      ],
+      "mask_shape_b": [
+        64,
+        33
+      ],
+      "masks_elementwise_identical": true,
+      "lengths_identical": true,
+      "valid_steps_min": 1,
+      "valid_steps_max": 33,
+      "padded_positions_exactly_zero_a": true,
+      "padded_positions_exactly_zero_b": true,
+      "n_samples_with_different_token_content": 63,
+      "n_samples_with_history": 63,
+      "output_shape_a": [
+        64,
+        30
+      ],
+      "output_shape_b": [
+        64,
+        30
+      ],
+      "output_shapes_identical": true,
+      "outputs_finite": true,
+      "passed": true
+    },
+    "2": {
+      "state_dict_key_sets_identical": true,
+      "state_dict_keys": [
+        "proprio_encoder.0.weight",
+        "proprio_encoder.0.bias",
+        "action_encoder.0.weight",
+        "action_encoder.0.bias",
+        "gru.weight_ih_l0",
+        "gru.weight_hh_l0",
+        "gru.bias_ih_l0",
+        "gru.bias_hh_l0",
+        "head.0.weight",
+        "head.0.bias",
+        "head.2.weight",
+        "head.2.bias"
+      ],
+      "n_params_a": 45502,
+      "n_params_b": 45502,
+      "parameter_counts_exactly_equal": true,
+      "initial_state_dict_max_abs_diff": 0.0,
+      "initial_weights_identical": true,
+      "sequence_shape_a": [
+        64,
+        33,
+        96
+      ],
+      "sequence_shape_b": [
+        64,
+        33,
+        96
+      ],
+      "sequence_shapes_identical": true,
+      "mask_shape_a": [
+        64,
+        33
+      ],
+      "mask_shape_b": [
+        64,
+        33
+      ],
+      "masks_elementwise_identical": true,
+      "lengths_identical": true,
+      "valid_steps_min": 1,
+      "valid_steps_max": 33,
+      "padded_positions_exactly_zero_a": true,
+      "padded_positions_exactly_zero_b": true,
+      "n_samples_with_different_token_content": 63,
+      "n_samples_with_history": 63,
+      "output_shape_a": [
+        64,
+        30
+      ],
+      "output_shape_b": [
+        64,
+        30
+      ],
+      "output_shapes_identical": true,
+      "outputs_finite": true,
+      "passed": true
+    }
+  },
+  "passed": true,
+  "torch_version": "2.7.1+cu126",
+  "numpy_version": "1.26.4",
+  "cpu_threads": 8,
+  "sequence_construction_doc": "H=32, L=33. For history length m-1=min(t,32): B fills valid positions 0..m-2 with real history tokens j<t and position m-1 with current_token. A fills positions 0..m-1 with current_token repeated. Both use the identical mask (1 on 0..m-1), padding after m is exact zero, and both use the same GRU/head. Only token content differs."
+}

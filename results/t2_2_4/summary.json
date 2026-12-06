@@ -1,0 +1,426 @@
+{
+  "task": "T2.2.4",
+  "question": "After strict architecture matching, does causal history j<t still add anything to next_proprio prediction beyond current proprio_t and action_applied_t?",
+  "experiment_type": "action-conditioned next-state DYNAMICS PREDICTION; not a decision-time Belief experiment and not a deployment-performance claim",
+  "strict_matching": {
+    "n_params_a": 45502,
+    "n_params_b": 45502,
+    "parameter_counts_exactly_equal": true,
+    "state_dict_key_sets_identical": true,
+    "initial_state_dict_max_abs_diff": 0.0,
+    "masks_elementwise_identical": true,
+    "sequence_shapes_identical": true
+  },
+  "dataset": {
+    "split": "84 train / 12 val / 24 test environments; T2.2.2 seed-0 split reused unchanged",
+    "normalization": "train-fold-only per-dim mean/std, recomputed and verified",
+    "test_environments": 24,
+    "test_transitions": 3552
+  },
+  "training": {
+    "device": "cpu",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "optimizer": "Adam 1e-3, batch 64, max 100 epochs, patience 15",
+    "wall_clock_s_total": 256.728,
+    "wall_clock_s_by_run": {
+      "A_no_history_seed0": 41.759,
+      "B_history_seed0": 47.091,
+      "A_no_history_seed1": 44.817,
+      "B_history_seed1": 40.07,
+      "A_no_history_seed2": 40.696,
+      "B_history_seed2": 42.295
+    }
+  },
+  "primary_normalized_mse": {
+    "mean_mse_a": 0.08223045398894425,
+    "mean_mse_b": 0.0810553844207446,
+    "mean_improvement_a_minus_b": 0.0011750695681996617,
+    "relative_improvement_pct": 1.4289955985864409,
+    "ci95_mean_improvement": [
+      -0.0007063952678978953,
+      0.003094796939666299
+    ],
+    "bootstrap_p_one_sided": 0.10968903109689031,
+    "bootstrap_p_two_sided": 0.21937806219378062,
+    "n_environments_b_better": 15,
+    "n_environments": 24,
+    "per_seed_pct": {
+      "0": 3.1654221153503284,
+      "1": 3.348696027405491,
+      "2": -2.37729494513464
+    },
+    "history_adds_significant_value": false
+  },
+  "secondary_raw_mse": {
+    "mean_mse_a": 0.00043033018880595805,
+    "mean_mse_b": 0.00048302266423597373,
+    "mean_improvement_a_minus_b": -5.269247543001574e-05,
+    "relative_improvement_pct": -12.244661611174,
+    "ci95_mean_improvement": [
+      -7.424171348727855e-05,
+      -3.335864976607464e-05
+    ],
+    "n_environments_b_better": 2,
+    "note": "Raw MSE mixes physical units and is dominated by high-variance dimensions."
+  },
+  "comparison_to_t2_2_3": {
+    "t2_2_3_reference_pct": 7.46,
+    "t2_2_4_pct": 1.4289955985864409,
+    "difference_pct_points": -6.0310044014135595,
+    "larger_than_t2_2_3": false
+  },
+  "groups": {
+    "state_dims_0_24": {
+      "dims": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "mse_normalized_a": 0.10027606689778466,
+      "mse_normalized_b": 0.09856301700732127,
+      "normalized_improvement_a_minus_b": 0.0017130498904633917,
+      "normalized_relative_improvement_pct": 1.7083337464856603,
+      "mse_raw_a": 0.00016762551677974963,
+      "mse_raw_b": 0.00019282243319499034,
+      "raw_improvement_a_minus_b": -2.519691641524071e-05,
+      "raw_relative_improvement_pct": -15.031671131757356
+    },
+    "action_ema_dims_24_30": {
+      "dims": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "mse_normalized_a": 0.010048002353582679,
+      "mse_normalized_b": 0.011024854074437927,
+      "normalized_improvement_a_minus_b": -0.0009768517208552478,
+      "normalized_relative_improvement_pct": -9.721850040241533,
+      "mse_raw_a": 0.001481148876910792,
+      "mse_raw_b": 0.0016438235883999078,
+      "raw_improvement_a_minus_b": -0.0001626747114891157,
+      "raw_relative_improvement_pct": -10.983008799790854
+    },
+    "all_dims_0_30": {
+      "dims": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "mse_normalized_a": 0.08223045398894427,
+      "mse_normalized_b": 0.08105538442074461,
+      "normalized_improvement_a_minus_b": 0.0011750695681996548,
+      "normalized_relative_improvement_pct": 1.4289955985864322,
+      "mse_raw_a": 0.0004303301888059581,
+      "mse_raw_b": 0.00048302266423597384,
+      "raw_improvement_a_minus_b": -5.269247543001574e-05,
+      "raw_relative_improvement_pct": -12.244661611173997
+    }
+  },
+  "binned_gain": {
+    "definition": "Per-bin normalised MSE pooled over test transitions, computed separately for A and B; gain = MSE_A - MSE_B. Bins and edges are data-derived and fixed across models/seeds. Descriptive split, not a causal claim.",
+    "delta_edges_normalized_l2": [
+      0.0022577382510266747,
+      0.018765408783223917,
+      0.03830841093520666,
+      0.14418733835890474,
+      0.6284402286184867
+    ],
+    "rows_across_seeds": [
+      {
+        "analysis": "delta_magnitude",
+        "seed": "across_seeds",
+        "bin": "delta_magnitude_1",
+        "bin_index": 0,
+        "edge_low": 0.0022577382510266747,
+        "edge_high": 0.018765408783223917,
+        "n_transitions": 888,
+        "mse_a": 0.012125112361025245,
+        "mse_b": 0.01208535208853885,
+        "improvement_a_minus_b": 3.9760272486394355e-05,
+        "relative_improvement_pct": 0.32791673431579155,
+        "mean_bin_variable": 0.011379832472412471
+      },
+      {
+        "analysis": "delta_magnitude",
+        "seed": "across_seeds",
+        "bin": "delta_magnitude_2",
+        "bin_index": 1,
+        "edge_low": 0.018765408783223917,
+        "edge_high": 0.03830841093520666,
+        "n_transitions": 888,
+        "mse_a": 0.03145722042740134,
+        "mse_b": 0.0312663542089704,
+        "improvement_a_minus_b": 0.00019086621843093787,
+        "relative_improvement_pct": 0.6067485169944661,
+        "mean_bin_variable": 0.027272414169644554
+      },
+      {
+        "analysis": "delta_magnitude",
+        "seed": "across_seeds",
+        "bin": "delta_magnitude_3",
+        "bin_index": 2,
+        "edge_low": 0.03830841093520666,
+        "edge_high": 0.14418733835890474,
+        "n_transitions": 888,
+        "mse_a": 0.05180736324817141,
+        "mse_b": 0.05035363203185515,
+        "improvement_a_minus_b": 0.0014537312163162563,
+        "relative_improvement_pct": 2.8060320486732495,
+        "mean_bin_variable": 0.06528163099711802
+      },
+      {
+        "analysis": "delta_magnitude",
+        "seed": "across_seeds",
+        "bin": "delta_magnitude_4",
+        "bin_index": 3,
+        "edge_low": 0.14418733835890474,
+        "edge_high": 0.6284402286184867,
+        "n_transitions": 888,
+        "mse_a": 0.20100299229127605,
+        "mse_b": 0.19820205521854037,
+        "improvement_a_minus_b": 0.002800937072735682,
+        "relative_improvement_pct": 1.393480286441113,
+        "mean_bin_variable": 0.30163976669294995
+      },
+      {
+        "analysis": "episode_phase",
+        "seed": "across_seeds",
+        "bin": "episode_phase_1",
+        "bin_index": 0,
+        "edge_low": 0.0,
+        "edge_high": 0.25,
+        "n_transitions": 888,
+        "mse_a": 0.20047049104602832,
+        "mse_b": 0.19765425380830967,
+        "improvement_a_minus_b": 0.0028162372377186495,
+        "relative_improvement_pct": 1.4048138571536881,
+        "mean_bin_variable": 0.12244897959183673
+      },
+      {
+        "analysis": "episode_phase",
+        "seed": "across_seeds",
+        "bin": "episode_phase_2",
+        "bin_index": 1,
+        "edge_low": 0.25,
+        "edge_high": 0.5,
+        "n_transitions": 888,
+        "mse_a": 0.03902011444547209,
+        "mse_b": 0.03786956569092848,
+        "improvement_a_minus_b": 0.0011505487545436094,
+        "relative_improvement_pct": 2.948604254227449,
+        "mean_bin_variable": 0.3741496598639456
+      },
+      {
+        "analysis": "episode_phase",
+        "seed": "across_seeds",
+        "bin": "episode_phase_3",
+        "bin_index": 2,
+        "edge_low": 0.5,
+        "edge_high": 0.75,
+        "n_transitions": 888,
+        "mse_a": 0.0276683400721355,
+        "mse_b": 0.026726206102027646,
+        "improvement_a_minus_b": 0.0009421339701078529,
+        "relative_improvement_pct": 3.405097550671883,
+        "mean_bin_variable": 0.6258503401360545
+      },
+      {
+        "analysis": "episode_phase",
+        "seed": "across_seeds",
+        "bin": "episode_phase_4",
+        "bin_index": 3,
+        "edge_low": 0.75,
+        "edge_high": 1.0,
+        "n_transitions": 888,
+        "mse_a": 0.029233742764238135,
+        "mse_b": 0.029657367946638903,
+        "improvement_a_minus_b": -0.0004236251824007685,
+        "relative_improvement_pct": -1.4490966340409634,
+        "mean_bin_variable": 0.8775510204081632
+      }
+    ],
+    "correlation": {
+      "n_environments": 24,
+      "pearson_gain_ratio_vs_mean_delta_magnitude": -0.11136827318341247,
+      "spearman_gain_ratio_vs_mean_delta_magnitude": -0.20956521739130435,
+      "note": "descriptive only; |delta_proprio| is a state-change proxy, not a contact label. No contact or privileged signal is used."
+    }
+  },
+  "history_content_control_validation_only": {
+    "stage": "T2.2.4_history_content_control",
+    "fold": "validation",
+    "test_used": false,
+    "rows": [
+      {
+        "seed": 0,
+        "weights": "A_no_history",
+        "content": "repeat_current",
+        "val_mse_normalized": 0.1069024088862422
+      },
+      {
+        "seed": 0,
+        "weights": "A_no_history",
+        "content": "history",
+        "val_mse_normalized": 0.13393369451299444
+      },
+      {
+        "seed": 0,
+        "weights": "B_history",
+        "content": "repeat_current",
+        "val_mse_normalized": 0.11268441369225671
+      },
+      {
+        "seed": 0,
+        "weights": "B_history",
+        "content": "history",
+        "val_mse_normalized": 0.10610669683049749
+      },
+      {
+        "seed": 1,
+        "weights": "A_no_history",
+        "content": "repeat_current",
+        "val_mse_normalized": 0.10569545241805527
+      },
+      {
+        "seed": 1,
+        "weights": "A_no_history",
+        "content": "history",
+        "val_mse_normalized": 0.13295117054615652
+      },
+      {
+        "seed": 1,
+        "weights": "B_history",
+        "content": "repeat_current",
+        "val_mse_normalized": 0.11078371214079069
+      },
+      {
+        "seed": 1,
+        "weights": "B_history",
+        "content": "history",
+        "val_mse_normalized": 0.10395771461922128
+      },
+      {
+        "seed": 2,
+        "weights": "A_no_history",
+        "content": "repeat_current",
+        "val_mse_normalized": 0.10436549659247871
+      },
+      {
+        "seed": 2,
+        "weights": "A_no_history",
+        "content": "history",
+        "val_mse_normalized": 0.13031491230915976
+      },
+      {
+        "seed": 2,
+        "weights": "B_history",
+        "content": "repeat_current",
+        "val_mse_normalized": 0.11252472737171987
+      },
+      {
+        "seed": 2,
+        "weights": "B_history",
+        "content": "history",
+        "val_mse_normalized": 0.10460958738584776
+      }
+    ],
+    "b_weights_delta_history_minus_repeat_current": {
+      "0": -0.006577716861759217,
+      "1": -0.006825997521569413,
+      "2": -0.007915139985872108
+    },
+    "interpretation": "Negative B delta means B weights do better with real history than with current-token repetition on validation; this confirms the history path is used even though test gains are not significant."
+  },
+  "verdict": {
+    "criterion": "History B adds value under strict matching iff the environment-level paired mean MSE improvement (A - B) is positive and its 95% bootstrap CI excludes zero.",
+    "mean_improvement_a_minus_b": 0.0011750695681996617,
+    "mean_improvement_pct_of_a": 1.4289955985864409,
+    "ci95_mean_improvement": [
+      -0.0007063952678978953,
+      0.003094796939666299
+    ],
+    "n_environments_b_better": 15,
+    "n_environments_a_better": 9,
+    "n_environments": 24,
+    "history_adds_significant_value": false,
+    "raw_mse_secondary": {
+      "mean_improvement_a_minus_b": -5.269247543001574e-05,
+      "mean_improvement_pct_of_a": -12.244661611174,
+      "ci95_mean_improvement": [
+        -7.424171348727855e-05,
+        -3.335864976607464e-05
+      ],
+      "n_environments_b_better": 2,
+      "note": "Raw MSE mixes 30 physical dimensions with different units and is dominated by the high-variance dimensions; it is reported because the task requires it, not because it is the primary scale. It disagrees in sign with the normalised result."
+    },
+    "compared_to_t2_2_3_7_46pct": {
+      "t2_2_3_reference_pct": 7.46,
+      "t2_2_4_pct": 1.4289955985864409,
+      "difference_pct_points": -6.0310044014135595,
+      "larger_than_t2_2_3": false
+    }
+  },
+  "artifacts": {
+    "experiment_dir": "experiments/pi05_belief_adapt/t2_2_4_matched/",
+    "report": "docs/T2.2.4_MATCHED_HISTORY_REPORT.md",
+    "evaluation": "experiments/pi05_belief_adapt/t2_2_4_matched/evaluation.json",
+    "paired_bootstrap": "experiments/pi05_belief_adapt/t2_2_4_matched/paired_bootstrap.json",
+    "per_environment": "experiments/pi05_belief_adapt/t2_2_4_matched/per_environment_metrics.csv",
+    "per_dimension": "experiments/pi05_belief_adapt/t2_2_4_matched/per_dimension_metrics.csv"
+  }
+}
