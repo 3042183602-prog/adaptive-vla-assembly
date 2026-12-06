@@ -1,0 +1,2776 @@
+{
+  "stage": "T2.2.3_environment_level_paired_bootstrap",
+  "n_bootstrap_resamples": 10000,
+  "bootstrap_seed": 20260701,
+  "resampling_unit": "environment (24 test environments), paired by episode_id",
+  "primary_A_state_mlp_vs_B_history_gru": {
+    "model_a": "state_mlp",
+    "model_b": "history_gru",
+    "model_a_label": "Model A / ablation (b): proprio + action",
+    "model_b_label": "Model B / ablation (c): history + proprio + action",
+    "improvement_definition": "MSE_A - MSE_B; positive means history/added input B has lower error",
+    "per_seed": {
+      "0": {
+        "n_environments": 24,
+        "n_bootstrap_resamples": 10000,
+        "bootstrap_seed": 20260701,
+        "resampling_unit": "environment (24 test environments), paired A/B",
+        "mean_mse_a": 0.0839441931779824,
+        "mean_mse_b": 0.07781720795276453,
+        "mean_improvement_a_minus_b": 0.006126985225217885,
+        "mean_improvement_pct_of_a": 7.29887916395499,
+        "ci95_mean_improvement": [
+          0.0033891063680612063,
+          0.008836540359278009
+        ],
+        "ci95_relative_improvement_pct": [
+          4.082084272385568,
+          10.60373062930165
+        ],
+        "bootstrap_p_one_sided_b_not_better": 9.999000099990002e-05,
+        "bootstrap_p_two_sided": 0.00019998000199980003,
+        "n_environments_b_better": 20,
+        "fraction_environments_b_better": 0.8333333333333334,
+        "mean_per_environment_improvement_ratio": 0.07473322145911308,
+        "median_per_environment_improvement_ratio": 0.07219541275387834,
+        "min_per_environment_improvement_ratio": -0.11873727293196722,
+        "max_per_environment_improvement_ratio": 0.2174052505451956,
+        "fraction_environments_positive_ratio": 0.8333333333333334,
+        "per_environment": [
+          {
+            "episode_id": "ep_009",
+            "mse_a": 0.12259324809234534,
+            "mse_b": 0.11392813013739791,
+            "improvement_a_minus_b": 0.008665117954947427,
+            "improvement_ratio": 0.07068185311820996,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_012",
+            "mse_a": 0.039161159563569296,
+            "mse_b": 0.03550326091276214,
+            "improvement_a_minus_b": 0.003657898650807158,
+            "improvement_ratio": 0.09340629060968907,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_021",
+            "mse_a": 0.08683375235158321,
+            "mse_b": 0.09120460749549207,
+            "improvement_a_minus_b": -0.004370855143908864,
+            "improvement_ratio": -0.050335900793640774,
+            "b_better": false
+          },
+          {
+            "episode_id": "ep_036",
+            "mse_a": 0.08078583467868646,
+            "mse_b": 0.081326343503326,
+            "improvement_a_minus_b": -0.0005405088246395462,
+            "improvement_ratio": -0.006690638609965955,
+            "b_better": false
+          },
+          {
+            "episode_id": "ep_037",
+            "mse_a": 0.049146764098526974,
+            "mse_b": 0.04562472996705229,
+            "improvement_a_minus_b": 0.0035220341314746856,
+            "improvement_ratio": 0.0716636017869638,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_039",
+            "mse_a": 0.06642077040007593,
+            "mse_b": 0.07430739154342128,
+            "improvement_a_minus_b": -0.007886621143345346,
+            "improvement_ratio": -0.11873727293196722,
+            "b_better": false
+          },
+          {
+            "episode_id": "ep_044",
+            "mse_a": 0.05799605971154351,
+            "mse_b": 0.045400021388626706,
+            "improvement_a_minus_b": 0.012596038322916801,
+            "improvement_ratio": 0.2171878294071363,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_046",
+            "mse_a": 0.10104685101158077,
+            "mse_b": 0.08619086244874079,
+            "improvement_a_minus_b": 0.014855988562839983,
+            "improvement_ratio": 0.14702079692851952,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_047",
+            "mse_a": 0.09136616935618312,
+            "mse_b": 0.07150268441594736,
+            "improvement_a_minus_b": 0.019863484940235765,
+            "improvement_ratio": 0.2174052505451956,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_058",
+            "mse_a": 0.16081579257234097,
+            "mse_b": 0.15620975130603265,
+            "improvement_a_minus_b": 0.004606041266308314,
+            "improvement_ratio": 0.028641722262671088,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_064",
+            "mse_a": 0.11454555584282024,
+            "mse_b": 0.11036159665978189,
+            "improvement_a_minus_b": 0.004183959183038349,
+            "improvement_ratio": 0.036526595486424555,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_065",
+            "mse_a": 0.05344799122967477,
+            "mse_b": 0.05104664018919647,
+            "improvement_a_minus_b": 0.0024013510404783042,
+            "improvement_ratio": 0.044928742600620956,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_067",
+            "mse_a": 0.08699698720861007,
+            "mse_b": 0.08066993785685453,
+            "improvement_a_minus_b": 0.006327049351755543,
+            "improvement_ratio": 0.07272722372079289,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_070",
+            "mse_a": 0.07180550661314991,
+            "mse_b": 0.057680828569299555,
+            "improvement_a_minus_b": 0.014124678043850356,
+            "improvement_ratio": 0.19670744919253408,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_081",
+            "mse_a": 0.07284048477749902,
+            "mse_b": 0.061120275836242605,
+            "improvement_a_minus_b": 0.011720208941256416,
+            "improvement_ratio": 0.16090240169402165,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_083",
+            "mse_a": 0.11708443563103672,
+            "mse_b": 0.10350508224047057,
+            "improvement_a_minus_b": 0.013579353390566151,
+            "improvement_ratio": 0.11597915057948606,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_087",
+            "mse_a": 0.06353935730438018,
+            "mse_b": 0.06277154821712802,
+            "improvement_a_minus_b": 0.0007678090872521581,
+            "improvement_ratio": 0.012083992029916679,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_088",
+            "mse_a": 0.07942478743843846,
+            "mse_b": 0.07307147689513646,
+            "improvement_a_minus_b": 0.0063533105433020015,
+            "improvement_ratio": 0.07999153347720828,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_103",
+            "mse_a": 0.07952180393338508,
+            "mse_b": 0.07613989083049735,
+            "improvement_a_minus_b": 0.0033819131028877264,
+            "improvement_ratio": 0.04252812355364491,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_105",
+            "mse_a": 0.07252962272421858,
+            "mse_b": 0.059670991242779955,
+            "improvement_a_minus_b": 0.01285863148143862,
+            "improvement_ratio": 0.17728799624853084,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_106",
+            "mse_a": 0.12469335500888344,
+            "mse_b": 0.12126284349937247,
+            "improvement_a_minus_b": 0.0034305115095109723,
+            "improvement_ratio": 0.02751158238758252,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_108",
+            "mse_a": 0.06427238652411453,
+            "mse_b": 0.07084763607935317,
+            "improvement_a_minus_b": -0.006575249555238638,
+            "improvement_ratio": -0.10230286925430492,
+            "b_better": false
+          },
+          {
+            "episode_id": "ep_115",
+            "mse_a": 0.05769224484082348,
+            "mse_b": 0.04905563170652704,
+            "improvement_a_minus_b": 0.008636613134296436,
+            "improvement_ratio": 0.14970145741642388,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_117",
+            "mse_a": 0.10009971535810792,
+            "mse_b": 0.08921082792490947,
+            "improvement_a_minus_b": 0.01088888743319845,
+            "improvement_ratio": 0.10878040356302038,
+            "b_better": true
+          }
+        ]
+      },
+      "1": {
+        "n_environments": 24,
+        "n_bootstrap_resamples": 10000,
+        "bootstrap_seed": 20260701,
+        "resampling_unit": "environment (24 test environments), paired A/B",
+        "mean_mse_a": 0.08342368735513224,
+        "mean_mse_b": 0.07771749364114411,
+        "mean_improvement_a_minus_b": 0.005706193713988131,
+        "mean_improvement_pct_of_a": 6.840016181132138,
+        "ci95_mean_improvement": [
+          0.003205104971980952,
+          0.008102421183514903
+        ],
+        "ci95_relative_improvement_pct": [
+          3.734160010095354,
+          10.226557683776845
+        ],
+        "bootstrap_p_one_sided_b_not_better": 9.999000099990002e-05,
+        "bootstrap_p_two_sided": 0.00019998000199980003,
+        "n_environments_b_better": 20,
+        "fraction_environments_b_better": 0.8333333333333334,
+        "mean_per_environment_improvement_ratio": 0.07828087625360564,
+        "median_per_environment_improvement_ratio": 0.06825489668546242,
+        "min_per_environment_improvement_ratio": -0.08900906929064559,
+        "max_per_environment_improvement_ratio": 0.2314716921503269,
+        "fraction_environments_positive_ratio": 0.8333333333333334,
+        "per_environment": [
+          {
+            "episode_id": "ep_009",
+            "mse_a": 0.11581346120709808,
+            "mse_b": 0.1116954730076669,
+            "improvement_a_minus_b": 0.004117988199431183,
+            "improvement_ratio": 0.035557077359663576,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_012",
+            "mse_a": 0.041656109810421,
+            "mse_b": 0.03428041307093844,
+            "improvement_a_minus_b": 0.0073756967394825595,
+            "improvement_ratio": 0.17706158287583065,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_021",
+            "mse_a": 0.08084138469747766,
+            "mse_b": 0.0862821849391564,
+            "improvement_a_minus_b": -0.005440800241678742,
+            "improvement_ratio": -0.0673021653703626,
+            "b_better": false
+          },
+          {
+            "episode_id": "ep_036",
+            "mse_a": 0.09066273307608189,
+            "mse_b": 0.07709067072031982,
+            "improvement_a_minus_b": 0.013572062355762068,
+            "improvement_ratio": 0.1496983589097489,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_037",
+            "mse_a": 0.05456479555667178,
+            "mse_b": 0.04193458999733232,
+            "improvement_a_minus_b": 0.012630205559339455,
+            "improvement_ratio": 0.2314716921503269,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_039",
+            "mse_a": 0.07759602462742474,
+            "mse_b": 0.07195931679021138,
+            "improvement_a_minus_b": 0.005636707837213359,
+            "improvement_ratio": 0.07264170895710009,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_044",
+            "mse_a": 0.05278344299968088,
+            "mse_b": 0.04740192806356703,
+            "improvement_a_minus_b": 0.00538151493611385,
+            "improvement_ratio": 0.10195460224423757,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_046",
+            "mse_a": 0.09245851110136155,
+            "mse_b": 0.08692701043347975,
+            "improvement_a_minus_b": 0.0055315006678818,
+            "improvement_ratio": 0.05982684127173169,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_047",
+            "mse_a": 0.07850532982340708,
+            "mse_b": 0.0688804123281791,
+            "improvement_a_minus_b": 0.00962491749522798,
+            "improvement_ratio": 0.12260208978012883,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_058",
+            "mse_a": 0.15213599696592345,
+            "mse_b": 0.15418117649531687,
+            "improvement_a_minus_b": -0.002045179529393426,
+            "improvement_ratio": -0.013443100713708937,
+            "b_better": false
+          },
+          {
+            "episode_id": "ep_064",
+            "mse_a": 0.11816948466745329,
+            "mse_b": 0.11470234083195378,
+            "improvement_a_minus_b": 0.0034671438354995088,
+            "improvement_ratio": 0.029340432898193415,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_065",
+            "mse_a": 0.06123845587450168,
+            "mse_b": 0.04964034922554787,
+            "improvement_a_minus_b": 0.011598106648953804,
+            "improvement_ratio": 0.18939253910520296,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_067",
+            "mse_a": 0.08462604624625975,
+            "mse_b": 0.08818633289631012,
+            "improvement_a_minus_b": -0.0035602866500503705,
+            "improvement_ratio": -0.04207081398663034,
+            "b_better": false
+          },
+          {
+            "episode_id": "ep_070",
+            "mse_a": 0.07848958585245072,
+            "mse_b": 0.06380762204045043,
+            "improvement_a_minus_b": 0.014681963812000293,
+            "improvement_ratio": 0.18705620182020452,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_081",
+            "mse_a": 0.07509642085039202,
+            "mse_b": 0.05783111581417248,
+            "improvement_a_minus_b": 0.017265305036219536,
+            "improvement_ratio": 0.2299084941826413,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_083",
+            "mse_a": 0.10935409708878199,
+            "mse_b": 0.09642220340608118,
+            "improvement_a_minus_b": 0.012931893682700812,
+            "improvement_ratio": 0.11825705690936952,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_087",
+            "mse_a": 0.06828378476334518,
+            "mse_b": 0.06511443141614479,
+            "improvement_a_minus_b": 0.003169353347200393,
+            "improvement_ratio": 0.04641443584570763,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_088",
+            "mse_a": 0.07518504025566614,
+            "mse_b": 0.07038311575796044,
+            "improvement_a_minus_b": 0.004801924497705695,
+            "improvement_ratio": 0.06386808441382473,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_103",
+            "mse_a": 0.07722809106242794,
+            "mse_b": 0.08410209157098787,
+            "improvement_a_minus_b": -0.006874000508559935,
+            "improvement_ratio": -0.08900906929064559,
+            "b_better": false
+          },
+          {
+            "episode_id": "ep_105",
+            "mse_a": 0.06122037036466755,
+            "mse_b": 0.05675110208876496,
+            "improvement_a_minus_b": 0.004469268275902591,
+            "improvement_ratio": 0.07300296044079414,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_106",
+            "mse_a": 0.1290238109270416,
+            "mse_b": 0.12361415315243328,
+            "improvement_a_minus_b": 0.00540965777460832,
+            "improvement_ratio": 0.0419275925562863,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_108",
+            "mse_a": 0.0818597608340996,
+            "mse_b": 0.07249357961763693,
+            "improvement_a_minus_b": 0.009366181216462668,
+            "improvement_ratio": 0.1144174026533569,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_115",
+            "mse_a": 0.05446102664456595,
+            "mse_b": 0.05392358525682027,
+            "improvement_a_minus_b": 0.0005374413877456824,
+            "improvement_ratio": 0.009868366809410993,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_117",
+            "mse_a": 0.090914731225972,
+            "mse_b": 0.08761464846602594,
+            "improvement_a_minus_b": 0.0033000827599460603,
+            "improvement_ratio": 0.03629865826412201,
+            "b_better": true
+          }
+        ]
+      },
+      "2": {
+        "n_environments": 24,
+        "n_bootstrap_resamples": 10000,
+        "bootstrap_seed": 20260701,
+        "resampling_unit": "environment (24 test environments), paired A/B",
+        "mean_mse_a": 0.08242962271767147,
+        "mean_mse_b": 0.07562624191202702,
+        "mean_improvement_a_minus_b": 0.006803380805644452,
+        "mean_improvement_pct_of_a": 8.253562956301057,
+        "ci95_mean_improvement": [
+          0.00436365027587782,
+          0.009145524238338063
+        ],
+        "ci95_relative_improvement_pct": [
+          5.455977552611046,
+          10.80232503897628
+        ],
+        "bootstrap_p_one_sided_b_not_better": 9.999000099990002e-05,
+        "bootstrap_p_two_sided": 0.00019998000199980003,
+        "n_environments_b_better": 22,
+        "fraction_environments_b_better": 0.9166666666666666,
+        "mean_per_environment_improvement_ratio": 0.08286318928970221,
+        "median_per_environment_improvement_ratio": 0.10299628545669445,
+        "min_per_environment_improvement_ratio": -0.09622739650358103,
+        "max_per_environment_improvement_ratio": 0.17526578973043608,
+        "fraction_environments_positive_ratio": 0.9166666666666666,
+        "per_environment": [
+          {
+            "episode_id": "ep_009",
+            "mse_a": 0.12800893670590854,
+            "mse_b": 0.10751634687921648,
+            "improvement_a_minus_b": 0.020492589826692068,
+            "improvement_ratio": 0.1600871810518381,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_012",
+            "mse_a": 0.03688787359967849,
+            "mse_b": 0.03303215816564461,
+            "improvement_a_minus_b": 0.003855715434033881,
+            "improvement_ratio": 0.10452528318323795,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_021",
+            "mse_a": 0.08624057619292189,
+            "mse_b": 0.0849870583923488,
+            "improvement_a_minus_b": 0.0012535178005730896,
+            "improvement_ratio": 0.01453512784711625,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_036",
+            "mse_a": 0.08111794082017293,
+            "mse_b": 0.07239116184400331,
+            "improvement_a_minus_b": 0.008726778976169622,
+            "improvement_ratio": 0.10758136717887926,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_037",
+            "mse_a": 0.04710544620885025,
+            "mse_b": 0.04111338590608533,
+            "improvement_a_minus_b": 0.005992060302764925,
+            "improvement_ratio": 0.12720525512481243,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_039",
+            "mse_a": 0.06732350868793006,
+            "mse_b": 0.05907250498661345,
+            "improvement_a_minus_b": 0.008251003701316616,
+            "improvement_ratio": 0.12255754137181323,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_044",
+            "mse_a": 0.05446899113314456,
+            "mse_b": 0.051833058517874286,
+            "improvement_a_minus_b": 0.0026359326152702728,
+            "improvement_ratio": 0.04839327038070105,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_046",
+            "mse_a": 0.09268288555337822,
+            "mse_b": 0.07963678313939723,
+            "improvement_a_minus_b": 0.013046102413980992,
+            "improvement_ratio": 0.14076064136422942,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_047",
+            "mse_a": 0.07305052978091972,
+            "mse_b": 0.0661356946442043,
+            "improvement_a_minus_b": 0.006914835136715425,
+            "improvement_ratio": 0.09465824761919155,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_058",
+            "mse_a": 0.15652491421359713,
+            "mse_b": 0.14825918927834578,
+            "improvement_a_minus_b": 0.00826572493525135,
+            "improvement_ratio": 0.05280772697930869,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_064",
+            "mse_a": 0.11720068550332718,
+            "mse_b": 0.10114559886354041,
+            "improvement_a_minus_b": 0.016055086639786775,
+            "improvement_ratio": 0.13698799261145098,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_065",
+            "mse_a": 0.05061883037118744,
+            "mse_b": 0.04548267494535046,
+            "improvement_a_minus_b": 0.00513615542583698,
+            "improvement_ratio": 0.10146728773015097,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_067",
+            "mse_a": 0.09184119775954593,
+            "mse_b": 0.09059603364664712,
+            "improvement_a_minus_b": 0.0012451641128988084,
+            "improvement_ratio": 0.0135577947944324,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_070",
+            "mse_a": 0.06959414425326031,
+            "mse_b": 0.06682606255661769,
+            "improvement_a_minus_b": 0.002768081696642624,
+            "improvement_ratio": 0.03977463515564309,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_081",
+            "mse_a": 0.0738532937741836,
+            "mse_b": 0.06411310908185475,
+            "improvement_a_minus_b": 0.00974018469232886,
+            "improvement_ratio": 0.13188558281653337,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_083",
+            "mse_a": 0.1144738537731834,
+            "mse_b": 0.0999713039040844,
+            "improvement_a_minus_b": 0.014502549869099005,
+            "improvement_ratio": 0.1266887537291626,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_087",
+            "mse_a": 0.0656936540082921,
+            "mse_b": 0.06178632911147909,
+            "improvement_a_minus_b": 0.0039073248968130025,
+            "improvement_ratio": 0.059477965654335586,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_088",
+            "mse_a": 0.08508222872064115,
+            "mse_b": 0.0730931052347606,
+            "improvement_a_minus_b": 0.011989123485880548,
+            "improvement_ratio": 0.14091219360561905,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_103",
+            "mse_a": 0.08071357189189456,
+            "mse_b": 0.07549893413276541,
+            "improvement_a_minus_b": 0.005214637759129143,
+            "improvement_ratio": 0.06460670289890626,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_105",
+            "mse_a": 0.07031512427210651,
+            "mse_b": 0.06112605667296603,
+            "improvement_a_minus_b": 0.009189067599140482,
+            "improvement_ratio": 0.13068408389040873,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_106",
+            "mse_a": 0.12242427043006393,
+            "mse_b": 0.11686809819489694,
+            "improvement_a_minus_b": 0.005556172235166995,
+            "improvement_ratio": 0.045384564806053004,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_108",
+            "mse_a": 0.065121852364762,
+            "mse_b": 0.07138835867331363,
+            "improvement_a_minus_b": -0.00626650630855162,
+            "improvement_ratio": -0.09622739650358103,
+            "b_better": false
+          },
+          {
+            "episode_id": "ep_115",
+            "mse_a": 0.05617528612576445,
+            "mse_b": 0.04632968023959914,
+            "improvement_a_minus_b": 0.009845605886165315,
+            "improvement_ratio": 0.17526578973043608,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_117",
+            "mse_a": 0.091791349079401,
+            "mse_b": 0.0968271188770393,
+            "improvement_a_minus_b": -0.005035769797638312,
+            "improvement_ratio": -0.054861050067826,
+            "b_better": false
+          }
+        ]
+      }
+    },
+    "across_seeds_environment_mean": {
+      "n_environments": 24,
+      "n_bootstrap_resamples": 10000,
+      "bootstrap_seed": 20260701,
+      "resampling_unit": "environment (24 test environments), paired A/B",
+      "mean_mse_a": 0.08326583441692871,
+      "mean_mse_b": 0.07705364783531188,
+      "mean_improvement_a_minus_b": 0.006212186581616825,
+      "mean_improvement_pct_of_a": 7.46066694115039,
+      "ci95_mean_improvement": [
+        0.004478041116902456,
+        0.007935788630150382
+      ],
+      "ci95_relative_improvement_pct": [
+        5.289275469251024,
+        9.73939245575773
+      ],
+      "bootstrap_p_one_sided_b_not_better": 9.999000099990002e-05,
+      "bootstrap_p_two_sided": 0.00019998000199980003,
+      "n_environments_b_better": 22,
+      "fraction_environments_b_better": 0.9166666666666666,
+      "mean_per_environment_improvement_ratio": 0.08072302225170908,
+      "median_per_environment_improvement_ratio": 0.09368639556506358,
+      "min_per_environment_improvement_ratio": -0.033704639526812484,
+      "max_per_environment_improvement_ratio": 0.17460509424765217,
+      "fraction_environments_positive_ratio": 0.9166666666666666,
+      "per_environment": [
+        {
+          "episode_id": "ep_009",
+          "mse_a": 0.12213854866845064,
+          "mse_b": 0.11104665000809376,
+          "improvement_a_minus_b": 0.011091898660356883,
+          "improvement_ratio": 0.09081406960603593,
+          "b_better": true
+        },
+        {
+          "episode_id": "ep_012",
+          "mse_a": 0.03923504765788959,
+          "mse_b": 0.03427194404978173,
+          "improvement_a_minus_b": 0.004963103608107859,
+          "improvement_ratio": 0.1264966886591726,
+          "b_better": true
+        },
+        {
+          "episode_id": "ep_021",
+          "mse_a": 0.08463857108066092,
+          "mse_b": 0.08749128360899909,
+          "improvement_a_minus_b": -0.002852712528338172,
+          "improvement_ratio": -0.033704639526812484,
+          "b_better": false
+        },
+        {
+          "episode_id": "ep_036",
+          "mse_a": 0.08418883619164709,
+          "mse_b": 0.07693605868921638,
+          "improvement_a_minus_b": 0.00725277750243071,
+          "improvement_ratio": 0.08614892223857946,
+          "b_better": true
+        },
+        {
+          "episode_id": "ep_037",
+          "mse_a": 0.050272335288016334,
+          "mse_b": 0.04289090195682332,
+          "improvement_a_minus_b": 0.007381433331193017,
+          "improvement_ratio": 0.146828932630718,
+          "b_better": true
+        },
+        {
+          "episode_id": "ep_039",
+          "mse_a": 0.07044676790514358,
+          "mse_b": 0.06844640444008203,
+          "improvement_a_minus_b": 0.00200036346506155,
+          "improvement_ratio": 0.0283953902293294,
+          "b_better": true
+        },
+        {
+          "episode_id": "ep_044",
+          "mse_a": 0.05508283128145632,
+          "mse_b": 0.048211669323356,
+          "improvement_a_minus_b": 0.006871161958100322,
+          "improvement_ratio": 0.12474235253069688,
+          "b_better": true
+        },
+        {
+          "episode_id": "ep_046",
+          "mse_a": 0.09539608255544019,
+          "mse_b": 0.08425155200720591,
+          "improvement_a_minus_b": 0.011144530548234277,
+          "improvement_ratio": 0.11682377566979803,
+          "b_better": true
+        },
+        {
+          "episode_id": "ep_047",
+          "mse_a": 0.0809740096535033,
+          "mse_b": 0.06883959712944358,
+          "improvement_a_minus_b": 0.012134412524059723,
+          "improvement_ratio": 0.14985564597806394,
+          "b_better": true
+        },
+        {
+          "episode_id": "ep_058",
+          "mse_a": 0.15649223458395387,
+          "mse_b": 0.15288337235989843,
+          "improvement_a_minus_b": 0.0036088622240554313,
+          "improvement_ratio": 0.02306096678630641,
+          "b_better": true
+        },
+        {
+          "episode_id": "ep_064",
+          "mse_a": 0.11663857533786691,
+          "mse_b": 0.10873651211842535,
+          "improvement_a_minus_b": 0.007902063219441563,
+          "improvement_ratio": 0.06774828307488891,
+          "b_better": true
+        },
+        {
+          "episode_id": "ep_065",
+          "mse_a": 0.05510175915845463,
+          "mse_b": 0.04872322145336493,
+          "improvement_a_minus_b": 0.0063785377050896985,
+          "improvement_ratio": 0.11575923895182931,
+          "b_better": true
+        },
+        {
+          "episode_id": "ep_067",
+          "mse_a": 0.08782141040480525,
+          "mse_b": 0.08648410146660392,
+          "improvement_a_minus_b": 0.0013373089382013315,
+          "improvement_ratio": 0.015227595776896781,
+          "b_better": true
+        },
+        {
+          "episode_id": "ep_070",
+          "mse_a": 0.07329641223962031,
+          "mse_b": 0.06277150438878921,
+          "improvement_a_minus_b": 0.0105249078508311,
+          "improvement_ratio": 0.14359376576882257,
+          "b_better": true
+        },
+        {
+          "episode_id": "ep_081",
+          "mse_a": 0.07393006646735821,
+          "mse_b": 0.06102150024408994,
+          "improvement_a_minus_b": 0.012908566223268268,
+          "improvement_ratio": 0.17460509424765217,
+          "b_better": true
+        },
+        {
+          "episode_id": "ep_083",
+          "mse_a": 0.11363746216433405,
+          "mse_b": 0.09996619651687873,
+          "improvement_a_minus_b": 0.013671265647455327,
+          "improvement_ratio": 0.12030597469419864,
+          "b_better": true
+        },
+        {
+          "episode_id": "ep_087",
+          "mse_a": 0.06583893202533915,
+          "mse_b": 0.0632241029149173,
+          "improvement_a_minus_b": 0.0026148291104218513,
+          "improvement_ratio": 0.039715545650337906,
+          "b_better": true
+        },
+        {
+          "episode_id": "ep_088",
+          "mse_a": 0.07989735213824857,
+          "mse_b": 0.07218256596261917,
+          "improvement_a_minus_b": 0.007714786175629401,
+          "improvement_ratio": 0.09655872152409126,
+          "b_better": true
+        },
+        {
+          "episode_id": "ep_103",
+          "mse_a": 0.0791544889625692,
+          "mse_b": 0.07858030551141688,
+          "improvement_a_minus_b": 0.0005741834511523158,
+          "improvement_ratio": 0.007253959423878503,
+          "b_better": true
+        },
+        {
+          "episode_id": "ep_105",
+          "mse_a": 0.06802170578699755,
+          "mse_b": 0.059182716668170314,
+          "improvement_a_minus_b": 0.008838989118827238,
+          "improvement_ratio": 0.12994365572815175,
+          "b_better": true
+        },
+        {
+          "episode_id": "ep_106",
+          "mse_a": 0.12538047878866299,
+          "mse_b": 0.12058169828223424,
+          "improvement_a_minus_b": 0.004798780506428749,
+          "improvement_ratio": 0.038273745265540164,
+          "b_better": true
+        },
+        {
+          "episode_id": "ep_108",
+          "mse_a": 0.07041799990765871,
+          "mse_b": 0.07157652479010124,
+          "improvement_a_minus_b": -0.0011585248824425298,
+          "improvement_ratio": -0.016452112868325416,
+          "b_better": false
+        },
+        {
+          "episode_id": "ep_115",
+          "mse_a": 0.056109519203717956,
+          "mse_b": 0.049769632400982144,
+          "improvement_a_minus_b": 0.006339886802735811,
+          "improvement_ratio": 0.11299128726655912,
+          "b_better": true
+        },
+        {
+          "episode_id": "ep_117",
+          "mse_a": 0.09426859855449364,
+          "mse_b": 0.09121753175599158,
+          "improvement_a_minus_b": 0.003051066798502061,
+          "improvement_ratio": 0.03236567473460781,
+          "b_better": true
+        }
+      ]
+    },
+    "seed_mean_improvement": {
+      "mean": 0.006212186581616822,
+      "std_ddof1": 0.0005535334966137804,
+      "min": 0.005706193713988131,
+      "max": 0.006803380805644452,
+      "values": [
+        0.006126985225217885,
+        0.005706193713988131,
+        0.006803380805644452
+      ]
+    },
+    "per_seed_n_environments_b_better": {
+      "0": 20,
+      "1": 20,
+      "2": 22
+    },
+    "per_seed_mean_improvement": {
+      "0": 0.006126985225217885,
+      "1": 0.005706193713988131,
+      "2": 0.006803380805644452
+    },
+    "per_seed_mean_improvement_pct_of_a": {
+      "0": 7.29887916395499,
+      "1": 6.840016181132138,
+      "2": 8.253562956301057
+    }
+  },
+  "ablations": {
+    "proprio_only_vs_state_mlp": {
+      "model_a": "proprio_only",
+      "model_b": "state_mlp",
+      "model_a_label": "ablation (a): proprio only",
+      "model_b_label": "Model A / ablation (b): proprio + action",
+      "improvement_definition": "MSE_A - MSE_B; positive means history/added input B has lower error",
+      "per_seed": {
+        "0": {
+          "n_environments": 24,
+          "n_bootstrap_resamples": 10000,
+          "bootstrap_seed": 20260701,
+          "resampling_unit": "environment (24 test environments), paired A/B",
+          "mean_mse_a": 0.09095873938721033,
+          "mean_mse_b": 0.0839441931779824,
+          "mean_improvement_a_minus_b": 0.007014546209227912,
+          "mean_improvement_pct_of_a": 7.711789165598556,
+          "ci95_mean_improvement": [
+            0.004986448621896756,
+            0.009048043662402569
+          ],
+          "ci95_relative_improvement_pct": [
+            5.7916182679616295,
+            9.558165840903952
+          ],
+          "bootstrap_p_one_sided_b_not_better": 9.999000099990002e-05,
+          "bootstrap_p_two_sided": 0.00019998000199980003,
+          "n_environments_b_better": 22,
+          "fraction_environments_b_better": 0.9166666666666666,
+          "mean_per_environment_improvement_ratio": 0.07373204106239102,
+          "median_per_environment_improvement_ratio": 0.06306728489392256,
+          "min_per_environment_improvement_ratio": -0.05236338980651433,
+          "max_per_environment_improvement_ratio": 0.1737088605120258,
+          "fraction_environments_positive_ratio": 0.9166666666666666,
+          "per_environment": [
+            {
+              "episode_id": "ep_009",
+              "mse_a": 0.13831952330949202,
+              "mse_b": 0.12259324809234534,
+              "improvement_a_minus_b": 0.015726275217146674,
+              "improvement_ratio": 0.11369526760122572,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_012",
+              "mse_a": 0.041601023782990965,
+              "mse_b": 0.039161159563569296,
+              "improvement_a_minus_b": 0.0024398642194216683,
+              "improvement_ratio": 0.05864913883247348,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_021",
+              "mse_a": 0.09181069283338733,
+              "mse_b": 0.08683375235158321,
+              "improvement_a_minus_b": 0.0049769404818041235,
+              "improvement_ratio": 0.05420872371408833,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_036",
+              "mse_a": 0.08416502679036647,
+              "mse_b": 0.08078583467868646,
+              "improvement_a_minus_b": 0.0033791921116800155,
+              "improvement_ratio": 0.04014959943037525,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_037",
+              "mse_a": 0.051704147976142964,
+              "mse_b": 0.049146764098526974,
+              "improvement_a_minus_b": 0.00255738387761599,
+              "improvement_ratio": 0.0494618706181176,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_039",
+              "mse_a": 0.08038422200827995,
+              "mse_b": 0.06642077040007593,
+              "improvement_a_minus_b": 0.013963451608204017,
+              "improvement_ratio": 0.1737088605120258,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_044",
+              "mse_a": 0.055110297710191686,
+              "mse_b": 0.05799605971154351,
+              "improvement_a_minus_b": -0.0028857620013518215,
+              "improvement_ratio": -0.05236338980651433,
+              "b_better": false
+            },
+            {
+              "episode_id": "ep_046",
+              "mse_a": 0.11142721187724146,
+              "mse_b": 0.10104685101158077,
+              "improvement_a_minus_b": 0.010380360865660687,
+              "improvement_ratio": 0.09315822132475732,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_047",
+              "mse_a": 0.09025788934740546,
+              "mse_b": 0.09136616935618312,
+              "improvement_a_minus_b": -0.0011082800087776623,
+              "improvement_ratio": -0.012279037508974508,
+              "b_better": false
+            },
+            {
+              "episode_id": "ep_058",
+              "mse_a": 0.171389808671111,
+              "mse_b": 0.16081579257234097,
+              "improvement_a_minus_b": 0.01057401609877004,
+              "improvement_ratio": 0.06169571096879558,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_064",
+              "mse_a": 0.12243513630571531,
+              "mse_b": 0.11454555584282024,
+              "improvement_a_minus_b": 0.007889580462895077,
+              "improvement_ratio": 0.06443885881904955,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_065",
+              "mse_a": 0.053467297600324294,
+              "mse_b": 0.05344799122967477,
+              "improvement_a_minus_b": 1.9306370649521676e-05,
+              "improvement_ratio": 0.00036108745936328337,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_067",
+              "mse_a": 0.09766105404756242,
+              "mse_b": 0.08699698720861007,
+              "improvement_a_minus_b": 0.010664066838952352,
+              "improvement_ratio": 0.10919467276852028,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_070",
+              "mse_a": 0.07937827705848009,
+              "mse_b": 0.07180550661314991,
+              "improvement_a_minus_b": 0.007572770445330182,
+              "improvement_ratio": 0.0954010432822965,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_081",
+              "mse_a": 0.07689372627228702,
+              "mse_b": 0.07284048477749902,
+              "improvement_a_minus_b": 0.004053241494788001,
+              "improvement_ratio": 0.052712252238045265,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_083",
+              "mse_a": 0.13424793160484472,
+              "mse_b": 0.11708443563103672,
+              "improvement_a_minus_b": 0.017163495973807993,
+              "improvement_ratio": 0.12784923960190533,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_087",
+              "mse_a": 0.07208175601107442,
+              "mse_b": 0.06353935730438018,
+              "improvement_a_minus_b": 0.008542398706694238,
+              "improvement_ratio": 0.1185098585192876,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_088",
+              "mse_a": 0.0872354635225606,
+              "mse_b": 0.07942478743843846,
+              "improvement_a_minus_b": 0.007810676084122142,
+              "improvement_ratio": 0.08953556006614403,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_103",
+              "mse_a": 0.09241655406306946,
+              "mse_b": 0.07952180393338508,
+              "improvement_a_minus_b": 0.012894750129684385,
+              "improvement_ratio": 0.13952857537713853,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_105",
+              "mse_a": 0.07573588638675777,
+              "mse_b": 0.07252962272421858,
+              "improvement_a_minus_b": 0.003206263662539191,
+              "improvement_ratio": 0.04233480078606168,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_106",
+              "mse_a": 0.13018674603061822,
+              "mse_b": 0.12469335500888344,
+              "improvement_a_minus_b": 0.005493391021734781,
+              "improvement_ratio": 0.04219623878180968,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_108",
+              "mse_a": 0.07480109768842315,
+              "mse_b": 0.06427238652411453,
+              "improvement_a_minus_b": 0.010528711164308618,
+              "improvement_ratio": 0.14075610505296277,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_115",
+              "mse_a": 0.06613207996354369,
+              "mse_b": 0.05769224484082348,
+              "improvement_a_minus_b": 0.008439835122720209,
+              "improvement_ratio": 0.12762089333002677,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_117",
+              "mse_a": 0.10416689443117738,
+              "mse_b": 0.10009971535810792,
+              "improvement_a_minus_b": 0.004067179073069457,
+              "improvement_ratio": 0.03904483372840327,
+              "b_better": true
+            }
+          ]
+        },
+        "1": {
+          "n_environments": 24,
+          "n_bootstrap_resamples": 10000,
+          "bootstrap_seed": 20260701,
+          "resampling_unit": "environment (24 test environments), paired A/B",
+          "mean_mse_a": 0.09130174729916483,
+          "mean_mse_b": 0.08342368735513224,
+          "mean_improvement_a_minus_b": 0.0078780599440326,
+          "mean_improvement_pct_of_a": 8.628597126645202,
+          "ci95_mean_improvement": [
+            0.005226816898575971,
+            0.010668116837472916
+          ],
+          "ci95_relative_improvement_pct": [
+            6.029496456124493,
+            11.299478034407814
+          ],
+          "bootstrap_p_one_sided_b_not_better": 9.999000099990002e-05,
+          "bootstrap_p_two_sided": 0.00019998000199980003,
+          "n_environments_b_better": 20,
+          "fraction_environments_b_better": 0.8333333333333334,
+          "mean_per_environment_improvement_ratio": 0.08288573522534644,
+          "median_per_environment_improvement_ratio": 0.09266212779475078,
+          "min_per_environment_improvement_ratio": -0.07881371445894625,
+          "max_per_environment_improvement_ratio": 0.25617037024676836,
+          "fraction_environments_positive_ratio": 0.8333333333333334,
+          "per_environment": [
+            {
+              "episode_id": "ep_009",
+              "mse_a": 0.12903747286751396,
+              "mse_b": 0.11581346120709808,
+              "improvement_a_minus_b": 0.013224011660415882,
+              "improvement_ratio": 0.10248194858863448,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_012",
+              "mse_a": 0.04998580833771777,
+              "mse_b": 0.041656109810421,
+              "improvement_a_minus_b": 0.008329698527296772,
+              "improvement_ratio": 0.16664126887813946,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_021",
+              "mse_a": 0.0865166559287736,
+              "mse_b": 0.08084138469747766,
+              "improvement_a_minus_b": 0.005675271231295936,
+              "improvement_ratio": 0.06559744098255724,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_036",
+              "mse_a": 0.08986979570245786,
+              "mse_b": 0.09066273307608189,
+              "improvement_a_minus_b": -0.000792937373624028,
+              "improvement_ratio": -0.008823179884032405,
+              "b_better": false
+            },
+            {
+              "episode_id": "ep_037",
+              "mse_a": 0.05776548784981709,
+              "mse_b": 0.05456479555667178,
+              "improvement_a_minus_b": 0.0032006922931453116,
+              "improvement_ratio": 0.05540838331473464,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_039",
+              "mse_a": 0.10431962041249623,
+              "mse_b": 0.07759602462742474,
+              "improvement_a_minus_b": 0.026723595785071497,
+              "improvement_ratio": 0.25617037024676836,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_044",
+              "mse_a": 0.05849048753166532,
+              "mse_b": 0.05278344299968088,
+              "improvement_a_minus_b": 0.005707044531984437,
+              "improvement_ratio": 0.0975721826373012,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_046",
+              "mse_a": 0.1034526978542051,
+              "mse_b": 0.09245851110136155,
+              "improvement_a_minus_b": 0.010994186752843554,
+              "improvement_ratio": 0.10627259589051564,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_047",
+              "mse_a": 0.09370156863901904,
+              "mse_b": 0.07850532982340708,
+              "improvement_a_minus_b": 0.015196238815611968,
+              "improvement_ratio": 0.16217699486072398,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_058",
+              "mse_a": 0.16677044962794624,
+              "mse_b": 0.15213599696592345,
+              "improvement_a_minus_b": 0.01463445266202279,
+              "improvement_ratio": 0.08775207295220033,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_064",
+              "mse_a": 0.1272941343282028,
+              "mse_b": 0.11816948466745329,
+              "improvement_a_minus_b": 0.00912464966074951,
+              "improvement_ratio": 0.07168161917990189,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_065",
+              "mse_a": 0.056764624933614595,
+              "mse_b": 0.06123845587450168,
+              "improvement_a_minus_b": -0.004473830940887082,
+              "improvement_ratio": -0.07881371445894625,
+              "b_better": false
+            },
+            {
+              "episode_id": "ep_067",
+              "mse_a": 0.09209059396124662,
+              "mse_b": 0.08462604624625975,
+              "improvement_a_minus_b": 0.007464547714986877,
+              "improvement_ratio": 0.08105657042594484,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_070",
+              "mse_a": 0.0779922324470495,
+              "mse_b": 0.07848958585245072,
+              "improvement_a_minus_b": -0.0004973534054012185,
+              "improvement_ratio": -0.006376960753609428,
+              "b_better": false
+            },
+            {
+              "episode_id": "ep_081",
+              "mse_a": 0.0732400228866019,
+              "mse_b": 0.07509642085039202,
+              "improvement_a_minus_b": -0.001856397963790113,
+              "improvement_ratio": -0.025346769302139464,
+              "b_better": false
+            },
+            {
+              "episode_id": "ep_083",
+              "mse_a": 0.12283140448198701,
+              "mse_b": 0.10935409708878199,
+              "improvement_a_minus_b": 0.013477307393205018,
+              "improvement_ratio": 0.10972200024938605,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_087",
+              "mse_a": 0.07109729720596666,
+              "mse_b": 0.06828378476334518,
+              "improvement_a_minus_b": 0.0028135124426214853,
+              "improvement_ratio": 0.039572706040720884,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_088",
+              "mse_a": 0.08382615243670945,
+              "mse_b": 0.07518504025566614,
+              "improvement_a_minus_b": 0.008641112181043312,
+              "improvement_ratio": 0.10308372661583791,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_103",
+              "mse_a": 0.09128847446071676,
+              "mse_b": 0.07722809106242794,
+              "improvement_a_minus_b": 0.014060383398288828,
+              "improvement_ratio": 0.15402145212032534,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_105",
+              "mse_a": 0.06936538306252968,
+              "mse_b": 0.06122037036466755,
+              "improvement_a_minus_b": 0.00814501269786213,
+              "improvement_ratio": 0.11742186575283203,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_106",
+              "mse_a": 0.13304875120080423,
+              "mse_b": 0.1290238109270416,
+              "improvement_a_minus_b": 0.004024940273762628,
+              "improvement_ratio": 0.030251620082386004,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_108",
+              "mse_a": 0.08625178844475746,
+              "mse_b": 0.0818597608340996,
+              "improvement_a_minus_b": 0.004392027610657864,
+              "improvement_ratio": 0.05092100337688499,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_115",
+              "mse_a": 0.0622400686262827,
+              "mse_b": 0.05446102664456595,
+              "improvement_a_minus_b": 0.00777904198171675,
+              "improvement_ratio": 0.12498446986660006,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_117",
+              "mse_a": 0.10400096195187428,
+              "mse_b": 0.090914731225972,
+              "improvement_a_minus_b": 0.013086230725902273,
+              "improvement_ratio": 0.1258279777446466,
+              "b_better": true
+            }
+          ]
+        },
+        "2": {
+          "n_environments": 24,
+          "n_bootstrap_resamples": 10000,
+          "bootstrap_seed": 20260701,
+          "resampling_unit": "environment (24 test environments), paired A/B",
+          "mean_mse_a": 0.08934400437091176,
+          "mean_mse_b": 0.08242962271767147,
+          "mean_improvement_a_minus_b": 0.006914381653240272,
+          "mean_improvement_pct_of_a": 7.739055017654241,
+          "ci95_mean_improvement": [
+            0.005350861635221068,
+            0.00843350919969211
+          ],
+          "ci95_relative_improvement_pct": [
+            6.105037619585747,
+            9.451326425659472
+          ],
+          "bootstrap_p_one_sided_b_not_better": 9.999000099990002e-05,
+          "bootstrap_p_two_sided": 0.00019998000199980003,
+          "n_environments_b_better": 23,
+          "fraction_environments_b_better": 0.9583333333333334,
+          "mean_per_environment_improvement_ratio": 0.07951159138902825,
+          "median_per_environment_improvement_ratio": 0.08159283514300646,
+          "min_per_environment_improvement_ratio": -0.060305728428620135,
+          "max_per_environment_improvement_ratio": 0.1592424544708826,
+          "fraction_environments_positive_ratio": 0.9583333333333334,
+          "per_environment": [
+            {
+              "episode_id": "ep_009",
+              "mse_a": 0.13324102090110942,
+              "mse_b": 0.12800893670590854,
+              "improvement_a_minus_b": 0.005232084195200881,
+              "improvement_ratio": 0.03926781827260314,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_012",
+              "mse_a": 0.041784075221046976,
+              "mse_b": 0.03688787359967849,
+              "improvement_a_minus_b": 0.004896201621368487,
+              "improvement_ratio": 0.11717865228478794,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_021",
+              "mse_a": 0.0914526731223959,
+              "mse_b": 0.08624057619292189,
+              "improvement_a_minus_b": 0.005212096929474011,
+              "improvement_ratio": 0.05699228629980437,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_036",
+              "mse_a": 0.08671324833562932,
+              "mse_b": 0.08111794082017293,
+              "improvement_a_minus_b": 0.005595307515456394,
+              "improvement_ratio": 0.06452655877680177,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_037",
+              "mse_a": 0.051822834694898776,
+              "mse_b": 0.04710544620885025,
+              "improvement_a_minus_b": 0.004717388486048524,
+              "improvement_ratio": 0.09102914793877309,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_039",
+              "mse_a": 0.07699657454635833,
+              "mse_b": 0.06732350868793006,
+              "improvement_a_minus_b": 0.009673065858428267,
+              "improvement_ratio": 0.12562982074747076,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_044",
+              "mse_a": 0.05933831807698724,
+              "mse_b": 0.05446899113314456,
+              "improvement_a_minus_b": 0.004869326943842678,
+              "improvement_ratio": 0.08206041393901785,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_046",
+              "mse_a": 0.1016452244528099,
+              "mse_b": 0.09268288555337822,
+              "improvement_a_minus_b": 0.008962338899431682,
+              "improvement_ratio": 0.088172749361113,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_047",
+              "mse_a": 0.08324269391374005,
+              "mse_b": 0.07305052978091972,
+              "improvement_a_minus_b": 0.010192164132820328,
+              "improvement_ratio": 0.12243914334850722,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_058",
+              "mse_a": 0.16463231451291951,
+              "mse_b": 0.15652491421359713,
+              "improvement_a_minus_b": 0.008107400299322387,
+              "improvement_ratio": 0.04924549790427783,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_064",
+              "mse_a": 0.12531875170474846,
+              "mse_b": 0.11720068550332718,
+              "improvement_a_minus_b": 0.008118066201421276,
+              "improvement_ratio": 0.06477934140732168,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_065",
+              "mse_a": 0.05556953044661398,
+              "mse_b": 0.05061883037118744,
+              "improvement_a_minus_b": 0.004950700075426542,
+              "improvement_ratio": 0.08909019089485942,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_067",
+              "mse_a": 0.10415912134058737,
+              "mse_b": 0.09184119775954593,
+              "improvement_a_minus_b": 0.012317923581041446,
+              "improvement_ratio": 0.11826063260233703,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_070",
+              "mse_a": 0.0799972724901163,
+              "mse_b": 0.06959414425326031,
+              "improvement_a_minus_b": 0.01040312823685599,
+              "improvement_ratio": 0.1300435366485939,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_081",
+              "mse_a": 0.08081921813066868,
+              "mse_b": 0.0738532937741836,
+              "improvement_a_minus_b": 0.006965924356485076,
+              "improvement_ratio": 0.08619143463158174,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_083",
+              "mse_a": 0.1219915681426472,
+              "mse_b": 0.1144738537731834,
+              "improvement_a_minus_b": 0.007517714369463788,
+              "improvement_ratio": 0.06162486870136117,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_087",
+              "mse_a": 0.06753757823213653,
+              "mse_b": 0.0656936540082921,
+              "improvement_a_minus_b": 0.0018439242238444398,
+              "improvement_ratio": 0.027302196378830797,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_088",
+              "mse_a": 0.08681090964884002,
+              "mse_b": 0.08508222872064115,
+              "improvement_a_minus_b": 0.0017286809281988613,
+              "improvement_ratio": 0.019913176064985057,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_103",
+              "mse_a": 0.09600100804459477,
+              "mse_b": 0.08071357189189456,
+              "improvement_a_minus_b": 0.015287436152700215,
+              "improvement_ratio": 0.1592424544708826,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_105",
+              "mse_a": 0.06631589586553868,
+              "mse_b": 0.07031512427210651,
+              "improvement_a_minus_b": -0.0039992284065678285,
+              "improvement_ratio": -0.060305728428620135,
+              "b_better": false
+            },
+            {
+              "episode_id": "ep_106",
+              "mse_a": 0.13242679378838274,
+              "mse_b": 0.12242427043006393,
+              "improvement_a_minus_b": 0.010002523358318804,
+              "improvement_ratio": 0.07553247399693735,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_108",
+              "mse_a": 0.07607390400068222,
+              "mse_b": 0.065121852364762,
+              "improvement_a_minus_b": 0.01095205163592021,
+              "improvement_ratio": 0.14396594705882315,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_115",
+              "mse_a": 0.06113486796082617,
+              "mse_b": 0.05617528612576445,
+              "improvement_a_minus_b": 0.004959581835061719,
+              "improvement_ratio": 0.08112525634699506,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_117",
+              "mse_a": 0.09923070732760332,
+              "mse_b": 0.091791349079401,
+              "improvement_a_minus_b": 0.007439358248202327,
+              "improvement_ratio": 0.07497032368863199,
+              "b_better": true
+            }
+          ]
+        }
+      },
+      "across_seeds_environment_mean": {
+        "n_environments": 24,
+        "n_bootstrap_resamples": 10000,
+        "bootstrap_seed": 20260701,
+        "resampling_unit": "environment (24 test environments), paired A/B",
+        "mean_mse_a": 0.09053483035242897,
+        "mean_mse_b": 0.08326583441692871,
+        "mean_improvement_a_minus_b": 0.007268995935500261,
+        "mean_improvement_pct_of_a": 8.028949639828026,
+        "ci95_mean_improvement": [
+          0.005687611330967694,
+          0.008902465545309544
+        ],
+        "ci95_relative_improvement_pct": [
+          6.629084907421535,
+          9.587315870047563
+        ],
+        "bootstrap_p_one_sided_b_not_better": 9.999000099990002e-05,
+        "bootstrap_p_two_sided": 0.00019998000199980003,
+        "n_environments_b_better": 24,
+        "fraction_environments_b_better": 1.0,
+        "mean_per_environment_improvement_ratio": 0.07935461089550742,
+        "median_per_environment_improvement_ratio": 0.0720683183875992,
+        "min_per_environment_improvement_ratio": 0.00299258840178664,
+        "max_per_environment_improvement_ratio": 0.19243421097807506,
+        "fraction_environments_positive_ratio": 1.0,
+        "per_environment": [
+          {
+            "episode_id": "ep_009",
+            "mse_a": 0.1335326723593718,
+            "mse_b": 0.12213854866845064,
+            "improvement_a_minus_b": 0.01139412369092116,
+            "improvement_ratio": 0.0853283581433655,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_012",
+            "mse_a": 0.044456969113918575,
+            "mse_b": 0.03923504765788959,
+            "improvement_a_minus_b": 0.005221921456028983,
+            "improvement_ratio": 0.1174601319007621,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_021",
+            "mse_a": 0.08992667396151895,
+            "mse_b": 0.08463857108066092,
+            "improvement_a_minus_b": 0.005288102880858028,
+            "improvement_ratio": 0.05880460877626689,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_036",
+            "mse_a": 0.08691602360948454,
+            "mse_b": 0.08418883619164709,
+            "improvement_a_minus_b": 0.002727187417837451,
+            "improvement_ratio": 0.03137726859308198,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_037",
+            "mse_a": 0.05376415684028627,
+            "mse_b": 0.050272335288016334,
+            "improvement_a_minus_b": 0.0034918215522699372,
+            "improvement_ratio": 0.06494701595791537,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_039",
+            "mse_a": 0.08723347232237817,
+            "mse_b": 0.07044676790514358,
+            "improvement_a_minus_b": 0.016786704417234594,
+            "improvement_ratio": 0.19243421097807506,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_044",
+            "mse_a": 0.05764636777294808,
+            "mse_b": 0.05508283128145632,
+            "improvement_a_minus_b": 0.0025635364914917552,
+            "improvement_ratio": 0.044470043656328256,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_046",
+            "mse_a": 0.10550837806141881,
+            "mse_b": 0.09539608255544019,
+            "improvement_a_minus_b": 0.010112295505978627,
+            "improvement_ratio": 0.09584353102359351,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_047",
+            "mse_a": 0.08906738396672152,
+            "mse_b": 0.0809740096535033,
+            "improvement_a_minus_b": 0.008093374313218216,
+            "improvement_ratio": 0.09086799176949178,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_058",
+            "mse_a": 0.1675975242706589,
+            "mse_b": 0.15649223458395387,
+            "improvement_a_minus_b": 0.011105289686705044,
+            "improvement_ratio": 0.0662616571159532,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_064",
+            "mse_a": 0.12501600744622218,
+            "mse_b": 0.11663857533786691,
+            "improvement_a_minus_b": 0.008377432108355273,
+            "improvement_ratio": 0.06701087548295742,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_065",
+            "mse_a": 0.05526715099351762,
+            "mse_b": 0.05510175915845463,
+            "improvement_a_minus_b": 0.00016539183506299182,
+            "improvement_ratio": 0.00299258840178664,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_067",
+            "mse_a": 0.0979702564497988,
+            "mse_b": 0.08782141040480525,
+            "improvement_a_minus_b": 0.010148846044993554,
+            "improvement_ratio": 0.10359109399896234,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_070",
+            "mse_a": 0.07912259399854864,
+            "mse_b": 0.07329641223962031,
+            "improvement_a_minus_b": 0.005826181758928323,
+            "improvement_ratio": 0.07363486792451715,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_081",
+            "mse_a": 0.07698432242985254,
+            "mse_b": 0.07393006646735821,
+            "improvement_a_minus_b": 0.003054255962494326,
+            "improvement_ratio": 0.03967373961467724,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_083",
+            "mse_a": 0.126356968076493,
+            "mse_b": 0.11363746216433405,
+            "improvement_a_minus_b": 0.012719505912158938,
+            "improvement_ratio": 0.1006632725190027,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_087",
+            "mse_a": 0.07023887714972588,
+            "mse_b": 0.06583893202533915,
+            "improvement_a_minus_b": 0.0043999451243867255,
+            "improvement_ratio": 0.06264258916052301,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_088",
+            "mse_a": 0.08595750853603669,
+            "mse_b": 0.07989735213824857,
+            "improvement_a_minus_b": 0.006060156397788119,
+            "improvement_ratio": 0.07050176885068125,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_103",
+            "mse_a": 0.09323534552279367,
+            "mse_b": 0.0791544889625692,
+            "improvement_a_minus_b": 0.014080856560224467,
+            "improvement_ratio": 0.1510248766845837,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_105",
+            "mse_a": 0.07047238843827537,
+            "mse_b": 0.06802170578699755,
+            "improvement_a_minus_b": 0.002450682651277819,
+            "improvement_ratio": 0.03477507582170707,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_106",
+            "mse_a": 0.13188743033993508,
+            "mse_b": 0.12538047878866299,
+            "improvement_a_minus_b": 0.006506951551272094,
+            "improvement_ratio": 0.04933716226406612,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_108",
+            "mse_a": 0.07904226337795428,
+            "mse_b": 0.07041799990765871,
+            "improvement_a_minus_b": 0.008624263470295573,
+            "improvement_ratio": 0.10910952067575751,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_115",
+            "mse_a": 0.06316900551688419,
+            "mse_b": 0.056109519203717956,
+            "improvement_a_minus_b": 0.007059486313166233,
+            "improvement_ratio": 0.11175553984745464,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_117",
+            "mse_a": 0.10246618790355166,
+            "mse_b": 0.09426859855449364,
+            "improvement_a_minus_b": 0.008197589349058024,
+            "improvement_ratio": 0.08000287233066744,
+            "b_better": true
+          }
+        ]
+      },
+      "seed_mean_improvement": {
+        "mean": 0.007268995935500261,
+        "std_ddof1": 0.0005298372008798184,
+        "min": 0.006914381653240272,
+        "max": 0.0078780599440326,
+        "values": [
+          0.007014546209227912,
+          0.0078780599440326,
+          0.006914381653240272
+        ]
+      },
+      "per_seed_n_environments_b_better": {
+        "0": 22,
+        "1": 20,
+        "2": 23
+      },
+      "per_seed_mean_improvement": {
+        "0": 0.007014546209227912,
+        "1": 0.0078780599440326,
+        "2": 0.006914381653240272
+      },
+      "per_seed_mean_improvement_pct_of_a": {
+        "0": 7.711789165598556,
+        "1": 8.628597126645202,
+        "2": 7.739055017654241
+      }
+    },
+    "proprio_only_vs_history_gru": {
+      "model_a": "proprio_only",
+      "model_b": "history_gru",
+      "model_a_label": "ablation (a): proprio only",
+      "model_b_label": "Model B / ablation (c): history + proprio + action",
+      "improvement_definition": "MSE_A - MSE_B; positive means history/added input B has lower error",
+      "per_seed": {
+        "0": {
+          "n_environments": 24,
+          "n_bootstrap_resamples": 10000,
+          "bootstrap_seed": 20260701,
+          "resampling_unit": "environment (24 test environments), paired A/B",
+          "mean_mse_a": 0.09095873938721033,
+          "mean_mse_b": 0.07781720795276453,
+          "mean_improvement_a_minus_b": 0.013141531434445797,
+          "mean_improvement_pct_of_a": 14.447794156977533,
+          "ci95_mean_improvement": [
+            0.010127259252860118,
+            0.016204593361354994
+          ],
+          "ci95_relative_improvement_pct": [
+            11.530721429558687,
+            17.343364342745254
+          ],
+          "bootstrap_p_one_sided_b_not_better": 9.999000099990002e-05,
+          "bootstrap_p_two_sided": 0.00019998000199980003,
+          "n_environments_b_better": 24,
+          "fraction_environments_b_better": 1.0,
+          "mean_per_environment_improvement_ratio": 0.14515730850035855,
+          "median_per_environment_improvement_ratio": 0.15447111886464465,
+          "min_per_environment_improvement_ratio": 0.006601467859469788,
+          "max_per_environment_improvement_ratio": 0.2733423966004635,
+          "fraction_environments_positive_ratio": 1.0,
+          "per_environment": [
+            {
+              "episode_id": "ep_009",
+              "mse_a": 0.13831952330949202,
+              "mse_b": 0.11392813013739791,
+              "improvement_a_minus_b": 0.0243913931720941,
+              "improvement_ratio": 0.17634092851461028,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_012",
+              "mse_a": 0.041601023782990965,
+              "mse_b": 0.03550326091276214,
+              "improvement_a_minus_b": 0.006097762870228826,
+              "improvement_ratio": 0.14657723093636854,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_021",
+              "mse_a": 0.09181069283338733,
+              "mse_b": 0.09120460749549207,
+              "improvement_a_minus_b": 0.0006060853378952596,
+              "improvement_ratio": 0.006601467859469788,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_036",
+              "mse_a": 0.08416502679036647,
+              "mse_b": 0.081326343503326,
+              "improvement_a_minus_b": 0.0028386832870404693,
+              "improvement_ratio": 0.033727587280532836,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_037",
+              "mse_a": 0.051704147976142964,
+              "mse_b": 0.04562472996705229,
+              "improvement_a_minus_b": 0.006079418009090676,
+              "improvement_ratio": 0.11758085660546629,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_039",
+              "mse_a": 0.08038422200827995,
+              "mse_b": 0.07430739154342128,
+              "improvement_a_minus_b": 0.006076830464858671,
+              "improvement_ratio": 0.07559730396137601,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_044",
+              "mse_a": 0.055110297710191686,
+              "mse_b": 0.045400021388626706,
+              "improvement_a_minus_b": 0.00971027632156498,
+              "improvement_ratio": 0.17619713057309858,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_046",
+              "mse_a": 0.11142721187724146,
+              "mse_b": 0.08619086244874079,
+              "improvement_a_minus_b": 0.02523634942850067,
+              "improvement_ratio": 0.22648282231366762,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_047",
+              "mse_a": 0.09025788934740546,
+              "mse_b": 0.07150268441594736,
+              "improvement_a_minus_b": 0.018755204931458103,
+              "improvement_ratio": 0.20779574026231357,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_058",
+              "mse_a": 0.171389808671111,
+              "mse_b": 0.15620975130603265,
+              "improvement_a_minus_b": 0.015180057365078353,
+              "improvement_ratio": 0.08857036181310039,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_064",
+              "mse_a": 0.12243513630571531,
+              "mse_b": 0.11036159665978189,
+              "improvement_a_minus_b": 0.012073539645933426,
+              "improvement_ratio": 0.09861172217578386,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_065",
+              "mse_a": 0.053467297600324294,
+              "mse_b": 0.05104664018919647,
+              "improvement_a_minus_b": 0.002420657411127826,
+              "improvement_ratio": 0.04527360685446619,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_067",
+              "mse_a": 0.09766105404756242,
+              "mse_b": 0.08066993785685453,
+              "improvement_a_minus_b": 0.016991116190707894,
+              "improvement_ratio": 0.17398047109375822,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_070",
+              "mse_a": 0.07937827705848009,
+              "mse_b": 0.057680828569299555,
+              "improvement_a_minus_b": 0.021697448489180537,
+              "improvement_ratio": 0.2733423966004635,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_081",
+              "mse_a": 0.07689372627228702,
+              "mse_b": 0.061120275836242605,
+              "improvement_a_minus_b": 0.015773450436044417,
+              "improvement_ratio": 0.20513312594826436,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_083",
+              "mse_a": 0.13424793160484472,
+              "mse_b": 0.10350508224047057,
+              "improvement_a_minus_b": 0.030742849364374145,
+              "improvement_ratio": 0.22900054397012923,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_087",
+              "mse_a": 0.07208175601107442,
+              "mse_b": 0.06277154821712802,
+              "improvement_a_minus_b": 0.009310207793946396,
+              "improvement_ratio": 0.12916177836339066,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_088",
+              "mse_a": 0.0872354635225606,
+              "mse_b": 0.07307147689513646,
+              "improvement_a_minus_b": 0.014163986627424144,
+              "improvement_ratio": 0.16236500679292076,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_103",
+              "mse_a": 0.09241655406306946,
+              "mse_b": 0.07613989083049735,
+              "improvement_a_minus_b": 0.01627666323257211,
+              "improvement_ratio": 0.17612281043788042,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_105",
+              "mse_a": 0.07573588638675777,
+              "mse_b": 0.059670991242779955,
+              "improvement_a_minus_b": 0.01606489514397781,
+              "improvement_ratio": 0.21211734503165092,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_106",
+              "mse_a": 0.13018674603061822,
+              "mse_b": 0.12126284349937247,
+              "improvement_a_minus_b": 0.008923902531245753,
+              "improvement_ratio": 0.06854693586970034,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_108",
+              "mse_a": 0.07480109768842315,
+              "mse_b": 0.07084763607935317,
+              "improvement_a_minus_b": 0.00395346160906998,
+              "improvement_ratio": 0.052852989210636296,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_115",
+              "mse_a": 0.06613207996354369,
+              "mse_b": 0.04905563170652704,
+              "improvement_a_minus_b": 0.017076448257016645,
+              "improvement_ratio": 0.2582173170181597,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_117",
+              "mse_a": 0.10416689443117738,
+              "mse_b": 0.08921082792490947,
+              "improvement_a_minus_b": 0.014956066506267907,
+              "improvement_ratio": 0.14357792452139692,
+              "b_better": true
+            }
+          ]
+        },
+        "1": {
+          "n_environments": 24,
+          "n_bootstrap_resamples": 10000,
+          "bootstrap_seed": 20260701,
+          "resampling_unit": "environment (24 test environments), paired A/B",
+          "mean_mse_a": 0.09130174729916483,
+          "mean_mse_b": 0.07771749364114411,
+          "mean_improvement_a_minus_b": 0.013584253658020731,
+          "mean_improvement_pct_of_a": 14.878415868110105,
+          "ci95_mean_improvement": [
+            0.010859049784685241,
+            0.01643220256939296
+          ],
+          "ci95_relative_improvement_pct": [
+            11.818224090509455,
+            18.2525389960113
+          ],
+          "bootstrap_p_one_sided_b_not_better": 9.999000099990002e-05,
+          "bootstrap_p_two_sided": 0.00019998000199980003,
+          "n_environments_b_better": 24,
+          "fraction_environments_b_better": 1.0,
+          "mean_per_environment_improvement_ratio": 0.15701003492701224,
+          "median_per_environment_improvement_ratio": 0.158535703163953,
+          "min_per_environment_improvement_ratio": 0.0027101254330753,
+          "max_per_environment_improvement_ratio": 0.31419708491396986,
+          "fraction_environments_positive_ratio": 1.0,
+          "per_environment": [
+            {
+              "episode_id": "ep_009",
+              "mse_a": 0.12903747286751396,
+              "mse_b": 0.1116954730076669,
+              "improvement_a_minus_b": 0.017341999859847065,
+              "improvement_ratio": 0.1343950673743629,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_012",
+              "mse_a": 0.04998580833771777,
+              "mse_b": 0.03428041307093844,
+              "improvement_a_minus_b": 0.01570539526677933,
+              "improvement_ratio": 0.31419708491396986,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_021",
+              "mse_a": 0.0865166559287736,
+              "mse_b": 0.0862821849391564,
+              "improvement_a_minus_b": 0.00023447098961719426,
+              "improvement_ratio": 0.0027101254330753,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_036",
+              "mse_a": 0.08986979570245786,
+              "mse_b": 0.07709067072031982,
+              "improvement_a_minus_b": 0.01277912498213804,
+              "improvement_ratio": 0.14219599457472165,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_037",
+              "mse_a": 0.05776548784981709,
+              "mse_b": 0.04193458999733232,
+              "improvement_a_minus_b": 0.015830897852484767,
+              "improvement_ratio": 0.274054603219886,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_039",
+              "mse_a": 0.10431962041249623,
+              "mse_b": 0.07195931679021138,
+              "improvement_a_minus_b": 0.032360303622284856,
+              "improvement_ratio": 0.31020342572497017,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_044",
+              "mse_a": 0.05849048753166532,
+              "mse_b": 0.04740192806356703,
+              "improvement_a_minus_b": 0.011088559468098287,
+              "improvement_ratio": 0.18957885181065062,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_046",
+              "mse_a": 0.1034526978542051,
+              "mse_b": 0.08692701043347975,
+              "improvement_a_minus_b": 0.016525687420725355,
+              "improvement_ratio": 0.15974148343637057,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_047",
+              "mse_a": 0.09370156863901904,
+              "mse_b": 0.0688804123281791,
+              "improvement_a_minus_b": 0.024821156310839948,
+              "improvement_ratio": 0.26489584615666684,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_058",
+              "mse_a": 0.16677044962794624,
+              "mse_b": 0.15418117649531687,
+              "improvement_a_minus_b": 0.012589273132629364,
+              "improvement_ratio": 0.07548863219302457,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_064",
+              "mse_a": 0.1272941343282028,
+              "mse_b": 0.11470234083195378,
+              "improvement_a_minus_b": 0.012591793496249018,
+              "improvement_ratio": 0.09891888234051353,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_065",
+              "mse_a": 0.056764624933614595,
+              "mse_b": 0.04964034922554787,
+              "improvement_a_minus_b": 0.007124275708066723,
+              "improvement_ratio": 0.12550555414394898,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_067",
+              "mse_a": 0.09209059396124662,
+              "mse_b": 0.08818633289631012,
+              "improvement_a_minus_b": 0.0039042610649365067,
+              "improvement_ratio": 0.04239587233609862,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_070",
+              "mse_a": 0.0779922324470495,
+              "mse_b": 0.06380762204045043,
+              "improvement_a_minus_b": 0.014184610406599074,
+              "improvement_ratio": 0.1818720911243218,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_081",
+              "mse_a": 0.0732400228866019,
+              "mse_b": 0.05783111581417248,
+              "improvement_a_minus_b": 0.015408907072429423,
+              "improvement_ratio": 0.2103891624431515,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_083",
+              "mse_a": 0.12283140448198701,
+              "mse_b": 0.09642220340608118,
+              "improvement_a_minus_b": 0.02640920107590583,
+              "improvement_ratio": 0.2150036563310541,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_087",
+              "mse_a": 0.07109729720596666,
+              "mse_b": 0.06511443141614479,
+              "improvement_a_minus_b": 0.0059828657898218784,
+              "improvement_ratio": 0.08415039706066044,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_088",
+              "mse_a": 0.08382615243670945,
+              "mse_b": 0.07038311575796044,
+              "improvement_a_minus_b": 0.013443036678749007,
+              "improvement_ratio": 0.16036805087647069,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_103",
+              "mse_a": 0.09128847446071676,
+              "mse_b": 0.08410209157098787,
+              "improvement_a_minus_b": 0.007186382889728893,
+              "improvement_ratio": 0.07872168893370363,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_105",
+              "mse_a": 0.06936538306252968,
+              "mse_b": 0.05675110208876496,
+              "improvement_a_minus_b": 0.01261428097376472,
+              "improvement_ratio": 0.18185268237318794,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_106",
+              "mse_a": 0.13304875120080423,
+              "mse_b": 0.12361415315243328,
+              "improvement_a_minus_b": 0.009434598048370949,
+              "improvement_ratio": 0.07091083503769045,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_108",
+              "mse_a": 0.08625178844475746,
+              "mse_b": 0.07249357961763693,
+              "improvement_a_minus_b": 0.013758208827120533,
+              "improvement_ratio": 0.1595121570833559,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_115",
+              "mse_a": 0.0622400686262827,
+              "mse_b": 0.05392358525682027,
+              "improvement_a_minus_b": 0.008316483369462432,
+              "improvement_ratio": 0.13361944408188767,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_117",
+              "mse_a": 0.10400096195187428,
+              "mse_b": 0.08761464846602594,
+              "improvement_a_minus_b": 0.016386313485848333,
+              "improvement_ratio": 0.15755924924455011,
+              "b_better": true
+            }
+          ]
+        },
+        "2": {
+          "n_environments": 24,
+          "n_bootstrap_resamples": 10000,
+          "bootstrap_seed": 20260701,
+          "resampling_unit": "environment (24 test environments), paired A/B",
+          "mean_mse_a": 0.08934400437091176,
+          "mean_mse_b": 0.07562624191202702,
+          "mean_improvement_a_minus_b": 0.013717762458884723,
+          "mean_improvement_pct_of_a": 15.353870195850426,
+          "ci95_mean_improvement": [
+            0.011101096302812431,
+            0.0162507152364972
+          ],
+          "ci95_relative_improvement_pct": [
+            12.894170878988357,
+            17.718486139478014
+          ],
+          "bootstrap_p_one_sided_b_not_better": 9.999000099990002e-05,
+          "bootstrap_p_two_sided": 0.00019998000199980003,
+          "n_environments_b_better": 24,
+          "fraction_environments_b_better": 1.0,
+          "mean_per_environment_improvement_ratio": 0.15678165743329187,
+          "median_per_environment_improvement_ratio": 0.17283625757957471,
+          "min_per_environment_improvement_ratio": 0.024222224302289146,
+          "max_per_environment_improvement_ratio": 0.24217256395669098,
+          "fraction_environments_positive_ratio": 1.0,
+          "per_environment": [
+            {
+              "episode_id": "ep_009",
+              "mse_a": 0.13324102090110942,
+              "mse_b": 0.10751634687921648,
+              "improvement_a_minus_b": 0.02572467402189295,
+              "improvement_ratio": 0.19306872499112437,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_012",
+              "mse_a": 0.041784075221046976,
+              "mse_b": 0.03303215816564461,
+              "improvement_a_minus_b": 0.008751917055402368,
+              "improvement_ratio": 0.20945580365492825,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_021",
+              "mse_a": 0.0914526731223959,
+              "mse_b": 0.0849870583923488,
+              "improvement_a_minus_b": 0.006465614730047101,
+              "improvement_ratio": 0.07069902397925351,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_036",
+              "mse_a": 0.08671324833562932,
+              "mse_b": 0.07239116184400331,
+              "improvement_a_minus_b": 0.014322086491626015,
+              "improvement_ratio": 0.16516607054312438,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_037",
+              "mse_a": 0.051822834694898776,
+              "mse_b": 0.04111338590608533,
+              "improvement_a_minus_b": 0.010709448788813448,
+              "improvement_ratio": 0.2066550170762396,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_039",
+              "mse_a": 0.07699657454635833,
+              "mse_b": 0.05907250498661345,
+              "improvement_a_minus_b": 0.017924069559744883,
+              "improvement_ratio": 0.23279048016549236,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_044",
+              "mse_a": 0.05933831807698724,
+              "mse_b": 0.051833058517874286,
+              "improvement_a_minus_b": 0.007505259559112951,
+              "improvement_ratio": 0.12648251252041576,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_046",
+              "mse_a": 0.1016452244528099,
+              "mse_b": 0.07963678313939723,
+              "improvement_a_minus_b": 0.022008441313412674,
+              "improvement_ratio": 0.2165221379744247,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_047",
+              "mse_a": 0.08324269391374005,
+              "mse_b": 0.0661356946442043,
+              "improvement_a_minus_b": 0.017106999269535753,
+              "improvement_ratio": 0.20550751621833407,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_058",
+              "mse_a": 0.16463231451291951,
+              "mse_b": 0.14825918927834578,
+              "improvement_a_minus_b": 0.016373125234573738,
+              "improvement_ratio": 0.0994526820752973,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_064",
+              "mse_a": 0.12531875170474846,
+              "mse_b": 0.10114559886354041,
+              "improvement_a_minus_b": 0.02417315284120805,
+              "improvement_ratio": 0.19289334207669181,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_065",
+              "mse_a": 0.05556953044661398,
+              "mse_b": 0.04548267494535046,
+              "improvement_a_minus_b": 0.010086855501263522,
+              "improvement_ratio": 0.1815177385915476,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_067",
+              "mse_a": 0.10415912134058737,
+              "mse_b": 0.09059603364664712,
+              "improvement_a_minus_b": 0.013563087693940254,
+              "improvement_ratio": 0.13021507400768717,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_070",
+              "mse_a": 0.0799972724901163,
+              "mse_b": 0.06682606255661769,
+              "improvement_a_minus_b": 0.013171209933498615,
+              "improvement_ratio": 0.16464573757968964,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_081",
+              "mse_a": 0.08081921813066868,
+              "mse_b": 0.06411310908185475,
+              "improvement_a_minus_b": 0.016706109048813936,
+              "improvement_ratio": 0.20670960985793582,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_083",
+              "mse_a": 0.1219915681426472,
+              "mse_b": 0.0999713039040844,
+              "improvement_a_minus_b": 0.022020264238562792,
+              "improvement_ratio": 0.18050644461602505,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_087",
+              "mse_a": 0.06753757823213653,
+              "mse_b": 0.06178632911147909,
+              "improvement_a_minus_b": 0.005751249120657442,
+              "improvement_ratio": 0.08515628293465836,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_088",
+              "mse_a": 0.08681090964884002,
+              "mse_b": 0.0730931052347606,
+              "improvement_a_minus_b": 0.01371780441407941,
+              "improvement_ratio": 0.15801936034963215,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_103",
+              "mse_a": 0.09600100804459477,
+              "mse_b": 0.07549893413276541,
+              "improvement_a_minus_b": 0.020502073911829358,
+              "improvement_ratio": 0.2135610274248959,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_105",
+              "mse_a": 0.06631589586553868,
+              "mse_b": 0.06112605667296603,
+              "improvement_a_minus_b": 0.005189839192572654,
+              "improvement_ratio": 0.0782593543348266,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_106",
+              "mse_a": 0.13242679378838274,
+              "mse_b": 0.11686809819489694,
+              "improvement_a_minus_b": 0.0155586955934858,
+              "improvement_ratio": 0.11748903034191485,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_108",
+              "mse_a": 0.07607390400068222,
+              "mse_b": 0.07138835867331363,
+              "improvement_a_minus_b": 0.00468554532736859,
+              "improvement_ratio": 0.06159201882588503,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_115",
+              "mse_a": 0.06113486796082617,
+              "mse_b": 0.04632968023959914,
+              "improvement_a_minus_b": 0.014805187721227034,
+              "improvement_ratio": 0.24217256395669098,
+              "b_better": true
+            },
+            {
+              "episode_id": "ep_117",
+              "mse_a": 0.09923070732760332,
+              "mse_b": 0.0968271188770393,
+              "improvement_a_minus_b": 0.002403588450564015,
+              "improvement_ratio": 0.024222224302289146,
+              "b_better": true
+            }
+          ]
+        }
+      },
+      "across_seeds_environment_mean": {
+        "n_environments": 24,
+        "n_bootstrap_resamples": 10000,
+        "bootstrap_seed": 20260701,
+        "resampling_unit": "environment (24 test environments), paired A/B",
+        "mean_mse_a": 0.09053483035242897,
+        "mean_mse_b": 0.07705364783531188,
+        "mean_improvement_a_minus_b": 0.013481182517117085,
+        "mean_improvement_pct_of_a": 14.890603389478153,
+        "ci95_mean_improvement": [
+          0.011318779438124293,
+          0.01570164425095037
+        ],
+        "ci95_relative_improvement_pct": [
+          12.676693092543374,
+          17.19121003587878
+        ],
+        "bootstrap_p_one_sided_b_not_better": 9.999000099990002e-05,
+        "bootstrap_p_two_sided": 0.00019998000199980003,
+        "n_environments_b_better": 24,
+        "fraction_environments_b_better": 1.0,
+        "mean_per_environment_improvement_ratio": 0.15438960476799013,
+        "median_per_environment_improvement_ratio": 0.16022643038936313,
+        "min_per_environment_improvement_ratio": 0.027081957390773716,
+        "max_per_environment_improvement_ratio": 0.22909850282501867,
+        "fraction_environments_positive_ratio": 1.0,
+        "per_environment": [
+          {
+            "episode_id": "ep_009",
+            "mse_a": 0.1335326723593718,
+            "mse_b": 0.11104665000809376,
+            "improvement_a_minus_b": 0.022486022351278043,
+            "improvement_ratio": 0.16839341229360105,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_012",
+            "mse_a": 0.044456969113918575,
+            "mse_b": 0.03427194404978173,
+            "improvement_a_minus_b": 0.010185025064136842,
+            "improvement_ratio": 0.22909850282501867,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_021",
+            "mse_a": 0.08992667396151895,
+            "mse_b": 0.08749128360899909,
+            "improvement_a_minus_b": 0.002435390352519856,
+            "improvement_ratio": 0.027081957390773716,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_036",
+            "mse_a": 0.08691602360948454,
+            "mse_b": 0.07693605868921638,
+            "improvement_a_minus_b": 0.009979964920268161,
+            "improvement_ratio": 0.11482307295957701,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_037",
+            "mse_a": 0.05376415684028627,
+            "mse_b": 0.04289090195682332,
+            "improvement_a_minus_b": 0.010873254883462954,
+            "improvement_ratio": 0.20223984755798244,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_039",
+            "mse_a": 0.08723347232237817,
+            "mse_b": 0.06844640444008203,
+            "improvement_a_minus_b": 0.018787067882296143,
+            "improvement_ratio": 0.21536535669320891,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_044",
+            "mse_a": 0.05764636777294808,
+            "mse_b": 0.048211669323356,
+            "improvement_a_minus_b": 0.009434698449592077,
+            "improvement_ratio": 0.16366509832419196,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_046",
+            "mse_a": 0.10550837806141881,
+            "mse_b": 0.08425155200720591,
+            "improvement_a_minus_b": 0.021256826054212904,
+            "improvement_ratio": 0.20147050352568993,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_047",
+            "mse_a": 0.08906738396672152,
+            "mse_b": 0.06883959712944358,
+            "improvement_a_minus_b": 0.02022778683727794,
+            "improvement_ratio": 0.22710655614220912,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_058",
+            "mse_a": 0.1675975242706589,
+            "mse_b": 0.15288337235989843,
+            "improvement_a_minus_b": 0.014714151910760476,
+            "improvement_ratio": 0.08779456602830299,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_064",
+            "mse_a": 0.12501600744622218,
+            "mse_b": 0.10873651211842535,
+            "improvement_a_minus_b": 0.016279495327796836,
+            "improvement_ratio": 0.1302192867965308,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_065",
+            "mse_a": 0.05526715099351762,
+            "mse_b": 0.04872322145336493,
+            "improvement_a_minus_b": 0.00654392954015269,
+            "improvement_ratio": 0.11840540759772905,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_067",
+            "mse_a": 0.0979702564497988,
+            "mse_b": 0.08648410146660392,
+            "improvement_a_minus_b": 0.011486154983194885,
+            "improvement_ratio": 0.1172412464703564,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_070",
+            "mse_a": 0.07912259399854864,
+            "mse_b": 0.06277150438878921,
+            "improvement_a_minus_b": 0.016351089609759423,
+            "improvement_ratio": 0.20665512571616843,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_081",
+            "mse_a": 0.07698432242985254,
+            "mse_b": 0.06102150024408994,
+            "improvement_a_minus_b": 0.015962822185762594,
+            "improvement_ratio": 0.20735159681775187,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_083",
+            "mse_a": 0.126356968076493,
+            "mse_b": 0.09996619651687873,
+            "improvement_a_minus_b": 0.026390771559614265,
+            "improvement_ratio": 0.20885885409689497,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_087",
+            "mse_a": 0.07023887714972588,
+            "mse_b": 0.0632241029149173,
+            "improvement_a_minus_b": 0.007014774234808577,
+            "improvement_ratio": 0.0998702502014008,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_088",
+            "mse_a": 0.08595750853603669,
+            "mse_b": 0.07218256596261917,
+            "improvement_a_minus_b": 0.01377494257341752,
+            "improvement_ratio": 0.16025292970936372,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_103",
+            "mse_a": 0.09323534552279367,
+            "mse_b": 0.07858030551141688,
+            "improvement_a_minus_b": 0.014655040011376783,
+            "improvement_ratio": 0.15718330778099598,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_105",
+            "mse_a": 0.07047238843827537,
+            "mse_b": 0.059182716668170314,
+            "improvement_a_minus_b": 0.011289671770105057,
+            "improvement_ratio": 0.16019993106936256,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_106",
+            "mse_a": 0.13188743033993508,
+            "mse_b": 0.12058169828223424,
+            "improvement_a_minus_b": 0.011305732057700843,
+            "improvement_ratio": 0.0857225895489868,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_108",
+            "mse_a": 0.07904226337795428,
+            "mse_b": 0.07157652479010124,
+            "improvement_a_minus_b": 0.0074657385878530436,
+            "improvement_ratio": 0.09445248995659854,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_115",
+            "mse_a": 0.06316900551688419,
+            "mse_b": 0.049769632400982144,
+            "improvement_a_minus_b": 0.013399373115902044,
+            "improvement_ratio": 0.2121194248074806,
+            "b_better": true
+          },
+          {
+            "episode_id": "ep_117",
+            "mse_a": 0.10246618790355166,
+            "mse_b": 0.09121753175599158,
+            "improvement_a_minus_b": 0.011248656147560085,
+            "improvement_ratio": 0.10977920012158651,
+            "b_better": true
+          }
+        ]
+      },
+      "seed_mean_improvement": {
+        "mean": 0.013481182517117085,
+        "std_ddof1": 0.0003016260821727264,
+        "min": 0.013141531434445797,
+        "max": 0.013717762458884723,
+        "values": [
+          0.013141531434445797,
+          0.013584253658020731,
+          0.013717762458884723
+        ]
+      },
+      "per_seed_n_environments_b_better": {
+        "0": 24,
+        "1": 24,
+        "2": 24
+      },
+      "per_seed_mean_improvement": {
+        "0": 0.013141531434445797,
+        "1": 0.013584253658020731,
+        "2": 0.013717762458884723
+      },
+      "per_seed_mean_improvement_pct_of_a": {
+        "0": 14.447794156977533,
+        "1": 14.878415868110105,
+        "2": 15.353870195850426
+      }
+    }
+  },
+  "verdict": {
+    "criterion": "B (history + proprio + action) improves over A (proprio + action) iff the environment-level paired mean MSE improvement (A - B) is positive and its 95% bootstrap CI excludes zero.",
+    "mean_improvement_a_minus_b": 0.006212186581616825,
+    "ci95_mean_improvement": [
+      0.004478041116902456,
+      0.007935788630150382
+    ],
+    "n_environments_b_better": 22,
+    "n_environments": 24,
+    "history_adds_significant_value": true
+  }
+}

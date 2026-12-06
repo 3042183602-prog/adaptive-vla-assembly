@@ -1,0 +1,534 @@
+{
+  "stage": "T2.2.3_state_matched_dataset",
+  "contract": "zerith_unified_interaction/v1",
+  "reused_t2_2_2_split": true,
+  "reused_t2_2_2_dataset": true,
+  "test_policy": "The T2.2.2 24 test environments are reused unchanged. They are never read by train.py and are evaluated exactly once per seed by evaluate.py.",
+  "source_dataset_npz": "/home/student4/experiments/pi05_belief_adapt/t2_2_2_pretrain/dataset.npz",
+  "source_dataset_npz_sha256": "4768d09985f94176f046784ec2944320f01829d836c1fa7a3813a5c6710fe7f7",
+  "source_dataset_manifest": "/home/student4/experiments/pi05_belief_adapt/t2_2_2_pretrain/dataset_manifest.json",
+  "source_dataset_manifest_sha256": "f468a04ae9118409a6d7ff1f49ac63929d6ee5437a4ab506ea300e3436bf691c",
+  "source_unified_manifest": "/home/student4/experiments/pi05_belief_adapt/unified/manifest.json",
+  "source_unified_manifest_sha256": "c2a42a6cd37fe619f7559837bb0dba28133ca3cf5216bcbc870fbfe147adf4d0",
+  "source_unified_episodes": "/home/student4/experiments/pi05_belief_adapt/unified/episodes",
+  "split": {
+    "unit": "environment_id (== episode_id; 120 environments, one episode each)",
+    "method": "numpy.random.RandomState(0).permutation over sorted episode_ids",
+    "seed": 0,
+    "fractions": {
+      "train": 0.7,
+      "val": 0.1,
+      "test": 0.2
+    },
+    "counts": {
+      "train": 84,
+      "val": 12,
+      "test": 24
+    },
+    "exact_reuse_verified": true,
+    "no_episode_in_two_folds": true
+  },
+  "folds": {
+    "train": {
+      "episode_ids": [
+        "ep_000",
+        "ep_001",
+        "ep_002",
+        "ep_003",
+        "ep_004",
+        "ep_005",
+        "ep_006",
+        "ep_007",
+        "ep_008",
+        "ep_010",
+        "ep_011",
+        "ep_013",
+        "ep_014",
+        "ep_015",
+        "ep_016",
+        "ep_017",
+        "ep_018",
+        "ep_019",
+        "ep_022",
+        "ep_023",
+        "ep_024",
+        "ep_026",
+        "ep_027",
+        "ep_028",
+        "ep_029",
+        "ep_030",
+        "ep_031",
+        "ep_032",
+        "ep_033",
+        "ep_034",
+        "ep_035",
+        "ep_038",
+        "ep_040",
+        "ep_041",
+        "ep_042",
+        "ep_043",
+        "ep_045",
+        "ep_048",
+        "ep_050",
+        "ep_051",
+        "ep_052",
+        "ep_053",
+        "ep_054",
+        "ep_055",
+        "ep_056",
+        "ep_057",
+        "ep_059",
+        "ep_060",
+        "ep_061",
+        "ep_062",
+        "ep_063",
+        "ep_066",
+        "ep_068",
+        "ep_071",
+        "ep_073",
+        "ep_074",
+        "ep_075",
+        "ep_076",
+        "ep_078",
+        "ep_084",
+        "ep_085",
+        "ep_086",
+        "ep_089",
+        "ep_090",
+        "ep_091",
+        "ep_092",
+        "ep_093",
+        "ep_094",
+        "ep_095",
+        "ep_096",
+        "ep_097",
+        "ep_098",
+        "ep_099",
+        "ep_100",
+        "ep_101",
+        "ep_102",
+        "ep_104",
+        "ep_107",
+        "ep_109",
+        "ep_110",
+        "ep_111",
+        "ep_113",
+        "ep_114",
+        "ep_119"
+      ],
+      "n_episodes": 84,
+      "n_transitions": 12432,
+      "n_valid_transitions": 12432
+    },
+    "val": {
+      "episode_ids": [
+        "ep_020",
+        "ep_025",
+        "ep_049",
+        "ep_069",
+        "ep_072",
+        "ep_077",
+        "ep_079",
+        "ep_080",
+        "ep_082",
+        "ep_112",
+        "ep_116",
+        "ep_118"
+      ],
+      "n_episodes": 12,
+      "n_transitions": 1776,
+      "n_valid_transitions": 1776
+    },
+    "test": {
+      "episode_ids": [
+        "ep_009",
+        "ep_012",
+        "ep_021",
+        "ep_036",
+        "ep_037",
+        "ep_039",
+        "ep_044",
+        "ep_046",
+        "ep_047",
+        "ep_058",
+        "ep_064",
+        "ep_065",
+        "ep_067",
+        "ep_070",
+        "ep_081",
+        "ep_083",
+        "ep_087",
+        "ep_088",
+        "ep_103",
+        "ep_105",
+        "ep_106",
+        "ep_108",
+        "ep_115",
+        "ep_117"
+      ],
+      "n_episodes": 24,
+      "n_transitions": 3552,
+      "n_valid_transitions": 3552
+    }
+  },
+  "normalization": {
+    "computed_on": "TRAIN FOLD ONLY (84 episodes / 12,432 transitions)",
+    "no_validation_or_test_row_used": true,
+    "recomputed_from_raw_train_fold_and_compared": true,
+    "tolerance": 0.0001,
+    "all_comparisons_passed": true,
+    "stats": {
+      "proprio_input": {
+        "mean": [
+          -0.4712061583995819,
+          0.585145115852356,
+          0.4834485352039337,
+          -1.9828505516052246,
+          -0.4202011823654175,
+          2.469956874847412,
+          0.9534568190574646,
+          -0.030400222167372704,
+          0.01491385605186224,
+          0.030515922233462334,
+          0.0019930226262658834,
+          -0.031551919877529144,
+          0.003605619538575411,
+          -0.045638855546712875,
+          0.9706472158432007,
+          0.05272677168250084,
+          0.0006306990399025381,
+          -0.0015374768991023302,
+          2.9557586458395235e-05,
+          -1.5352865375461988e-05,
+          -0.004331678152084351,
+          0.00046757826930843294,
+          -0.00068965635728091,
+          0.06590351462364197,
+          -0.13891740143299103,
+          -0.7376576662063599,
+          -0.948455810546875,
+          -0.26979371905326843,
+          0.6022949814796448,
+          0.25480368733406067
+        ],
+        "std": [
+          0.03779120743274689,
+          0.09734421968460083,
+          0.04112236574292183,
+          0.11257479339838028,
+          0.06932839006185532,
+          0.06842727959156036,
+          0.48488137125968933,
+          0.17310047149658203,
+          0.039004482328891754,
+          0.17998847365379333,
+          0.02447170577943325,
+          0.1337966024875641,
+          0.03248535469174385,
+          0.19454850256443024,
+          0.03635266050696373,
+          0.23181086778640747,
+          0.001273276866413653,
+          0.0012626154348254204,
+          0.006034304387867451,
+          0.005719476379454136,
+          0.012790888547897339,
+          0.0051812781020998955,
+          0.006758541334420443,
+          0.15512244403362274,
+          0.43295690417289734,
+          0.431871622800827,
+          0.1561218649148941,
+          0.4778122901916504,
+          0.29543665051460266,
+          0.5855149030685425
+        ],
+        "n_rows": 365904,
+        "n_dims": 30,
+        "recomputed_from_raw_train_fold": true,
+        "comparison": {
+          "n_rows_recomputed": 365904,
+          "n_rows_stored": 365904,
+          "max_abs_mean_diff": 4.231736916437967e-08,
+          "max_abs_std_diff": 2.9274888069252825e-08,
+          "passed": true
+        }
+      },
+      "action_policy_context": {
+        "mean": [
+          -0.15140928328037262,
+          -0.7746797800064087,
+          -0.9862826466560364,
+          -0.29295462369918823,
+          0.6294894814491272,
+          0.26192349195480347
+        ],
+        "std": [
+          0.5836628079414368,
+          0.5349359512329102,
+          0.10612425953149796,
+          0.537033200263977,
+          0.34911033511161804,
+          0.6442583799362183
+        ],
+        "n_rows": 353472,
+        "n_dims": 6,
+        "recomputed_from_raw_train_fold": true,
+        "comparison": {
+          "n_rows_recomputed": 353472,
+          "n_rows_stored": 353472,
+          "max_abs_mean_diff": 2.6612673287296218e-08,
+          "max_abs_std_diff": 2.6690651133698395e-08,
+          "passed": true
+        }
+      },
+      "action_applied_input": {
+        "mean": [
+          -0.1415615826845169,
+          -0.7452328205108643,
+          -0.9560315608978271,
+          -0.2746964395046234,
+          0.6078054904937744,
+          0.25615018606185913
+        ],
+        "std": [
+          0.4335692226886749,
+          0.4276149272918701,
+          0.13237015902996063,
+          0.47865521907806396,
+          0.2910056710243225,
+          0.5852429866790771
+        ],
+        "n_rows": 365904,
+        "n_dims": 6,
+        "recomputed_from_raw_train_fold": true,
+        "comparison": {
+          "n_rows_recomputed": 365904,
+          "n_rows_stored": 365904,
+          "max_abs_mean_diff": 1.4378545132309739e-08,
+          "max_abs_std_diff": 1.3395795916970599e-08,
+          "passed": true
+        }
+      },
+      "next_proprio_target": {
+        "mean": [
+          -0.4730600118637085,
+          0.5871901512145996,
+          0.4851454794406891,
+          -1.9826838970184326,
+          -0.42299044132232666,
+          2.471134662628174,
+          0.9034173488616943,
+          -0.018937615677714348,
+          0.012433499097824097,
+          0.018750673159956932,
+          0.0017244713380932808,
+          -0.022130968049168587,
+          0.0038489247672259808,
+          -0.04949318617582321,
+          0.968239963054657,
+          0.07788653671741486,
+          0.0007367919315584004,
+          -0.0016215009381994605,
+          6.114136340329424e-05,
+          -1.317665919486899e-05,
+          -0.0038876512553542852,
+          0.0004143375263083726,
+          -0.0006328744348138571,
+          0.06362005323171616,
+          -0.1636614352464676,
+          -0.7727729082107544,
+          -0.960784912109375,
+          -0.315140962600708,
+          0.6204965114593506,
+          0.24646146595478058
+        ],
+        "std": [
+          0.03190821781754494,
+          0.09657181799411774,
+          0.035700347274541855,
+          0.11254601180553436,
+          0.06588918715715408,
+          0.06824479252099991,
+          0.49100443720817566,
+          0.13140739500522614,
+          0.035807982087135315,
+          0.13682280480861664,
+          0.023118827491998672,
+          0.10396015644073486,
+          0.02974420227110386,
+          0.17638863623142242,
+          0.03965045139193535,
+          0.2342360019683838,
+          0.0012685101246461272,
+          0.0012530385283753276,
+          0.005686854012310505,
+          0.00541191129013896,
+          0.012145563960075378,
+          0.005010003224015236,
+          0.006464704405516386,
+          0.1470283716917038,
+          0.41977816820144653,
+          0.4115139842033386,
+          0.1257537454366684,
+          0.4710908532142639,
+          0.2787473499774933,
+          0.5548446774482727
+        ],
+        "n_rows": 12432,
+        "n_dims": 30,
+        "recomputed_from_raw_train_fold": true,
+        "comparison": {
+          "n_rows_recomputed": 12432,
+          "n_rows_stored": 12432,
+          "max_abs_mean_diff": 3.384884106338859e-08,
+          "max_abs_std_diff": 2.4053192215767183e-08,
+          "passed": true
+        }
+      }
+    }
+  },
+  "model_inputs": {
+    "state_mlp": "current proprio_t(30) + current action_applied_t(6)",
+    "proprio_only": "current proprio_t(30) only",
+    "history_gru": "strict history rows j<t (proprio_j, action_policy_j, action_applied_j) + current proprio_t(30) + current action_applied_t(6)",
+    "target": "next_proprio_t(30), train-fold normalised",
+    "action_applied_t_semantics": "action_applied[t] == action_ema[t+1] is the action that produces next_proprio_t. It is a conditioning input for this dynamics question; no claim is made that it is observable before the decision."
+  },
+  "forbidden_inputs": {
+    "never_model_inputs": [
+      "privileged",
+      "obs_policy",
+      "physical_params",
+      "clearance",
+      "success",
+      "failure_stage",
+      "insertion_depth_mm",
+      "lateral_offset_mm",
+      "axis_error_tot_deg",
+      "any future observation (next_proprio is target only)",
+      "action_applied[t] as a history row for decision t"
+    ],
+    "history_rule": "rows j with max(0,t-32) <= j <= t-1 only; never j == t and never across episodes"
+  },
+  "history_checks": {
+    "train": {
+      "history_length_equals_min_t_32": true,
+      "max_history_length": 32,
+      "n_empty_histories_t0": 84,
+      "n_samples_t_ge_32": 9744
+    },
+    "val": {
+      "history_length_equals_min_t_32": true,
+      "max_history_length": 32,
+      "n_empty_histories_t0": 12,
+      "n_samples_t_ge_32": 1392
+    },
+    "test": {
+      "history_length_equals_min_t_32": true,
+      "max_history_length": 32,
+      "n_empty_histories_t0": 24,
+      "n_samples_t_ge_32": 2784
+    }
+  },
+  "history_reconstruction_check": {
+    "train": {
+      "episode_id": "ep_000",
+      "sample_transition_index": 5,
+      "context_max_abs_diff": 0.0,
+      "decision_max_abs_diff": 0.0,
+      "history_rows_are_j_0_to_4": true
+    },
+    "val": {
+      "episode_id": "ep_020",
+      "sample_transition_index": 5,
+      "context_max_abs_diff": 0.0,
+      "decision_max_abs_diff": 0.0,
+      "history_rows_are_j_0_to_4": true
+    },
+    "test": {
+      "episode_id": "ep_009",
+      "sample_transition_index": 5,
+      "context_max_abs_diff": 0.0,
+      "decision_max_abs_diff": 0.0,
+      "history_rows_are_j_0_to_4": true
+    }
+  },
+  "contract_check": {
+    "episode": "ep_000",
+    "tolerance": 1e-05,
+    "checks": {
+      "action_applied[t] == action_ema[t+1]": 0.0,
+      "next_proprio[t] == proprio[t+1]": 0.0,
+      "delta_proprio[t] == proprio[t+1] - proprio[t]": 0.0,
+      "proprio[24:30][t] == action_ema[t]": 0.0,
+      "action_applied[t] == next_proprio[t][24:30]": 0.0,
+      "next_proprio[t] == proprio[t] + delta_proprio[t]": 1.4901161193847656e-08
+    },
+    "passed": true
+  },
+  "array_shapes": {
+    "train": {
+      "n_episodes": 84,
+      "n_transitions": 12432,
+      "context": [
+        12432,
+        32,
+        42
+      ],
+      "decision": [
+        12432,
+        36
+      ],
+      "target": [
+        12432,
+        30
+      ]
+    },
+    "val": {
+      "n_episodes": 12,
+      "n_transitions": 1776,
+      "context": [
+        1776,
+        32,
+        42
+      ],
+      "decision": [
+        1776,
+        36
+      ],
+      "target": [
+        1776,
+        30
+      ]
+    },
+    "test": {
+      "n_episodes": 24,
+      "n_transitions": 3552,
+      "context": [
+        3552,
+        32,
+        42
+      ],
+      "decision": [
+        3552,
+        36
+      ],
+      "target": [
+        3552,
+        30
+      ]
+    }
+  },
+  "checks": {
+    "exact_t2_2_2_split": true,
+    "dataset_hash_matches_source_manifest": true,
+    "unified_manifest_hash_matches_source_manifest": true,
+    "train_only_normalization_recomputed": true,
+    "strict_history_length": true,
+    "history_rows_reconstructed_from_raw": true,
+    "no_nan_or_inf": true,
+    "all_transitions_valid": true,
+    "contract_passed": true
+  }
+}

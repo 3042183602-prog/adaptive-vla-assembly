@@ -1,0 +1,72 @@
+{
+  "episode": "ep_000",
+  "npz": "/home/student4/experiments/pi05_belief_adapt/unified/episodes/ep_000.npz",
+  "tolerance": 1e-05,
+  "checks": {
+    "action_applied[t] == action_ema[t+1]": {
+      "residual": 0.0,
+      "compared_shape": [
+        148,
+        6
+      ]
+    },
+    "next_proprio[t] == proprio[t+1]": {
+      "residual": 0.0,
+      "compared_shape": [
+        148,
+        30
+      ]
+    },
+    "delta_proprio[t] == proprio[t+1] - proprio[t]": {
+      "residual": 0.0,
+      "compared_shape": [
+        148,
+        30
+      ]
+    },
+    "proprio[24:30][t] == action_ema[t]": {
+      "residual": 0.0,
+      "compared_shape": [
+        149,
+        6
+      ]
+    },
+    "action_applied[t] == next_proprio[t][24:30]": {
+      "residual": 0.0,
+      "compared_shape": [
+        148,
+        6
+      ]
+    },
+    "next_proprio[t] == proprio[t] + delta_proprio[t]": {
+      "residual": 1.4901161193847656e-08,
+      "compared_shape": [
+        148,
+        30
+      ]
+    }
+  },
+  "passed": true,
+  "shapes": {
+    "proprio": [
+      149,
+      30
+    ],
+    "action_ema": [
+      149,
+      6
+    ],
+    "action_applied": [
+      148,
+      6
+    ],
+    "next_proprio": [
+      148,
+      30
+    ],
+    "delta_proprio": [
+      148,
+      30
+    ]
+  }
+}
