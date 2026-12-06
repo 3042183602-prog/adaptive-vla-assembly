@@ -133,3 +133,16 @@ find ~/.cache/huggingface/datasets/parquet -name '*.arrow' -printf '%s
 ' | sort -n | uniq -c
 find ~/.cache/huggingface/datasets/parquet -size 514311024c -print0 | xargs -0 md5sum | awk '{print $1}' | sort | uniq -c
 ```
+
+## 8. 已执行（2026-12-06，经用户明确授权）
+
+| 操作 | 结果 |
+|---|---|
+| 删除 `/home/student4/ComfyUI` | 释放 **44,446,220,288 B = 41.4 GiB** |
+| 删除前保全 | `output/`（3 个文件）、`user/`（3）、`input/`（1）共 **7.9 MB** 已 `cp -a` 到 `/home/student4/comfyui_removed_2026-12-06/`，并用 `diff -r` 三目录逐一比对 **全部 OK** 后才删除 |
+| 删除前确认 | 8188 端口无监听（未在运行）；`models/` 42 GB 中 HiDream 33 GB + text_encoders 8.5 GB 均为可重新下载的公开权重；`custom_nodes` 2.4 MB、`.git` 86 MB 可重新 clone |
+
+磁盘状态：`14 GB 可用 → **55 GB 可用***（99%）。`/home/student4` 230 GB → **188 GB**。
+
+**未执行**（等待授权）：第 3 节的 8.0 GB 零风险回收、第 4 节的全部决策项（PPO checkpoint 4 GB、`pi05_droid` 12 GB、
+其余 127 GB 生成式权重——其中 `ComfyUI-MiniMaxH3` 40 GB 仍在）。
