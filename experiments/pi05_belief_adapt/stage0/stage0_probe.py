@@ -231,9 +231,17 @@ def run_environment(env_row, n_episodes):
                 "n_contact_holds": len(touched),
                 "n_unsettled_holds": int(sum(1 for h in holds if not h["settled"])),
                 "force_at_max_offset_n": float(fn[-1]),
-                "force_slope_n_per_um": (float((fn[-1] - fn[touched[0]])
-                                               / max(ao[-1] - ao[touched[0]], 1e-9))
-                                         if touched else None),
+                # NOTE: the servo cannot push the peg past the bore wall, so the ACTUAL radial
+                # displacement saturates once contact is made and a force-vs-actual slope is
+                # meaningless there.  The physically meaningful stiffness is force vs the
+                # COMMANDED offset, which is the T2.1.4 convention.
+                "force_slope_vs_target_n_per_um": (float((fn[-1] - fn[touched[0]])
+                                                         / max(float(targets[-1])
+                                                               - float(targets[touched[0]]), 1e-9))
+                                                   if touched else None),
+                "force_slope_vs_actual_n_per_um": (float((fn[-1] - fn[touched[0]])
+                                                         / max(ao[-1] - ao[touched[0]], 1e-9))
+                                                   if touched else None),
             },
             "holds": [{k: v for k, v in h.items() if k != "series"} for h in holds],
         }

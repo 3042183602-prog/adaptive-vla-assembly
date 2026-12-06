@@ -121,8 +121,10 @@ def build(probe_dir, out_dir, seq_len=H_SEQ):
                 if ep_first_contact < 0 and r["_F"] > CONTACT_THRESHOLD_N:
                     ep_first_contact = r["_act_um"]
                 fca = hist["first_contact_act"]
-                slope = ((hist["maxF"] - CONTACT_THRESHOLD_N) / max(r["_act_um"] - fca, 1e-6)
-                         if fca is not None else 0.0)
+                # force vs COMMANDED offset: the actual radial displacement saturates at the wall
+                fct = hist["first_contact_tgt"]
+                slope = ((hist["maxF"] - CONTACT_THRESHOLD_N)
+                         / max(r["_tgt_um"] - fct, 1e-6) if fct is not None else 0.0)
                 hf = {
                     "n_holds": min(hist["n_holds"], 2000) / 500.0,
                     "n_contact": min(hist["n_contact"], 2000) / 500.0,
