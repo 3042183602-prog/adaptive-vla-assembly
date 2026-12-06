@@ -1,0 +1,390 @@
+{
+  "definition": {
+    "budget_um": "commanded radial offset prefix; holds = budget/5 + 1",
+    "cohort_available": "all episodes whose own scan reaches the budget (n changes with budget)",
+    "cohort_nested": "only the 9 complete 200-um episodes, evaluated at every prefix",
+    "metric": "macro-F1 from grouped CV; CI is a 10,000-replicate episode bootstrap"
+  },
+  "thresholds": {
+    "available_logreg": {
+      "first_budget_macro_f1_ge_0.9_um": 65.0,
+      "macro_f1_at_that_budget": 1.0,
+      "n_episodes_at_that_budget": 27,
+      "first_budget_all_classes_have_contact_um": 170.0,
+      "max_macro_f1": 1.0
+    },
+    "available_random_forest": {
+      "first_budget_macro_f1_ge_0.9_um": 65.0,
+      "macro_f1_at_that_budget": 1.0,
+      "n_episodes_at_that_budget": 27,
+      "first_budget_all_classes_have_contact_um": 170.0,
+      "max_macro_f1": 1.0
+    },
+    "nested_logreg": {
+      "first_budget_macro_f1_ge_0.9_um": 65.0,
+      "macro_f1_at_that_budget": 1.0,
+      "n_episodes_at_that_budget": 9,
+      "first_budget_all_classes_have_contact_um": 170.0,
+      "max_macro_f1": 1.0
+    },
+    "nested_random_forest": {
+      "first_budget_macro_f1_ge_0.9_um": 65.0,
+      "macro_f1_at_that_budget": 1.0,
+      "n_episodes_at_that_budget": 9,
+      "first_budget_all_classes_have_contact_um": 170.0,
+      "max_macro_f1": 1.0
+    }
+  },
+  "information_at_selected_budgets": {
+    "40.0": {
+      "available": {
+        "n": 36,
+        "n_per_class_min": 12,
+        "n_holds": 9,
+        "contact_holds": {
+          "tight": 4.0,
+          "nominal": 0.0,
+          "loose": 0.0
+        },
+        "contact_journey_um": {
+          "tight": 0.8523460000000002,
+          "nominal": 0.0,
+          "loose": 0.0
+        },
+        "max_force_n": {
+          "tight": 1.3954349999999998,
+          "nominal": 0.0,
+          "loose": 0.0
+        },
+        "macro_f1": {
+          "logreg": 0.6382608695652173,
+          "random_forest": 0.6053130929791272
+        }
+      },
+      "nested": {
+        "n": 9,
+        "n_per_class_min": 3,
+        "n_holds": 9,
+        "contact_holds": {
+          "tight": 4.0,
+          "nominal": 0.0,
+          "loose": 0.0
+        },
+        "contact_journey_um": {
+          "tight": 0.8523460000000002,
+          "nominal": 0.0,
+          "loose": 0.0
+        },
+        "max_force_n": {
+          "tight": 1.395435,
+          "nominal": 0.0,
+          "loose": 0.0
+        },
+        "macro_f1": {
+          "logreg": 0.5555555555555555,
+          "random_forest": 0.5555555555555555
+        }
+      }
+    },
+    "60.0": {
+      "available": {
+        "n": 27,
+        "n_per_class_min": 9,
+        "n_holds": 13,
+        "contact_holds": {
+          "tight": 8.0,
+          "nominal": 0.0,
+          "loose": 0.0
+        },
+        "contact_journey_um": {
+          "tight": 1.9133089999999997,
+          "nominal": 0.0,
+          "loose": 0.0
+        },
+        "max_force_n": {
+          "tight": 2.907584,
+          "nominal": 0.0,
+          "loose": 0.0
+        },
+        "macro_f1": {
+          "logreg": 0.5833333333333334,
+          "random_forest": 0.625
+        }
+      },
+      "nested": {
+        "n": 9,
+        "n_per_class_min": 3,
+        "n_holds": 13,
+        "contact_holds": {
+          "tight": 8.0,
+          "nominal": 0.0,
+          "loose": 0.0
+        },
+        "contact_journey_um": {
+          "tight": 1.913309,
+          "nominal": 0.0,
+          "loose": 0.0
+        },
+        "max_force_n": {
+          "tight": 2.907584,
+          "nominal": 0.0,
+          "loose": 0.0
+        },
+        "macro_f1": {
+          "logreg": 0.5555555555555555,
+          "random_forest": 0.5555555555555555
+        }
+      }
+    },
+    "65.0": {
+      "available": {
+        "n": 27,
+        "n_per_class_min": 9,
+        "n_holds": 14,
+        "contact_holds": {
+          "tight": 9.0,
+          "nominal": 1.0,
+          "loose": 0.0
+        },
+        "contact_journey_um": {
+          "tight": 2.098083,
+          "nominal": 0.0,
+          "loose": 0.0
+        },
+        "max_force_n": {
+          "tight": 3.165777,
+          "nominal": 0.289422,
+          "loose": 0.0
+        },
+        "macro_f1": {
+          "logreg": 1.0,
+          "random_forest": 1.0
+        }
+      },
+      "nested": {
+        "n": 9,
+        "n_per_class_min": 3,
+        "n_holds": 14,
+        "contact_holds": {
+          "tight": 9.0,
+          "nominal": 1.0,
+          "loose": 0.0
+        },
+        "contact_journey_um": {
+          "tight": 2.098083,
+          "nominal": 0.0,
+          "loose": 0.0
+        },
+        "max_force_n": {
+          "tight": 3.165777,
+          "nominal": 0.289422,
+          "loose": 0.0
+        },
+        "macro_f1": {
+          "logreg": 1.0,
+          "random_forest": 1.0
+        }
+      }
+    },
+    "80.0": {
+      "available": {
+        "n": 27,
+        "n_per_class_min": 9,
+        "n_holds": 17,
+        "contact_holds": {
+          "tight": 12.0,
+          "nominal": 4.0,
+          "loose": 0.0
+        },
+        "contact_journey_um": {
+          "tight": 2.926588,
+          "nominal": 0.858307,
+          "loose": 0.0
+        },
+        "max_force_n": {
+          "tight": 4.354542,
+          "nominal": 1.510974,
+          "loose": 0.0
+        },
+        "macro_f1": {
+          "logreg": 1.0,
+          "random_forest": 1.0
+        }
+      },
+      "nested": {
+        "n": 9,
+        "n_per_class_min": 3,
+        "n_holds": 17,
+        "contact_holds": {
+          "tight": 12.0,
+          "nominal": 4.0,
+          "loose": 0.0
+        },
+        "contact_journey_um": {
+          "tight": 2.926588,
+          "nominal": 0.858307,
+          "loose": 0.0
+        },
+        "max_force_n": {
+          "tight": 4.354542,
+          "nominal": 1.510974,
+          "loose": 0.0
+        },
+        "macro_f1": {
+          "logreg": 1.0,
+          "random_forest": 1.0
+        }
+      }
+    },
+    "160.0": {
+      "available": {
+        "n": 18,
+        "n_per_class_min": 6,
+        "n_holds": 33,
+        "contact_holds": {
+          "tight": 28.0,
+          "nominal": 20.0,
+          "loose": 0.0
+        },
+        "contact_journey_um": {
+          "tight": 6.741285,
+          "nominal": 4.75049,
+          "loose": 0.0
+        },
+        "max_force_n": {
+          "tight": 9.787314,
+          "nominal": 7.053728,
+          "loose": 0.0
+        },
+        "macro_f1": {
+          "logreg": 1.0,
+          "random_forest": 1.0
+        }
+      },
+      "nested": {
+        "n": 9,
+        "n_per_class_min": 3,
+        "n_holds": 33,
+        "contact_holds": {
+          "tight": 28.0,
+          "nominal": 20.0,
+          "loose": 0.0
+        },
+        "contact_journey_um": {
+          "tight": 6.741285,
+          "nominal": 4.75049,
+          "loose": 0.0
+        },
+        "max_force_n": {
+          "tight": 9.787314,
+          "nominal": 7.053728,
+          "loose": 0.0
+        },
+        "macro_f1": {
+          "logreg": 1.0,
+          "random_forest": 1.0
+        }
+      }
+    },
+    "170.0": {
+      "available": {
+        "n": 9,
+        "n_per_class_min": 3,
+        "n_holds": 35,
+        "contact_holds": {
+          "tight": 30.0,
+          "nominal": 22.0,
+          "loose": 1.0
+        },
+        "contact_journey_um": {
+          "tight": 7.838010999999999,
+          "nominal": 5.662441,
+          "loose": 0.0
+        },
+        "max_force_n": {
+          "tight": 11.355999000000002,
+          "nominal": 8.366772,
+          "loose": 0.170081
+        },
+        "macro_f1": {
+          "logreg": 1.0,
+          "random_forest": 1.0
+        }
+      },
+      "nested": {
+        "n": 9,
+        "n_per_class_min": 3,
+        "n_holds": 35,
+        "contact_holds": {
+          "tight": 30.0,
+          "nominal": 22.0,
+          "loose": 1.0
+        },
+        "contact_journey_um": {
+          "tight": 7.838010999999999,
+          "nominal": 5.662441,
+          "loose": 0.0
+        },
+        "max_force_n": {
+          "tight": 11.355999000000002,
+          "nominal": 8.366772,
+          "loose": 0.170081
+        },
+        "macro_f1": {
+          "logreg": 1.0,
+          "random_forest": 1.0
+        }
+      }
+    },
+    "200.0": {
+      "available": {
+        "n": 9,
+        "n_per_class_min": 3,
+        "n_holds": 41,
+        "contact_holds": {
+          "tight": 36.0,
+          "nominal": 28.0,
+          "loose": 7.0
+        },
+        "contact_journey_um": {
+          "tight": 8.916855,
+          "nominal": 6.753206,
+          "loose": 1.6510489999999998
+        },
+        "max_force_n": {
+          "tight": 12.903579,
+          "nominal": 9.914382,
+          "loose": 2.533286
+        },
+        "macro_f1": {
+          "logreg": 1.0,
+          "random_forest": 1.0
+        }
+      },
+      "nested": {
+        "n": 9,
+        "n_per_class_min": 3,
+        "n_holds": 41,
+        "contact_holds": {
+          "tight": 36.0,
+          "nominal": 28.0,
+          "loose": 7.0
+        },
+        "contact_journey_um": {
+          "tight": 8.916855,
+          "nominal": 6.753206,
+          "loose": 1.6510489999999998
+        },
+        "max_force_n": {
+          "tight": 12.903579,
+          "nominal": 9.914382,
+          "loose": 2.533286
+        },
+        "macro_f1": {
+          "logreg": 1.0,
+          "random_forest": 1.0
+        }
+      }
+    }
+  }
+}

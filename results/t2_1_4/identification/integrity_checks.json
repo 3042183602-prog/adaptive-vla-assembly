@@ -1,0 +1,633 @@
+{
+  "stage": "T2.1.4 identification",
+  "kind": "data_integrity",
+  "generated_utc": "2026-12-06T15:27:18Z",
+  "git_head": "2ed9f6e92100610bee785324e041198df6752b9b",
+  "inputs": {
+    "contact_curve": "/srv/drone/Desktop/零次方/adaptive_vla_assembly/results/t2_1_4/contact_curve.csv",
+    "contact_curve_sha256": "df0241b46a8b1615f9220adf72165209ec25d44e86d30d7b3716612b0cbf79c2",
+    "store_footers": 45,
+    "sha_manifest_entries": 66
+  },
+  "summary": {
+    "n_checks": 28,
+    "pass": 23,
+    "fail": 5,
+    "blocked": 0,
+    "not_run": 0
+  },
+  "checks": [
+    {
+      "id": "A01_store_episode_inventory",
+      "name": "Persistent store contains 45 episodes = 3 levels x 15",
+      "status": "PASS",
+      "observed": {
+        "n_total": 45,
+        "per_level": {
+          "loose": 15,
+          "nominal": 15,
+          "tight": 15
+        },
+        "zero": 9,
+        "ramp": 36
+      },
+      "expected": {
+        "n_total": 45,
+        "per_level": {
+          "tight": 15,
+          "nominal": 15,
+          "loose": 15
+        },
+        "zero": 9,
+        "ramp": 36
+      },
+      "evidence": "results/t2_1_4/store/*/manifest.json + episode footers",
+      "note": "3 zero-offset + 12 ramp episodes per level. The task brief's '45 ramp episodes' is not what the store contains."
+    },
+    {
+      "id": "A02_ramp_episode_inventory",
+      "name": "contact_curve.csv contains 36 ramp episodes = 3 x 12",
+      "status": "PASS",
+      "observed": {
+        "n_episodes": 36,
+        "per_level": {
+          "loose": 12,
+          "nominal": 12,
+          "tight": 12
+        }
+      },
+      "expected": {
+        "n_episodes": 36,
+        "per_level": {
+          "tight": 12,
+          "nominal": 12,
+          "loose": 12
+        }
+      },
+      "evidence": "contact_curve.csv groupby(level, episode_id)",
+      "note": "The nine zero-offset episodes are not ramp holds and are not in contact_curve.csv; they are analysed from zero_*.json."
+    },
+    {
+      "id": "A03_brief_45_ramp_episodes",
+      "name": "Task-brief claim: 45 ramp episodes = 3 x 15",
+      "status": "FAIL",
+      "observed": {
+        "n_ramp_episodes": 36,
+        "per_level": {
+          "loose": 12,
+          "nominal": 12,
+          "tight": 12
+        }
+      },
+      "expected": {
+        "n_ramp_episodes": 45,
+        "per_level": {
+          "tight": 15,
+          "nominal": 15,
+          "loose": 15
+        }
+      },
+      "evidence": "contact_curve.csv",
+      "note": "This is a data-inventory mismatch, not a data corruption: the store's 45 episodes include 9 zero-offset episodes. All downstream analysis uses the 36 real ramp episodes and states the actual n."
+    },
+    {
+      "id": "A04_holds_per_episode",
+      "name": "Every ramp episode has 41 holds (0..200 um)",
+      "status": "FAIL",
+      "observed": {
+        "n_holds_distribution": {
+          "9": 9,
+          "17": 9,
+          "33": 9,
+          "41": 9
+        },
+        "n_41_hold_episodes": 9,
+        "n_ramp_episodes": 36
+      },
+      "expected": {
+        "all_41": 36
+      },
+      "evidence": "contact_curve.csv groupby(episode_id).size()",
+      "note": "Hold counts are 9 / 17 / 33 / 41 because the four scan amplitudes are 40 / 80 / 160 / 200 um; only the 200-um episodes are complete 41-hold scans."
+    },
+    {
+      "id": "A05_total_holds_900",
+      "name": "Exactly 900 ramp hold measurements, 300 per level",
+      "status": "PASS",
+      "observed": {
+        "n_total": 900,
+        "per_level": {
+          "loose": 300,
+          "nominal": 300,
+          "tight": 300
+        }
+      },
+      "expected": {
+        "n_total": 900,
+        "per_level": {
+          "tight": 300,
+          "nominal": 300,
+          "loose": 300
+        }
+      },
+      "evidence": "contact_curve.csv",
+      "note": "900 = 3 levels x (3x9 + 3x17 + 3x33 + 3x41)."
+    },
+    {
+      "id": "A06_settled_counts",
+      "name": "864 settled / 36 unsettled holds",
+      "status": "PASS",
+      "observed": {
+        "settled": 864,
+        "unsettled": 36
+      },
+      "expected": {
+        "settled": 864,
+        "unsettled": 36
+      },
+      "evidence": "contact_curve.csv settled column + failures.json",
+      "note": ""
+    },
+    {
+      "id": "A07_failures_match_csv",
+      "name": "failures.json exactly matches the 36 settled=false rows",
+      "status": "PASS",
+      "observed": {
+        "n_failures_json": 36,
+        "n_unsettled_csv": 36,
+        "keys_equal": true
+      },
+      "expected": {
+        "n": 36,
+        "keys_equal": true
+      },
+      "evidence": "failures.json vs contact_curve.csv",
+      "note": ""
+    },
+    {
+      "id": "A08_unsettled_localisation",
+      "name": "Unsettled holds are concentrated at the first-contact hold",
+      "status": "PASS",
+      "observed": "loose@170um:3; loose@175um:3; nominal@65um:9; nominal@70um:9; tight@30um:12",
+      "expected": "tight 30; nominal 65/70; loose 170/175",
+      "evidence": "failures.json",
+      "note": "All 36 are the first or second contact hold; none is a high-force hold."
+    },
+    {
+      "id": "A09_zero_force_bit_exact",
+      "name": "All zero-offset force samples are bit-exact 0.0",
+      "status": "PASS",
+      "observed": {
+        "n_zero_episodes": 9,
+        "n_noise_samples": 540,
+        "max_force_n": 0.0,
+        "max_noise_force_n": 0.0,
+        "max_noise_std_n": 0.0
+      },
+      "expected": {
+        "n_zero_episodes": 9,
+        "n_noise_samples": 540,
+        "max_force_n": 0.0
+      },
+      "evidence": "zero_{tight,nominal,loose}_run1.json",
+      "note": ""
+    },
+    {
+      "id": "A10_zero_hold_in_ramp",
+      "name": "The 0-um hold of every ramp has exactly zero force",
+      "status": "PASS",
+      "observed": {
+        "n": 36,
+        "max_abs_force_n": 0.0
+      },
+      "expected": {
+        "n": 36,
+        "max_abs_force_n": 0.0
+      },
+      "evidence": "contact_curve.csv target_offset_um == 0",
+      "note": ""
+    },
+    {
+      "id": "A11_zero_gate",
+      "name": "Independent zero-offset gate overall_pass=true",
+      "status": "PASS",
+      "observed": {
+        "overall_pass": true
+      },
+      "expected": {
+        "overall_pass": true
+      },
+      "evidence": "zero_offset_gate.json",
+      "note": ""
+    },
+    {
+      "id": "A12_force_vector_consistency",
+      "name": "Steady force magnitude equals radial component; axial fraction is tiny; no negative force",
+      "status": "PASS",
+      "observed": {
+        "max_abs_radial_minus_steady_n": 1.176328696494977e-05,
+        "max_axial_fraction": 0.0013606503695007444,
+        "negative_force_rows": 0,
+        "peak_lt_steady_rows": 24,
+        "max_peak_deficit_n": 0.0018960118293764872
+      },
+      "expected": {
+        "max_abs_radial_minus_steady_n": "<1e-4",
+        "max_axial_fraction": "<0.002"
+      },
+      "evidence": "contact_curve.csv",
+      "note": ""
+    },
+    {
+      "id": "A13_displacement_consistency",
+      "name": "Measured actual offset never exceeds commanded offset by more than numerical noise",
+      "status": "PASS",
+      "observed": {
+        "max_actual_minus_target_um": 0.01810073721895833
+      },
+      "expected": {
+        "max_actual_minus_target_um": "<0.05"
+      },
+      "evidence": "contact_curve.csv",
+      "note": "Free travel has actual=target; wall contact has actual<target."
+    },
+    {
+      "id": "A14_servo_identity",
+      "name": "Measured servo force is consistent with K_servo x (command - joint position)",
+      "status": "PASS",
+      "observed": {
+        "median_ratio": 0.9999999999999998,
+        "p05_ratio": 0.999999999999999,
+        "p95_ratio": 1.0,
+        "n_contact_rows": 417
+      },
+      "expected": {
+        "median_ratio": "0.98..1.02"
+      },
+      "evidence": "contact_curve.csv with K_servo=0.08 N/um",
+      "note": ""
+    },
+    {
+      "id": "A15_contact_class",
+      "name": "All detected contact rows are wall contact; bottom/edge/undefined are zero",
+      "status": "PASS",
+      "observed": {
+        "wall": 4170,
+        "bottom": 0,
+        "edge": 0,
+        "undefined": 0
+      },
+      "expected": {
+        "wall": ">0",
+        "bottom": 0,
+        "edge": 0,
+        "undefined": 0
+      },
+      "evidence": "contact_curve.csv + contact_events_*",
+      "note": ""
+    },
+    {
+      "id": "A16_contact_angle",
+      "name": "Contact normal angle is tightly concentrated (wall)",
+      "status": "PASS",
+      "observed": {
+        "n_episode_hold_groups": 417,
+        "min_mean_theta_deg": 89.92204045709789,
+        "max_mean_theta_deg": 89.92204045712289
+      },
+      "expected": {
+        "min_mean_theta_deg": ">89 deg"
+      },
+      "evidence": "contact_events_{level}_run1.jsonl aggregated to episode/hold",
+      "note": ""
+    },
+    {
+      "id": "A17_sweep_json_vs_csv",
+      "name": "sweep_*_run1.json per-hold records agree with contact_curve.csv",
+      "status": "PASS",
+      "observed": {
+        "n_merged": 900,
+        "unmatched": 0,
+        "max_abs_force_diff_n": 1.7763568394002505e-15,
+        "max_abs_actual_diff_um": 1.4210854715202004e-14,
+        "settled_mismatch": 0
+      },
+      "expected": {
+        "unmatched": 0,
+        "max_abs_force_diff_n": "<1e-12",
+        "max_abs_actual_diff_um": "<1e-12"
+      },
+      "evidence": "sweep_{level}_run1.json vs contact_curve.csv",
+      "note": ""
+    },
+    {
+      "id": "A18_store_jsonl_vs_csv",
+      "name": "Raw store JSONL (last 10 steps of each hold) agrees with contact_curve.csv",
+      "status": "PASS",
+      "observed": {
+        "n_merged": 900,
+        "unmatched": 0,
+        "max_abs_force_diff_n": 0.00016553401947039248,
+        "max_abs_actual_diff_um": 0.0059604644775390625,
+        "note": "Only ramp episodes are compared (9 zero-offset store episodes have no ramp CSV row). CSV is the 10-step settled measurement; store reconstruction uses the last 10 transition observations."
+      },
+      "expected": {
+        "unmatched": 0,
+        "max_abs_force_diff_n": "<1e-3",
+        "max_abs_actual_diff_um": "<0.01"
+      },
+      "evidence": "store/env0_*/episodes/*.jsonl vs contact_curve.csv",
+      "note": ""
+    },
+    {
+      "id": "A19_sha256sums",
+      "name": "All existing T2.1.4 artifacts match SHA256SUMS.txt",
+      "status": "PASS",
+      "observed": {
+        "n_checked": 66,
+        "n_pass": 66,
+        "n_fail": 0
+      },
+      "expected": {
+        "n_checked": 66,
+        "n_pass": 66
+      },
+      "evidence": "results/t2_1_4/SHA256SUMS.txt",
+      "note": ""
+    },
+    {
+      "id": "A20_reset_seed_independence",
+      "name": "The three robot_reset_seeds are independent physical repetitions",
+      "status": "FAIL",
+      "observed": {
+        "n_pairwise_comparisons": 24,
+        "max_abs_force_diff_n": 0.0,
+        "max_abs_actual_diff_um": 0.0,
+        "n_identical": 24
+      },
+      "expected": {
+        "max_abs_force_diff_n": ">0 for independent repeats"
+      },
+      "evidence": "reset_seed_duplicate_audit.csv",
+      "note": "All three reset seeds give bit-identical curves because the arm is parked at z=3 m; they are not physical repeats."
+    },
+    {
+      "id": "A21_nested_prefix_independence",
+      "name": "Different scan amplitudes provide independent trajectories",
+      "status": "FAIL",
+      "observed": {
+        "n_pairs": 18,
+        "max_abs_force_diff_n": 0.0,
+        "max_abs_actual_diff_um": 0.0
+      },
+      "expected": {
+        "max_abs_force_diff_n": ">0 for independent trajectories"
+      },
+      "evidence": "nested_prefix_duplicate_audit.csv",
+      "note": "Within a level, every shorter scan is a bit-identical prefix of every longer scan. There is only one unique curve per level."
+    },
+    {
+      "id": "A22_effective_sample_size",
+      "name": "Episodes provide more than one independent feature vector per class",
+      "status": "FAIL",
+      "observed": {
+        "early": {
+          "n_episodes": 36,
+          "n_unique_feature_rows": 2,
+          "n_per_class": {
+            "tight": 12,
+            "nominal": 12,
+            "loose": 12
+          },
+          "unique_by_level": {
+            "tight": 1,
+            "nominal": 1,
+            "loose": 1
+          }
+        },
+        "mid": {
+          "n_episodes": 27,
+          "n_unique_feature_rows": 3,
+          "n_per_class": {
+            "tight": 9,
+            "nominal": 9,
+            "loose": 9
+          },
+          "unique_by_level": {
+            "tight": 1,
+            "nominal": 1,
+            "loose": 1
+          }
+        },
+        "full": {
+          "n_episodes": 9,
+          "n_unique_feature_rows": 3,
+          "n_per_class": {
+            "tight": 3,
+            "nominal": 3,
+            "loose": 3
+          },
+          "unique_by_level": {
+            "tight": 1,
+            "nominal": 1,
+            "loose": 1
+          }
+        }
+      },
+      "expected": {
+        "n_unique_feature_rows": "== n_episodes for independent episodes"
+      },
+      "evidence": "stage feature extraction",
+      "note": "All prefixes within a level are bit-identical, so the effective number of unique curves is 3, not 36."
+    },
+    {
+      "id": "A23_duplicate_rows",
+      "name": "No duplicate rows in contact_curve.csv",
+      "status": "PASS",
+      "observed": {
+        "duplicate_rows": 0,
+        "n_rows": 900
+      },
+      "expected": {
+        "duplicate_rows": 0
+      },
+      "evidence": "pandas.DataFrame.duplicated()",
+      "note": ""
+    },
+    {
+      "id": "A24_labels",
+      "name": "level / clearance / environment_id are internally consistent",
+      "status": "PASS",
+      "observed": {
+        "level_counts": {
+          "loose": [
+            150
+          ],
+          "nominal": [
+            57
+          ],
+          "tight": [
+            20
+          ]
+        },
+        "environment_ids": {
+          "loose": [
+            "env0_loose"
+          ],
+          "nominal": [
+            "env0_nominal"
+          ],
+          "tight": [
+            "env0_tight"
+          ]
+        }
+      },
+      "expected": {
+        "tight": [
+          20.0
+        ],
+        "nominal": [
+          57.0
+        ],
+        "loose": [
+          150.0
+        ]
+      },
+      "evidence": "contact_curve.csv",
+      "note": ""
+    },
+    {
+      "id": "A25_order",
+      "name": "Episode indices, filenames and hold/target ordering are consistent",
+      "status": "PASS",
+      "observed": {
+        "order_ok": true,
+        "files_ok": true,
+        "n_episodes_checked": 36
+      },
+      "expected": {
+        "order_ok": true,
+        "files_ok": true
+      },
+      "evidence": "contact_curve.csv + store filenames",
+      "note": ""
+    },
+    {
+      "id": "A26_footer_consistency",
+      "name": "Episode footers agree with contact_curve.csv on hold counts",
+      "status": "PASS",
+      "observed": {
+        "n_ramp_footers": 36,
+        "n_mismatch": 0
+      },
+      "expected": {
+        "n_mismatch": 0
+      },
+      "evidence": "store episode_footer vs contact_curve.csv",
+      "note": ""
+    },
+    {
+      "id": "A27_threshold_frozen",
+      "name": "Contact threshold is the frozen 0.04 N value with hash e2a2db2b...",
+      "status": "PASS",
+      "observed": {
+        "event_threshold_n": 0.04,
+        "sha256": "e2a2db2bf980004256e4ae9aad441f2c363b207bb024eb111695ef985acef81c"
+      },
+      "expected": {
+        "event_threshold_n": 0.04,
+        "sha256": "e2a2db2bf980004256e4ae9aad441f2c363b207bb024eb111695ef985acef81c"
+      },
+      "evidence": "contact_threshold.json",
+      "note": ""
+    },
+    {
+      "id": "A28_process_geometry_residuals",
+      "name": "Process geometry residuals are reproduced from process_geometry_check.json",
+      "status": "PASS",
+      "observed": {
+        "tight": 3.738128344873669,
+        "nominal": 5.102280479639241,
+        "loose": 18.339107616447393
+      },
+      "expected": {
+        "tight": 3.738128344873669,
+        "nominal": 5.102280479639241,
+        "loose": 18.339107616447393
+      },
+      "evidence": "process_geometry_check.json",
+      "note": "These are residuals against mesh containment, not cross-process repeat measurements."
+    }
+  ],
+  "stage_effective_sample_size": {
+    "early": {
+      "n_episodes": 36,
+      "n_unique_feature_rows": 2,
+      "n_per_class": {
+        "tight": 12,
+        "nominal": 12,
+        "loose": 12
+      },
+      "unique_by_level": {
+        "tight": 1,
+        "nominal": 1,
+        "loose": 1
+      }
+    },
+    "mid": {
+      "n_episodes": 27,
+      "n_unique_feature_rows": 3,
+      "n_per_class": {
+        "tight": 9,
+        "nominal": 9,
+        "loose": 9
+      },
+      "unique_by_level": {
+        "tight": 1,
+        "nominal": 1,
+        "loose": 1
+      }
+    },
+    "full": {
+      "n_episodes": 9,
+      "n_unique_feature_rows": 3,
+      "n_per_class": {
+        "tight": 3,
+        "nominal": 3,
+        "loose": 3
+      },
+      "unique_by_level": {
+        "tight": 1,
+        "nominal": 1,
+        "loose": 1
+      }
+    }
+  },
+  "unsettled_by_offset": [
+    {
+      "level": "loose",
+      "target_offset_um": 170.0,
+      "n": 3
+    },
+    {
+      "level": "loose",
+      "target_offset_um": 175.0,
+      "n": 3
+    },
+    {
+      "level": "nominal",
+      "target_offset_um": 65.0,
+      "n": 9
+    },
+    {
+      "level": "nominal",
+      "target_offset_um": 70.0,
+      "n": 9
+    },
+    {
+      "level": "tight",
+      "target_offset_um": 30.0,
+      "n": 12
+    }
+  ]
+}

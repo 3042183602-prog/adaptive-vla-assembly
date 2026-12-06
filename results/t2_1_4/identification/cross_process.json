@@ -1,0 +1,35 @@
+{
+  "status": "BLOCKED",
+  "reason": "Only one cold-start process per clearance exists (one sweep_*_run1.json per level). No independent second process/run is present in results/t2_1_4, so cross-process variance cannot be estimated from these data.",
+  "what_is_measured": {
+    "process_geometry_residuals_um": {
+      "tight": 3.738128344873669,
+      "nominal": 5.102280479639241,
+      "loose": 18.339107616447393
+    },
+    "mesh_containment_limits_um": {
+      "tight": 19.09045060333292,
+      "nominal": 56.326266429229506,
+      "loose": 149.5433348566114
+    },
+    "first_contact_actual_um": {
+      "tight": 22.828578948206587,
+      "nominal": 61.428546908868746,
+      "loose": 167.8824424730588
+    },
+    "within_process_first_contact_spread_um": {
+      "tight": 0.0,
+      "nominal": 0.0,
+      "loose": 0.0
+    },
+    "within_process_effective_radius_stability_um": "reported as <0.05 in process_geometry_check.json; not independently re-derived here",
+    "n_processes_per_level": 1
+  },
+  "sensitivity_derived": {
+    "first_contact_gap_tight_nominal_um": 38.59996796066217,
+    "first_contact_gap_nominal_loose_um": 106.45389556419005,
+    "residual_difference_tight_nominal_um": 1.3641521347655718,
+    "residual_difference_nominal_loose_um": 13.236827136808152
+  },
+  "interpretation_limit": "The scan constrains the sum of effective peg and hole radii; it cannot attribute the residual to either side.  Any per-side attribution is HYPOTHESIS, not measured."
+}

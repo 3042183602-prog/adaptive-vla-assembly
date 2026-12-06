@@ -1,0 +1,58 @@
+{
+  "stage": "full",
+  "budget_um": 200.0,
+  "n_splits": 3,
+  "n_episodes": 9,
+  "groups": "episode_id",
+  "seed": 20241206,
+  "folds": [
+    {
+      "fold": 0,
+      "train_episode_ids": [
+        "env0_loose_ep013",
+        "env0_loose_ep015",
+        "env0_nominal_ep013",
+        "env0_nominal_ep014",
+        "env0_tight_ep013",
+        "env0_tight_ep015"
+      ],
+      "test_episode_ids": [
+        "env0_loose_ep014",
+        "env0_nominal_ep015",
+        "env0_tight_ep014"
+      ]
+    },
+    {
+      "fold": 1,
+      "train_episode_ids": [
+        "env0_loose_ep014",
+        "env0_loose_ep015",
+        "env0_nominal_ep014",
+        "env0_nominal_ep015",
+        "env0_tight_ep014",
+        "env0_tight_ep015"
+      ],
+      "test_episode_ids": [
+        "env0_loose_ep013",
+        "env0_nominal_ep013",
+        "env0_tight_ep013"
+      ]
+    },
+    {
+      "fold": 2,
+      "train_episode_ids": [
+        "env0_loose_ep013",
+        "env0_loose_ep014",
+        "env0_nominal_ep013",
+        "env0_nominal_ep015",
+        "env0_tight_ep013",
+        "env0_tight_ep014"
+      ],
+      "test_episode_ids": [
+        "env0_loose_ep015",
+        "env0_nominal_ep014",
+        "env0_tight_ep015"
+      ]
+    }
+  ]
+}

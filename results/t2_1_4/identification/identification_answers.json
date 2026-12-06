@@ -1,0 +1,110 @@
+{
+  "generated_utc": "2026-12-06T15:30:25Z",
+  "q1_can_identify_with_few_contacts": {
+    "answer": "YES for these three frozen assets under the stated episode-grouped protocol; NO claim of environment-level generalisation.",
+    "early_stage_consensus_macro_f1": 0.5555555555555555,
+    "early_stage_standard_oof_macro_f1": 0.6053130929791272,
+    "early_stage_note": "The standard OOF macro-F1 at 40 um is ~0.60 because different folds arbitrarily label the identical nominal/loose feature row differently. Forcing one label per unique row gives 0.556, the true separable-information ceiling at 40 um.",
+    "first_budget_macro_f1_ge_0.9_um": 65.0,
+    "holds_at_that_budget": 14,
+    "macro_f1_at_that_budget": 1.0,
+    "recommended_budget_um": 80.0,
+    "recommended_holds": 17,
+    "recommended_budget_reason": "At 65 um the point estimate is already 1.0, but nominal contact force is only ~0.29 N and the nominal-vs-loose actual-offset gap is only ~3.5 um. At 80 um the nominal force is ~1.51 N and the actual-offset gap is ~17.7 um, far outside the measured noise.",
+    "at_80um": {
+      "n_episodes": 27,
+      "n_per_class": 9,
+      "contact_holds_mean": {
+        "tight": 12.0,
+        "nominal": 4.0,
+        "loose": 0.0
+      },
+      "contact_journey_um_mean": {
+        "tight": 2.926588,
+        "nominal": 0.858307,
+        "loose": 0.0
+      },
+      "max_force_n_mean": {
+        "tight": 4.354542,
+        "nominal": 1.510974,
+        "loose": 0.0
+      },
+      "macro_f1_random_forest": 1.0,
+      "macro_f1_ci": [
+        1.0,
+        1.0
+      ],
+      "macro_f1_physical_rule": 1.0
+    },
+    "at_200um": {
+      "n_episodes": 9,
+      "n_per_class": 3,
+      "macro_f1_random_forest": 1.0,
+      "macro_f1_physical_rule": 1.0,
+      "contact_holds_mean": {
+        "tight": 36.0,
+        "nominal": 28.0,
+        "loose": 7.0
+      },
+      "contact_journey_um_mean": {
+        "tight": 8.916855,
+        "nominal": 6.753206,
+        "loose": 1.6510489999999998
+      }
+    },
+    "caveat": "Every episode prefix within a level is bit-identical, so the 9 or 27 'episodes' provide only one unique feature vector per class. The CV numbers are measurements of a deterministic threshold problem, not estimates of generalisation to a new hole, clearance, pose, or process."
+  },
+  "q2_information_curve": {
+    "where": "results/t2_1_4/identification/learning_curve.csv",
+    "budget_range_um": [
+      20.0,
+      200.0
+    ],
+    "first_budget_macro_f1_ge_0.9_um": 65.0,
+    "first_budget_all_classes_have_contact_um": 170.0,
+    "at_40um_macro_f1": 0.6053130929791272,
+    "at_40um_consensus_macro_f1": 0.5555555555555555,
+    "at_65um_macro_f1": 1.0,
+    "at_80um_macro_f1": 1.0,
+    "at_200um_macro_f1": 1.0,
+    "interpretation": "The curve jumps when the nominal wall is first reached (65 um). Before that, nominal and loose are both non-contact and cannot be separated. The loose wall is first touched only at 170 um; if the protocol requires every class to have made contact, the required budget is 170 um / 35 holds."
+  },
+  "q3_hardest_pair": {
+    "expected_tight_vs_nominal": "not supported for full features",
+    "observed_early_hardest_pair": "nominal vs loose",
+    "observed_early_counts": {
+      "nominal_predicted_loose_or_vice_versa": 13
+    },
+    "slope_only_hardest_pair": "tight vs nominal",
+    "slope_only_gap_n_per_um": 0.0009686900000000082,
+    "slope_only_relative_gap": 0.013084375983499605,
+    "slope_mid_medians_n_per_um": {
+      "tight": 0.07524509,
+      "nominal": 0.0814954,
+      "loose": 0.0
+    },
+    "slope_full_medians_n_per_um": {
+      "tight": 0.0740341,
+      "nominal": 0.07306541,
+      "loose": 0.07633462
+    },
+    "full_features_confusion": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        3
+      ]
+    ],
+    "interpretation": "With force/displacement features, tight is the easiest class because it contacts first (22.83 um). Nominal and loose are indistinguishable until the nominal wall is reached at 61.43 um. Only if the feature set is restricted to the force-offset slope do tight and nominal become the hardest pair: at 200 um their slopes differ by only ~1.3% (and the ordering is not stable between 80 and 200 um). That difference is a series-compliance/fit effect, not a clearance signature."
+  }
+}
