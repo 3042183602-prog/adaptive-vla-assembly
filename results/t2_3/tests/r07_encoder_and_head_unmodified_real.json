@@ -1,0 +1,52 @@
+{
+ "pass": true,
+ "synthetic": false,
+ "data_origin": "M3.11.0 unified interaction dataset (real)",
+ "z_shape": [
+  149,
+  64
+ ],
+ "vision_free": true,
+ "encoder": "masked_gru_attention_v0",
+ "head": "linear_gaussian_belief_v0",
+ "head_fitted": false,
+ "belief": {
+  "radial_clearance_um": {
+   "mean": 0.0,
+   "std": 1000000.0,
+   "confidence": 9.99999000001e-07,
+   "predicted": true,
+   "measured": false,
+   "measurement_status": "PREDICTED"
+  },
+  "contact_state": {
+   "value": null,
+   "status": "UNAVAILABLE",
+   "predicted": false,
+   "measured": false,
+   "reason": "no force/torque channel exists in this acquisition (t2_1 record contract: contact_mode = null)"
+  },
+  "measurement_status": "PREDICTED",
+  "predicted": true,
+  "measured": false,
+  "history_length": 10,
+  "timestamp": {
+   "timestamp_s": 0.6666666666666666,
+   "wall_clock_unix": 1796554253.8673189
+  },
+  "model_version": "t2_3_interface/v1",
+  "contract_version": "t2_3/physical_belief/v1",
+  "belief_kind": "prediction",
+  "environment_id": "m3110_ep_000",
+  "episode_index": 1,
+  "timestep": 10,
+  "nominal_config_value_um": 57.0,
+  "notes": "nominal_config_value_um is a configuration number, NOT a measurement; measurement_status stays PREDICTED",
+  "belief_head_trained": false,
+  "head": "linear_gaussian_belief_v0",
+  "head_measurement_status": "NOMINAL_ONLY",
+  "unit_conversion": "clearance_m * 1e6 -> radial_clearance_um"
+ },
+ "violations": [],
+ "note": "the head is UNTRAINED (fitted=False); the belief value demonstrates the interface and is not an estimate of clearance"
+}

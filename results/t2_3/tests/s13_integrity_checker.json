@@ -1,0 +1,42 @@
+{
+ "pass": true,
+ "synthetic": true,
+ "detail": {
+  "clean_store": {
+   "ok": true,
+   "n_environments": 4,
+   "n_episodes": 9,
+   "n_transitions": 33,
+   "n_violations": 0,
+   "checks": {
+    "MANIFEST_MISSING": true,
+    "MANIFEST_SCHEMA": true,
+    "ENV_ID_MISMATCH": true,
+    "EPISODE_FILE_MISSING": true,
+    "SHA_MISMATCH": true,
+    "CROSS_ENVIRONMENT_ROW": true,
+    "TIMESTEP_ORDER": true,
+    "TIMESTAMP_MISMATCH": true,
+    "PROPRIO_DIM": true,
+    "ACTION_DIM": true,
+    "EMA_PROPRIO_MISMATCH": true,
+    "ACTION_ALIGNMENT": true,
+    "TRANSITION_VALID": true,
+    "PRIVILEGED_IN_DEFAULT_READ": true,
+    "DEPLOYABLE_FLAG": true,
+    "CLEARANCE_STATUS": true,
+    "CONTACT_MODE": true,
+    "EPISODES_REGISTERED": true,
+    "has_environments": true
+   }
+  },
+  "tampered_store": {
+   "ok": false,
+   "violation_codes": [
+    "ACTION_ALIGNMENT",
+    "SHA_MISMATCH"
+   ],
+   "n_violations": 2
+  }
+ }
+}

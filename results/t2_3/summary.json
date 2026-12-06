@@ -1,0 +1,307 @@
+{
+ "milestone": "PI05-BELIEF-ADAPT-T2.3",
+ "title": "Physical belief interface: contract, dataset adapter, split helper, integrity checker",
+ "branch": "m3.12.2-freq-active-identification",
+ "deliverable_scope": "interfaces + adapter + verification ONLY; no model training",
+ "contract": {
+  "version": "t2_3/physical_belief/v1",
+  "path": "configs/t2_3/physical_belief_contract.yaml",
+  "model_version": "t2_3_interface/v1",
+  "input_classes": [
+   "decision_time_belief_input",
+   "dynamics_prediction_input"
+  ],
+  "belief_output_required_fields": [
+   "radial_clearance_um.mean",
+   "radial_clearance_um.std",
+   "radial_clearance_um.confidence",
+   "contact_state",
+   "measurement_status",
+   "history_length",
+   "timestamp",
+   "model_version"
+  ],
+  "measurement_status_allowed": [
+   "MEASURED",
+   "PREDICTED",
+   "BLOCKED",
+   "UNAVAILABLE"
+  ],
+  "nominal_is_not_a_measurement": true
+ },
+ "modules": {
+  "contract.py": "loader + structural validator for the YAML contract (no built-in fallback)",
+  "allowlist.py": "model-input and transition-row allowlists enforced in code; forbidden keys raise ForbiddenFieldError with the contract's written reason",
+  "adapter.py": "build_decision_time_batch / build_dynamics_batch on top of the T2.2.1 causal builder and the T2.2 feature builder (no second data structure)",
+  "unified_ingest.py": "real unified npz -> real PersistentHistoryStore, value for value",
+  "environment_split.py": "environment-level split reusing T2.2 + leakage assertions",
+  "integrity.py": "contract checker (violations vs warnings kept apart)",
+  "belief_output.py": "the belief OUTPUT contract made executable; a prediction is never a measurement and a nominal value is never a measurement",
+  "discovery.py": "what data actually exists on this machine, at run time"
+ },
+ "tests": {
+  "n_total": 28,
+  "n_pass": 28,
+  "n_fail": 0,
+  "synthetic": {
+   "n": 15,
+   "n_pass": 15,
+   "fixture": "2 lifecycle environments + 1 sentinel-label environment, episode lengths 5/4/6, 3/3/3, 2, 3/4"
+  },
+  "real": {
+   "n": 13,
+   "n_pass": 13,
+   "data": "M3.11.0 unified interaction dataset (real)"
+  },
+  "results": {
+   "r01_unified_ingest_fidelity": true,
+   "r02_action_time_alignment_real": true,
+   "r03_causal_ordering_real": true,
+   "r04_variable_length_padding_mask_real": true,
+   "r05_episode_boundaries_real": true,
+   "r06_environment_grouping_and_split_real": true,
+   "r07_encoder_and_head_unmodified_real": true,
+   "r08_privileged_separation_real": true,
+   "r09_decision_vs_dynamics_real": true,
+   "r10_integrity_real_store": true,
+   "r11_label_availability_real": true,
+   "r12_preexisting_stores": true,
+   "r13_t2_1_4_quasistatic_store_status": true,
+   "s01_empty_history": true,
+   "s02_single_step": true,
+   "s03_variable_length_padding_mask": true,
+   "s04_episode_boundaries_preserved": true,
+   "s05_causal_ordering": true,
+   "s06_future_perturbation_does_not_change_past": true,
+   "s07_forbidden_field_rejection": true,
+   "s08_environments_never_mixed": true,
+   "s09_action_time_alignment": true,
+   "s10_restart_recovery": true,
+   "s11_environment_level_split": true,
+   "s12_privileged_labels_supervision_only": true,
+   "s13_integrity_checker": true,
+   "s14_belief_output_contract": true,
+   "s15_encoder_and_head_unmodified": true
+  },
+  "files": [
+   "r01_unified_ingest_fidelity.json",
+   "r02_action_time_alignment_real.json",
+   "r03_causal_ordering_real.json",
+   "r04_variable_length_padding_mask_real.json",
+   "r05_episode_boundaries_real.json",
+   "r06_environment_grouping_and_split_real.json",
+   "r07_encoder_and_head_unmodified_real.json",
+   "r08_privileged_separation_real.json",
+   "r09_decision_vs_dynamics_real.json",
+   "r10_integrity_real_store.json",
+   "r11_label_availability_real.json",
+   "r12_preexisting_stores.json",
+   "r13_t2_1_4_quasistatic_store_status.json",
+   "s01_empty_history.json",
+   "s02_single_step.json",
+   "s03_variable_length_padding_mask.json",
+   "s04_episode_boundaries_preserved.json",
+   "s05_causal_ordering.json",
+   "s06_future_perturbation_does_not_change_past.json",
+   "s07_forbidden_field_rejection.json",
+   "s08_environments_never_mixed.json",
+   "s09_action_time_alignment.json",
+   "s10_restart_recovery.json",
+   "s11_environment_level_split.json",
+   "s12_privileged_labels_supervision_only.json",
+   "s13_integrity_checker.json",
+   "s14_belief_output_contract.json",
+   "s15_encoder_and_head_unmodified.json",
+   "summary_real.json",
+   "summary_synthetic.json"
+  ]
+ },
+ "real_data_facts": {
+  "unified_root": "/home/student4/experiments/pi05_belief_adapt/unified",
+  "store_root": "/home/student4/results/t2_3/_unified_store_120",
+  "n_environments_ingested": 120,
+  "n_transitions_ingested": 17880,
+  "ingest_fidelity": {
+   "tol": 0.0,
+   "max_abs_diff": {
+    "proprio": 0.0,
+    "action_policy": 0.0,
+    "action_ema": 0.0,
+    "action_applied": 0.0,
+    "next_proprio": 0.0
+   },
+   "note": "the store holds exactly the float32 npz values"
+  },
+  "action_alignment": {
+   "rule": "action_applied[t] == action_ema[t+1] == proprio[24:30][t+1]",
+   "n_rows": 17880,
+   "n_aligned_rows": 17760,
+   "max_abs_err": 0.0,
+   "max_abs_ema_err": 0.0
+  },
+  "padding_mask": {
+   "n_decisions": 149,
+   "lengths_min": 0.0,
+   "lengths_max": 64.0,
+   "max_len": 64,
+   "padded_positions": 2080,
+   "padding_is_exactly_zero": true,
+   "encoder_crop_matches_padded": true,
+   "n_truncated": 84
+  },
+  "environment_split": {
+   "n_environments": 120,
+   "episodes_per_environment": [
+    1
+   ],
+   "split": {
+    "train": 79,
+    "val": 41
+   },
+   "unit": "environment_id",
+   "leakage_ok": true
+  },
+  "integrity": {
+   "ok": true,
+   "n_environments": 120,
+   "n_episodes": 120,
+   "n_transitions": 17880,
+   "n_violations": 0,
+   "warning_codes": []
+  },
+  "label_availability": {
+   "n_environments": 120,
+   "n_usable_belief_labels": 0,
+   "statuses": [
+    "UNAVAILABLE"
+   ]
+  },
+  "preexisting_stores": {
+   "n_roots": 3,
+   "n_roots_clean": 1,
+   "n_roots_with_violations": 2,
+   "roots": [
+    {
+     "root": "/home/student4/results/t2_1/_dryrun_store",
+     "ok": true,
+     "code": []
+    },
+    {
+     "root": "/home/student4/results/t2_2/_synth_store",
+     "ok": false,
+     "code": [
+      "ACTION_ALIGNMENT",
+      "EMA_PROPRIO_MISMATCH"
+     ]
+    },
+    {
+     "root": "/home/student4/results/t2_2_1/_causal_store",
+     "ok": false,
+     "code": [
+      "ACTION_DIM",
+      "EMA_PROPRIO_MISMATCH",
+      "SHA_MISMATCH",
+      "TIMESTAMP_MISMATCH",
+      "TIMESTEP_ORDER"
+     ]
+    }
+   ],
+   "interpretation": "the store IMPLEMENTATION is the real t2_1 one in every case; the CONTENT of the T2.2 / T2.2.1 fixtures encodes episode/step indices into every numeric field instead of physics, so those two roots violate the measured action alignment by construction and the checker says so. That is the checker working, not a defect in it: only the T2.1 dry-run store was written to obey proprio[24:30] == action_ema and action_applied[t] == proprio[24:30][t+1]."
+  },
+  "t2_1_4_quasistatic": {
+   "available": false,
+   "store_roots_found": [],
+   "artifacts_present": [
+    "/home/student4/results/t2_1_4/feasibility.json"
+   ],
+   "feasibility_artifact": {
+    "file": "/home/student4/results/t2_1_4/feasibility.json",
+    "mode": "feasibility",
+    "ok": false,
+    "stage": "T2.1.4"
+   },
+   "note": "the T2.1.4 quasi-static run had not produced a PersistentHistoryStore at the time these tests ran"
+  }
+ },
+ "beliefs_written": {
+  "head_trained": false,
+  "note": "the only belief value in these results comes from an untrained head (fitted=false) and is labelled predicted=true, measured=false, measurement_status=PREDICTED",
+  "example": {
+   "mean": 0.0,
+   "std": 1000000.0,
+   "confidence": 9.99999000001e-07,
+   "predicted": true,
+   "measured": false,
+   "measurement_status": "PREDICTED"
+  },
+  "example_std_um": 1000000.0,
+  "interpretation": "an untrained linear head emits its uninformative prior (mean 0, std 1e6 um = 1 m); it demonstrates the contract, not an estimate of clearance"
+ },
+ "privileged_separation": {
+  "scanned_privileged_value": 0.7413211852469488,
+  "hits_in_model_input": [],
+  "supervision_label_status": "UNAVAILABLE",
+  "label_present": false
+ },
+ "contract_enforcement": {
+  "forbidden_keys_rejected": [
+   "action_applied_t",
+   "action_policy_t",
+   "clearance_m",
+   "insertion_depth_mm",
+   "interaction_outcome_t",
+   "next_observation_t",
+   "obs_policy",
+   "physical_params",
+   "privileged",
+   "scene_seed",
+   "success"
+  ],
+  "forbidden_keys_not_rejected": [],
+  "unknown_key_rejected": true,
+  "nested_forbidden_rejected": true,
+  "privileged_row_read_rejected": true,
+  "clean_synthetic_store_ok": true,
+  "tampered_store_violation_codes": [
+   "ACTION_ALIGNMENT",
+   "SHA_MISMATCH"
+  ],
+  "belief_output_refusals": {
+   "NOMINAL_ONLY": "refused",
+   "BLOCKED": "refused",
+   "UNAVAILABLE": "refused",
+   "PREDICTED": "refused"
+  },
+  "conflation_violations": [
+   "radial_clearance_um.predicted and .measured are BOTH true - conflation",
+   "top-level predicted and measured are BOTH true - conflation",
+   "measurement_status=PREDICTED but measured=true"
+  ]
+ },
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "host": "shanghai-System-Product-Name",
+  "utc": "2026-12-06T10:50:54+00:00"
+ },
+ "honesty": {
+  "milestone_delivers": [
+   "configs/t2_3/physical_belief_contract.yaml: the written contract",
+   "a dataset adapter with two separated input classes (decision time / after the action)",
+   "a field allowlist enforced in code, an environment-level split helper with leakage",
+   "assertions and an integrity checker",
+   "real-data and synthetic verification"
+  ],
+  "no_training": "NO Belief Head was trained in this milestone. Every belief value written here comes from an UNTRAINED t2_2 BeliefHead (fitted=false) and is labelled belief_head_trained=false.",
+  "no_generalisation_claim": "Nothing here is evidence of cross-environment persistent belief generalisation, and nothing here is used to claim it.",
+  "data_limits": [
+   "the 120 real episodes are 120 DIFFERENT environments (120 distinct scene_seed values) with ONE episode each: they can only exercise single-episode causality",
+   "no environment in that dataset has a second episode, so the cross-episode part of a persistent belief cannot be observed on it at all",
+   "clearance was not varied and was never measured: 0 of 120 environments carry a usable belief label, and the frozen nominal 57 um is a configuration value, not a measurement",
+   "the three pre-existing store roots on the lab server are real stores with synthetic fixture content built by T2.1 / T2.2 / T2.2.1",
+   "the T2.1.4 quasi-static run had produced only a feasibility artifact, not a store, when these tests ran"
+  ],
+  "contact_state": "null with status UNAVAILABLE: this acquisition has no force/torque channel, so contact is never measured and never inferred."
+ },
+ "ok": true
+}

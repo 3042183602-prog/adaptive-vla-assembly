@@ -1,0 +1,59 @@
+{
+ "pass": true,
+ "synthetic": true,
+ "detail": {
+  "split": {
+   "train": [
+    "envS1",
+    "envSent"
+   ],
+   "val": [
+    "envS0",
+    "envS2"
+   ]
+  },
+  "unit": "environment_id",
+  "leakage_report": {
+   "split_unit": "environment_id",
+   "train_val_overlap": [],
+   "folds": {
+    "train": {
+     "fold": "train",
+     "n_fold_environments": 2,
+     "n_other_environments": 2,
+     "checked_batches": 0,
+     "n_episodes_in_fold": 0
+    },
+    "val": {
+     "fold": "val",
+     "n_fold_environments": 2,
+     "n_other_environments": 2,
+     "checked_batches": 0,
+     "n_episodes_in_fold": 0
+    }
+   },
+   "ok": true
+  },
+  "overlapping_folds_rejected": true,
+  "scope": {
+   "n_environments": 4,
+   "episodes_per_environment_max": 3,
+   "n_environments_with_label": 1,
+   "supports_environment_level_leakage_check": true,
+   "supports_cross_episode_persistence": true,
+   "supports_belief_training": false,
+   "reason_training_unsupported": "no environment in this data has more than one episode, and the clearance does not vary, so there is nothing for a persistent belief over one environment to be learned from"
+  },
+  "episode_to_environment": {
+   "envS0_ep001": "envS0",
+   "envS0_ep002": "envS0",
+   "envS0_ep003": "envS0",
+   "envS1_ep001": "envS1",
+   "envS1_ep002": "envS1",
+   "envS1_ep003": "envS1",
+   "envS2_ep001": "envS2",
+   "envSent_ep001": "envSent",
+   "envSent_ep002": "envSent"
+  }
+ }
+}

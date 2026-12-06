@@ -1,0 +1,59 @@
+{
+ "pass": true,
+ "synthetic": false,
+ "data_origin": "M3.11.0 unified interaction dataset (real)",
+ "n_roots": 3,
+ "roots": [
+  {
+   "root": "/home/student4/results/t2_1/_dryrun_store",
+   "n_environments": 1,
+   "n_episodes": 1,
+   "n_transitions": 5,
+   "ok": true,
+   "n_violations": 0,
+   "violation_codes": [],
+   "warning_codes": [
+    "CLEARANCE_PRESENT_BUT_NOT_MEASURED"
+   ]
+  },
+  {
+   "root": "/home/student4/results/t2_2/_synth_store",
+   "n_environments": 2,
+   "n_episodes": 6,
+   "n_transitions": 26,
+   "ok": false,
+   "n_violations": 46,
+   "violation_codes": [
+    "ACTION_ALIGNMENT",
+    "EMA_PROPRIO_MISMATCH"
+   ],
+   "warning_codes": [
+    "ACTION_ON_TERMINAL_ROW",
+    "CLEARANCE_PRESENT_BUT_NOT_MEASURED"
+   ]
+  },
+  {
+   "root": "/home/student4/results/t2_2_1/_causal_store",
+   "n_environments": 2,
+   "n_episodes": 6,
+   "n_transitions": 31,
+   "ok": false,
+   "n_violations": 34,
+   "violation_codes": [
+    "ACTION_DIM",
+    "EMA_PROPRIO_MISMATCH",
+    "SHA_MISMATCH",
+    "TIMESTAMP_MISMATCH",
+    "TIMESTEP_ORDER"
+   ],
+   "warning_codes": [
+    "ACTION_ON_TERMINAL_ROW",
+    "CLEARANCE_PRESENT_BUT_NOT_MEASURED"
+   ]
+  }
+ ],
+ "n_roots_clean": 1,
+ "n_roots_with_violations": 2,
+ "interpretation": "the store IMPLEMENTATION is the real t2_1 one in every case; the CONTENT of the T2.2 / T2.2.1 fixtures encodes episode/step indices into every numeric field instead of physics, so those two roots violate the measured action alignment by construction and the checker says so. That is the checker working, not a defect in it: only the T2.1 dry-run store was written to obey proprio[24:30] == action_ema and action_applied[t] == proprio[24:30][t+1].",
+ "note": "real PersistentHistoryStore instances on disk that this milestone did not create"
+}

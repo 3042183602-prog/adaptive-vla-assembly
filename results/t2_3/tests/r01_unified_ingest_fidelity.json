@@ -1,0 +1,34 @@
+{
+ "pass": true,
+ "synthetic": false,
+ "data_origin": "M3.11.0 unified interaction dataset (real)",
+ "ingest": {
+  "unified_root": "/home/student4/experiments/pi05_belief_adapt/unified",
+  "store_root": "/home/student4/results/t2_3/_unified_store_120",
+  "contract_version": "t2_3/physical_belief/v1",
+  "n_episodes_offered": 120,
+  "n_ingested": 120,
+  "n_transitions": 17880,
+  "errors": [],
+  "clearance": {
+   "clearance_m": null,
+   "measurement_status": "UNAVAILABLE",
+   "nominal_config_value_um": 57.0,
+   "note": "clearance was not varied and was never measured in this acquisition; the nominal 57 um is a configuration value, not a measurement"
+  },
+  "environment_factoring": "one environment per episode (120 distinct scene_seed values)",
+  "interaction_outcome_source": "proprio + action_applied (deployable only)",
+  "ok": true
+ },
+ "fidelity_sample_episodes": 8,
+ "max_abs_diff_bit_exact": {
+  "proprio": 0.0,
+  "action_policy": 0.0,
+  "action_ema": 0.0,
+  "action_applied": 0.0,
+  "next_proprio": 0.0
+ },
+ "mismatched": [],
+ "n_transitions_in_store": 447,
+ "note": "tol=0.0: the store holds exactly the float32 values of the npz"
+}

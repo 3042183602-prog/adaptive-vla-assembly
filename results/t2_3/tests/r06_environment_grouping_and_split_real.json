@@ -1,0 +1,45 @@
+{
+ "pass": true,
+ "synthetic": false,
+ "data_origin": "M3.11.0 unified interaction dataset (real)",
+ "n_environments": 120,
+ "n_episodes_total": 120,
+ "episodes_per_environment": [
+  1
+ ],
+ "split": {
+  "train": 79,
+  "val": 41
+ },
+ "split_unit": "environment_id",
+ "leakage_report": {
+  "split_unit": "environment_id",
+  "train_val_overlap": [],
+  "folds": {
+   "train": {
+    "fold": "train",
+    "n_fold_environments": 79,
+    "n_other_environments": 41,
+    "checked_batches": 2,
+    "n_episodes_in_fold": 2
+   },
+   "val": {
+    "fold": "val",
+    "n_fold_environments": 41,
+    "n_other_environments": 79,
+    "checked_batches": 2,
+    "n_episodes_in_fold": 2
+   }
+  },
+  "ok": true
+ },
+ "scope": {
+  "n_environments": 120,
+  "episodes_per_environment_max": 1,
+  "n_environments_with_label": 0,
+  "supports_environment_level_leakage_check": true,
+  "supports_cross_episode_persistence": false,
+  "supports_belief_training": false,
+  "reason_training_unsupported": "no environment in this data has more than one episode, and the clearance does not vary, so there is nothing for a persistent belief over one environment to be learned from"
+ }
+}

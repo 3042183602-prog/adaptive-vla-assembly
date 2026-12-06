@@ -1,0 +1,544 @@
+# T2.3 - Physical Belief Interface contract (frozen once this milestone is reviewed)
+#
+# WHAT THIS FILE IS
+#   The single written contract for the interface between the persistent interaction history and a
+#   physical-belief model, plus the dynamics-prediction input that sits one step later in time.
+#   The adapter in experiments/pi05_belief_adapt/t2_3_interface/ READS this file; the lists under
+#   "*_key_names" are the ones enforced in code (defence in depth: the code also keeps a hard-coded
+#   minimal copy of the forbidden set, so deleting a line here cannot silently widen the interface).
+#
+# WHAT THIS MILESTONE IS NOT
+#   Interfaces, an adapter and verification only. No Belief Head is trained in T2.3, and no claim of
+#   cross-environment persistent-belief generalisation is made or implied. See honesty at the bottom.
+
+meta:
+  version: t2_3/physical_belief/v1
+  created: "2026-12-06"
+  milestone: T2.3
+  inherits:
+    - T2.1 persistent environment contract   (configs/t2_1/persistent_environment_contract.yaml)
+    - T2.2 history encoder / belief head      (configs/t2_2/prep.yaml)
+    - T2.2.1 causal history                   (experiments/pi05_belief_adapt/t2_2_1/causal_history.py)
+  unified_record_contract: experiments/pi05_belief_adapt/unified/UNIFIED_INTERACTION_CONTRACT.json
+  reused_not_reimplemented:
+    store: experiments/pi05_belief_adapt/t2_1/pe_lib/persistent_history_store.py
+    lifecycle: experiments/pi05_belief_adapt/t2_1/pe_lib/environment_lifecycle.py
+    causality: experiments/pi05_belief_adapt/t2_2_1/causal_history.py
+    features: experiments/pi05_belief_adapt/t2_2/history_sequence.py (FEATURE_DIM=45, allowlist)
+    encoder: experiments/pi05_belief_adapt/t2_2/history_encoder.py
+    head: experiments/pi05_belief_adapt/t2_2/belief_head.py
+  rule: "T2.3 introduces NO second, incompatible data structure. A decision-time sample is the T2.2.1
+         causal context plus the decision-time scalar fields named below."
+
+# ============================================================================ 1. TWO INPUT CLASSES
+input_contract:
+  # The two classes are separated by TIME, not by taste. Class (1) exists before the action at t is
+  # executed; class (2) exists only after it. They are carried in two different objects built by two
+  # different functions and they are never concatenated into one tensor by this interface.
+
+  decision_time_belief_input:
+    class_id: "1/deployable_shared_decision_time_belief_input"
+    built_by: build_decision_time_batch(store, environment_id, up_to_episode, up_to_timestep)
+    decision_time: "t of episode k, BEFORE action_policy[t] is executed"
+    available_at: "decision time"
+    may_inform: [belief, action_selection]
+    purpose: >
+      Everything a policy or a belief model may legally see when it has to decide what to do at
+      timestep t of episode k: the current proprioception, the completed interaction history of THIS
+      environment, and nothing that is causally downstream of the action it is about to take.
+    allowed:
+      - field: current_proprio
+        batch_key: current_proprio
+        shape: "(N, 30)"
+        semantics: proprio[t] of the decision timestep; proprio[24:30][t] == action_ema[t]
+        source: environment
+      - field: current_timestamp_s
+        batch_key: current_timestamp_s
+        shape: "(N,)"
+        semantics: t * step_dt (step_dt = 1/15 s); the control clock, not the wall clock
+      - field: history_observations
+        batch_key: "features[:, :, 0:30]"
+        shape: "(N, T, 30)"
+        semantics: >-
+          proprio of every COMPLETED transition of this environment, in (episode_index, timestep)
+          order. Completed means transition index strictly earlier than the decision, i.e. episodes
+          1..k-1 in full plus timesteps < t of episode k.
+      - field: history_executed_actions
+        batch_key: "features[:, :, 30:42]"
+        shape: "(N, T, 12)"
+        semantics: >
+          action_policy[t'] (6) and action_applied[t'] (6) of completed transitions only.
+          action_applied[t'] = action_ema[t'+1] is the action the environment actually consumed for
+          transition t' -> t'+1, so on a completed row it is a past execution, not a pending
+          decision. This is the only place where an applied action may appear in class (1).
+      - field: history_interaction_outcomes
+        batch_key: "features[:, :, 42:43]"
+        shape: "(N, T, 1)"
+        semantics: >-
+          deployable execution-fidelity signal of completed transitions (achieved/commanded, derived
+          from proprio and action_applied only)
+      - field: episode_boundary_flags
+        batch_key: '"features[:, :, 44:45]" plus episode_boundary / episode_last_completed_row / episode_index_change'
+        shape: "(N, T, 1) / (N, T)"
+        semantics: >-
+          The T2.2.1 boundary flag, INHERITED and never recomputed: 1.0 on the last row of every
+          completed episode AND on the newest row of the current episode's partial block (that is
+          exactly what CausalHistoryBuilder writes). Two explicit, store-derived views are carried
+          next to it so a consumer never has to guess: episode_last_completed_row is true only on the
+          true final timestep of a COMPLETED episode, and episode_index_change is true where the next
+          included row belongs to another episode. history_episode_ids / per_step_episode_index let a
+          consumer segment the padded sequence.
+      - field: optional_vision_features
+        batch_key: vision_features
+        shape: "(N, T, D_image) or None"
+        semantics: >
+          Optional. Only a caller-provided provider may fill it, and it must be a deployable
+          observation encoding. When no provider exists the field is None and the batch records
+          vision_free = true; nothing is invented to fill the slot.
+    forbidden:
+      - key: action_policy_t
+        reason: the not-yet-executed current action - it IS the decision being made
+      - key: action_applied_t
+        reason: >
+          the current executed action. It does not exist at decision time
+          (action_applied[t] == action_ema[t+1] == proprio[24:30][t+1]) and it is exactly the
+          quantity class (2) may add. Note that this forbids the CURRENT transition only; completed
+          history rows legitimately carry their own action_applied.
+      - key: action_ema_t_plus_1
+        reason: same object as action_applied_t seen through the filter state; only exists after the step
+      - key: next_observation_t
+        reason: the observation the current action produces; the future
+      - key: next_proprio_t
+        reason: alias of next_observation_t.proprio
+      - key: interaction_outcome_t
+        reason: outcome of the current transition; only measurable after the action is executed
+      - key: transition_valid_t
+        reason: describes the current transition's fate; not known before it happens
+      - key: privileged
+        reason: simulator ground truth (hole/peg pose); supervision only, never an input
+      - key: physical_params
+        reason: supervision only (deployable=false) - this includes every clearance parameter
+      - key: clearance_m
+        reason: the privileged physical label itself; enters a loss, never a feature
+      - key: clearance_level
+        reason: privileged label
+      - key: measured_clearance_m
+        reason: privileged physical measurement; it is the belief target
+      - key: environment_seed
+        reason: reveals the physical identity of the environment
+      - key: scene_seed
+        reason: reveals the physical identity of the environment
+      - key: success
+        reason: episode outcome label; supervision only
+      - key: failure_stage
+        reason: episode outcome label; supervision only
+      - key: insertion_depth_mm
+        reason: privileged-derived outcome
+      - key: lateral_offset_mm
+        reason: privileged-derived outcome
+      - key: axis_error_tot_deg
+        reason: privileged-derived outcome
+      - key: obs_policy
+        reason: the frozen PPO policy's own observation contains privileged relative pose
+      - key: tilt_measured_deg
+        reason: privileged physical measurement
+      - key: tilt_requested_deg
+        reason: privileged physical parameter
+      - key: offset_mm_requested
+        reason: privileged physical parameter
+      - key: offset_vec_m
+        reason: privileged physical parameter
+      - key: band
+        reason: privileged experimental condition label
+      - key: contact_mode
+        reason: no force/torque channel exists in this acquisition; the field is null and never invented
+    model_input_allowlist:
+      - features
+      - mask
+      - lengths
+      - episode_ids
+      - step_index
+      - episode_boundary
+      - episode_last_completed_row
+      - episode_index_change
+      - history_row_has_action
+      - per_step_episode_index
+      - history_episode_ids
+      - current_proprio
+      - current_timestamp_s
+      - current_timestep
+      - current_episode_index
+      - decision_kind
+      - vision_features
+      - vision_free
+      - environment_id
+      - feature_dim
+      - model_version
+      - contract_version
+      - n_decisions
+      - max_len
+      - empty_history
+      - truncated
+      - n_dropped_oldest
+    forbidden_key_names:
+      - action_policy_t
+      - action_applied_t
+      - action_ema_t_plus_1
+      - next_observation_t
+      - next_proprio_t
+      - interaction_outcome_t
+      - transition_valid_t
+      - privileged
+      - physical_params
+      - clearance_m
+      - clearance_level
+      - measured_clearance_m
+      - environment_seed
+      - scene_seed
+      - success
+      - failure_stage
+      - insertion_depth_mm
+      - lateral_offset_mm
+      - axis_error_tot_deg
+      - obs_policy
+      - tilt_measured_deg
+      - tilt_requested_deg
+      - offset_mm_requested
+      - offset_vec_m
+      - band
+      - contact_mode
+    history_row_read_allowlist:
+      - proprio
+      - action_policy
+      - action_ema
+      - action_applied
+      - interaction_outcome
+      - next_observation
+      - observation
+      - timestep
+      - timestamp_s
+      - episode_id
+      - environment_id
+      - transition_valid
+      - image_refs
+      - contact_mode
+      - contact_mode_status
+      - wall_unix
+      - kind
+      - action_applied_missing
+    row_read_note: >-
+      next_observation / observation may be READ but they are never model input on the decision-time
+      path: next_observation is used only to build the dynamics TARGET and the alignment reference,
+      both of which live in the non-input container. Physical labels (physical_params, privileged,
+      clearance_*, non-null success / failure_stage, insertion_depth_mm, lateral_offset_mm,
+      axis_error_tot_deg, obs_policy, tilt_*, offset_*, band) are never readable on this path at all.
+    enforcement: >
+      allowlist.py raises ForbiddenFieldError (naming the key, the JSON path and the reason above) if a
+      forbidden key appears anywhere in the model-input object OR in a stored transition row read on the
+      model-input path. The allowlist is a whitelist: an unknown key is also rejected, so a future field
+      must be added to this contract before it can reach a model.
+
+  dynamics_prediction_input:
+    class_id: "2/after_the_action_dynamics_prediction_input"
+    built_by: build_dynamics_batch(store, environment_id, up_to_episode, up_to_timestep)
+    decision_time: "the same t as class (1), AFTER action_applied[t] was executed"
+    available_at: "after the action - and only then"
+    may_inform: [dynamics_prediction, transition_model_training, belief_update_after_observation]
+    purpose: >
+      The same inputs as class (1) PLUS the one quantity that separates "predict before acting" from
+      "predict what my action will do": the action that was actually applied at t. This input exists
+      only after execution; a real robot cannot build it before it has acted.
+    extends: decision_time_belief_input
+    allowed_extra:
+      - field: action_applied_t
+        batch_key: action_applied_t
+        shape: "(N, 6)"
+        semantics: >
+          action_applied[t] of the current transition, i.e. the environment's action_ema[t+1].
+          Measured alignment (inherited, never recomputed here): action_applied[t] == action_ema[t+1]
+          == proprio[24:30][t+1].
+        available_after: "the action at t has been executed and observation t+1 exists"
+        alignment_reference_batch_key: action_ema_reference_t_plus_1
+      - field: action_valid
+        batch_key: action_valid
+        shape: "(N,) bool"
+        semantics: False when the current transition has no executed action (the final timestep of an
+                   episode); action_applied_t is then 0.0 and MUST be masked, never read as a zero action.
+    targets_not_inputs:
+      - field: next_observation
+        batch_key: targets.next_proprio
+        semantics: proprio[t+1]; the dynamics prediction TARGET, never an input
+      - field: next_proprio_alignment_reference
+        batch_key: action_ema_reference_t_plus_1
+        semantics: >
+          proprio[24:30][t+1] == action_ema[t+1]; used only to VERIFY that action_applied[t] is the
+          action that produced transition t -> t+1. It is a check, not a model input, and it is stored
+          under the targets/verification object, not under the input allowlist.
+    forbidden:
+      - key: action_policy_t
+        reason: >
+          the current policy output. Class (2) predicts what the APPLIED action did, so the commanded
+          action of the same step is not part of it either; it stays a decision-side quantity.
+      - key: next_observation_t
+        reason: >
+          proprio[t+1] and anything derived from it. In class (2) it is the prediction TARGET: it may be
+          compared against a prediction, never fed into one. It travels in targets.next_proprio.
+      - key: next_proprio_t
+        reason: alias of next_observation_t.proprio - the dynamics target, not an input
+      - key: interaction_outcome_t
+        reason: >
+          the outcome the action produced. It is measurable only after the transition and is a training
+          signal, not part of the inference input; the adapter keeps it in the target/training side.
+      - key: privileged
+        reason: supervision only, exactly as in class (1)
+      - key: physical_params
+        reason: supervision only, exactly as in class (1)
+      - key: clearance_m
+        reason: privileged physical label
+      - key: clearance_level
+        reason: privileged physical label
+      - key: measured_clearance_m
+        reason: privileged physical measurement
+      - key: environment_seed
+        reason: physical identity
+      - key: scene_seed
+        reason: physical identity
+      - key: success
+        reason: outcome label, supervision only
+      - key: failure_stage
+        reason: outcome label, supervision only
+      - key: insertion_depth_mm
+        reason: privileged-derived outcome
+      - key: lateral_offset_mm
+        reason: privileged-derived outcome
+      - key: axis_error_tot_deg
+        reason: privileged-derived outcome
+      - key: obs_policy
+        reason: contains privileged relative pose
+      - key: tilt_measured_deg
+        reason: privileged physical measurement
+      - key: tilt_requested_deg
+        reason: privileged physical parameter
+      - key: offset_mm_requested
+        reason: privileged physical parameter
+      - key: offset_vec_m
+        reason: privileged physical parameter
+      - key: band
+        reason: privileged experimental condition label
+      - key: contact_mode
+        reason: no force/torque channel exists; the field is null and never invented
+    model_input_allowlist:
+      - features
+      - mask
+      - lengths
+      - episode_ids
+      - step_index
+      - episode_boundary
+      - episode_last_completed_row
+      - episode_index_change
+      - history_row_has_action
+      - per_step_episode_index
+      - history_episode_ids
+      - current_proprio
+      - current_timestamp_s
+      - current_timestep
+      - current_episode_index
+      - decision_kind
+      - vision_features
+      - vision_free
+      - action_applied_t
+      - action_valid
+      - environment_id
+      - feature_dim
+      - model_version
+      - contract_version
+      - n_decisions
+      - max_len
+      - empty_history
+      - truncated
+      - n_dropped_oldest
+    forbidden_key_names:
+      - action_policy_t
+      - next_observation_t
+      - next_proprio_t
+      - interaction_outcome_t
+      - privileged
+      - physical_params
+      - clearance_m
+      - clearance_level
+      - measured_clearance_m
+      - environment_seed
+      - scene_seed
+      - success
+      - failure_stage
+      - insertion_depth_mm
+      - lateral_offset_mm
+      - axis_error_tot_deg
+      - obs_policy
+      - tilt_measured_deg
+      - tilt_requested_deg
+      - offset_mm_requested
+      - offset_vec_m
+      - band
+      - contact_mode
+    mixing_rule: >
+      FORBIDDEN: feeding a class (2) tensor into a decision-time belief path. The adapter keeps the two
+      objects separate (different function, different key namespace, no shared mutable state) and
+      build_dynamics_batch() is the ONLY function that reads action_applied[t]. A dynamics batch also
+      records 'decision_time_equivalent' = true so a reviewer can diff it against the class (1) batch.
+
+# ==================================================================== 2. BELIEF OUTPUT CONTRACT
+belief_output_contract:
+  description: >
+    What a belief model built on class (1) is allowed to return. Every value in this object carries an
+    explicit provenance flag; a prediction and a measurement are never the same value wearing two hats.
+  units: micrometres for radial clearance (um), one attribute per physical quantity
+  attributes:
+    radial_clearance_um:
+      definition: "c = (D_hole - D_peg) / 2, expressed in um"
+      kind: radial_clearance
+      required_subfields: [mean, std, confidence, predicted, measured, measurement_status]
+      subfields:
+        mean: {type: float, units: um, semantics: posterior mean of the belief}
+        std: {type: float, units: um, constraint: ">= 0", semantics: posterior standard deviation}
+        confidence: {type: float, constraint: "0 <= confidence <= 1", semantics: "1 / (1 + std_um/1.0) - a monotone transform of std, NOT a calibrated probability"}
+        predicted: {type: bool, constraint: "true for a model belief", semantics: "this value came out of a model"}
+        measured: {type: bool, constraint: "false whenever predicted is true", semantics: "this value is a physical reading"}
+        measurement_status: {type: enum, values: [MEASURED, PREDICTED, BLOCKED, UNAVAILABLE]}
+  required_fields:
+    - radial_clearance_um.mean
+    - radial_clearance_um.std
+    - radial_clearance_um.confidence
+    - contact_state
+    - measurement_status
+    - history_length
+    - timestamp
+    - model_version
+  optional_fields:
+    - environment_id
+    - episode_index
+    - timestep
+    - predicted
+    - measured
+    - contract_version
+    - belief_kind
+    - supervision_used
+    - notes
+  contact_state:
+    type: enum_or_null
+    values: [NO_CONTACT, CONTACT, null]
+    rule: >
+      null with status UNAVAILABLE unless a force/torque channel exists. This acquisition has none
+      (t2_1 record contract: contact_mode = null, 'UNAVAILABLE - no force/torque channel in this
+      acquisition'), so contact_state must be null + UNAVAILABLE and must never be inferred from an
+      image or from the insertion depth and then reported as a contact measurement.
+    required_subfields: [value, status, predicted, measured]
+  measurement_status:
+    type: enum
+    allowed: [MEASURED, PREDICTED, BLOCKED, UNAVAILABLE]
+    semantics:
+      MEASURED: "a physical measurement of the clearance exists (t2_1 status MEASURED); measured=true, predicted=false"
+      PREDICTED: "the value is a model belief (t2_1 has no counterpart; predicted=true, measured=false)"
+      BLOCKED: "a measurement was attempted and could not be produced (t2_1 status BLOCKED: no backend / assets missing)"
+      UNAVAILABLE: "no measurement channel exists, or only a nominal config value is known; never a measurement"
+    inherited_from_t2_1:
+      MEASURED: MEASURED
+      BLOCKED: BLOCKED
+      NOMINAL_ONLY: UNAVAILABLE
+    nominal_rule: >
+      A nominal config value (t2_1 NOMINAL_ONLY, e.g. nominal_clearance_m = 57 um from the frozen asset
+      diameters) is NOT a measurement. It may be carried as nominal_config_value_um with
+      measurement_status UNAVAILABLE, and it may never be written into radial_clearance_um.mean as
+      measured=true.
+  conflation_rules:
+    - "predicted and measured are never both true"
+    - "measurement_status = PREDICTED iff predicted = true"
+    - "measurement_status = MEASURED iff measured = true"
+    - "a belief value never overwrites a measured value and vice versa; both may coexist, in different fields"
+    - "no field of the belief output may be a copy of a privileged physical parameter without predicted/measured provenance"
+  history_length:
+    type: int
+    constraint: ">= 0"
+    semantics: number of completed transitions the belief was computed from (0 = episode-level, no history)
+  timestamp:
+    fields: [timestamp_s, wall_clock_unix]
+    semantics: timestamp_s is the control clock of the decision (t * step_dt); wall_clock_unix is provenance
+  model_version:
+    type: str
+    semantics: exact identifier of the belief model, so a value can always be traced to the weights that produced it
+
+# ============================================================================== 3. TIME ALIGNMENT
+time_alignment:
+  inherited_from: [M3.11.0 / ADAPT-0, T2.1.1, T2.2.1]
+  control_rate_hz: 15
+  step_dt_s: 0.06666666666666667
+  identities:
+    - "proprio[24:30][t] == action_ema[t]"
+    - "action_applied[t] == action_ema[t+1] == proprio[24:30][t+1]"
+    - "next_proprio[t] == proprio[t+1]"
+  consequence_at_decision_time: >
+    at decision time t the newest executed action feedback available is transition t-1, whose
+    action_applied equals action_ema[t], which is already inside proprio[t]. proprio[t] therefore leaks
+    nothing, while action_policy[t] / action_applied[t] are the decision itself and are excluded.
+  cut: "applied on the transition index: history rows must satisfy (episode_index < k) or (episode_index == k and timestep < t)"
+
+# ================================================================================ 4. DATASET RULES
+dataset_contract:
+  grouping_unit: environment_id
+  ordering: "environment_id -> episode_index -> timestep"
+  variable_length: "padding to the longest sample in the batch + boolean attention mask + true lengths"
+  empty_history: >
+    represented as one fully masked slot (mask = false), so the unmodified T2.2 HistoryEncoder consumes
+    the batch and returns exactly zeros - the honest 'no evidence' state. Length 0 is carried in
+    history_lengths.
+  truncation: "keeps the MOST RECENT max_len rows (a causal context must never drop the newest evidence); n_dropped_oldest is reported"
+  terminal_row_without_action: >-
+    a completed episode's LAST transition has no executed action at all (action_applied[t] =
+    action_ema[t+1] and there is no t+1), so the t2_1 recorder and the real unified npz store null there.
+    The 45-D T2.2 feature layout needs six numbers per row, so the adapter substitutes an explicit
+    placeholder and reports history_row_has_action (N, T) plus the boundary flag; the placeholder is
+    never presented as an action and a consumer that ignores the mask is reading a documented zero.
+  privileged_labels: >
+    live in a separate supervision object (labels, privileged=true, deployable=false) and never in the
+    model-input object. The supervision object is built by a different class and is the only door to a
+    physical label.
+  vision: "optional, provider-based, vision_free = true when absent; never synthesised"
+  max_len_default: 64
+
+split_contract:
+  unit: environment_id
+  rule: "every episode of an environment lands in exactly one fold; an episode-level split is refused"
+  leakage_assertions:
+    - no environment appears in two folds
+    - no episode appears in two folds
+    - every batch used for evaluation belongs entirely to its fold's environments
+  real_data_warning: >
+    the only real multi-episode-per-environment data that would make a persistent belief measurable
+    does not exist yet (M3.11.0 is 120 environments x 1 episode), so the split helper is verified for
+    leakage only. It is not evidence of cross-environment generalisation.
+
+integrity_checks:
+  - manifest schema and environment_id agree with the directory
+  - every registered episode file exists and its SHA256 matches the manifest
+  - environment_id of every transition equals the environment it is stored under (no cross-environment rows)
+  - timesteps are 0..T-1, strictly increasing
+  - timestamp_s == timestep * step_dt within 1e-9
+  - proprio has 30 components, action arrays have 6
+  - proprio[24:30][t] == action_ema[t]
+  - action_applied[t] == action_ema[t+1] == proprio[24:30][t+1] within 1e-6
+  - transition_valid is False exactly on the rows without a next observation
+  - default reads strip physical_params / privileged
+  - physical_params.deployable is false; a clearance value that is not MEASURED is flagged, never promoted
+  - contact_mode is null with an explicit UNAVAILABLE status
+
+honesty:
+  milestone_delivers: "interfaces, a dataset adapter, a split helper, an integrity checker and verification only"
+  no_training: >
+    NO Belief Head is trained in this milestone. Every belief value in results/t2_3 is produced by an
+    UNTRAINED head (BeliefHead.fitted == false) and is labelled untrained; it demonstrates the
+    interface, not an estimate of clearance.
+  data_limits:
+    - "the 120 real episodes are 120 DIFFERENT environments with ONE episode each: they can only exercise single-episode causality"
+    - "the three legacy PersistentHistoryStore roots on the lab server (T2.1 dry run, T2.2 synthetic, T2.2.1 synthetic) are real stores with synthetic content"
+    - "the T2.1.4 quasi-static clearance run had not produced a store at the time these tests ran"
+    - "there is no acquisition in which one environment was revisited with several episodes AND the clearance differed, so neither training nor a claim of cross-environment persistent-belief generalisation is supported"

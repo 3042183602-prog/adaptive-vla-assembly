@@ -1,0 +1,88 @@
+{
+ "pass": true,
+ "synthetic": true,
+ "detail": {
+  "predicted": {
+   "radial_clearance_um": {
+    "mean": 59.3,
+    "std": 4.0,
+    "confidence": 0.2,
+    "predicted": true,
+    "measured": false,
+    "measurement_status": "PREDICTED"
+   },
+   "contact_state": {
+    "value": null,
+    "status": "UNAVAILABLE",
+    "predicted": false,
+    "measured": false,
+    "reason": "no force/torque channel exists in this acquisition (t2_1 record contract: contact_mode = null)"
+   },
+   "measurement_status": "PREDICTED",
+   "predicted": true,
+   "measured": false,
+   "history_length": 13,
+   "timestamp": {
+    "timestamp_s": 0.13333333333333333,
+    "wall_clock_unix": 1796554249.7778623
+   },
+   "model_version": "t2_3_interface/v1",
+   "contract_version": "t2_3/physical_belief/v1",
+   "belief_kind": "prediction",
+   "environment_id": "envS0",
+   "nominal_config_value_um": 57.0,
+   "notes": "nominal_config_value_um is a configuration number, NOT a measurement; measurement_status stays PREDICTED",
+   "belief_head_trained": false
+  },
+  "predicted_violations": [],
+  "measured_clearance_um": {
+   "mean": 57.3,
+   "std": 0.0,
+   "confidence": 1.0,
+   "predicted": false,
+   "measured": true,
+   "measurement_status": "MEASURED"
+  },
+  "measured_violations": [],
+  "refusals": {
+   "NOMINAL_ONLY": "refused",
+   "BLOCKED": "refused",
+   "UNAVAILABLE": "refused",
+   "PREDICTED": "refused"
+  },
+  "conflation_violations": [
+   "radial_clearance_um.predicted and .measured are BOTH true - conflation",
+   "top-level predicted and measured are BOTH true - conflation",
+   "measurement_status=PREDICTED but measured=true"
+  ],
+  "unavailable": {
+   "radial_clearance_um": {
+    "mean": null,
+    "std": null,
+    "confidence": null,
+    "predicted": false,
+    "measured": false,
+    "measurement_status": "BLOCKED"
+   },
+   "contact_state": {
+    "value": null,
+    "status": "UNAVAILABLE",
+    "predicted": false,
+    "measured": false,
+    "reason": "no force/torque channel exists in this acquisition (t2_1 record contract: contact_mode = null)"
+   },
+   "measurement_status": "BLOCKED",
+   "predicted": false,
+   "measured": false,
+   "history_length": 0,
+   "timestamp": {
+    "timestamp_s": 0.0,
+    "wall_clock_unix": 1796554249.7779055
+   },
+   "model_version": "t2_3_interface/v1",
+   "notes": "no backend",
+   "nominal_config_value_um": 57.0
+  },
+  "unavailable_violations": []
+ }
+}
