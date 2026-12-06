@@ -52,12 +52,10 @@ def load_ensemble(path):
 
 
 def ensemble_predict(ens, X):
-    mu = X.mean(0), X.std(0) + 1e-8
-    m, s = mu
-    preds = np.stack([m_["model"].predict((X - m_)["mu"] if False else (X - m["mu"]) / m["sd"])
-                      for m_ in [{"model": e["model"], "mu": e["mu"], "sd": e["sd"]}
-                                 for e in ens["members"]]])
-    return preds.mean(0), preds.std(0)
+    """Deep-ensemble prediction: mean and standard deviation across the members."""
+    preds = [e["model"].predict((X - e["mu"]) / e["sd"]) for e in ens["members"]]
+    P = np.stack(preds)
+    return P.mean(0), P.std(0)
 
 
 def belief_from_rows(ens, meta, rows):
@@ -86,7 +84,8 @@ def main():
     args = ap.parse_args()
 
     meta = json.load(open(os.path.join(args.belief, "dataset_meta.json"), encoding="utf-8"))
-    ens = load_ensemble(os.path.join(args.belief, "ensemble_B_plus_history.pkl"))
+    # the C arm consumes cur + hist + seq, which is exactly what belief_from_rows assembles
+    ens = load_ensemble(os.path.join(args.belief, "ensemble_C_plus_history_and_last_H.pkl"))
     d = np.load(args.dataset, allow_pickle=True)
     test = d["split"] == "test"
     if not test.any():

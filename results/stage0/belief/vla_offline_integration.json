@@ -1,0 +1,47 @@
+{
+ "kind": "vla_offline_integration",
+ "adapter": "action_residual_gate_v0",
+ "injection_status": "route III (no upstream edit)",
+ "a1_action_source": "STAND-IN tensor (1,15,32); a real pi0.5 sample requires the JAX chain on the GPU, which was busy with Stage 0 acquisition",
+ "checks": {
+  "identity_at_init": true,
+  "identity_max_abs_change": 0.0,
+  "a1_not_mutated_in_place": true,
+  "gate_off_is_identity": true,
+  "only_first_6_channels_change": true,
+  "correction_bounded_by_max_step": true,
+  "all_outputs_finite": true,
+  "gate_in_unit_interval": true,
+  "higher_sigma_does_not_increase_correction": true,
+  "belief_repr_dim_consistent": true,
+  "attributes_present": true,
+  "ema_order_matches_contract": true,
+  "n_samples": 2638
+ },
+ "gate_stats": {
+  "mean": 0.7311357259750366,
+  "min": 0.4936974048614502,
+  "max": 0.846746027469635
+ },
+ "correction_stats": {
+  "mean_abs": 0.033199988305568695,
+  "max_abs": 0.04233730584383011,
+  "mean_abs_when_sigma_x5": 0.0
+ },
+ "belief_summary": {
+  "clearance_um": {
+   "mean_of_mean": 222.27531848538885,
+   "mean_of_std": 26.408905328595285
+  },
+  "tilt_deg": {
+   "mean_of_mean": 0.3402569043267127,
+   "mean_of_std": 0.12261129046209196
+  },
+  "contact_level": {
+   "mean_of_mean": 0.7171558026489665,
+   "mean_of_std": 0.06475468280151843
+  }
+ },
+ "PASS": true,
+ "not_claimed": "no closed-loop assembly improvement is demonstrated by this check"
+}

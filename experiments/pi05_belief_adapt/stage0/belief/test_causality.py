@@ -110,11 +110,19 @@ def main():
                                or (int(e["episode_index"]) == K)]
             json.dump(idx, open(ixp, "w", encoding="utf-8"), indent=1)
     a2 = build(trunc_root, os.path.join(args.work, "trunc_out"))
-    n_keep = min(len(a0["y_clearance"]), len(a2["y_clearance"]))
-    prefix_ok = True
-    for k in ("x_cur", "x_hist", "x_seq"):
-        if not np.array_equal(a0[k][:n_keep], a2[k][:n_keep]):
-            prefix_ok = False
+    # rows are grouped per environment, so a global row prefix is NOT the right comparison for a
+    # multi-environment dataset: match rows by (environment, episode, hold) instead
+    def keys(a):
+        return list(zip(a["env_index"].tolist(), a["episode"].tolist(), a["hold"].tolist()))
+
+    k0, k2 = keys(a0), keys(a2)
+    idx0 = {k: i for i, k in enumerate(k0)}
+    idx2 = {k: i for i, k in enumerate(k2)}
+    common = [k for k in k2 if k in idx0]
+    prefix_ok = bool(common) and all(
+        all(np.array_equal(a0[f][idx0[k]], a2[f][idx2[k]]) for f in ("x_cur", "x_hist", "x_seq"))
+        for k in common)
+    no_missing = len(common) == len(k2)
     shrank = len(a2["y_clearance"]) < len(a0["y_clearance"])
 
     checks = {
@@ -122,6 +130,8 @@ def main():
         "INV1_targets_do_change": bool(y_changed),
         "INV2_features_are_a_prefix_of_the_full_run": bool(prefix_ok),
         "INV2_truncation_actually_removed_rows": bool(shrank),
+        "INV2_every_truncated_row_is_a_full_run_row": bool(no_missing),
+        "INV2_n_common_rows": len(common),
     }
     out = {"checks": checks, "PASS": all(checks.values()),
            "n_rows_full": int(len(a0["y_clearance"])),

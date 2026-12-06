@@ -1,0 +1,1734 @@
+{
+ "env_id": "L040_S3",
+ "episode_index": 5,
+ "physical_ground_truth": {
+  "level_um": 40,
+  "clearance_um": 40.0,
+  "taper_um": 0.0,
+  "chamfer_frac": 0.0,
+  "chamfer_um": 0.0,
+  "friction": 0.75,
+  "mount_tilt_deg": 0.0,
+  "split": "val"
+ },
+ "schedule": {
+  "max_offset_um": 150.0,
+  "step_um": 5.0,
+  "tilt_deg": 0.7052048737272836,
+  "tilt_axis_azimuth_rad": 0.9385477562930615
+ },
+ "realised": {
+  "hole_tilt_deg": 0.7052048737272836,
+  "peg_tilt_median_deg": 0.0,
+  "peg_tip_s_mm_median": 10.999994265923602
+ },
+ "n_holds": 31,
+ "wall_s": 14.95,
+ "park": {
+  "robot_root_pos_w": [
+   2.9802322387695312e-08,
+   1.1641532182693481e-10,
+   3.0
+  ],
+  "robot_joint_pos": [
+   -0.003976061008870602,
+   -0.02070685103535652,
+   -0.004727001301944256,
+   -0.06979990750551224,
+   0.02210570126771927,
+   -0.017500003799796104,
+   0.013263033702969551,
+   0.03899811953306198,
+   0.03899811580777168
+  ],
+  "method": "arm folded, root parked at z=3 m, per-episode joint offsets from robot_reset_seed"
+ },
+ "threshold_n": 0.04,
+ "outcome": {
+  "first_contact_hold": 9,
+  "first_contact_target_um": 45.0,
+  "first_contact_actual_um": 42.779764123971816,
+  "max_force_n": 7.987950944900513,
+  "max_actual_offset_um": 48.25755342384997,
+  "n_contact_holds": 22,
+  "n_unsettled_holds": 2,
+  "force_at_max_offset_n": 7.987950944900513,
+  "force_slope_n_per_um": 1.4257570012141088
+ },
+ "holds": [
+  {
+   "phase": "sweep",
+   "hold_index": 0,
+   "target_offset_um": 0.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 0.0,
+   "steady_force_std_n": 0.0,
+   "steady_force_vector_n": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "steady_radial_force_n": 0.0,
+   "steady_axial_force_n": 0.0,
+   "steady_servo_force_n": 0.0,
+   "steady_actual_offset_um": 0.01780414018210976,
+   "steady_joint_pos_um": 0.0,
+   "steady_body_speed_um_s": 0.0,
+   "joint_pos_um_range": [
+    0.0,
+    0.0
+   ],
+   "actual_offset_um_range": [
+    0.017804140182109757,
+    0.017804140182109757
+   ],
+   "force_um_range": [
+    0.0,
+    0.0
+   ],
+   "peak_force_n": 0.0,
+   "peak_force_including_approach_n": 0.0,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999998521302768,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 0,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 0,
+    "min": null,
+    "max": null,
+    "mean": null,
+    "penetration_mm": 0.0
+   },
+   "contact_class_counts": {
+    "wall": 0,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": false
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 1,
+   "target_offset_um": 5.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 0.0,
+   "steady_force_std_n": 0.0,
+   "steady_force_vector_n": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "steady_radial_force_n": 0.0,
+   "steady_axial_force_n": 0.0,
+   "steady_servo_force_n": 3.0114315446687356e-07,
+   "steady_actual_offset_um": 4.989184958234661,
+   "steady_joint_pos_um": 4.999996235710569,
+   "steady_body_speed_um_s": 1.5142130945732377e-06,
+   "joint_pos_um_range": [
+    4.999996235710569,
+    4.999996235710569
+   ],
+   "actual_offset_um_range": [
+    4.989184958234661,
+    4.989184958234661
+   ],
+   "force_um_range": [
+    0.0,
+    0.0
+   ],
+   "peak_force_n": 0.0,
+   "peak_force_including_approach_n": 0.0,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.99999407260378,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 0,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 0,
+    "min": null,
+    "max": null,
+    "mean": null,
+    "penetration_mm": 0.0
+   },
+   "contact_class_counts": {
+    "wall": 0,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": false
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 2,
+   "target_offset_um": 10.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 0.0,
+   "steady_force_std_n": 0.0,
+   "steady_force_vector_n": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "steady_radial_force_n": 0.0,
+   "steady_axial_force_n": 0.0,
+   "steady_servo_force_n": 6.750458850755814e-07,
+   "steady_actual_offset_um": 9.996112668921755,
+   "steady_joint_pos_um": 9.999991561926436,
+   "steady_body_speed_um_s": 3.40783317750446e-06,
+   "joint_pos_um_range": [
+    9.999991561926436,
+    9.999991561926436
+   ],
+   "actual_offset_um_range": [
+    9.996112668921755,
+    9.996112668921755
+   ],
+   "force_um_range": [
+    0.0,
+    0.0
+   ],
+   "peak_force_n": 0.0,
+   "peak_force_including_approach_n": 0.0,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999997091274249,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 0,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 0,
+    "min": null,
+    "max": null,
+    "mean": null,
+    "penetration_mm": 0.0
+   },
+   "contact_class_counts": {
+    "wall": 0,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": false
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 3,
+   "target_offset_um": 15.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 0.0,
+   "steady_force_std_n": 0.0,
+   "steady_force_vector_n": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "steady_radial_force_n": 0.0,
+   "steady_axial_force_n": 0.0,
+   "steady_servo_force_n": 7.579103111169522e-07,
+   "steady_actual_offset_um": 15.003100383904847,
+   "steady_joint_pos_um": 14.99999052612111,
+   "steady_body_speed_um_s": 3.7842716271456096e-06,
+   "joint_pos_um_range": [
+    14.99999052612111,
+    14.99999052612111
+   ],
+   "actual_offset_um_range": [
+    15.003100383904851,
+    15.003100383904851
+   ],
+   "force_um_range": [
+    0.0,
+    0.0
+   ],
+   "peak_force_n": 0.0,
+   "peak_force_including_approach_n": 0.0,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999992659928456,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 0,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 0,
+    "min": null,
+    "max": null,
+    "mean": null,
+    "penetration_mm": 0.0
+   },
+   "contact_class_counts": {
+    "wall": 0,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": false
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 4,
+   "target_offset_um": 20.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 0.0,
+   "steady_force_std_n": 0.0,
+   "steady_force_vector_n": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "steady_radial_force_n": 0.0,
+   "steady_axial_force_n": 0.0,
+   "steady_servo_force_n": 9.135343133001572e-07,
+   "steady_actual_offset_um": 20.010028203321756,
+   "steady_joint_pos_um": 19.999988580821082,
+   "steady_body_speed_um_s": 4.5423320873116104e-06,
+   "joint_pos_um_range": [
+    19.999988580821082,
+    19.999988580821082
+   ],
+   "actual_offset_um_range": [
+    20.010028203321756,
+    20.010028203321756
+   ],
+   "force_um_range": [
+    0.0,
+    0.0
+   ],
+   "peak_force_n": 0.0,
+   "peak_force_including_approach_n": 0.0,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999995678598923,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 0,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 0,
+    "min": null,
+    "max": null,
+    "mean": null,
+    "penetration_mm": 0.0
+   },
+   "contact_class_counts": {
+    "wall": 0,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": false
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 5,
+   "target_offset_um": 25.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 0.0,
+   "steady_force_std_n": 0.0,
+   "steady_force_vector_n": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "steady_radial_force_n": 0.0,
+   "steady_axial_force_n": 0.0,
+   "steady_servo_force_n": 1.6512349246180363e-06,
+   "steady_actual_offset_um": 25.017015952343375,
+   "steady_joint_pos_um": 24.99997935956344,
+   "steady_body_speed_um_s": 8.329618874145108e-06,
+   "joint_pos_um_range": [
+    24.99997935956344,
+    24.99997935956344
+   ],
+   "actual_offset_um_range": [
+    25.017015952343375,
+    25.017015952343375
+   ],
+   "force_um_range": [
+    0.0,
+    0.0
+   ],
+   "peak_force_n": 0.0,
+   "peak_force_including_approach_n": 0.0,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999991247253133,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 0,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 0,
+    "min": null,
+    "max": null,
+    "mean": null,
+    "penetration_mm": 0.0
+   },
+   "contact_class_counts": {
+    "wall": 0,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": false
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 6,
+   "target_offset_um": 30.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 0.0,
+   "steady_force_std_n": 0.0,
+   "steady_force_vector_n": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "steady_radial_force_n": 0.0,
+   "steady_axial_force_n": 0.0,
+   "steady_servo_force_n": 1.0792631653828988e-06,
+   "steady_actual_offset_um": 30.023943784151875,
+   "steady_joint_pos_um": 29.99998650921043,
+   "steady_body_speed_um_s": 5.299465115295971e-06,
+   "joint_pos_um_range": [
+    29.99998650921043,
+    29.99998650921043
+   ],
+   "actual_offset_um_range": [
+    30.023943784151875,
+    30.023943784151875
+   ],
+   "force_um_range": [
+    0.0,
+    0.0
+   ],
+   "peak_force_n": 0.0,
+   "peak_force_including_approach_n": 0.0,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999994265923602,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 0,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 0,
+    "min": null,
+    "max": null,
+    "mean": null,
+    "penetration_mm": 0.0
+   },
+   "contact_class_counts": {
+    "wall": 0,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": false
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 7,
+   "target_offset_um": 35.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 0.0,
+   "steady_force_std_n": 0.0,
+   "steady_force_vector_n": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "steady_radial_force_n": 0.0,
+   "steady_axial_force_n": 0.0,
+   "steady_servo_force_n": 1.9624829289844464e-06,
+   "steady_actual_offset_um": 34.97126890109353,
+   "steady_joint_pos_um": 34.999975468963385,
+   "steady_body_speed_um_s": 1.0598914769040931e-05,
+   "joint_pos_um_range": [
+    34.999975468963385,
+    34.999975468963385
+   ],
+   "actual_offset_um_range": [
+    34.97126890109353,
+    34.97126890109353
+   ],
+   "force_um_range": [
+    0.0,
+    0.0
+   ],
+   "peak_force_n": 0.0,
+   "peak_force_including_approach_n": 0.0,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999996805204171,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 0,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 0,
+    "min": null,
+    "max": null,
+    "mean": null,
+    "penetration_mm": 0.0
+   },
+   "contact_class_counts": {
+    "wall": 0,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": false
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 8,
+   "target_offset_um": 40.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 0.0,
+   "steady_force_std_n": 0.0,
+   "steady_force_vector_n": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "steady_radial_force_n": 0.0,
+   "steady_axial_force_n": 0.0,
+   "steady_servo_force_n": 2.1181069311676515e-06,
+   "steady_actual_offset_um": 39.97825665969081,
+   "steady_joint_pos_um": 39.99997352366336,
+   "steady_body_speed_um_s": 1.0598914769040931e-05,
+   "joint_pos_um_range": [
+    39.99997352366336,
+    39.99997352366336
+   ],
+   "actual_offset_um_range": [
+    39.9782566596908,
+    39.9782566596908
+   ],
+   "force_um_range": [
+    0.0,
+    0.0
+   ],
+   "peak_force_n": 0.0,
+   "peak_force_including_approach_n": 0.0,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999992373858378,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 0,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 0,
+    "min": null,
+    "max": null,
+    "mean": null,
+    "penetration_mm": 0.0
+   },
+   "contact_class_counts": {
+    "wall": 0,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": false
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 9,
+   "target_offset_um": 45.0,
+   "settled": true,
+   "settle_steps": 8,
+   "settle_window": 5,
+   "steady_force_n": 0.1779544994235039,
+   "steady_force_std_n": 0.00010497613375028223,
+   "steady_force_vector_n": [
+    -0.17704291194677352,
+    -0.01792661566287279,
+    0.0014991607051342726
+   ],
+   "steady_radial_force_n": 0.17795433423751805,
+   "steady_axial_force_n": 0.00024213347329249857,
+   "steady_servo_force_n": 0.17607162953354386,
+   "steady_actual_offset_um": 42.779764123971816,
+   "steady_joint_pos_um": 42.7991046308307,
+   "steady_body_speed_um_s": 31.60851675444611,
+   "joint_pos_um_range": [
+    42.79706263332628,
+    42.80143912183121
+   ],
+   "actual_offset_um_range": [
+    42.77976412397182,
+    42.77976412397182
+   ],
+   "force_um_range": [
+    0.17777858674526215,
+    0.1781080663204193
+   ],
+   "peak_force_n": 0.17773209512233734,
+   "peak_force_including_approach_n": 0.1781080663204193,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999992555134991,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.00012461292442367267,
+    "max": -0.00012461292442367267,
+    "mean": -0.00012461292442367267,
+    "penetration_mm": 0.00012461292442367267
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 10,
+   "target_offset_um": 50.0,
+   "settled": false,
+   "settle_steps": 80,
+   "settle_window": 5,
+   "steady_force_n": 0.5729321062564849,
+   "steady_force_std_n": 0.008344227503134056,
+   "steady_force_vector_n": [
+    -0.5699972093105317,
+    -0.05771550349891186,
+    0.004826611932367086
+   ],
+   "steady_radial_force_n": 0.572931572211075,
+   "steady_axial_force_n": 0.0007795591179018903,
+   "steady_servo_force_n": 0.5552674839273093,
+   "steady_actual_offset_um": 43.05393662161007,
+   "steady_joint_pos_um": 43.05915645090863,
+   "steady_body_speed_um_s": 89.62237560080015,
+   "joint_pos_um_range": [
+    43.035011913161725,
+    43.08018833398819
+   ],
+   "actual_offset_um_range": [
+    43.01817499148318,
+    43.07777770836132
+   ],
+   "force_um_range": [
+    0.5623487830162048,
+    0.5807573199272156
+   ],
+   "peak_force_n": 0.5808524489402771,
+   "peak_force_including_approach_n": 0.5808524489402771,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999994760328542,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.0004210933468584699,
+    "max": -0.0003616365518155362,
+    "mean": -0.0003973106288412964,
+    "penetration_mm": 0.0004210933468584699
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 11,
+   "target_offset_um": 55.0,
+   "settled": false,
+   "settle_steps": 80,
+   "settle_window": 5,
+   "steady_force_n": 0.9785668253898621,
+   "steady_force_std_n": 0.009815856082520079,
+   "steady_force_vector_n": [
+    -0.9735540330410004,
+    -0.09857795685529709,
+    0.008243842888623476
+   ],
+   "steady_radial_force_n": 0.9785659185363663,
+   "steady_axial_force_n": 0.0013314851903545454,
+   "steady_servo_force_n": 0.9326514793559906,
+   "steady_actual_offset_um": 43.34005363212351,
+   "steady_joint_pos_um": 43.341856508050114,
+   "steady_body_speed_um_s": 120.70686712242275,
+   "joint_pos_um_range": [
+    43.3235545642674,
+    43.36070560384542
+   ],
+   "actual_offset_um_range": [
+    43.316188575874925,
+    43.375851216496386
+   ],
+   "force_um_range": [
+    0.9698259830474854,
+    0.990933895111084
+   ],
+   "peak_force_n": 0.9910977482795715,
+   "peak_force_including_approach_n": 0.9910977482795715,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999994081393567,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.0007175116252255975,
+    "max": -0.0006582651508324489,
+    "mean": -0.0006819637405897083,
+    "penetration_mm": 0.0007175116252255975
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 12,
+   "target_offset_um": 60.0,
+   "settled": true,
+   "settle_steps": 7,
+   "settle_window": 5,
+   "steady_force_n": 1.3936467170715332,
+   "steady_force_std_n": 0.008620469532584305,
+   "steady_force_vector_n": [
+    -1.3865076303482056,
+    -0.14039188772439956,
+    0.011740643717348575
+   ],
+   "steady_radial_force_n": 1.393645413315286,
+   "steady_axial_force_n": 0.001896262845694632,
+   "steady_servo_force_n": 1.3092510683462018,
+   "steady_actual_offset_um": 43.63214289906068,
+   "steady_joint_pos_um": 43.63436164567247,
+   "steady_body_speed_um_s": 116.04539520332045,
+   "joint_pos_um_range": [
+    43.612828449113294,
+    43.65312997833826
+   ],
+   "actual_offset_um_range": [
+    43.61426208399798,
+    43.67386480087367
+   ],
+   "force_um_range": [
+    1.3871829509735107,
+    1.4071130752563477
+   ],
+   "peak_force_n": 1.4070786237716675,
+   "peak_force_including_approach_n": 1.4071130752563477,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.99999196039433,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.0010141401389773819,
+    "max": -0.0009546808996674372,
+    "mean": -0.0009725186714604205,
+    "penetration_mm": 0.0010141401389773819
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 13,
+   "target_offset_um": 65.0,
+   "settled": true,
+   "settle_steps": 7,
+   "settle_window": 5,
+   "steady_force_n": 1.8050567626953125,
+   "steady_force_std_n": 0.0030125987024074707,
+   "steady_force_vector_n": [
+    -1.7958102107048035,
+    -0.18183613717556,
+    0.015206528827548027
+   ],
+   "steady_radial_force_n": 1.805055096113175,
+   "steady_axial_force_n": 0.0024560475155259156,
+   "steady_servo_force_n": 1.685720184864476,
+   "steady_actual_offset_um": 43.918235940065244,
+   "steady_joint_pos_um": 43.928497689194046,
+   "steady_body_speed_um_s": 114.20278228470636,
+   "joint_pos_um_range": [
+    43.901462049689144,
+    43.9478644693736
+   ],
+   "actual_offset_um_range": [
+    43.91227566837762,
+    43.97187838525391
+   ],
+   "force_um_range": [
+    1.8028796911239624,
+    1.8137121200561523
+   ],
+   "peak_force_n": 1.8056306838989258,
+   "peak_force_including_approach_n": 1.8137121200561523,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999994261465858,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.0013105457128403941,
+    "max": -0.0012513842193584424,
+    "mean": -0.0012573003687066375,
+    "penetration_mm": 0.0013105457128403941
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 14,
+   "target_offset_um": 70.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 2.0771616458892823,
+   "steady_force_std_n": 0.0005827882718619634,
+   "steady_force_vector_n": [
+    -2.066521167755127,
+    -0.20924717485904692,
+    0.017498849891126156
+   ],
+   "steady_radial_force_n": 2.0771596806264587,
+   "steady_axial_force_n": 0.002826286221669845,
+   "steady_servo_force_n": 2.0706145110540093,
+   "steady_actual_offset_um": 44.1089646340698,
+   "steady_joint_pos_um": 44.117318611824885,
+   "steady_body_speed_um_s": 392.43965412685776,
+   "joint_pos_um_range": [
+    44.096763303969055,
+    44.13764690980315
+   ],
+   "actual_offset_um_range": [
+    44.09108381900681,
+    44.15068653588343
+   ],
+   "force_um_range": [
+    2.0762665271759033,
+    2.0778071880340576
+   ],
+   "peak_force_n": 2.078657388687134,
+   "peak_force_including_approach_n": 2.078657388687134,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999995795513547,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.0014884079746479983,
+    "max": -0.0014291690604295582,
+    "mean": -0.0014469407346950902,
+    "penetration_mm": 0.0014884079746479983
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 15,
+   "target_offset_um": 75.0,
+   "settled": true,
+   "settle_steps": 6,
+   "settle_window": 5,
+   "steady_force_n": 2.5597804307937624,
+   "steady_force_std_n": 2.7268467697184936e-05,
+   "steady_force_vector_n": [
+    -2.546667742729187,
+    -0.2578647792339325,
+    0.021564625762403013
+   ],
+   "steady_radial_force_n": 2.559778064266378,
+   "steady_axial_force_n": 0.0034829601899295133,
+   "steady_servo_force_n": 2.445296565070748,
+   "steady_actual_offset_um": 44.44876004405654,
+   "steady_joint_pos_um": 44.433792936615646,
+   "steady_body_speed_um_s": 241.5980591308766,
+   "joint_pos_um_range": [
+    44.43301077117212,
+    44.434695155359805
+   ],
+   "actual_offset_um_range": [
+    44.44876004405654,
+    44.44876004405654
+   ],
+   "force_um_range": [
+    2.559736967086792,
+    2.559814214706421
+   ],
+   "peak_force_n": 2.560047149658203,
+   "peak_force_including_approach_n": 2.560047149658203,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999991078019729,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.00178504410541791,
+    "max": -0.00178504410541791,
+    "mean": -0.00178504410541791,
+    "penetration_mm": 0.00178504410541791
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 16,
+   "target_offset_um": 80.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 2.8166610479354857,
+   "steady_force_std_n": 0.00024432875069208535,
+   "steady_force_vector_n": [
+    -2.8022324562072756,
+    -0.2837421834468842,
+    0.023728692345321177
+   ],
+   "steady_radial_force_n": 2.816658432999912,
+   "steady_axial_force_n": 0.0038324847772192028,
+   "steady_servo_force_n": 2.829441613145172,
+   "steady_actual_offset_um": 44.627568194678176,
+   "steady_joint_pos_um": 44.63197983568534,
+   "steady_body_speed_um_s": 581.3807051787361,
+   "joint_pos_um_range": [
+    44.62443394004367,
+    44.63880031835288
+   ],
+   "actual_offset_um_range": [
+    44.627568194678176,
+    44.627568194678176
+   ],
+   "force_um_range": [
+    2.816293716430664,
+    2.817056655883789
+   ],
+   "peak_force_n": 2.82037615776062,
+   "peak_force_including_approach_n": 2.82037615776062,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999992516189433,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.0019628314475994557,
+    "max": -0.0019628314475994557,
+    "mean": -0.0019628314475994557,
+    "penetration_mm": 0.0019628314475994557
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 17,
+   "target_offset_um": 85.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 3.0747808456420898,
+   "steady_force_std_n": 0.0008690182837161524,
+   "steady_force_vector_n": [
+    -3.05903000831604,
+    -0.3097444176673889,
+    0.025903198681771756
+   ],
+   "steady_radial_force_n": 3.0747779868546035,
+   "steady_axial_force_n": 0.004183695787913661,
+   "steady_servo_force_n": 3.215290690492838,
+   "steady_actual_offset_um": 44.81233661698832,
+   "steady_joint_pos_um": 44.80886636883952,
+   "steady_body_speed_um_s": 922.3246665494437,
+   "joint_pos_um_range": [
+    44.78585105971433,
+    44.8404171038419
+   ],
+   "actual_offset_um_range": [
+    44.80637634530087,
+    44.86597906217534
+   ],
+   "force_um_range": [
+    3.073148250579834,
+    3.075838327407837
+   ],
+   "peak_force_n": 3.076770305633545,
+   "peak_force_including_approach_n": 3.076770305633545,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999994002298129,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.0022000754142936785,
+    "max": -0.002140911419701297,
+    "mean": -0.002146827819160535,
+    "penetration_mm": 0.0022000754142936785
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 18,
+   "target_offset_um": 90.0,
+   "settled": true,
+   "settle_steps": 6,
+   "settle_window": 5,
+   "steady_force_n": 3.715292239189148,
+   "steady_force_std_n": 0.0007078535225054077,
+   "steady_force_vector_n": [
+    -3.6962602853775026,
+    -0.3742676556110382,
+    0.031299125775694846
+   ],
+   "steady_radial_force_n": 3.7152887445601075,
+   "steady_axial_force_n": 0.005055206707768862,
+   "steady_servo_force_n": 3.57944033020176,
+   "steady_actual_offset_um": 45.25344466094,
+   "steady_joint_pos_um": 45.256995872478,
+   "steady_body_speed_um_s": 419.5891790400956,
+   "joint_pos_um_range": [
+    45.23200914263725,
+    45.28564750216901
+   ],
+   "actual_offset_um_range": [
+    45.22359536342464,
+    45.28325800414573
+   ],
+   "force_um_range": [
+    3.714130163192749,
+    3.716453790664673
+   ],
+   "peak_force_n": 3.7193453311920166,
+   "peak_force_including_approach_n": 3.7193453311920166,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999991589770397,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.002615335006339592,
+    "max": -0.002555940454840311,
+    "mean": -0.0025915791866282234,
+    "penetration_mm": 0.002615335006339592
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 19,
+   "target_offset_um": 95.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 3.972823476791382,
+   "steady_force_std_n": 0.0006582618768964783,
+   "steady_force_vector_n": [
+    -3.952472376823425,
+    -0.4002106100320816,
+    0.03346867300570011
+   ],
+   "steady_radial_force_n": 3.972819823919606,
+   "steady_axial_force_n": 0.005405615471115699,
+   "steady_servo_force_n": 3.9643820374272756,
+   "steady_actual_offset_um": 45.44418533970001,
+   "steady_joint_pos_um": 45.445224532159045,
+   "steady_body_speed_um_s": 759.8184523645998,
+   "joint_pos_um_range": [
+    45.416763896355405,
+    45.46871059574187
+   ],
+   "actual_offset_um_range": [
+    45.40246343788956,
+    45.462066154761644
+   ],
+   "force_um_range": [
+    3.971957206726074,
+    3.9740867614746094
+   ],
+   "peak_force_n": 3.974942207336426,
+   "peak_force_including_approach_n": 3.974942207336426,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999991633814833,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.002793194425976253,
+    "max": -0.0027339581265550805,
+    "mean": -0.002769499906207784,
+    "penetration_mm": 0.002793194425976253
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 20,
+   "target_offset_um": 100.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 4.230885648727417,
+   "steady_force_std_n": 0.0006167660374614446,
+   "steady_force_vector_n": [
+    -4.209212589263916,
+    -0.4262070208787918,
+    0.03564269244670868
+   ],
+   "steady_radial_force_n": 4.230881741157309,
+   "steady_axial_force_n": 0.005756746543298984,
+   "steady_servo_force_n": 4.350259374594315,
+   "steady_actual_offset_um": 45.62299349031691,
+   "steady_joint_pos_um": 45.62175781757105,
+   "steady_body_speed_um_s": 1100.9483350197766,
+   "joint_pos_um_range": [
+    45.60192974167876,
+    45.64189657685347
+   ],
+   "actual_offset_um_range": [
+    45.58127158850619,
+    45.64087430537864
+   ],
+   "force_um_range": [
+    4.230175971984863,
+    4.2318010330200195
+   ],
+   "peak_force_n": 4.2342963218688965,
+   "peak_force_including_approach_n": 4.2342963218688965,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999993071984537,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.0029712023206229787,
+    "max": -0.0029117429676261963,
+    "mean": -0.002953364514723944,
+    "penetration_mm": 0.0029712023206229787
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 21,
+   "target_offset_um": 105.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 4.488587856292725,
+   "steady_force_std_n": 0.0007200685386339158,
+   "steady_force_vector_n": [
+    -4.465594720840454,
+    -0.4521671891212463,
+    0.0378136795014143
+   ],
+   "steady_radial_force_n": 4.48858373564399,
+   "steady_axial_force_n": 0.006107387790078693,
+   "steady_servo_force_n": 4.735602801991626,
+   "steady_actual_offset_um": 45.80180164093488,
+   "steady_joint_pos_um": 45.80496497510467,
+   "steady_body_speed_um_s": 1441.7926998594085,
+   "joint_pos_um_range": [
+    45.778124331263825,
+    45.832111936761066
+   ],
+   "actual_offset_um_range": [
+    45.76007973912392,
+    45.819682455996734
+   ],
+   "force_um_range": [
+    4.487512588500977,
+    4.489860534667969
+   ],
+   "peak_force_n": 4.492368221282959,
+   "peak_force_including_approach_n": 4.492368221282959,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999994510154243,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.0031489871616940945,
+    "max": -0.003089602614636533,
+    "mean": -0.003131171797576826,
+    "penetration_mm": 0.0031489871616940945
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 22,
+   "target_offset_um": 110.0,
+   "settled": true,
+   "settle_steps": 6,
+   "settle_window": 5,
+   "steady_force_n": 5.255751514434815,
+   "steady_force_std_n": 0.0006798887204482803,
+   "steady_force_vector_n": [
+    -5.2288285255432125,
+    -0.5294490218162536,
+    0.0442765798419714
+   ],
+   "steady_radial_force_n": 5.255746692112822,
+   "steady_axial_force_n": 0.007151230958871838,
+   "steady_servo_force_n": 5.092869560420512,
+   "steady_actual_offset_um": 46.33822609279529,
+   "steady_joint_pos_um": 46.339130494743586,
+   "steady_body_speed_um_s": 660.1666415095053,
+   "joint_pos_um_range": [
+    46.31284537026659,
+    46.36540325009264
+   ],
+   "actual_offset_um_range": [
+    46.29650419098357,
+    46.35610690785746
+   ],
+   "force_um_range": [
+    5.254796981811523,
+    5.256958484649658
+   ],
+   "peak_force_n": 5.259531021118164,
+   "peak_force_including_approach_n": 5.259531021118164,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.99999882466336,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.003682711621877388,
+    "max": -0.0036234753224562155,
+    "mean": -0.0036649407320510363,
+    "penetration_mm": 0.003682711621877388
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 23,
+   "target_offset_um": 115.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 5.513788318634033,
+   "steady_force_std_n": 0.0008459044362812697,
+   "steady_force_vector_n": [
+    -5.485543489456177,
+    -0.555442887544632,
+    0.046450383588671686
+   ],
+   "steady_radial_force_n": 5.513783231981779,
+   "steady_axial_force_n": 0.007502325711238845,
+   "steady_servo_force_n": 5.47835288993083,
+   "steady_actual_offset_um": 46.51708218251906,
+   "steady_joint_pos_um": 46.52058887586463,
+   "steady_body_speed_um_s": 1000.5780612298051,
+   "joint_pos_um_range": [
+    46.493478293996304,
+    46.549717808375135
+   ],
+   "actual_offset_um_range": [
+    46.475312341605544,
+    46.534974982356275
+   ],
+   "force_um_range": [
+    5.512633323669434,
+    5.515133380889893
+   ],
+   "peak_force_n": 5.51661491394043,
+   "peak_force_including_approach_n": 5.51661491394043,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999994302820058,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.003860729975713184,
+    "max": -0.003801270167969051,
+    "mean": -0.003842904993689444,
+    "penetration_mm": 0.003860729975713184
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 24,
+   "target_offset_um": 120.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 5.7715777397155765,
+   "steady_force_std_n": 0.0006762778462620072,
+   "steady_force_vector_n": [
+    -5.742012310028076,
+    -0.5814118385314941,
+    0.04862210601568222
+   ],
+   "steady_radial_force_n": 5.771572362252638,
+   "steady_axial_force_n": 0.007853086873743245,
+   "steady_servo_force_n": 5.863827750226482,
+   "steady_actual_offset_um": 46.70186258959495,
+   "steady_joint_pos_um": 46.702153122168966,
+   "steady_body_speed_um_s": 1341.3688383656095,
+   "joint_pos_um_range": [
+    46.677498175995424,
+    46.72850263887085
+   ],
+   "actual_offset_um_range": [
+    46.65418041609807,
+    46.71378313296917
+   ],
+   "force_um_range": [
+    5.770721435546875,
+    5.772747993469238
+   ],
+   "peak_force_n": 5.774309158325195,
+   "peak_force_including_approach_n": 5.774309158325195,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999994298925502,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.004038514362036949,
+    "max": -0.003979353095928673,
+    "mean": -0.004026682108815294,
+    "penetration_mm": 0.004038514362036949
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 25,
+   "target_offset_um": 125.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 6.029324769973755,
+   "steady_force_std_n": 0.0007967899617419884,
+   "steady_force_vector_n": [
+    -5.998439121246338,
+    -0.6073765337467194,
+    0.0507934719324112
+   ],
+   "steady_radial_force_n": 6.0293192666891455,
+   "steady_axial_force_n": 0.008203789778388608,
+   "steady_servo_force_n": 6.249216492287815,
+   "steady_actual_offset_um": 46.880670740208856,
+   "steady_joint_pos_um": 46.88479384640232,
+   "steady_body_speed_um_s": 1682.1831554374578,
+   "joint_pos_um_range": [
+    46.859277063049376,
+    46.9113074359484
+   ],
+   "actual_offset_um_range": [
+    46.8329885667117,
+    46.89259128358315
+   ],
+   "force_um_range": [
+    6.028354644775391,
+    6.030558109283447
+   ],
+   "peak_force_n": 6.03292179107666,
+   "peak_force_including_approach_n": 6.03292179107666,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999995737095208,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.004216374236420961,
+    "max": -0.004157135208515683,
+    "mean": -0.0042045264308399055,
+    "penetration_mm": 0.004216374236420961
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 26,
+   "target_offset_um": 130.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 6.287296438217163,
+   "steady_force_std_n": 0.0007422509160077928,
+   "steady_force_vector_n": [
+    -6.255089282989502,
+    -0.6333638370037079,
+    0.05296673141419887
+   ],
+   "steady_radial_force_n": 6.287290670727867,
+   "steady_axial_force_n": 0.008554800360986502,
+   "steady_servo_force_n": 6.634498801641167,
+   "steady_actual_offset_um": 47.06549908645901,
+   "steady_joint_pos_um": 47.06876497948542,
+   "steady_body_speed_um_s": 2022.297013799352,
+   "joint_pos_um_range": [
+    47.04012462752871,
+    47.09062704932876
+   ],
+   "actual_offset_um_range": [
+    47.011856641277596,
+    47.07145935814584
+   ],
+   "force_um_range": [
+    6.286449432373047,
+    6.288702011108398
+   ],
+   "peak_force_n": 6.289689064025879,
+   "peak_force_including_approach_n": 6.289689064025879,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999989773187647,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.004394391908135731,
+    "max": -0.004335153334977804,
+    "mean": -0.004382544193504145,
+    "penetration_mm": 0.004394391908135731
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 27,
+   "target_offset_um": 135.0,
+   "settled": true,
+   "settle_steps": 6,
+   "settle_window": 5,
+   "steady_force_n": 7.214721584320069,
+   "steady_force_std_n": 0.0007139309312406728,
+   "steady_force_vector_n": [
+    -7.177763605117798,
+    -0.726789939403534,
+    0.0607797347009182
+   ],
+   "steady_radial_force_n": 7.214714949015887,
+   "steady_axial_force_n": 0.009816698469467332,
+   "steady_servo_force_n": 6.983210547314957,
+   "steady_actual_offset_um": 47.709208428644025,
+   "steady_joint_pos_um": 47.70986815856304,
+   "steady_body_speed_um_s": 888.3604746855648,
+   "joint_pos_um_range": [
+    47.68500366481021,
+    47.735273255966604
+   ],
+   "actual_offset_um_range": [
+    47.66748652683528,
+    47.72708924370491
+   ],
+   "force_um_range": [
+    7.213819980621338,
+    7.215845584869385
+   ],
+   "peak_force_n": 7.220303535461426,
+   "peak_force_including_approach_n": 7.220303535461426,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999994950598587,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.005046662408858538,
+    "max": -0.004987423835700611,
+    "mean": -0.00502889083691116,
+    "penetration_mm": 0.005046662408858538
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 28,
+   "target_offset_um": 140.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 7.472438478469849,
+   "steady_force_std_n": 0.0006710823968542104,
+   "steady_force_vector_n": [
+    -7.43416018486023,
+    -0.7527515709400177,
+    0.06295084431767464
+   ],
+   "steady_radial_force_n": 7.4724314660832345,
+   "steady_axial_force_n": 0.010167359697573635,
+   "steady_servo_force_n": 7.368695477535948,
+   "steady_actual_offset_um": 47.89397685094052,
+   "steady_joint_pos_um": 47.89130653080065,
+   "steady_body_speed_um_s": 1229.2647895371745,
+   "joint_pos_um_range": [
+    47.86597128259018,
+    47.918692871462554
+   ],
+   "actual_offset_um_range": [
+    47.84629467744452,
+    47.905897394314515
+   ],
+   "force_um_range": [
+    7.47152853012085,
+    7.473629951477051
+   ],
+   "peak_force_n": 7.474950313568115,
+   "peak_force_including_approach_n": 7.474950313568115,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999996436707283,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.005224449978413759,
+    "max": -0.005165285983821377,
+    "mean": -0.0052126171794952825,
+    "penetration_mm": 0.005224449978413759
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 29,
+   "target_offset_um": 145.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 7.730155992507934,
+   "steady_force_std_n": 0.0008120495210340581,
+   "steady_force_vector_n": [
+    -7.690557527542114,
+    -0.7787132680416107,
+    0.0651219628751278
+   ],
+   "steady_radial_force_n": 7.730148748858032,
+   "steady_axial_force_n": 0.010518024340341233,
+   "steady_servo_force_n": 7.753893967857583,
+   "steady_actual_offset_um": 48.072785001551175,
+   "steady_joint_pos_um": 48.076325401780196,
+   "steady_body_speed_um_s": 1569.6750858128044,
+   "joint_pos_um_range": [
+    48.04857599083334,
+    48.10364043805748
+   ],
+   "actual_offset_um_range": [
+    48.02510282805488,
+    48.08470554492525
+   ],
+   "force_um_range": [
+    7.729115009307861,
+    7.731565475463867
+   ],
+   "peak_force_n": 7.733880519866943,
+   "peak_force_including_approach_n": 7.733880519866943,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.99999787487699,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.0054025299505156,
+    "max": -0.005343070370145142,
+    "mean": -0.005390638034441508,
+    "penetration_mm": 0.0054025299505156
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  },
+  {
+   "phase": "sweep",
+   "hold_index": 30,
+   "target_offset_um": 150.0,
+   "settled": true,
+   "settle_steps": 5,
+   "settle_window": 5,
+   "steady_force_n": 7.987950944900513,
+   "steady_force_std_n": 0.0006914374594120503,
+   "steady_force_vector_n": [
+    -7.947032117843628,
+    -0.8046828091144562,
+    0.067293731123209
+   ],
+   "steady_radial_force_n": 7.987943679130815,
+   "steady_axial_force_n": 0.010868790412995844,
+   "steady_servo_force_n": 8.139463764848186,
+   "steady_actual_offset_um": 48.25755342384997,
+   "steady_joint_pos_um": 48.256702939397655,
+   "steady_body_speed_um_s": 1910.621771386567,
+   "joint_pos_um_range": [
+    48.235593567369506,
+    48.28525925404392
+   ],
+   "actual_offset_um_range": [
+    48.203910978666336,
+    48.26351369553705
+   ],
+   "force_um_range": [
+    7.986839771270752,
+    7.989048957824707
+   ],
+   "peak_force_n": 7.991316795349121,
+   "peak_force_including_approach_n": 7.991316795349121,
+   "peg_tilt_deg": 0.0,
+   "peg_tip_s_mm": 10.999999360985687,
+   "hole_pose_drift_m": 2.5379333652201696e-10,
+   "n_contact_rows_last": 1,
+   "n_patch_rows_last": 24,
+   "separation_mm": {
+    "n": 10,
+    "min": -0.005580314336839365,
+    "max": -0.005521150342246983,
+    "mean": -0.005574397937380127,
+    "penetration_mm": 0.005580314336839365
+   },
+   "contact_class_counts": {
+    "wall": 10,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "contact_detected": true
+  }
+ ]
+}

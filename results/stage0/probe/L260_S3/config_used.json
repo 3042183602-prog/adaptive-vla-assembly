@@ -1,0 +1,106 @@
+{
+ "stage": "Stage0",
+ "task": "IsaacContrib-Factory-PegInsert-Direct",
+ "server": {
+  "exp_dir": "/home/student4/experiments/pi05_belief_adapt/stage0",
+  "results_dir": "/home/student4/results/stage0/probe",
+  "store_root": "/home/student4/results/stage0/probe/store",
+  "pilot_dir": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot",
+  "pe_lib_parent": "/home/student4/experiments/pi05_belief_adapt"
+ },
+ "levels": {
+  "L260_S3": {
+   "clearance_um": 262.0,
+   "bore_radius_mm": 4.255,
+   "environment_seed": 726263,
+   "environment_id": "L260_S3",
+   "hole_usd": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L260_S3.usd"
+  }
+ },
+ "peg": {
+  "slider_usd": "/home/student4/experiments/pi05_belief_adapt/t2_1_4_quasistatic/assets/factory_peg_8mm_slider.usd",
+  "derived_convex_usd": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/derived_exact/factory_peg_8mm_convex.usd",
+  "factory_peg_usd": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_peg_8mm.usd",
+  "peg_radius_m": 0.003993,
+  "body_name": "forge_round_peg_8mm",
+  "anchor_body_name": "slider_base",
+  "joint_name": "slider",
+  "derived_origin": "T2.1.3 derived convex peg, 1154 points (convexHull)"
+ },
+ "servo": {
+  "stiffness_n_per_m": 80000,
+  "damping_ns_per_m": 100,
+  "max_force_n": 1000000,
+  "joint_limits_m": [
+   -0.0001,
+   0.0005
+  ],
+  "command_channel": "cfg.task.held_asset.actuators[slider] ImplicitActuatorCfg + set_joint_position_target_index on a PhysicsPrismaticJoint"
+ },
+ "geometry": {
+  "fixed_pos_w": [
+   0.568482697,
+   -0.018136233,
+   0.079850815
+  ],
+  "fixed_quat_xyzw": [
+   0,
+   0,
+   0.112951204,
+   -0.993600607
+  ],
+  "insertion_depth_mm": 14,
+  "min_bottom_clearance_mm": 1
+ },
+ "sweep": {
+  "max_offset_um": 200,
+  "step_um": 5,
+  "settle_window": 5,
+  "settle_q_p2p_um": 0.5,
+  "settle_force_p2p_abs_n": 0.005,
+  "settle_force_p2p_rel": 0.02,
+  "settle_body_speed_um_s": 10000,
+  "settle_max_steps": 80,
+  "measure_steps": 10,
+  "zero_measure_steps": 60
+ },
+ "matrix": {
+  "offsets_um": [
+   0,
+   40,
+   80,
+   160,
+   200
+  ],
+  "robot_reset_seeds": [
+   1101,
+   1102,
+   1103
+  ],
+  "episode_seeds": "explicit independent table in the runner (environment/robot/episode streams are separate)"
+ },
+ "contact": {
+  "classify_threshold_deg": 15,
+  "sensor_force_threshold_n": 1e-09,
+  "noise_floor_n": 1e-06,
+  "threshold_file": "/home/student4/experiments/pi05_belief_adapt/t2_1_4_quasistatic/config/contact_threshold.json",
+  "event_threshold_n": 0.04,
+  "threshold_frozen": true,
+  "threshold_frozen_utc": "2026-12-06T11:59:55Z",
+  "threshold_derivation_sha256": "e2a2db2bf980004256e4ae9aad441f2c363b207bb024eb111695ef985acef81c",
+  "threshold_derivation_terms_n": {
+   "floor_n": 1e-06,
+   "ten_times_max_zero_force_n": 0.0,
+   "hundred_times_max_episode_std_n": 0.0,
+   "ten_times_sensor_resolution_n": 1e-08,
+   "servo_resolution_n": 0.04
+  },
+  "friction": 1.2
+ },
+ "physics": {
+  "decimation": 1,
+  "episode_length_s": 1000000,
+  "contact_offset_m": 0.005,
+  "solver_note": "PhysX, dt=1/120, 192 position/1 velocity iterations from the task config"
+ }
+}

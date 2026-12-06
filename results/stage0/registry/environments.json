@@ -1,0 +1,2933 @@
+{
+ "stage": "Stage0",
+ "kind": "environment_registry",
+ "generated_utc": "2026-12-06T15:48:43.115892Z",
+ "design_file": "/home/student4/experiments/pi05_belief_adapt/stage0/stage0_design.json",
+ "original": {
+  "path": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+  "sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+  "bytes": 7508864,
+  "default_prim": "/Root",
+  "visual_geometry_hash": "a5a8348dc27ac0dda92a9901041e7279a59bbaf612ddfeaae3d8bc915dc022da",
+  "n_visual_points": 1897
+ },
+ "geometry_model": {
+  "r_of_z": "r_nom + taper*(z-z_mid)/H + chamfer*clamp((z-(z1-Lc))/Lc,0,1)",
+  "z0_mm": -3.0,
+  "z1_mm": 25.0,
+  "chamfer_len_mm": 1.5,
+  "n_theta": 128,
+  "z_rings_mm": [
+   -3.0,
+   -1.0,
+   2.0,
+   5.0,
+   8.0,
+   11.0,
+   14.0,
+   17.0,
+   20.0,
+   22.0,
+   23.5,
+   25.0
+  ],
+  "sdf_resolution": 8192,
+  "sdf_margin": 0.0,
+  "collision_note": "SDF is mandatory: a triangle mesh collider on an articulation is silently converted to convexHull, which fills the bore"
+ },
+ "peg_radius_m": 0.003993,
+ "n_environments": 30,
+ "n_levels": 6,
+ "environments": [
+  {
+   "env_id": "L020_S0",
+   "level_um": 20,
+   "slot": 0,
+   "combo_index": 0,
+   "split": "train",
+   "clearance_um": 20.0,
+   "taper_um": 0.0,
+   "chamfer_frac": 0.0,
+   "friction": 0.75,
+   "mount_tilt_deg": 0.0,
+   "min_clearance_um": 20.000000000000053,
+   "working_clearance_um": 20.00000000000092,
+   "mouth_clearance_um": 20.000000000000053,
+   "max_clearance_um": 20.000000000000053,
+   "chamfer_um": 0.0,
+   "r_min_mm": 4.013,
+   "r_max_mm": 4.013,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L020_S0.usd",
+   "usd_sha256": "4debe5f96bbead2936c0f4fa7263a1b201617891b1517760cedcf84ed3a85131",
+   "usd_bytes": 7546632,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.01299986046823,
+     "clearance_um": 19.999860468229365
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.01299986046823,
+     "clearance_um": 19.999860468229365
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.01299986046823,
+     "clearance_um": 19.999860468229365
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.01299986046823,
+     "clearance_um": 19.999860468229365
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.01299986046823,
+     "clearance_um": 19.999860468229365
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.01299986046823,
+     "clearance_um": 19.999860468229365
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.01299986046823,
+     "clearance_um": 19.999860468229365
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.01299986046823,
+     "clearance_um": 19.999860468229365
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.01299986046823,
+     "clearance_um": 19.999860468229365
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.01299986046823,
+     "clearance_um": 19.999860468229365
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.01299986046823,
+     "clearance_um": 19.999860468229365
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.01299986046823,
+     "clearance_um": 19.999860468229365
+    }
+   ]
+  },
+  {
+   "env_id": "L020_S1",
+   "level_um": 20,
+   "slot": 1,
+   "combo_index": 1,
+   "split": "train",
+   "clearance_um": 22.0,
+   "taper_um": 6.0,
+   "chamfer_frac": 0.0,
+   "friction": 1.2,
+   "mount_tilt_deg": 0.0,
+   "min_clearance_um": 18.99999999999992,
+   "working_clearance_um": 21.951298701299027,
+   "mouth_clearance_um": 25.000000000000718,
+   "max_clearance_um": 25.000000000000718,
+   "chamfer_um": 0.0,
+   "r_min_mm": 4.012,
+   "r_max_mm": 4.018000000000001,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L020_S1.usd",
+   "usd_sha256": "873bba7c9e9a22e587bb2f4cacd9e5507b4b8a8de32ff77252c8ee4d6abe9532",
+   "usd_bytes": 7546635,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.011999802537373,
+     "clearance_um": 18.99980253737294
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.0124284136038195,
+     "clearance_um": 19.42841360381975
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.013071254789475,
+     "clearance_um": 20.071254789475088
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.01371411434215,
+     "clearance_um": 20.714114342150133
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.01435699313879,
+     "clearance_um": 21.35699313879011
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.014999909704629,
+     "clearance_um": 21.99990970462931
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.015642683953047,
+     "clearance_um": 22.642683953046777
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.01628558279881,
+     "clearance_um": 23.285582798809706
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.016928346413791,
+     "clearance_um": 23.9283464137912
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.017356954627564,
+     "clearance_um": 24.356954627564182
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.017678402610952,
+     "clearance_um": 24.67840261095172
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.017999827954553,
+     "clearance_um": 24.999827954552515
+    }
+   ]
+  },
+  {
+   "env_id": "L020_S2",
+   "level_um": 20,
+   "slot": 2,
+   "combo_index": 2,
+   "split": "train",
+   "clearance_um": 24.0,
+   "taper_um": -6.0,
+   "chamfer_frac": 0.3,
+   "friction": 0.3,
+   "mount_tilt_deg": 0.6,
+   "min_clearance_um": 21.321428571428708,
+   "working_clearance_um": 24.04870129870101,
+   "mouth_clearance_um": 28.199999999999058,
+   "max_clearance_um": 28.199999999999058,
+   "chamfer_um": 7.199999999999998,
+   "r_min_mm": 4.014321428571429,
+   "r_max_mm": 4.021199999999999,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L020_S2.usd",
+   "usd_sha256": "f5550e4f10a76e1540ae940763e1f4698edc661c2b34b1ef3700e0cdb56b336b",
+   "usd_bytes": 7546647,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.019999851985488,
+     "clearance_um": 26.999851985488007
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.019571272455213,
+     "clearance_um": 26.57127245521331
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.018928351020012,
+     "clearance_um": 25.92835102001225
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.018285587617813,
+     "clearance_um": 25.285587617812805
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.0176426991820335,
+     "clearance_um": 24.642699182033518
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.0169999243476235,
+     "clearance_um": 23.99992434762386
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.016357008367777,
+     "clearance_um": 23.35700836777685
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.015714081306376,
+     "clearance_um": 22.71408130637576
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.015071288937243,
+     "clearance_um": 22.071288937242432
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.0146426302118075,
+     "clearance_um": 21.642630211807756
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.014321204868207,
+     "clearance_um": 21.321204868206962
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.0211997888064435,
+     "clearance_um": 28.199788806443358
+    }
+   ]
+  },
+  {
+   "env_id": "L020_S3",
+   "level_um": 20,
+   "slot": 3,
+   "combo_index": 3,
+   "split": "val",
+   "clearance_um": 26.0,
+   "taper_um": 3.0,
+   "chamfer_frac": 0.15,
+   "friction": 0.45,
+   "mount_tilt_deg": 0.3,
+   "min_clearance_um": 24.500000000000217,
+   "working_clearance_um": 25.97564935064977,
+   "mouth_clearance_um": 31.400000000000006,
+   "max_clearance_um": 31.400000000000006,
+   "chamfer_um": 3.9,
+   "r_min_mm": 4.0175,
+   "r_max_mm": 4.0244,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L020_S3.usd",
+   "usd_sha256": "d7a1ec58075c01d537e116aef262948c110a4af06e062b1e6861034dd7fc7435",
+   "usd_bytes": 7546643,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.017499843986201,
+     "clearance_um": 24.499843986201114
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.017714185353767,
+     "clearance_um": 24.714185353766524
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.01803553385612,
+     "clearance_um": 25.035533856119542
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.018356988789209,
+     "clearance_um": 25.356988789209183
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.018678347139209,
+     "clearance_um": 25.678347139209205
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.018999802586371,
+     "clearance_um": 25.99980258637027
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.019321260886205,
+     "clearance_um": 26.321260886205156
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.01964271441102,
+     "clearance_um": 26.642714411020258
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.019964076098363,
+     "clearance_um": 26.964076098362835
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.020178441589916,
+     "clearance_um": 27.17844158991664
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.020339096979065,
+     "clearance_um": 27.33909697906489
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.024399910122156,
+     "clearance_um": 31.399910122156122
+    }
+   ]
+  },
+  {
+   "env_id": "L020_S4",
+   "level_um": 20,
+   "slot": 4,
+   "combo_index": 4,
+   "split": "test",
+   "clearance_um": 28.0,
+   "taper_um": 0.0,
+   "chamfer_frac": 0.5,
+   "friction": 0.95,
+   "mount_tilt_deg": 0.0,
+   "min_clearance_um": 28.00000000000025,
+   "working_clearance_um": 27.99999999999938,
+   "mouth_clearance_um": 42.00000000000037,
+   "max_clearance_um": 42.00000000000037,
+   "chamfer_um": 14.0,
+   "r_min_mm": 4.021,
+   "r_max_mm": 4.035,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L020_S4.usd",
+   "usd_sha256": "8d464a9d38f0a1d666f7e50e8c890b84a6809f222ce6c40ecbbbbf930323360c",
+   "usd_bytes": 7546643,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.020999779489025,
+     "clearance_um": 27.999779489025315
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.020999779489025,
+     "clearance_um": 27.999779489025315
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.020999779489025,
+     "clearance_um": 27.999779489025315
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.020999779489025,
+     "clearance_um": 27.999779489025315
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.020999779489025,
+     "clearance_um": 27.999779489025315
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.020999779489025,
+     "clearance_um": 27.999779489025315
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.020999779489025,
+     "clearance_um": 27.999779489025315
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.020999779489025,
+     "clearance_um": 27.999779489025315
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.020999779489025,
+     "clearance_um": 27.999779489025315
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.020999779489025,
+     "clearance_um": 27.999779489025315
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.020999779489025,
+     "clearance_um": 27.999779489025315
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.034999807426105,
+     "clearance_um": 41.999807426104304
+    }
+   ]
+  },
+  {
+   "env_id": "L040_S0",
+   "level_um": 40,
+   "slot": 0,
+   "combo_index": 2,
+   "split": "train",
+   "clearance_um": 44.0,
+   "taper_um": -6.0,
+   "chamfer_frac": 0.3,
+   "friction": 0.3,
+   "mount_tilt_deg": 0.6,
+   "min_clearance_um": 41.32142857142876,
+   "working_clearance_um": 44.04870129870106,
+   "mouth_clearance_um": 54.199999999999044,
+   "max_clearance_um": 54.199999999999044,
+   "chamfer_um": 13.2,
+   "r_min_mm": 4.034321428571428,
+   "r_max_mm": 4.047199999999999,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L040_S0.usd",
+   "usd_sha256": "65e0988cd668a9617e4324c179984963dd872e10402afe3ee574a4620dd0db46",
+   "usd_bytes": 7546643,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.0399998027333615,
+     "clearance_um": 46.99980273336138
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.039571280971718,
+     "clearance_um": 46.57128097171857
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.038928379694133,
+     "clearance_um": 45.92837969413354
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.038285562268466,
+     "clearance_um": 45.2855622684661
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.037642722557323,
+     "clearance_um": 44.64272255732312
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.036999773234129,
+     "clearance_um": 43.99977323412893
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.036357044655999,
+     "clearance_um": 43.357044655998465
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.035714082419872,
+     "clearance_um": 42.71408241987226
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.035071258856943,
+     "clearance_um": 42.07125885694312
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.034642636345131,
+     "clearance_um": 41.642636345130825
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.034321203126895,
+     "clearance_um": 41.32120312689506
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.0471998605521895,
+     "clearance_um": 54.19986055218984
+    }
+   ]
+  },
+  {
+   "env_id": "L040_S1",
+   "level_um": 40,
+   "slot": 1,
+   "combo_index": 3,
+   "split": "train",
+   "clearance_um": 46.0,
+   "taper_um": 3.0,
+   "chamfer_frac": 0.15,
+   "friction": 0.45,
+   "mount_tilt_deg": 0.3,
+   "min_clearance_um": 44.50000000000027,
+   "working_clearance_um": 45.97564935064896,
+   "mouth_clearance_um": 54.39999999999959,
+   "max_clearance_um": 54.39999999999959,
+   "chamfer_um": 6.8999999999999995,
+   "r_min_mm": 4.0375000000000005,
+   "r_max_mm": 4.0474,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L040_S1.usd",
+   "usd_sha256": "877b7f52360ac4fdca65fe07b379387c4c45a7f934052331dc4d45d15408b29e",
+   "usd_bytes": 7546650,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.037499872660321,
+     "clearance_um": 44.499872660321536
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.037714097648859,
+     "clearance_um": 44.714097648859
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.038035499327394,
+     "clearance_um": 45.03549932739423
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.038356954774556,
+     "clearance_um": 45.35695477455529
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.03867841307439,
+     "clearance_um": 45.678413074390185
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.038999788463116,
+     "clearance_um": 45.99978846311567
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.039321300927298,
+     "clearance_um": 46.32130092729805
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.039642633568054,
+     "clearance_um": 46.64263356805344
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.039964162951583,
+     "clearance_um": 46.964162951582814
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.040178357653129,
+     "clearance_um": 47.17835765312949
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.040339143868026,
+     "clearance_um": 47.339143868026405
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.047399848964603,
+     "clearance_um": 54.399848964602725
+    }
+   ]
+  },
+  {
+   "env_id": "L040_S2",
+   "level_um": 40,
+   "slot": 2,
+   "combo_index": 4,
+   "split": "train",
+   "clearance_um": 48.0,
+   "taper_um": 0.0,
+   "chamfer_frac": 0.5,
+   "friction": 0.95,
+   "mount_tilt_deg": 0.0,
+   "min_clearance_um": 48.0000000000003,
+   "working_clearance_um": 48.000000000001165,
+   "mouth_clearance_um": 68.00000000000036,
+   "max_clearance_um": 68.00000000000036,
+   "chamfer_um": 20.0,
+   "r_min_mm": 4.041,
+   "r_max_mm": 4.061,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L040_S2.usd",
+   "usd_sha256": "379a42aeeb45e1c650bc3731b334ddf74effb7707f81129063bc3e14005c22fa",
+   "usd_bytes": 7546643,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.040999803636566,
+     "clearance_um": 47.99980363656611
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.040999803636566,
+     "clearance_um": 47.99980363656611
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.040999803636566,
+     "clearance_um": 47.99980363656611
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.040999803636566,
+     "clearance_um": 47.99980363656611
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.040999803636566,
+     "clearance_um": 47.99980363656611
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.040999803636566,
+     "clearance_um": 47.99980363656611
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.040999803636566,
+     "clearance_um": 47.99980363656611
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.040999803636566,
+     "clearance_um": 47.99980363656611
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.040999803636566,
+     "clearance_um": 47.99980363656611
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.040999803636566,
+     "clearance_um": 47.99980363656611
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.040999803636566,
+     "clearance_um": 47.99980363656611
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.060999802880352,
+     "clearance_um": 67.99980288035249
+    }
+   ]
+  },
+  {
+   "env_id": "L040_S3",
+   "level_um": 40,
+   "slot": 3,
+   "combo_index": 0,
+   "split": "val",
+   "clearance_um": 40.0,
+   "taper_um": 0.0,
+   "chamfer_frac": 0.0,
+   "friction": 0.75,
+   "mount_tilt_deg": 0.0,
+   "min_clearance_um": 40.00000000000011,
+   "working_clearance_um": 40.00000000000097,
+   "mouth_clearance_um": 40.00000000000011,
+   "max_clearance_um": 40.00000000000011,
+   "chamfer_um": 0.0,
+   "r_min_mm": 4.033,
+   "r_max_mm": 4.033,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L040_S3.usd",
+   "usd_sha256": "5c34b9b18a98d40d4f9d6f43d6bd62950ba573a967c6adc2111e86287559937e",
+   "usd_bytes": 7546632,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.032999789868445,
+     "clearance_um": 39.99978986844472
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.032999789868445,
+     "clearance_um": 39.99978986844472
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.032999789868445,
+     "clearance_um": 39.99978986844472
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.032999789868445,
+     "clearance_um": 39.99978986844472
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.032999789868445,
+     "clearance_um": 39.99978986844472
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.032999789868445,
+     "clearance_um": 39.99978986844472
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.032999789868445,
+     "clearance_um": 39.99978986844472
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.032999789868445,
+     "clearance_um": 39.99978986844472
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.032999789868445,
+     "clearance_um": 39.99978986844472
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.032999789868445,
+     "clearance_um": 39.99978986844472
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.032999789868445,
+     "clearance_um": 39.99978986844472
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.032999789868445,
+     "clearance_um": 39.99978986844472
+    }
+   ]
+  },
+  {
+   "env_id": "L040_S4",
+   "level_um": 40,
+   "slot": 4,
+   "combo_index": 1,
+   "split": "test",
+   "clearance_um": 42.0,
+   "taper_um": 6.0,
+   "chamfer_frac": 0.0,
+   "friction": 1.2,
+   "mount_tilt_deg": 0.0,
+   "min_clearance_um": 38.99999999999997,
+   "working_clearance_um": 41.95129870129995,
+   "mouth_clearance_um": 45.00000000000077,
+   "max_clearance_um": 45.00000000000077,
+   "chamfer_um": 0.0,
+   "r_min_mm": 4.032,
+   "r_max_mm": 4.038000000000001,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L040_S4.usd",
+   "usd_sha256": "251854a4e2214c06e36de01b351bb04d23cb56e07f307e5d9d62b062a30079e3",
+   "usd_bytes": 7546635,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.031999791813996,
+     "clearance_um": 38.99979181399595
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.032428376376629,
+     "clearance_um": 39.428376376628854
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.03307122158107,
+     "clearance_um": 40.071221581069494
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.0337140671908855,
+     "clearance_um": 40.71406719088552
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.03435697901402,
+     "clearance_um": 41.35697901402023
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.034999807426105,
+     "clearance_um": 41.999807426104304
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.035642733709348,
+     "clearance_um": 42.642733709347475
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.036285498601976,
+     "clearance_um": 43.28549860197622
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.036928412348972,
+     "clearance_um": 43.92841234897218
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.037356935441494,
+     "clearance_um": 44.35693544149397
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.037678435950294,
+     "clearance_um": 44.67843595029434
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.037999933406191,
+     "clearance_um": 44.99993340619044
+    }
+   ]
+  },
+  {
+   "env_id": "L070_S0",
+   "level_um": 70,
+   "slot": 0,
+   "combo_index": 4,
+   "split": "train",
+   "clearance_um": 78.0,
+   "taper_um": 0.0,
+   "chamfer_frac": 0.5,
+   "friction": 0.95,
+   "mount_tilt_deg": 0.0,
+   "min_clearance_um": 77.99999999999994,
+   "working_clearance_um": 77.99999999999908,
+   "mouth_clearance_um": 98.0,
+   "max_clearance_um": 98.0,
+   "chamfer_um": 20.0,
+   "r_min_mm": 4.071,
+   "r_max_mm": 4.091,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L070_S0.usd",
+   "usd_sha256": "8bbfba6711608b05390db64c52e99458477d135dc348ad914ec6d3ba07d0f623",
+   "usd_bytes": 7546643,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.070999851174327,
+     "clearance_um": 77.9998511743268
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.070999851174327,
+     "clearance_um": 77.9998511743268
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.070999851174327,
+     "clearance_um": 77.9998511743268
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.070999851174327,
+     "clearance_um": 77.9998511743268
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.070999851174327,
+     "clearance_um": 77.9998511743268
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.070999851174327,
+     "clearance_um": 77.9998511743268
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.070999851174327,
+     "clearance_um": 77.9998511743268
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.070999851174327,
+     "clearance_um": 77.9998511743268
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.070999851174327,
+     "clearance_um": 77.9998511743268
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.070999851174327,
+     "clearance_um": 77.9998511743268
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.070999851174327,
+     "clearance_um": 77.9998511743268
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.090999792074786,
+     "clearance_um": 97.9997920747865
+    }
+   ]
+  },
+  {
+   "env_id": "L070_S1",
+   "level_um": 70,
+   "slot": 1,
+   "combo_index": 0,
+   "split": "train",
+   "clearance_um": 70.0,
+   "taper_um": 0.0,
+   "chamfer_frac": 0.0,
+   "friction": 0.75,
+   "mount_tilt_deg": 0.0,
+   "min_clearance_um": 69.99999999999974,
+   "working_clearance_um": 69.99999999999888,
+   "mouth_clearance_um": 69.99999999999974,
+   "max_clearance_um": 69.99999999999974,
+   "chamfer_um": 0.0,
+   "r_min_mm": 4.063,
+   "r_max_mm": 4.063,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L070_S1.usd",
+   "usd_sha256": "81481d21bbd54bf2935fd4e0b2fc7f7da4ec79223c4a8aad639dd56b0778e142",
+   "usd_bytes": 7546632,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.062999864355899,
+     "clearance_um": 69.99986435589963
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.062999864355899,
+     "clearance_um": 69.99986435589963
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.062999864355899,
+     "clearance_um": 69.99986435589963
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.062999864355899,
+     "clearance_um": 69.99986435589963
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.062999864355899,
+     "clearance_um": 69.99986435589963
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.062999864355899,
+     "clearance_um": 69.99986435589963
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.062999864355899,
+     "clearance_um": 69.99986435589963
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.062999864355899,
+     "clearance_um": 69.99986435589963
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.062999864355899,
+     "clearance_um": 69.99986435589963
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.062999864355899,
+     "clearance_um": 69.99986435589963
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.062999864355899,
+     "clearance_um": 69.99986435589963
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.062999864355899,
+     "clearance_um": 69.99986435589963
+    }
+   ]
+  },
+  {
+   "env_id": "L070_S2",
+   "level_um": 70,
+   "slot": 2,
+   "combo_index": 1,
+   "split": "train",
+   "clearance_um": 72.0,
+   "taper_um": 6.0,
+   "chamfer_frac": 0.0,
+   "friction": 1.2,
+   "mount_tilt_deg": 0.0,
+   "min_clearance_um": 68.99999999999962,
+   "working_clearance_um": 71.95129870129786,
+   "mouth_clearance_um": 75.00000000000041,
+   "max_clearance_um": 75.00000000000041,
+   "chamfer_um": 0.0,
+   "r_min_mm": 4.061999999999999,
+   "r_max_mm": 4.0680000000000005,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L070_S2.usd",
+   "usd_sha256": "d001c2537c85c0bd6a0259bd5a86bc53da565eecd11db2fa46583994b3830086",
+   "usd_bytes": 7546635,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.061999807482984,
+     "clearance_um": 68.9998074829834
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.062428343871078,
+     "clearance_um": 69.42834387107817
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.063071217387915,
+     "clearance_um": 70.07121738791463
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.063714172799927,
+     "clearance_um": 70.71417279992751
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.064357009166914,
+     "clearance_um": 71.35700916691394
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.064999888771682,
+     "clearance_um": 71.99988877168266
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.065642683746941,
+     "clearance_um": 72.64268374694137
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.066285562727085,
+     "clearance_um": 73.28556272708474
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.066928474552997,
+     "clearance_um": 73.92847455299675
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.0673569353918895,
+     "clearance_um": 74.3569353918892
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.067678344629514,
+     "clearance_um": 74.67834462951406
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.06799977645278,
+     "clearance_um": 74.99977645277974
+    }
+   ]
+  },
+  {
+   "env_id": "L070_S3",
+   "level_um": 70,
+   "slot": 3,
+   "combo_index": 2,
+   "split": "val",
+   "clearance_um": 74.0,
+   "taper_um": -6.0,
+   "chamfer_frac": 0.3,
+   "friction": 0.3,
+   "mount_tilt_deg": 0.6,
+   "min_clearance_um": 71.32142857142927,
+   "working_clearance_um": 74.04870129870244,
+   "mouth_clearance_um": 90.99999999999993,
+   "max_clearance_um": 90.99999999999993,
+   "chamfer_um": 20.0,
+   "r_min_mm": 4.0643214285714295,
+   "r_max_mm": 4.084,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L070_S3.usd",
+   "usd_sha256": "981ea420fa67f3f89ca944b0c005713bfcec50e4f9cae776dc2bb4abec303d50",
+   "usd_bytes": 7546641,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.0699997916817665,
+     "clearance_um": 76.99979168176648
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.069571276032871,
+     "clearance_um": 76.57127603287114
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.068928396138158,
+     "clearance_um": 75.92839613815815
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.068285501984142,
+     "clearance_um": 75.28550198414135
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.0676427284412435,
+     "clearance_um": 74.64272844124372
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.0669997925975325,
+     "clearance_um": 73.99979259753269
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.066356923431158,
+     "clearance_um": 73.35692343115804
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.065714076669662,
+     "clearance_um": 72.71407666966171
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.065071232616901,
+     "clearance_um": 72.07123261690137
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.064642633999884,
+     "clearance_um": 71.64263399988407
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.064321208336089,
+     "clearance_um": 71.32120833608889
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.083999886692125,
+     "clearance_um": 90.99988669212557
+    }
+   ]
+  },
+  {
+   "env_id": "L070_S4",
+   "level_um": 70,
+   "slot": 4,
+   "combo_index": 3,
+   "split": "test",
+   "clearance_um": 76.0,
+   "taper_um": 3.0,
+   "chamfer_frac": 0.15,
+   "friction": 0.45,
+   "mount_tilt_deg": 0.3,
+   "min_clearance_um": 74.49999999999991,
+   "working_clearance_um": 75.97564935064946,
+   "mouth_clearance_um": 88.8999999999994,
+   "max_clearance_um": 88.8999999999994,
+   "chamfer_um": 11.399999999999999,
+   "r_min_mm": 4.0675,
+   "r_max_mm": 4.081899999999999,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L070_S4.usd",
+   "usd_sha256": "e18f499621f87c88d4e761337294532e48d1b06ea4c60bfde73ac312f6e52b8d",
+   "usd_bytes": 7546651,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.0674998489683505,
+     "clearance_um": 74.49984896835005
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.067714106472864,
+     "clearance_um": 74.71410647286355
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.068035550240255,
+     "clearance_um": 75.03555024025547
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.068356938660145,
+     "clearance_um": 75.35693866014478
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.0686784255494866,
+     "clearance_um": 75.6784255494863
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.06899989559038,
+     "clearance_um": 75.9998955903807
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.069321291477395,
+     "clearance_um": 76.32129147739502
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.0696426294744015,
+     "clearance_um": 76.64262947440145
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.0699640629208105,
+     "clearance_um": 76.9640629208106
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.070178366449153,
+     "clearance_um": 77.17836644915293
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.070339085417285,
+     "clearance_um": 77.33908541728528
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.081899887766816,
+     "clearance_um": 88.89988776681571
+    }
+   ]
+  },
+  {
+   "env_id": "L130_S0",
+   "level_um": 130,
+   "slot": 0,
+   "combo_index": 1,
+   "split": "train",
+   "clearance_um": 132.0,
+   "taper_um": 6.0,
+   "chamfer_frac": 0.0,
+   "friction": 1.2,
+   "mount_tilt_deg": 0.0,
+   "min_clearance_um": 128.99999999999977,
+   "working_clearance_um": 131.95129870129975,
+   "mouth_clearance_um": 135.00000000000057,
+   "max_clearance_um": 135.00000000000057,
+   "chamfer_um": 0.0,
+   "r_min_mm": 4.122,
+   "r_max_mm": 4.128000000000001,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L130_S0.usd",
+   "usd_sha256": "a991f5203d0568ecf6ca7d723905e6d92327b0f5789b7338fffd35b62a7d51e1",
+   "usd_bytes": 7546636,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.121999814734606,
+     "clearance_um": 128.9998147346056
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.122428428888522,
+     "clearance_um": 129.42842888852192
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.1230712085962296,
+     "clearance_um": 130.07120859622952
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.123714066379553,
+     "clearance_um": 130.71406637955343
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.124357026548884,
+     "clearance_um": 131.3570265488841
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.124999894268385,
+     "clearance_um": 131.99989426838573
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.125642648427458,
+     "clearance_um": 132.64264842745808
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.12628549197621,
+     "clearance_um": 133.28549197621012
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.12692841341141,
+     "clearance_um": 133.9284134114103
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.127357020259231,
+     "clearance_um": 134.3570202592308
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.127678343133253,
+     "clearance_um": 134.67834313325278
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.127999767661095,
+     "clearance_um": 134.99976766109464
+    }
+   ]
+  },
+  {
+   "env_id": "L130_S1",
+   "level_um": 130,
+   "slot": 1,
+   "combo_index": 2,
+   "split": "train",
+   "clearance_um": 134.0,
+   "taper_um": -6.0,
+   "chamfer_frac": 0.3,
+   "friction": 0.3,
+   "mount_tilt_deg": 0.6,
+   "min_clearance_um": 131.32142857142944,
+   "working_clearance_um": 134.04870129870173,
+   "mouth_clearance_um": 151.00000000000009,
+   "max_clearance_um": 151.00000000000009,
+   "chamfer_um": 20.0,
+   "r_min_mm": 4.124321428571429,
+   "r_max_mm": 4.144,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L130_S1.usd",
+   "usd_sha256": "9d2de8f6d6ee0fba63cdd12e89f9cba5f55f6cc35c3e9761499b8c625adbe8fd",
+   "usd_bytes": 7546642,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.129999782890081,
+     "clearance_um": 136.99978289008138
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.129571249343298,
+     "clearance_um": 136.571249343298
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.128928341492395,
+     "clearance_um": 135.92834149239556
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.128285540739467,
+     "clearance_um": 135.2855407394677
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.127642666571303,
+     "clearance_um": 134.6426665713024
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.126999816653563,
+     "clearance_um": 133.99981665356344
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.126356914639473,
+     "clearance_um": 133.35691463947293
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.12571405890653,
+     "clearance_um": 132.71405890652974
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.125071223825216,
+     "clearance_um": 132.07122382521626
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.124642714215648,
+     "clearance_um": 131.64271421564794
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.124321255915813,
+     "clearance_um": 131.32125591581305
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.143999866403833,
+     "clearance_um": 150.99986640383298
+    }
+   ]
+  },
+  {
+   "env_id": "L130_S2",
+   "level_um": 130,
+   "slot": 2,
+   "combo_index": 3,
+   "split": "train",
+   "clearance_um": 136.0,
+   "taper_um": 3.0,
+   "chamfer_frac": 0.15,
+   "friction": 0.45,
+   "mount_tilt_deg": 0.3,
+   "min_clearance_um": 134.50000000000006,
+   "working_clearance_um": 135.97564935064963,
+   "mouth_clearance_um": 157.49999999999966,
+   "max_clearance_um": 157.49999999999966,
+   "chamfer_um": 20.0,
+   "r_min_mm": 4.1275,
+   "r_max_mm": 4.1505,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L130_S2.usd",
+   "usd_sha256": "299a5af14a3be8792fe2e42a973f87a9e26f6ac6ba10512d4f7b8db6b9855545",
+   "usd_bytes": 7546646,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.127499799066813,
+     "clearance_um": 134.49979906681332
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.127714104600036,
+     "clearance_um": 134.71410460003628
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.128035560047198,
+     "clearance_um": 135.03556004719735
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.128356920445222,
+     "clearance_um": 135.35692044522233
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.128678467965322,
+     "clearance_um": 135.67846796532206
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.128999841166395,
+     "clearance_um": 135.9998411663947
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.1293212787546265,
+     "clearance_um": 136.32127875462618
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.129642654089797,
+     "clearance_um": 136.64265408979728
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.129964161650349,
+     "clearance_um": 136.96416165034918
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.130178382424641,
+     "clearance_um": 137.1783824246414
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.130339057593716,
+     "clearance_um": 137.3390575937156
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.15049977153993,
+     "clearance_um": 157.49977153992936
+    }
+   ]
+  },
+  {
+   "env_id": "L130_S3",
+   "level_um": 130,
+   "slot": 3,
+   "combo_index": 4,
+   "split": "val",
+   "clearance_um": 138.0,
+   "taper_um": 0.0,
+   "chamfer_frac": 0.5,
+   "friction": 0.95,
+   "mount_tilt_deg": 0.0,
+   "min_clearance_um": 138.0000000000001,
+   "working_clearance_um": 138.00000000000097,
+   "mouth_clearance_um": 158.00000000000014,
+   "max_clearance_um": 158.00000000000014,
+   "chamfer_um": 20.0,
+   "r_min_mm": 4.131,
+   "r_max_mm": 4.151,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L130_S3.usd",
+   "usd_sha256": "ed0702063aa8ac1248f705aa1ae81d1655929538a73a2820bc17348bba8d62de",
+   "usd_bytes": 7546644,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.13099980051765,
+     "clearance_um": 137.99980051764933
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.13099980051765,
+     "clearance_um": 137.99980051764933
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.13099980051765,
+     "clearance_um": 137.99980051764933
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.13099980051765,
+     "clearance_um": 137.99980051764933
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.13099980051765,
+     "clearance_um": 137.99980051764933
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.13099980051765,
+     "clearance_um": 137.99980051764933
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.13099980051765,
+     "clearance_um": 137.99980051764933
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.13099980051765,
+     "clearance_um": 137.99980051764933
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.13099980051765,
+     "clearance_um": 137.99980051764933
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.13099980051765,
+     "clearance_um": 137.99980051764933
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.13099980051765,
+     "clearance_um": 137.99980051764933
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.150999785104812,
+     "clearance_um": 157.9997851048117
+    }
+   ]
+  },
+  {
+   "env_id": "L130_S4",
+   "level_um": 130,
+   "slot": 4,
+   "combo_index": 0,
+   "split": "test",
+   "clearance_um": 130.0,
+   "taper_um": 0.0,
+   "chamfer_frac": 0.0,
+   "friction": 0.75,
+   "mount_tilt_deg": 0.0,
+   "min_clearance_um": 129.99999999999991,
+   "working_clearance_um": 130.00000000000077,
+   "mouth_clearance_um": 129.99999999999991,
+   "max_clearance_um": 129.99999999999991,
+   "chamfer_um": 0.0,
+   "r_min_mm": 4.123,
+   "r_max_mm": 4.123,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L130_S4.usd",
+   "usd_sha256": "55c3ba6bccd5bb545df74a66d325b4a9f3dd8756b95243a2260b974d363658a9",
+   "usd_bytes": 7546633,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.1229998662568415,
+     "clearance_um": 129.99986625684187
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.1229998662568415,
+     "clearance_um": 129.99986625684187
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.1229998662568415,
+     "clearance_um": 129.99986625684187
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.1229998662568415,
+     "clearance_um": 129.99986625684187
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.1229998662568415,
+     "clearance_um": 129.99986625684187
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.1229998662568415,
+     "clearance_um": 129.99986625684187
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.1229998662568415,
+     "clearance_um": 129.99986625684187
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.1229998662568415,
+     "clearance_um": 129.99986625684187
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.1229998662568415,
+     "clearance_um": 129.99986625684187
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.1229998662568415,
+     "clearance_um": 129.99986625684187
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.1229998662568415,
+     "clearance_um": 129.99986625684187
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.1229998662568415,
+     "clearance_um": 129.99986625684187
+    }
+   ]
+  },
+  {
+   "env_id": "L260_S0",
+   "level_um": 260,
+   "slot": 0,
+   "combo_index": 3,
+   "split": "train",
+   "clearance_um": 266.0,
+   "taper_um": 3.0,
+   "chamfer_frac": 0.15,
+   "friction": 0.45,
+   "mount_tilt_deg": 0.3,
+   "min_clearance_um": 264.5,
+   "working_clearance_um": 265.9756493506495,
+   "mouth_clearance_um": 287.49999999999955,
+   "max_clearance_um": 287.49999999999955,
+   "chamfer_um": 20.0,
+   "r_min_mm": 4.2575,
+   "r_max_mm": 4.2805,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L260_S0.usd",
+   "usd_sha256": "63007262ffbe22a69927613d4cd4c16773636ce2048ddf4a94deb8c5734d4039",
+   "usd_bytes": 7546645,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.257499806473794,
+     "clearance_um": 264.4998064737936
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.257714068304435,
+     "clearance_um": 264.7140683044351
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.258035493648035,
+     "clearance_um": 265.0354936480351
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.258356918991636,
+     "clearance_um": 265.35691899163584
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.258678355690988,
+     "clearance_um": 265.67835569098804
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.258999781034588,
+     "clearance_um": 265.99978103458795
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.259321206378188,
+     "clearance_um": 266.3212063781879
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.25964264307754,
+     "clearance_um": 266.6426430775401
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.25996406842114,
+     "clearance_um": 266.96406842114004
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.260178391340819,
+     "clearance_um": 267.17839134081896
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.260339146452171,
+     "clearance_um": 267.3391464521717
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.28049985435788,
+     "clearance_um": 287.49985435788057
+    }
+   ]
+  },
+  {
+   "env_id": "L260_S1",
+   "level_um": 260,
+   "slot": 1,
+   "combo_index": 4,
+   "split": "train",
+   "clearance_um": 268.0,
+   "taper_um": 0.0,
+   "chamfer_frac": 0.5,
+   "friction": 0.95,
+   "mount_tilt_deg": 0.0,
+   "min_clearance_um": 268.0,
+   "working_clearance_um": 268.0,
+   "mouth_clearance_um": 288.00000000000006,
+   "max_clearance_um": 288.00000000000006,
+   "chamfer_um": 20.0,
+   "r_min_mm": 4.261,
+   "r_max_mm": 4.281,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L260_S1.usd",
+   "usd_sha256": "8edd828ca4bb2ca254362b75052c36c1a7c678495acb6853404a17d801fbf1c1",
+   "usd_bytes": 7546643,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.260999790396925,
+     "clearance_um": 267.99979039692465
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.260999790396925,
+     "clearance_um": 267.99979039692465
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.260999790396925,
+     "clearance_um": 267.99979039692465
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.260999790396925,
+     "clearance_um": 267.99979039692465
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.260999790396925,
+     "clearance_um": 267.99979039692465
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.260999790396925,
+     "clearance_um": 267.99979039692465
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.260999790396925,
+     "clearance_um": 267.99979039692465
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.260999790396925,
+     "clearance_um": 267.99979039692465
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.260999790396925,
+     "clearance_um": 267.99979039692465
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.260999790396925,
+     "clearance_um": 267.99979039692465
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.260999790396925,
+     "clearance_um": 267.99979039692465
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.280999768525362,
+     "clearance_um": 287.999768525362
+    }
+   ]
+  },
+  {
+   "env_id": "L260_S2",
+   "level_um": 260,
+   "slot": 2,
+   "combo_index": 0,
+   "split": "train",
+   "clearance_um": 260.0,
+   "taper_um": 0.0,
+   "chamfer_frac": 0.0,
+   "friction": 0.75,
+   "mount_tilt_deg": 0.0,
+   "min_clearance_um": 259.99999999999983,
+   "working_clearance_um": 259.99999999999983,
+   "mouth_clearance_um": 259.99999999999983,
+   "max_clearance_um": 259.99999999999983,
+   "chamfer_um": 0.0,
+   "r_min_mm": 4.253,
+   "r_max_mm": 4.253,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L260_S2.usd",
+   "usd_sha256": "92f2fdc613201ead1df3324bc625e36caf958cc11a566fd9addc1a570a734f32",
+   "usd_bytes": 7546633,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.2529998110698894,
+     "clearance_um": 259.9998110698895
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.2529998110698894,
+     "clearance_um": 259.9998110698895
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.2529998110698894,
+     "clearance_um": 259.9998110698895
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.2529998110698894,
+     "clearance_um": 259.9998110698895
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.2529998110698894,
+     "clearance_um": 259.9998110698895
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.2529998110698894,
+     "clearance_um": 259.9998110698895
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.2529998110698894,
+     "clearance_um": 259.9998110698895
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.2529998110698894,
+     "clearance_um": 259.9998110698895
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.2529998110698894,
+     "clearance_um": 259.9998110698895
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.2529998110698894,
+     "clearance_um": 259.9998110698895
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.2529998110698894,
+     "clearance_um": 259.9998110698895
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.2529998110698894,
+     "clearance_um": 259.9998110698895
+    }
+   ]
+  },
+  {
+   "env_id": "L260_S3",
+   "level_um": 260,
+   "slot": 3,
+   "combo_index": 1,
+   "split": "val",
+   "clearance_um": 262.0,
+   "taper_um": 6.0,
+   "chamfer_frac": 0.0,
+   "friction": 1.2,
+   "mount_tilt_deg": 0.0,
+   "min_clearance_um": 258.99999999999966,
+   "working_clearance_um": 261.9512987012988,
+   "mouth_clearance_um": 265.00000000000045,
+   "max_clearance_um": 265.00000000000045,
+   "chamfer_um": 0.0,
+   "r_min_mm": 4.252,
+   "r_max_mm": 4.258000000000001,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L260_S3.usd",
+   "usd_sha256": "63a7cd3eb6a19bd103e22e52ec89cc95f4bc7c6b348e9838f5669363473462d1",
+   "usd_bytes": 7546636,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.251999780535698,
+     "clearance_um": 258.99978053569794
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.252428348141539,
+     "clearance_um": 259.42834814153895
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.253071267157793,
+     "clearance_um": 260.07126715779305
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.253714099776635,
+     "clearance_um": 260.7140997766353
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.2543569154804475,
+     "clearance_um": 261.35691548044747
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.2549998324388385,
+     "clearance_um": 261.9998324388381
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.255642648786306,
+     "clearance_um": 262.6426487863064
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.256285656860356,
+     "clearance_um": 263.2856568603563
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.256928339600563,
+     "clearance_um": 263.92833960056305
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.257356942594605,
+     "clearance_um": 264.35694259460513
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.257678447294784,
+     "clearance_um": 264.67844729478367
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.257999794521089,
+     "clearance_um": 264.9997945210888
+    }
+   ]
+  },
+  {
+   "env_id": "L260_S4",
+   "level_um": 260,
+   "slot": 4,
+   "combo_index": 2,
+   "split": "test",
+   "clearance_um": 264.0,
+   "taper_um": -6.0,
+   "chamfer_frac": 0.3,
+   "friction": 0.3,
+   "mount_tilt_deg": 0.6,
+   "min_clearance_um": 261.32142857142935,
+   "working_clearance_um": 264.0487012987008,
+   "mouth_clearance_um": 281.0,
+   "max_clearance_um": 281.0,
+   "chamfer_um": 20.0,
+   "r_min_mm": 4.254321428571429,
+   "r_max_mm": 4.274,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L260_S4.usd",
+   "usd_sha256": "fc8d14ec3b5e7614d3019328bf13805f77129d6511f9cc2508ed6ecd3cecc308",
+   "usd_bytes": 7546641,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.259999780507117,
+     "clearance_um": 266.9997805071177
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.259571362249438,
+     "clearance_um": 266.5713622494381
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.25892835482955,
+     "clearance_um": 265.9283548295498
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.258285502667774,
+     "clearance_um": 265.28550266777427
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.2576426404408565,
+     "clearance_um": 264.64264044085644
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.256999795694248,
+     "clearance_um": 263.9997956942475
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.256356920386637,
+     "clearance_um": 263.35692038663774
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.25571409007554,
+     "clearance_um": 262.71409007553973
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.25507128238678,
+     "clearance_um": 262.0712823867798
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.25464264456502,
+     "clearance_um": 261.64264456501974
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.254321254341314,
+     "clearance_um": 261.3212543413146
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.273999817574622,
+     "clearance_um": 280.9998175746222
+    }
+   ]
+  },
+  {
+   "env_id": "L700_S0",
+   "level_um": 700,
+   "slot": 0,
+   "combo_index": 0,
+   "split": "train",
+   "clearance_um": 700.0,
+   "taper_um": 0.0,
+   "chamfer_frac": 0.0,
+   "friction": 0.75,
+   "mount_tilt_deg": 0.0,
+   "min_clearance_um": 700.0000000000001,
+   "working_clearance_um": 700.000000000001,
+   "mouth_clearance_um": 700.0000000000001,
+   "max_clearance_um": 700.0000000000001,
+   "chamfer_um": 0.0,
+   "r_min_mm": 4.6930000000000005,
+   "r_max_mm": 4.6930000000000005,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L700_S0.usd",
+   "usd_sha256": "910da3416cf755b336bd8be978f253b53b5f65fd709fe1cd4adee98ab078850c",
+   "usd_bytes": 7546633,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.692999808769019,
+     "clearance_um": 699.9998087690194
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.692999808769019,
+     "clearance_um": 699.9998087690194
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.692999808769019,
+     "clearance_um": 699.9998087690194
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.692999808769019,
+     "clearance_um": 699.9998087690194
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.692999808769019,
+     "clearance_um": 699.9998087690194
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.692999808769019,
+     "clearance_um": 699.9998087690194
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.692999808769019,
+     "clearance_um": 699.9998087690194
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.692999808769019,
+     "clearance_um": 699.9998087690194
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.692999808769019,
+     "clearance_um": 699.9998087690194
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.692999808769019,
+     "clearance_um": 699.9998087690194
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.692999808769019,
+     "clearance_um": 699.9998087690194
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.692999808769019,
+     "clearance_um": 699.9998087690194
+    }
+   ]
+  },
+  {
+   "env_id": "L700_S1",
+   "level_um": 700,
+   "slot": 1,
+   "combo_index": 1,
+   "split": "train",
+   "clearance_um": 702.0,
+   "taper_um": 6.0,
+   "chamfer_frac": 0.0,
+   "friction": 1.2,
+   "mount_tilt_deg": 0.0,
+   "min_clearance_um": 698.9999999999991,
+   "working_clearance_um": 701.951298701299,
+   "mouth_clearance_um": 704.9999999999999,
+   "max_clearance_um": 704.9999999999999,
+   "chamfer_um": 0.0,
+   "r_min_mm": 4.691999999999999,
+   "r_max_mm": 4.6979999999999995,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L700_S1.usd",
+   "usd_sha256": "703b468cd65cc34d6bd9199193770ff5c7bca443dfe42ae1acfca42083b6aa68",
+   "usd_bytes": 7546636,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.691999832672797,
+     "clearance_um": 698.9998326727975
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.692428360503167,
+     "clearance_um": 699.4283605031675
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.693071237788598,
+     "clearance_um": 700.0712377885988
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.693714087987703,
+     "clearance_um": 700.7140879877029
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.694356922354813,
+     "clearance_um": 701.3569223548125
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.694999794755049,
+     "clearance_um": 701.9997947550482
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.69564268071829,
+     "clearance_um": 702.6426807182897
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.696285544282467,
+     "clearance_um": 703.2855442824668
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.696928415971578,
+     "clearance_um": 703.9284159715778
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.697356952922509,
+     "clearance_um": 704.3569529225089
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.69767838554981,
+     "clearance_um": 704.6783855498094
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.697999781665018,
+     "clearance_um": 704.9997816650178
+    }
+   ]
+  },
+  {
+   "env_id": "L700_S2",
+   "level_um": 700,
+   "slot": 2,
+   "combo_index": 2,
+   "split": "train",
+   "clearance_um": 704.0,
+   "taper_um": -6.0,
+   "chamfer_frac": 0.3,
+   "friction": 0.3,
+   "mount_tilt_deg": 0.6,
+   "min_clearance_um": 701.3214285714288,
+   "working_clearance_um": 704.0487012987011,
+   "mouth_clearance_um": 720.9999999999994,
+   "max_clearance_um": 720.9999999999994,
+   "chamfer_um": 20.0,
+   "r_min_mm": 4.6943214285714285,
+   "r_max_mm": 4.7139999999999995,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L700_S2.usd",
+   "usd_sha256": "6cf98411fbca32388a30949606e25fc067e499a8a9db1b622d8321d89a20bca0",
+   "usd_bytes": 7546642,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.699999776616913,
+     "clearance_um": 706.999776616913
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.699571213174006,
+     "clearance_um": 706.5712131740058
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.698928361822616,
+     "clearance_um": 705.9283618226159
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.698285566847356,
+     "clearance_um": 705.2855668473563
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.697642646683151,
+     "clearance_um": 704.6426466831507
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.696999780741077,
+     "clearance_um": 703.9997807410771
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.696356923019982,
+     "clearance_um": 703.3569230199821
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.695714136709098,
+     "clearance_um": 702.7141367090982
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.695071285648657,
+     "clearance_um": 702.071285648657
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.694642640674817,
+     "clearance_um": 701.6426406748168
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.6943211974403365,
+     "clearance_um": 701.3211974403362
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.713999872863669,
+     "clearance_um": 720.9998728636684
+    }
+   ]
+  },
+  {
+   "env_id": "L700_S3",
+   "level_um": 700,
+   "slot": 3,
+   "combo_index": 3,
+   "split": "val",
+   "clearance_um": 706.0,
+   "taper_um": 3.0,
+   "chamfer_frac": 0.15,
+   "friction": 0.45,
+   "mount_tilt_deg": 0.3,
+   "min_clearance_um": 704.5000000000002,
+   "working_clearance_um": 705.9756493506499,
+   "mouth_clearance_um": 727.4999999999999,
+   "max_clearance_um": 727.4999999999999,
+   "chamfer_um": 20.0,
+   "r_min_mm": 4.697500000000001,
+   "r_max_mm": 4.7204999999999995,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L700_S3.usd",
+   "usd_sha256": "53c015a9faecd7bb168b1681b0992b8324b473413fe96f7ad44d01dc9c077c03",
+   "usd_bytes": 7546646,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.697499796748161,
+     "clearance_um": 704.4997967481613
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.697714082886176,
+     "clearance_um": 704.7140828861758
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.698035519585528,
+     "clearance_um": 705.0355195855279
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.698356913255638,
+     "clearance_um": 705.3569132556377
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.698678370272729,
+     "clearance_um": 705.6783702727287
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.698999800520692,
+     "clearance_um": 705.9998005206919
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.69932123231568,
+     "clearance_um": 706.3212323156799
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.699642629623824,
+     "clearance_um": 706.642629623824
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.699964076280594,
+     "clearance_um": 706.9640762805939
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.7001783416252785,
+     "clearance_um": 707.1783416252786
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.700339134670879,
+     "clearance_um": 707.339134670879
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.720499771037599,
+     "clearance_um": 727.4997710375995
+    }
+   ]
+  },
+  {
+   "env_id": "L700_S4",
+   "level_um": 700,
+   "slot": 4,
+   "combo_index": 4,
+   "split": "test",
+   "clearance_um": 708.0,
+   "taper_um": 0.0,
+   "chamfer_frac": 0.5,
+   "friction": 0.95,
+   "mount_tilt_deg": 0.0,
+   "min_clearance_um": 708.0000000000003,
+   "working_clearance_um": 707.9999999999994,
+   "mouth_clearance_um": 728.0000000000003,
+   "max_clearance_um": 728.0000000000003,
+   "chamfer_um": 20.0,
+   "r_min_mm": 4.7010000000000005,
+   "r_max_mm": 4.721,
+   "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L700_S4.usd",
+   "usd_sha256": "f4d72c24fa20f83529cfbb66fa0db5034ca64c43ad53f5f0540872a9f307ff8c",
+   "usd_bytes": 7546644,
+   "asset_checks": {
+    "one_visual_one_collider": true,
+    "visual_hash_matches_original": true,
+    "collider_is_sdf": true,
+    "one_rigid_body": true,
+    "articulation_root_present": true,
+    "fixed_joint_present": true,
+    "clearance_positive_everywhere": true,
+    "clearance_at_least_floor": true,
+    "taper_matches_design": true,
+    "chamfer_matches_design": true
+   },
+   "collision_profile": [
+    {
+     "z_mm": -3.0,
+     "r_inner_mm": 4.700999826350452,
+     "clearance_um": 707.9998263504524
+    },
+    {
+     "z_mm": -1.0,
+     "r_inner_mm": 4.700999826350452,
+     "clearance_um": 707.9998263504524
+    },
+    {
+     "z_mm": 2.0,
+     "r_inner_mm": 4.700999826350452,
+     "clearance_um": 707.9998263504524
+    },
+    {
+     "z_mm": 5.0,
+     "r_inner_mm": 4.700999826350452,
+     "clearance_um": 707.9998263504524
+    },
+    {
+     "z_mm": 8.0,
+     "r_inner_mm": 4.700999826350452,
+     "clearance_um": 707.9998263504524
+    },
+    {
+     "z_mm": 11.0,
+     "r_inner_mm": 4.700999826350452,
+     "clearance_um": 707.9998263504524
+    },
+    {
+     "z_mm": 14.0,
+     "r_inner_mm": 4.700999826350452,
+     "clearance_um": 707.9998263504524
+    },
+    {
+     "z_mm": 17.0,
+     "r_inner_mm": 4.700999826350452,
+     "clearance_um": 707.9998263504524
+    },
+    {
+     "z_mm": 20.0,
+     "r_inner_mm": 4.700999826350452,
+     "clearance_um": 707.9998263504524
+    },
+    {
+     "z_mm": 22.0,
+     "r_inner_mm": 4.700999826350452,
+     "clearance_um": 707.9998263504524
+    },
+    {
+     "z_mm": 23.5,
+     "r_inner_mm": 4.700999826350452,
+     "clearance_um": 707.9998263504524
+    },
+    {
+     "z_mm": 25.0,
+     "r_inner_mm": 4.720999782596436,
+     "clearance_um": 727.9997825964356
+    }
+   ]
+  }
+ ],
+ "gate": {
+  "all_env_asset_checks_pass": true,
+  "usd_sha256_distinct_across_envs": true,
+  "original_unchanged": true,
+  "every_env_has_a_split": true,
+  "min_clearance_um": 18.99999999999992,
+  "max_clearance_um": 728.0000000000003,
+  "bands_do_not_overlap": true,
+  "PASS": true
+ }
+}
