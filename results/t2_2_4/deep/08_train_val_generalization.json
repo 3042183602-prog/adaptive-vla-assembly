@@ -1,0 +1,238 @@
+{
+  "runs": {
+    "b1d14fb_mask_identical": {
+      "per_seed": [
+        {
+          "seed": 0,
+          "best_epoch_a": 21,
+          "best_epoch_b": 24,
+          "best_val_a": 0.1069024088862422,
+          "best_val_b": 0.1061066968304974,
+          "train_at_best_a": 0.0763842431325761,
+          "train_at_best_b": 0.0732938923072733,
+          "val_gain_at_best_pct": 0.7443350098794694,
+          "train_gain_at_best_pct": 4.045796225196644,
+          "val_gain_at_epoch20_pct": 4.4469708625988424,
+          "train_gain_at_epoch20_pct": 1.5164740778576642,
+          "val_gain_at_final_pct": -0.8989811015287823,
+          "train_gain_at_final_pct": 11.612071958625862,
+          "final_epoch_a": 36,
+          "final_epoch_b": 39,
+          "overfit_gap_a_best": 0.0305181657536661,
+          "overfit_gap_b_best": 0.03281280452322409,
+          "overfit_gap_a_final": 0.0453510941583575,
+          "overfit_gap_b_final": 0.0545006058544419
+        },
+        {
+          "seed": 1,
+          "best_epoch_a": 24,
+          "best_epoch_b": 17,
+          "best_val_a": 0.1056954524180552,
+          "best_val_b": 0.1039577146192212,
+          "train_at_best_a": 0.0743910896271812,
+          "train_at_best_b": 0.0771582687427843,
+          "val_gain_at_best_pct": 1.6440989267549195,
+          "train_gain_at_best_pct": -3.7197722596497798,
+          "val_gain_at_epoch20_pct": 3.278225006017058,
+          "train_gain_at_epoch20_pct": 2.6144636036934594,
+          "val_gain_at_final_pct": 0.1006160326837165,
+          "train_gain_at_final_pct": 1.0015235760997856,
+          "final_epoch_a": 39,
+          "final_epoch_b": 32,
+          "overfit_gap_a_best": 0.031304362790873994,
+          "overfit_gap_b_best": 0.0267994458764369,
+          "overfit_gap_a_final": 0.0467782757610581,
+          "overfit_gap_b_final": 0.047330484659770994
+        },
+        {
+          "seed": 2,
+          "best_epoch_a": 20,
+          "best_epoch_b": 20,
+          "best_val_a": 0.1043654965924787,
+          "best_val_b": 0.1046095873858477,
+          "train_at_best_a": 0.0775717667119792,
+          "train_at_best_b": 0.0761332246583196,
+          "val_gain_at_best_pct": -0.2338807377328214,
+          "train_gain_at_best_pct": 1.8544660185462059,
+          "val_gain_at_epoch20_pct": -0.2338807377328214,
+          "train_gain_at_epoch20_pct": 1.8544660185462059,
+          "val_gain_at_final_pct": -1.1218260041519024,
+          "train_gain_at_final_pct": 6.518437619474226,
+          "final_epoch_a": 35,
+          "final_epoch_b": 35,
+          "overfit_gap_a_best": 0.026793729880499495,
+          "overfit_gap_b_best": 0.0284763627275281,
+          "overfit_gap_a_final": 0.04245120223015479,
+          "overfit_gap_b_final": 0.0481813441116582
+        }
+      ],
+      "mean_at_best": {
+        "train_gain_pct": 0.7268299946976899,
+        "val_gain_pct": 0.7181843996338557,
+        "train_to_val_ratio": 1.0120381270718801
+      },
+      "mean_at_epoch20": {
+        "train_gain_pct": 1.9951345666991098,
+        "val_gain_pct": 2.497105043627693,
+        "train_to_val_ratio": 0.7989790304538648
+      },
+      "mean_at_final": {
+        "train_gain_pct": 6.377344384733291,
+        "val_gain_pct": -0.6400636909989894,
+        "train_to_val_ratio": -9.963609050811414
+      },
+      "content_control": [
+        {
+          "seed": 0,
+          "B_weights_history": 0.10610669683049749,
+          "B_weights_repeat": 0.11268441369225671,
+          "B_content_gain_pct": 5.837290754090525,
+          "A_weights_repeat": 0.1069024088862422,
+          "A_weights_history": 0.13393369451299444,
+          "A_content_gain_pct": 25.285946227382947
+        },
+        {
+          "seed": 1,
+          "B_weights_history": 0.10395771461922128,
+          "B_weights_repeat": 0.11078371214079069,
+          "B_content_gain_pct": 6.161553345400198,
+          "A_weights_repeat": 0.10569545241805527,
+          "A_weights_history": 0.13295117054615652,
+          "A_content_gain_pct": 25.7870300987948
+        },
+        {
+          "seed": 2,
+          "B_weights_history": 0.10460958738584776,
+          "B_weights_repeat": 0.11252472737171987,
+          "B_content_gain_pct": 7.034133892833026,
+          "A_weights_repeat": 0.10436549659247871,
+          "A_weights_history": 0.13031491230915976,
+          "A_content_gain_pct": 24.86397953722873
+        }
+      ],
+      "content_control_mean_pct": 6.344325997441249,
+      "content_control_range_pct": [
+        5.837290754090525,
+        7.034133892833026
+      ],
+      "interpretation": "At the validation-selected checkpoint the A/B train and val gains are small and similar; at the final epoch B has a much larger train gain but no val gain (classic overfitting, prevented by early stopping). The fixed-weight content control shows B uses history on validation far more strongly than the A/B test gain, so 'the channel is used' and 'the channel beats a no-history model on unseen environments' are different claims."
+    },
+    "head_da740d0_left_padded": {
+      "per_seed": [
+        {
+          "seed": 0,
+          "best_epoch_a": 24,
+          "best_epoch_b": 24,
+          "best_val_a": 0.1090348813626859,
+          "best_val_b": 0.1057268125516874,
+          "train_at_best_a": 0.075193921162406,
+          "train_at_best_b": 0.073271250699222,
+          "val_gain_at_best_pct": 3.0339546112723106,
+          "train_gain_at_best_pct": 2.556949329762132,
+          "val_gain_at_epoch20_pct": 4.288950369732242,
+          "train_gain_at_epoch20_pct": 1.293699025510448,
+          "val_gain_at_final_pct": 0.9459410872196143,
+          "train_gain_at_final_pct": 7.399927030196916,
+          "final_epoch_a": 39,
+          "final_epoch_b": 39,
+          "overfit_gap_a_best": 0.03384096020027989,
+          "overfit_gap_b_best": 0.0324555618524654,
+          "overfit_gap_a_final": 0.0505627607900357,
+          "overfit_gap_b_final": 0.0543739993190724
+        },
+        {
+          "seed": 1,
+          "best_epoch_a": 24,
+          "best_epoch_b": 17,
+          "best_val_a": 0.1075866114985835,
+          "best_val_b": 0.1039657501129058,
+          "train_at_best_a": 0.0741149228767794,
+          "train_at_best_b": 0.07716414226784,
+          "val_gain_at_best_pct": 3.3655315798521768,
+          "train_gain_at_best_pct": -4.114177378461448,
+          "val_gain_at_epoch20_pct": 3.095577124400062,
+          "train_gain_at_epoch20_pct": 2.7260292757321913,
+          "val_gain_at_final_pct": 3.884730417530456,
+          "train_gain_at_final_pct": 1.8239366980560077,
+          "final_epoch_a": 39,
+          "final_epoch_b": 32,
+          "overfit_gap_a_best": 0.03347168862180411,
+          "overfit_gap_b_best": 0.0268016078450658,
+          "overfit_gap_a_final": 0.0502811864331678,
+          "overfit_gap_b_final": 0.0469440835476535
+        },
+        {
+          "seed": 2,
+          "best_epoch_a": 20,
+          "best_epoch_b": 20,
+          "best_val_a": 0.1061036301804734,
+          "best_val_b": 0.1047449409782707,
+          "train_at_best_a": 0.0773453744093986,
+          "train_at_best_b": 0.0761431386060645,
+          "val_gain_at_best_pct": 1.2805303644104282,
+          "train_gain_at_best_pct": 1.554373241469517,
+          "val_gain_at_epoch20_pct": 1.2805303644104282,
+          "train_gain_at_epoch20_pct": 1.554373241469517,
+          "val_gain_at_final_pct": 2.59968603058859,
+          "train_gain_at_final_pct": 5.747722925621316,
+          "final_epoch_a": 35,
+          "final_epoch_b": 35,
+          "overfit_gap_a_best": 0.028758255771074798,
+          "overfit_gap_b_best": 0.028601802372206192,
+          "overfit_gap_a_final": 0.04738565293160281,
+          "overfit_gap_b_final": 0.04830483766340589
+        }
+      ],
+      "mean_at_best": {
+        "train_gain_pct": -0.0009516024099328243,
+        "val_gain_pct": 2.560005518511639,
+        "train_to_val_ratio": -0.0003717188900772668
+      },
+      "mean_at_epoch20": {
+        "train_gain_pct": 1.858033847570719,
+        "val_gain_pct": 2.8883526195142437,
+        "train_to_val_ratio": 0.6432849767086952
+      },
+      "mean_at_final": {
+        "train_gain_pct": 4.990528884624747,
+        "val_gain_pct": 2.4767858451128864,
+        "train_to_val_ratio": 2.0149214331436434
+      },
+      "content_control": [
+        {
+          "seed": 0,
+          "B_weights_history": 0.10572681255168744,
+          "B_weights_repeat": 0.11406679812136356,
+          "B_content_gain_pct": 7.311492657839517,
+          "A_weights_repeat": 0.10903488136268592,
+          "A_weights_history": 0.15656837028068107,
+          "A_content_gain_pct": 43.59475456288443
+        },
+        {
+          "seed": 1,
+          "B_weights_history": 0.10396575011290587,
+          "B_weights_repeat": 0.11149673060969906,
+          "B_content_gain_pct": 6.754440650960277,
+          "A_weights_repeat": 0.10758661149858355,
+          "A_weights_history": 0.16102299160427516,
+          "A_content_gain_pct": 49.66824343788831
+        },
+        {
+          "seed": 2,
+          "B_weights_history": 0.10474494097827075,
+          "B_weights_repeat": 0.11302245372050518,
+          "B_content_gain_pct": 7.32377724049772,
+          "A_weights_repeat": 0.10610363018047345,
+          "A_weights_history": 0.17009218691347597,
+          "A_content_gain_pct": 60.30760363633488
+        }
+      ],
+      "content_control_mean_pct": 7.129903516432505,
+      "content_control_range_pct": [
+        6.754440650960277,
+        7.32377724049772
+      ],
+      "interpretation": "At the validation-selected checkpoint the A/B train and val gains are small and similar; at the final epoch B has a much larger train gain but no val gain (classic overfitting, prevented by early stopping). The fixed-weight content control shows B uses history on validation far more strongly than the A/B test gain, so 'the channel is used' and 'the channel beats a no-history model on unseen environments' are different claims."
+    }
+  }
+}

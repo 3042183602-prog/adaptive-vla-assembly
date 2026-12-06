@@ -1,0 +1,559 @@
+{
+  "identity": {
+    "mse_raw = (1/30) * sum_d target_std_d^2 * mse_norm_d": true,
+    "mse_norm = (1/30) * sum_d mse_norm_d": true,
+    "delta_raw = (1/30) * sum_d target_std_d^2 * delta_norm_d": true
+  },
+  "runs": {
+    "b1d14fb_mask_identical": {
+      "raw_identity_max_abs_error_a": 6.505213034913027e-19,
+      "raw_identity_max_abs_error_b": 8.673617379884035e-19,
+      "total_delta_norm": 0.0011750695681996598,
+      "total_delta_raw": -5.269247543001567e-05,
+      "actual_raw_delta": -5.269247543001574e-05,
+      "sum_contrib_raw_minus_actual": 6.776263578034403e-20,
+      "n_dims_norm_positive": 19,
+      "n_dims_norm_negative": 11,
+      "per_dim_direction_reversal_count": 0,
+      "per_dim_direction_note": "Raw and normalized per-dimension changes have the same sign because raw MSE_d = target_std_d^2 * normalized MSE_d. The aggregate reversal is a weighting phenomenon, not a per-dimension sign flip.",
+      "gross_positive_raw_contrib": 6.58437842229181e-06,
+      "gross_negative_raw_contrib": -5.927685385230749e-05,
+      "top3_negative_raw_share_pct": 79.7711886564268,
+      "top5_negative_raw_share_pct": 97.87623773503884,
+      "n_negative_dims_for_90pct_of_negative": 4,
+      "groups": {
+        "state_dims_0_24": {
+          "dims": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "mse_norm_a": 0.10027606689778466,
+          "mse_norm_b": 0.09856301700732127,
+          "gain_norm": 0.0017130498904633917,
+          "gain_norm_pct": 1.7083337464856603,
+          "mse_raw_a": 0.00016762551677974963,
+          "mse_raw_b": 0.00019282243319499034,
+          "gain_raw": -2.519691641524071e-05,
+          "gain_raw_pct": -15.031671131757356,
+          "contrib_norm_to_total": 0.0013704399123707135,
+          "contrib_raw_to_total": -2.0157533132192568e-05
+        },
+        "action_ema_dims_24_30": {
+          "dims": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "mse_norm_a": 0.010048002353582679,
+          "mse_norm_b": 0.011024854074437927,
+          "gain_norm": -0.0009768517208552478,
+          "gain_norm_pct": -9.721850040241533,
+          "mse_raw_a": 0.001481148876910792,
+          "mse_raw_b": 0.0016438235883999078,
+          "gain_raw": -0.0001626747114891157,
+          "gain_raw_pct": -10.983008799790854,
+          "contrib_norm_to_total": -0.00019537034417104956,
+          "contrib_raw_to_total": -3.253494229782314e-05
+        },
+        "all_dims_0_30": {
+          "dims": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "mse_norm_a": 0.08223045398894427,
+          "mse_norm_b": 0.08105538442074461,
+          "gain_norm": 0.0011750695681996548,
+          "gain_norm_pct": 1.4289955985864322,
+          "mse_raw_a": 0.0004303301888059581,
+          "mse_raw_b": 0.00048302266423597384,
+          "gain_raw": -5.269247543001574e-05,
+          "gain_raw_pct": -12.244661611173997,
+          "contrib_norm_to_total": 0.0011750695681996548,
+          "contrib_raw_to_total": -5.2692475430015746e-05
+        }
+      },
+      "top_negative_raw_contributors": [
+        {
+          "dim": 27,
+          "group": "prev_action_ema",
+          "target_std": 0.4710908532142639,
+          "delta_norm": -0.00290477538697188,
+          "contrib_raw": -2.148823007014268e-05,
+          "share_of_gross_negative_pct": 36.25062511529734
+        },
+        {
+          "dim": 6,
+          "group": "joint_pos",
+          "target_std": 0.49100443720817566,
+          "delta_norm": -0.002215633233449907,
+          "contrib_raw": -1.780522432869306e-05,
+          "share_of_gross_negative_pct": 30.037397688237714
+        },
+        {
+          "dim": 25,
+          "group": "prev_action_ema",
+          "target_std": 0.4115139842033386,
+          "delta_norm": -0.0014158885846068964,
+          "contrib_raw": -7.992396517282867e-06,
+          "share_of_gross_negative_pct": 13.483165852891744
+        },
+        {
+          "dim": 24,
+          "group": "prev_action_ema",
+          "target_std": 0.41977816820144653,
+          "delta_norm": -0.001138395882230964,
+          "contrib_raw": -6.686698747473403e-06,
+          "share_of_gross_negative_pct": 11.280454870519597
+        },
+        {
+          "dim": 15,
+          "group": "fingertip_quat",
+          "target_std": 0.2342360019683838,
+          "delta_norm": -0.0022119532287867153,
+          "contrib_raw": -4.045404734743995e-06,
+          "share_of_gross_negative_pct": 6.824594208092435
+        },
+        {
+          "dim": 7,
+          "group": "joint_vel",
+          "target_std": 0.13140739500522614,
+          "delta_norm": -0.0010752491441151646,
+          "contrib_raw": -6.189099472747599e-07,
+          "share_of_gross_negative_pct": 1.044100533433873
+        },
+        {
+          "dim": 26,
+          "group": "prev_action_ema",
+          "target_std": 0.1257537454366684,
+          "delta_norm": -0.0009894461847961607,
+          "contrib_raw": -5.215702136772e-07,
+          "share_of_gross_negative_pct": 0.8798884889821067
+        },
+        {
+          "dim": 1,
+          "group": "joint_pos",
+          "target_std": 0.09657181799411774,
+          "delta_norm": -0.00021574978184074785,
+          "contrib_raw": -6.707024996808846e-08,
+          "share_of_gross_negative_pct": 0.11314745235163588
+        }
+      ],
+      "top_positive_raw_contributors": [
+        {
+          "dim": 29,
+          "group": "prev_action_ema",
+          "target_std": 0.5548446774482727,
+          "delta_norm": 0.00034315460383101126,
+          "contrib_raw": 3.521368083787442e-06,
+          "share_of_gross_positive_pct": 53.48064552100526
+        },
+        {
+          "dim": 28,
+          "group": "prev_action_ema",
+          "target_std": 0.2787473499774933,
+          "delta_norm": 0.0002442411096434099,
+          "contrib_raw": 6.325851669656002e-07,
+          "share_of_gross_positive_pct": 9.607363465379587
+        },
+        {
+          "dim": 13,
+          "group": "joint_vel",
+          "target_std": 0.17638863623142242,
+          "delta_norm": 0.0004952126162003946,
+          "contrib_raw": 5.135841952751842e-07,
+          "share_of_gross_positive_pct": 7.8000406771338335
+        },
+        {
+          "dim": 5,
+          "group": "joint_pos",
+          "target_std": 0.06824479252099991,
+          "delta_norm": 0.0025945400280792882,
+          "contrib_raw": 4.0278951422227755e-07,
+          "share_of_gross_positive_pct": 6.117350619742774
+        },
+        {
+          "dim": 3,
+          "group": "joint_pos",
+          "target_std": 0.11254601180553436,
+          "delta_norm": 0.000912635111844258,
+          "contrib_raw": 3.853329421332129e-07,
+          "share_of_gross_positive_pct": 5.852229586754081
+        },
+        {
+          "dim": 9,
+          "group": "joint_vel",
+          "target_std": 0.13682280480861664,
+          "delta_norm": 0.0003599158541051188,
+          "contrib_raw": 2.2459325060385798e-07,
+          "share_of_gross_positive_pct": 3.411001558529564
+        },
+        {
+          "dim": 11,
+          "group": "joint_vel",
+          "target_std": 0.10396015644073486,
+          "delta_norm": 0.0005903767832071069,
+          "contrib_raw": 2.1268745000759177e-07,
+          "share_of_gross_positive_pct": 3.230182659118218
+        },
+        {
+          "dim": 12,
+          "group": "joint_vel",
+          "target_std": 0.02974420227110386,
+          "delta_norm": 0.006832777741651835,
+          "contrib_raw": 2.0150261704548844e-07,
+          "share_of_gross_positive_pct": 3.060313428573443
+        }
+      ],
+      "environment_concentration": {
+        "top3_env_raw_mse_share_pct": 29.809697769048324,
+        "top3_env_norm_mse_share_pct": 20.67995993361801,
+        "top3_raw_env_ids": [
+          "ep_083",
+          "ep_047",
+          "ep_058"
+        ],
+        "top3_norm_env_ids": [
+          "ep_058",
+          "ep_106",
+          "ep_009"
+        ],
+        "corr_env_target_var_raw_vs_raw_mse": 0.5434782608695652,
+        "corr_env_target_var_norm_vs_norm_mse": 0.5834782608695652,
+        "all_n_equal": true,
+        "n_per_env": 148
+      },
+      "per_sample_decomposition": {
+        "status": "BLOCKED",
+        "reason": "No per-transition predictions or signed errors are stored in evaluation.json/CSV; the only per-sample quantity was explicitly dropped by jsonable_metrics(). Per-sample target-variance weighting and per-sample error attribution therefore cannot be computed without re-running inference, which this task forbids."
+      }
+    },
+    "head_da740d0_left_padded": {
+      "raw_identity_max_abs_error_a": 4.336808689942018e-19,
+      "raw_identity_max_abs_error_b": 4.336808689942018e-19,
+      "total_delta_norm": 0.0013663779650106378,
+      "total_delta_raw": 1.9967034230689542e-05,
+      "actual_raw_delta": 1.996703423068943e-05,
+      "sum_contrib_raw_minus_actual": 1.1180834903756764e-19,
+      "n_dims_norm_positive": 21,
+      "n_dims_norm_negative": 9,
+      "per_dim_direction_reversal_count": 0,
+      "per_dim_direction_note": "Raw and normalized per-dimension changes have the same sign because raw MSE_d = target_std_d^2 * normalized MSE_d. The aggregate reversal is a weighting phenomenon, not a per-dimension sign flip.",
+      "gross_positive_raw_contrib": 3.014662072318879e-05,
+      "gross_negative_raw_contrib": -1.0179586492499248e-05,
+      "top3_negative_raw_share_pct": 97.31354896117394,
+      "top5_negative_raw_share_pct": 99.58980243991839,
+      "n_negative_dims_for_90pct_of_negative": 3,
+      "groups": {
+        "state_dims_0_24": {
+          "dims": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "mse_norm_a": 0.1000488766026001,
+          "mse_norm_b": 0.09844889018482339,
+          "gain_norm": 0.0015999864177767137,
+          "gain_norm_pct": 1.5992047808112346,
+          "mse_raw_a": 0.000185316384596259,
+          "mse_raw_b": 0.0001936098241159059,
+          "gain_raw": -8.293439519646925e-06,
+          "gain_raw_pct": -4.475286703717803,
+          "contrib_norm_to_total": 0.001279989134221371,
+          "contrib_raw_to_total": -6.63475161571754e-06
+        },
+        "action_ema_dims_24_30": {
+          "dims": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "mse_norm_a": 0.011476131449036501,
+          "mse_norm_b": 0.011044187295090187,
+          "gain_norm": 0.0004319441539463141,
+          "gain_norm_pct": 3.7638480864784687,
+          "mse_raw_a": 0.001779294959285688,
+          "mse_raw_b": 0.0016462860300536526,
+          "gain_raw": 0.0001330089292320355,
+          "gain_raw_pct": 7.47537267713235,
+          "contrib_norm_to_total": 8.638883078926282e-05,
+          "contrib_raw_to_total": 2.66017858464071e-05
+        },
+        "all_dims_0_30": {
+          "dims": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "mse_norm_a": 0.08233432757188738,
+          "mse_norm_b": 0.08096794960687674,
+          "gain_norm": 0.0013663779650106428,
+          "gain_norm_pct": 1.659548338228228,
+          "mse_raw_a": 0.0005041120995341447,
+          "mse_raw_b": 0.0004841450653034553,
+          "gain_raw": 1.996703423068943e-05,
+          "gain_raw_pct": 3.960832173863943,
+          "contrib_norm_to_total": 0.0013663779650106428,
+          "contrib_raw_to_total": 1.996703423068943e-05
+        }
+      },
+      "top_negative_raw_contributors": [
+        {
+          "dim": 6,
+          "group": "joint_pos",
+          "target_std": 0.49100443720817566,
+          "delta_norm": -0.0008342438845339185,
+          "contrib_raw": -6.704132834222789e-06,
+          "share_of_gross_negative_pct": 65.8585969004014
+        },
+        {
+          "dim": 15,
+          "group": "fingertip_quat",
+          "target_std": 0.2342360019683838,
+          "delta_norm": -0.001219917292476563,
+          "contrib_raw": -2.2310865920468424e-06,
+          "share_of_gross_negative_pct": 21.91726150851807
+        },
+        {
+          "dim": 26,
+          "group": "prev_action_ema",
+          "target_std": 0.1257537454366684,
+          "delta_norm": -0.0018418436513371033,
+          "contrib_raw": -9.708974591536722e-07,
+          "share_of_gross_negative_pct": 9.537690552254462
+        },
+        {
+          "dim": 27,
+          "group": "prev_action_ema",
+          "target_std": 0.4710908532142639,
+          "delta_norm": -2.365327600644708e-05,
+          "contrib_raw": -1.749763644441266e-07,
+          "share_of_gross_negative_pct": 1.71889461888316
+        },
+        {
+          "dim": 11,
+          "group": "joint_vel",
+          "target_std": 0.10396015644073486,
+          "delta_norm": -0.00015748980740661056,
+          "contrib_raw": -5.673682721318693e-08,
+          "share_of_gross_negative_pct": 0.5573588598612825
+        },
+        {
+          "dim": 0,
+          "group": "joint_pos",
+          "target_std": 0.03190821781754494,
+          "delta_norm": -0.0010564404595112507,
+          "contrib_raw": -3.5853277855224056e-08,
+          "share_of_gross_negative_pct": 0.3522076056983481
+        },
+        {
+          "dim": 19,
+          "group": "ee_linvel",
+          "target_std": 0.00541191129013896,
+          "delta_norm": -0.005374012222873953,
+          "contrib_raw": -5.24660940668644e-09,
+          "share_of_gross_negative_pct": 0.05154049637038169
+        },
+        {
+          "dim": 18,
+          "group": "ee_linvel",
+          "target_std": 0.005686854012310505,
+          "delta_norm": -0.0005568442330090573,
+          "contrib_raw": -6.002838104627946e-10,
+          "share_of_gross_negative_pct": 0.005896937079960066
+        }
+      ],
+      "top_positive_raw_contributors": [
+        {
+          "dim": 29,
+          "group": "prev_action_ema",
+          "target_std": 0.5548446774482727,
+          "delta_norm": 0.001002108238847603,
+          "contrib_raw": 1.0283388097908685e-05,
+          "share_of_gross_positive_pct": 34.11124647214173
+        },
+        {
+          "dim": 25,
+          "group": "prev_action_ema",
+          "target_std": 0.4115139842033386,
+          "delta_norm": 0.0017094371298625559,
+          "contrib_raw": 9.649416989275844e-06,
+          "share_of_gross_positive_pct": 32.0082873562459
+        },
+        {
+          "dim": 24,
+          "group": "prev_action_ema",
+          "target_std": 0.41977816820144653,
+          "delta_norm": 0.0010030195096651182,
+          "contrib_raw": 5.891526316684623e-06,
+          "share_of_gross_positive_pct": 19.5429078793991
+        },
+        {
+          "dim": 28,
+          "group": "prev_action_ema",
+          "target_std": 0.2787473499774933,
+          "delta_norm": 0.0007425969726461562,
+          "contrib_raw": 1.923328266135696e-06,
+          "share_of_gross_positive_pct": 6.379913303703295
+        },
+        {
+          "dim": 23,
+          "group": "ee_angvel",
+          "target_std": 0.1470283716917038,
+          "delta_norm": 0.0009706050983864884,
+          "contrib_raw": 6.993967479552856e-07,
+          "share_of_gross_positive_pct": 2.3199839025981093
+        },
+        {
+          "dim": 5,
+          "group": "joint_pos",
+          "target_std": 0.06824479252099991,
+          "delta_norm": 0.003187626880320718,
+          "contrib_raw": 4.948633163300031e-07,
+          "share_of_gross_positive_pct": 1.6415216845493865
+        },
+        {
+          "dim": 1,
+          "group": "joint_pos",
+          "target_std": 0.09657181799411774,
+          "delta_norm": 0.0008805461995693206,
+          "contrib_raw": 2.737358675855239e-07,
+          "share_of_gross_positive_pct": 0.9080150976091532
+        },
+        {
+          "dim": 12,
+          "group": "joint_vel",
+          "target_std": 0.02974420227110386,
+          "delta_norm": 0.006226357713575603,
+          "contrib_raw": 1.8361893528290585e-07,
+          "share_of_gross_positive_pct": 0.609086295173595
+        }
+      ],
+      "environment_concentration": {
+        "top3_env_raw_mse_share_pct": 36.371982740555914,
+        "top3_env_norm_mse_share_pct": 20.63672264084953,
+        "top3_raw_env_ids": [
+          "ep_047",
+          "ep_083",
+          "ep_058"
+        ],
+        "top3_norm_env_ids": [
+          "ep_058",
+          "ep_009",
+          "ep_106"
+        ],
+        "corr_env_target_var_raw_vs_raw_mse": 0.5895652173913043,
+        "corr_env_target_var_norm_vs_norm_mse": 0.568695652173913,
+        "all_n_equal": true,
+        "n_per_env": 148
+      },
+      "per_sample_decomposition": {
+        "status": "BLOCKED",
+        "reason": "No per-transition predictions or signed errors are stored in evaluation.json/CSV; the only per-sample quantity was explicitly dropped by jsonable_metrics(). Per-sample target-variance weighting and per-sample error attribution therefore cannot be computed without re-running inference, which this task forbids."
+      }
+    }
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "analysis": "T2.2.4 deep analysis verification",
+  "overall": "PASS",
+  "n_checks": 29,
+  "n_pass": 29,
+  "n_fail": 0,
+  "checks": [
+    {
+      "check": "brief_normalized_gain_matches_b1d14fb",
+      "status": "PASS",
+      "detail": 1.4289955985864409
+    },
+    {
+      "check": "brief_raw_gain_matches_b1d14fb",
+      "status": "PASS",
+      "detail": -12.244661611174
+    },
+    {
+      "check": "brief_masks_identical_true_for_b1d14fb",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "check": "head_is_a_different_run",
+      "status": "PASS",
+      "detail": {
+        "normalized_gain_pct": 1.6595483382282203,
+        "raw_gain_pct": 3.960832173863966,
+        "masks_identical": false
+      }
+    },
+    {
+      "check": "bootstrap_crosscheck_b1d14fb_mask_identical",
+      "status": "PASS",
+      "detail": {
+        "normalized_gain_pct_diff": 0.0,
+        "normalized_ci_low_diff": 0.0,
+        "raw_gain_pct_diff": 0.0,
+        "raw_ci_low_diff": 0.0,
+        "pass": true
+      }
+    },
+    {
+      "check": "bootstrap_crosscheck_head_da740d0_left_padded",
+      "status": "PASS",
+      "detail": {
+        "normalized_gain_pct_diff": 0.0,
+        "normalized_ci_low_diff": 0.0,
+        "raw_gain_pct_diff": 0.0,
+        "raw_ci_low_diff": 0.0,
+        "pass": true
+      }
+    },
+    {
+      "check": "raw_identity_b1d14fb_mask_identical",
+      "status": "PASS",
+      "detail": 8.673617379884035e-19
+    },
+    {
+      "check": "no_per_dim_sign_reversal_b1d14fb_mask_identical",
+      "status": "PASS",
+      "detail": 0
+    },
+    {
+      "check": "raw_identity_head_da740d0_left_padded",
+      "status": "PASS",
+      "detail": 4.336808689942018e-19
+    },
+    {
+      "check": "no_per_dim_sign_reversal_head_da740d0_left_padded",
+      "status": "PASS",
+      "detail": 0
+    },
+    {
+      "check": "old_top_negative_dims_are_27_6_25_24_15",
+      "status": "PASS",
+      "detail": [
+        27,
+        6,
+        25,
+        24,
+        15
+      ]
+    },
+    {
+      "check": "old_top3_negative_share_gt_75pct",
+      "status": "PASS",
+      "detail": 79.7711886564268
+    },
+    {
+      "check": "old_top_dims_include_17_and_5",
+      "status": "PASS",
+      "detail": [
+        17,
+        5,
+        16,
+        10,
+        13,
+        3
+      ]
+    },
+    {
+      "check": "old_bottom_dims_include_15_and_6",
+      "status": "PASS",
+      "detail": [
+        27,
+        15,
+        6,
+        24,
+        25,
+        7
+      ]
+    },
+    {
+      "check": "all_environments_have_148_transitions",
+      "status": "PASS",
+      "detail": [
+        148
+      ]
+    },
+    {
+      "check": "offset_is_constant_3mm",
+      "status": "PASS",
+      "detail": [
+        3.0
+      ]
+    },
+    {
+      "check": "old_seed_main_effect_detected",
+      "status": "PASS",
+      "detail": 0.0021710973487660077
+    },
+    {
+      "check": "head_seed_main_effect_not_detected",
+      "status": "PASS",
+      "detail": 0.18735617850270647
+    },
+    {
+      "check": "seed_level_ci_includes_zero_b1d14fb_mask_identical",
+      "status": "PASS",
+      "detail": [
+        -6.705154156462258,
+        9.463036288209711
+      ]
+    },
+    {
+      "check": "seed_level_ci_includes_zero_head_da740d0_left_padded",
+      "status": "PASS",
+      "detail": [
+        -2.4653530324135087,
+        5.7712883001728486
+      ]
+    },
+    {
+      "check": "old_best_checkpoint_train_val_ratio_near_one",
+      "status": "PASS",
+      "detail": 1.0120381270718801
+    },
+    {
+      "check": "old_drop_top3_removes_gain",
+      "status": "PASS",
+      "detail": 0.07257760282187131
+    },
+    {
+      "check": "old_all_loo_cis_include_zero",
+      "status": "PASS",
+      "detail": 0
+    },
+    {
+      "check": "sample_weight_equals_equal_b1d14fb_mask_identical",
+      "status": "PASS",
+      "detail": 3.352873534367973e-14
+    },
+    {
+      "check": "sample_weight_equals_equal_head_da740d0_left_padded",
+      "status": "PASS",
+      "detail": -3.3306690738754696e-14
+    },
+    {
+      "check": "t223_gain_is_7_46",
+      "status": "PASS",
+      "detail": 7.460666941150385
+    },
+    {
+      "check": "t223_group_drop_sums_to_total_gain_loss",
+      "status": "PASS",
+      "detail": 0.005037117013417134
+    },
+    {
+      "check": "t223_b_worse_is_majority_of_drop",
+      "status": "PASS",
+      "detail": 79.44497963365713
+    },
+    {
+      "check": "no_per_sample_predictions_in_artifacts",
+      "status": "PASS",
+      "detail": []
+    }
+  ]
+}

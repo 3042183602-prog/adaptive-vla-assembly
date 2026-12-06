@@ -1,0 +1,247 @@
+{
+  "method": {
+    "anova": "two-way additive seed + environment decomposition on per-environment d=A-B",
+    "interaction_note": "one cell per seed x environment, interaction confounded with residual",
+    "power": "normal approximation; variance components from 3 seeds x 24 environments"
+  },
+  "runs": {
+    "b1d14fb_mask_identical": {
+      "per_seed": [
+        {
+          "seed": 0,
+          "gain_abs": 0.0026620257536929827,
+          "gain_pct_of_a": 3.1654221153503284,
+          "ci95_abs": [
+            0.0003172247137537643,
+            0.004999897183092932
+          ],
+          "n_b_better": 16
+        },
+        {
+          "seed": 1,
+          "gain_abs": 0.0027653570481300936,
+          "gain_pct_of_a": 3.348696027405491,
+          "ci95_abs": [
+            4.037492440647553e-05,
+            0.005630557750057894
+          ],
+          "n_b_better": 17
+        },
+        {
+          "seed": 2,
+          "gain_abs": -0.0019021740972240888,
+          "gain_pct_of_a": -2.37729494513464,
+          "ci95_abs": [
+            -0.0041539632863975915,
+            0.00019481171102986802
+          ],
+          "n_b_better": 7
+        }
+      ],
+      "two_way": {
+        "S": 3,
+        "E": 24,
+        "grand_mean": 0.0011750695681996624,
+        "SS_seed": 0.00034102755702698236,
+        "SS_environment": 0.0015804095615547726,
+        "SS_residual_or_interaction": 0.0011160770636430939,
+        "df_seed": 2,
+        "df_environment": 23,
+        "df_residual": 46,
+        "MS_seed": 0.00017051377851349118,
+        "MS_environment": 6.871345919803359e-05,
+        "MS_residual": 2.4262544861806388e-05,
+        "F_seed": 7.027860411374676,
+        "p_seed": 0.0021710973487660077,
+        "F_environment": 2.8320796350675046,
+        "p_environment": 0.0013122479244195105,
+        "partial_eta2_seed": 0.23404466102794638,
+        "partial_eta2_environment": 0.5860995366290027,
+        "variance_components": {
+          "seed": 6.093801402153533e-06,
+          "environment": 1.4816971445409068e-05,
+          "seed_x_environment_plus_noise": 2.4262544861806388e-05
+        },
+        "variance_component_shares": {
+          "seed": 0.13489824770806402,
+          "environment": 0.32800272808689485,
+          "seed_x_environment_plus_noise": 0.5370990242050412
+        },
+        "note": "One observation per seed x environment cell, so the seed x environment interaction is not separable from residual noise; the last component is labelled accordingly."
+      },
+      "friedman": {
+        "statistic": 9.75,
+        "p": 0.007635094218859962
+      },
+      "seed_main_effect_permutation_p": 0.0017998200179982,
+      "seed_main_effect_permutation": {
+        "n_permutations": 10000,
+        "seed": 20260702,
+        "statistic": "between-seed sum of squares of per-environment d"
+      },
+      "seed_level_ci95_pct": {
+        "mean_pct": 1.3789410658737264,
+        "sd_pct": 3.2542862596131634,
+        "se_pct": 1.8788630480077604,
+        "t_crit_df2": 4.302652729749462,
+        "ci95_pct": [
+          -6.705154156462258,
+          9.463036288209711
+        ],
+        "note": "This is the CI over training seeds (n=3), not the environment-level bootstrap CI. The primary environment-level CI conditions on these three trained models."
+      },
+      "simple_power_approximations": {
+        "sd_of_per_seed_gain_pct": 3.2542862596131634,
+        "required_seeds_for_1.43pct_two_sided_80pct": 40.648741542001915,
+        "sd_of_environment_mean_d": 0.004785863182263418,
+        "required_environments_for_1.43pct_two_sided_80pct": 130.01419804007475
+      },
+      "power_analysis": {
+        "effect_absolute": 0.001175895492041903,
+        "effect_pct_of_mean_a": 1.43,
+        "z_alpha_2sided_plus_power80": 2.8015852181129683,
+        "se_current_design": 0.0017278948851200025,
+        "power_current_design_normal_approx": 0.10451245962564736,
+        "seed_component_floor_with_E24": 0.0007857313894195517,
+        "env_component_floor_with_S3": 0.0014252252975821575,
+        "required_seeds_with_E24": null,
+        "required_environments_with_S3": null,
+        "joint_minimal_grid_S_E": {
+          "S": 71,
+          "E": 168,
+          "total_runs": 11928,
+          "power": 0.8002471554566712
+        },
+        "note": "Normal-approximation power calculation using variance components estimated from only 3 seeds and 24 environments. It is an approximation/HYPOTHESIS, not a guarantee. If required_seeds or required_environments is null, the effect is below the noise floor of the fixed other factor at 80% power even with an unbounded number of the varying factor."
+      },
+      "practical_significance": {
+        "seed_gain_range_pct": [
+          -2.37729494513464,
+          3.348696027405491
+        ],
+        "seed_gain_span_pct_points": 5.7259909725401315,
+        "sign_stable_across_seeds": false,
+        "note": "A positive pooled mean with a negative seed is not a stable effect; the seed span is larger than the pooled 1.43% effect."
+      }
+    },
+    "head_da740d0_left_padded": {
+      "per_seed": [
+        {
+          "seed": 0,
+          "gain_abs": 0.0019244722611463257,
+          "gain_pct_of_a": 2.3119641666763506,
+          "ci95_abs": [
+            -0.000682520952996317,
+            0.004684575754511962
+          ],
+          "n_b_better": 14
+        },
+        {
+          "seed": 1,
+          "gain_abs": 0.002364939233886938,
+          "gain_pct_of_a": 2.8799878878837957,
+          "ci95_abs": [
+            -0.00048786020431070167,
+            0.005386663052926169
+          ],
+          "n_b_better": 17
+        },
+        {
+          "seed": 2,
+          "gain_abs": -0.00019027760000135097,
+          "gain_pct_of_a": -0.23304915292113582,
+          "ci95_abs": [
+            -0.0025956857793076947,
+            0.002431529040191159
+          ],
+          "n_b_better": 10
+        }
+      ],
+      "two_way": {
+        "S": 3,
+        "E": 24,
+        "grand_mean": 0.0013663779650106378,
+        "SS_seed": 8.956248957988391e-05,
+        "SS_environment": 0.002127854509276849,
+        "SS_residual_or_interaction": 0.0011857636071234837,
+        "df_seed": 2,
+        "df_environment": 23,
+        "df_residual": 46,
+        "MS_seed": 4.4781244789941955e-05,
+        "MS_environment": 9.251541344681954e-05,
+        "MS_residual": 2.5777469720075733e-05,
+        "F_seed": 1.737224222401701,
+        "p_seed": 0.18735617850270647,
+        "F_environment": 3.589002894832912,
+        "p_environment": 0.00011120689391772935,
+        "partial_eta2_seed": 0.07022712842730729,
+        "partial_eta2_environment": 0.6421544168729955,
+        "variance_components": {
+          "seed": 7.918239612444259e-07,
+          "environment": 2.2245981242247935e-05,
+          "seed_x_environment_plus_noise": 2.5777469720075733e-05
+        },
+        "variance_component_shares": {
+          "seed": 0.016220823553369602,
+          "environment": 0.4557176268510072,
+          "seed_x_environment_plus_noise": 0.5280615495956231
+        },
+        "note": "One observation per seed x environment cell, so the seed x environment interaction is not separable from residual noise; the last component is labelled accordingly."
+      },
+      "friedman": {
+        "statistic": 3.5833333333333144,
+        "p": 0.1666821344779481
+      },
+      "seed_main_effect_permutation_p": 0.18618138186181382,
+      "seed_main_effect_permutation": {
+        "n_permutations": 10000,
+        "seed": 20260702,
+        "statistic": "between-seed sum of squares of per-environment d"
+      },
+      "seed_level_ci95_pct": {
+        "mean_pct": 1.6529676338796702,
+        "sd_pct": 1.6578471663680026,
+        "se_pct": 0.9571585077778246,
+        "t_crit_df2": 4.302652729749462,
+        "ci95_pct": [
+          -2.4653530324135087,
+          5.7712883001728486
+        ],
+        "note": "This is the CI over training seeds (n=3), not the environment-level bootstrap CI. The primary environment-level CI conditions on these three trained models."
+      },
+      "simple_power_approximations": {
+        "sd_of_per_seed_gain_pct": 1.6578471663680026,
+        "required_seeds_for_1.43pct_two_sided_80pct": 10.549322817739602,
+        "sd_of_environment_mean_d": 0.00555323969849491,
+        "required_environments_for_1.43pct_two_sided_80pct": 174.6089710293252
+      },
+      "power_analysis": {
+        "effect_absolute": 0.0011773808842779894,
+        "effect_pct_of_mean_a": 1.43,
+        "z_alpha_2sided_plus_power80": 2.8015852181129683,
+        "se_current_design": 0.0012445391188256408,
+        "power_current_design_normal_approx": 0.15713935376128096,
+        "seed_component_floor_with_E24": 0.0009627647095139538,
+        "env_component_floor_with_S3": 0.0005137522191297959,
+        "required_seeds_with_E24": null,
+        "required_environments_with_S3": null,
+        "joint_minimal_grid_S_E": {
+          "S": 10,
+          "E": 255,
+          "total_runs": 2550,
+          "power": 0.800187761970816
+        },
+        "note": "Normal-approximation power calculation using variance components estimated from only 3 seeds and 24 environments. It is an approximation/HYPOTHESIS, not a guarantee. If required_seeds or required_environments is null, the effect is below the noise floor of the fixed other factor at 80% power even with an unbounded number of the varying factor."
+      },
+      "practical_significance": {
+        "seed_gain_range_pct": [
+          -0.23304915292113582,
+          2.8799878878837957
+        ],
+        "seed_gain_span_pct_points": 3.1130370408049313,
+        "sign_stable_across_seeds": false,
+        "note": "A positive pooled mean with a negative seed is not a stable effect; the seed span is larger than the pooled 1.43% effect."
+      }
+    }
+  }
+}

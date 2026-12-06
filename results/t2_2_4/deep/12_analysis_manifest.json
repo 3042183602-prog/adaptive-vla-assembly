@@ -1,0 +1,67 @@
+{
+  "analysis": "T2.2.4 deep attribution",
+  "command": "python3 experiments/pi05_belief_adapt/t2_2_4_matched/deep_analysis/run_deep_analysis.py",
+  "versions": {
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "numpy": "2.5.1",
+    "scipy": "1.18.0",
+    "pandas": "3.0.3"
+  },
+  "no_retraining": true,
+  "no_reinference": true,
+  "no_checkpoint_loaded": true,
+  "input_runs": {
+    "b1d14fb_mask_identical": {
+      "commit": "b1d14fb",
+      "label": "T2.2.4 as cited in the task brief (mask-identical construction, commit b1d14fb)"
+    },
+    "head_da740d0_left_padded": {
+      "commit": "da740d0",
+      "label": "T2.2.4 at HEAD (left-padded B, current token always at index 32, commit da740d0)"
+    }
+  },
+  "statistics": {
+    "primary_unit": "environment (24 test environments), paired A/B",
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20260702,
+    "permutation_resamples": 10000,
+    "permutation_seed": 20260702,
+    "ci": "percentile 95% (2.5, 97.5)",
+    "multiple_testing": "Benjamini-Hochberg within each run for environment correlates"
+  },
+  "status_by_question": {
+    "q1_reproduction": {
+      "status": "PASS",
+      "blocked": "exact causal isolation (no retrain)"
+    },
+    "q2_error_decomposition": {
+      "status": "PASS",
+      "blocked": "per-sample decomposition (no per-transition errors)"
+    },
+    "q3_dimensions": {
+      "status": "PASS",
+      "blocked": "bias and correlation (no predictions/signed errors)"
+    },
+    "q4_environment": {
+      "status": "PASS",
+      "hypothesis": "causal attribution"
+    },
+    "q5_seed_variance": {
+      "status": "PASS",
+      "hypothesis": "power approximation"
+    },
+    "q6_train_val": {
+      "status": "PASS"
+    },
+    "q7_loo_weighting": {
+      "status": "PASS",
+      "blocked": "per-transition sample weighting"
+    }
+  },
+  "metadata_limitations": [
+    "current evaluation.json does not store per-transition predictions or errors",
+    "the task-brief numbers are from b1d14fb; HEAD da740d0 is a different sequence construction",
+    "3 seeds only; variance components and power are approximate",
+    "24 environments only; all have 148 transitions"
+  ]
+}

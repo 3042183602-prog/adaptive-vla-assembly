@@ -1,0 +1,50 @@
+{
+  "method": {
+    "spearman_permutations": 10000,
+    "seed": 20260702,
+    "kendall_permutations": 10000,
+    "multiple_testing": "Benjamini-Hochberg within run"
+  },
+  "runs": {
+    "b1d14fb_mask_identical": {
+      "failure_minus_success_mean_gain_pct": 2.3844185282140473,
+      "failure_mean_gain_pct": 2.696327034295784,
+      "success_mean_gain_pct": 0.3119085060817368,
+      "perm_p_two_sided": 0.32886711328867113,
+      "bootstrap_ci95_difference": [
+        -2.216912504055943,
+        7.017417007109869
+      ],
+      "mann_whitney_p": 0.3958628946276468,
+      "n_failure": 10,
+      "n_success": 14,
+      "source_kruskal_p": 0.5246625421065914,
+      "source_counts": {
+        "zerith/zerith_failure_m3_11_0": 10,
+        "zerith/m3_11_0_test": 8,
+        "zerith/m3_11_0_train": 6
+      },
+      "note": "All tests are environment-level with n=24; binary success is 10 failure vs 14 success. No multiple-testing correction is applied to the binary contrast; it is exploratory."
+    },
+    "head_da740d0_left_padded": {
+      "failure_minus_success_mean_gain_pct": 3.797100303134623,
+      "failure_mean_gain_pct": 3.539092330790042,
+      "success_mean_gain_pct": -0.25800797234458084,
+      "perm_p_two_sided": 0.1563843615638436,
+      "bootstrap_ci95_difference": [
+        -1.0877037824169702,
+        9.086058396683175
+      ],
+      "mann_whitney_p": 0.27869787974070936,
+      "n_failure": 10,
+      "n_success": 14,
+      "source_kruskal_p": 0.4640946935426551,
+      "source_counts": {
+        "zerith/zerith_failure_m3_11_0": 10,
+        "zerith/m3_11_0_test": 8,
+        "zerith/m3_11_0_train": 6
+      },
+      "note": "All tests are environment-level with n=24; binary success is 10 failure vs 14 success. No multiple-testing correction is applied to the binary contrast; it is exploratory."
+    }
+  }
+}

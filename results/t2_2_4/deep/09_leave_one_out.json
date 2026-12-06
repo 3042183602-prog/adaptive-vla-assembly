@@ -1,0 +1,329 @@
+{
+  "method": "environment-level paired bootstrap; 10,000 resamples; seed 20260702",
+  "runs": {
+    "b1d14fb_mask_identical": {
+      "full": {
+        "n_environments": 24,
+        "n_bootstrap_resamples": 10000,
+        "bootstrap_seed": 20260702,
+        "resampling_unit": "environment (24 test environments), paired A/B",
+        "mean_a": 0.08223045398894425,
+        "mean_b": 0.0810553844207446,
+        "mean_improvement_a_minus_b": 0.0011750695681996617,
+        "mean_improvement_pct_of_a": 1.4289955985864409,
+        "ci95_mean_improvement": [
+          -0.0007063952678978953,
+          0.003094796939666299
+        ],
+        "ci95_relative_improvement_pct": [
+          -0.8847549477324965,
+          3.6812353390432944
+        ],
+        "bootstrap_p_one_sided_b_not_better": 0.10968903109689031,
+        "bootstrap_p_two_sided": 0.21937806219378062,
+        "n_environments_b_better": 15,
+        "n_environments_a_better": 9,
+        "fraction_environments_b_better": 0.625,
+        "mean_per_environment_improvement_ratio": 0.013054162261709234,
+        "median_per_environment_improvement_ratio": 0.013274899149887463,
+        "min_per_environment_improvement_ratio": -0.1067292897506066,
+        "max_per_environment_improvement_ratio": 0.13665579387056298
+      },
+      "most_favorable_env": "ep_047",
+      "most_unfavorable_env": "ep_103",
+      "drop_most_favorable": {
+        "dropped": [
+          "ep_047"
+        ],
+        "gain_pct": 0.8566607903478364,
+        "gain_abs": 0.0007022192100138436
+      },
+      "drop_most_unfavorable": {
+        "dropped": [
+          "ep_103"
+        ],
+        "gain_pct": 1.8798521046662922,
+        "gain_abs": 0.001555085470389635
+      },
+      "drop_top3": {
+        "dropped": [
+          "ep_047",
+          "ep_046",
+          "ep_009"
+        ],
+        "gain_pct": 0.07257760282187131,
+        "gain_abs": 5.756504089221769e-05
+      },
+      "drop_top4": {
+        "dropped": [
+          "ep_047",
+          "ep_046",
+          "ep_009",
+          "ep_083"
+        ],
+        "gain_pct": -0.37465381617274096,
+        "gain_abs": -0.00028948710721189567
+      },
+      "loo_gain_pct_min": 0.8566607903478364,
+      "loo_gain_pct_max": 1.8971204991251875,
+      "loo_gain_pct_median": 1.434860226006486,
+      "n_loo_ci_excludes_zero": 0,
+      "n_loo_positive_point": 24,
+      "finding": "The pooled gain is not robust to dropping one environment; it is concentrated in the top few positive environments. See drop_top1..top4.",
+      "all_drops": {
+        "drop_top1": {
+          "dropped": [
+            "ep_047"
+          ],
+          "gain_pct": 0.8566607903478364,
+          "gain_abs": 0.0007022192100138436
+        },
+        "drop_bottom1": {
+          "dropped": [
+            "ep_103"
+          ],
+          "gain_pct": 1.8798521046662922,
+          "gain_abs": 0.001555085470389635
+        },
+        "drop_top2": {
+          "dropped": [
+            "ep_047",
+            "ep_046"
+          ],
+          "gain_pct": 0.479493020926328,
+          "gain_abs": 0.0003899499993404689
+        },
+        "drop_bottom2": {
+          "dropped": [
+            "ep_103",
+            "ep_117"
+          ],
+          "gain_pct": 2.3886299737544805,
+          "gain_abs": 0.0019682198433895724
+        },
+        "drop_top3": {
+          "dropped": [
+            "ep_047",
+            "ep_046",
+            "ep_009"
+          ],
+          "gain_pct": 0.07257760282187131,
+          "gain_abs": 5.756504089221769e-05
+        },
+        "drop_bottom3": {
+          "dropped": [
+            "ep_103",
+            "ep_117",
+            "ep_021"
+          ],
+          "gain_pct": 2.7532874412897175,
+          "gain_abs": 0.002273402562484568
+        },
+        "drop_top4": {
+          "dropped": [
+            "ep_047",
+            "ep_046",
+            "ep_009",
+            "ep_083"
+          ],
+          "gain_pct": -0.37465381617274096,
+          "gain_abs": -0.00028948710721189567
+        },
+        "drop_bottom4": {
+          "dropped": [
+            "ep_103",
+            "ep_117",
+            "ep_021",
+            "ep_039"
+          ],
+          "gain_pct": 3.1029630107954556,
+          "gain_abs": 0.002588181460979829
+        },
+        "drop_top5": {
+          "dropped": [
+            "ep_047",
+            "ep_046",
+            "ep_009",
+            "ep_083",
+            "ep_105"
+          ],
+          "gain_pct": -0.8529572241001588,
+          "gain_abs": -0.0006621759925487116
+        },
+        "drop_bottom5": {
+          "dropped": [
+            "ep_103",
+            "ep_117",
+            "ep_021",
+            "ep_039",
+            "ep_088"
+          ],
+          "gain_pct": 3.477774692096387,
+          "gain_abs": 0.0029087989012073546
+        }
+      }
+    },
+    "head_da740d0_left_padded": {
+      "full": {
+        "n_environments": 24,
+        "n_bootstrap_resamples": 10000,
+        "bootstrap_seed": 20260702,
+        "resampling_unit": "environment (24 test environments), paired A/B",
+        "mean_a": 0.0823343275718874,
+        "mean_b": 0.08096794960687674,
+        "mean_improvement_a_minus_b": 0.0013663779650106367,
+        "mean_improvement_pct_of_a": 1.6595483382282203,
+        "ci95_mean_improvement": [
+          -0.0006602733076719942,
+          0.00367159195011861
+        ],
+        "ci95_relative_improvement_pct": [
+          -0.8474640805154304,
+          4.353582108434274
+        ],
+        "bootstrap_p_one_sided_b_not_better": 0.10058994100589941,
+        "bootstrap_p_two_sided": 0.20117988201179882,
+        "n_environments_b_better": 15,
+        "n_environments_a_better": 9,
+        "fraction_environments_b_better": 0.625,
+        "mean_per_environment_improvement_ratio": 0.013241171539615121,
+        "median_per_environment_improvement_ratio": 0.020719178821610052,
+        "min_per_environment_improvement_ratio": -0.07436135193055889,
+        "max_per_environment_improvement_ratio": 0.2024206239138512
+      },
+      "most_favorable_env": "ep_047",
+      "most_unfavorable_env": "ep_117",
+      "drop_most_favorable": {
+        "dropped": [
+          "ep_047"
+        ],
+        "gain_pct": 0.712039941829231,
+        "gain_abs": 0.0005820635880020602
+      },
+      "drop_most_unfavorable": {
+        "dropped": [
+          "ep_117"
+        ],
+        "gain_pct": 2.068204973761644,
+        "gain_abs": 0.0016950085397791804
+      },
+      "drop_top3": {
+        "dropped": [
+          "ep_047",
+          "ep_009",
+          "ep_105"
+        ],
+        "gain_pct": -0.09630867808264072,
+        "gain_abs": -7.730337711807599e-05
+      },
+      "drop_top4": {
+        "dropped": [
+          "ep_047",
+          "ep_009",
+          "ep_105",
+          "ep_081"
+        ],
+        "gain_pct": -0.43915266879747294,
+        "gain_abs": -0.0003536327372000162
+      },
+      "loo_gain_pct_min": 0.712039941829231,
+      "loo_gain_pct_max": 2.068204973761644,
+      "loo_gain_pct_median": 1.6394790147397529,
+      "n_loo_ci_excludes_zero": 0,
+      "n_loo_positive_point": 24,
+      "finding": "The pooled gain is not robust to dropping one environment; it is concentrated in the top few positive environments. See drop_top1..top4.",
+      "all_drops": {
+        "drop_top1": {
+          "dropped": [
+            "ep_047"
+          ],
+          "gain_pct": 0.712039941829231,
+          "gain_abs": 0.0005820635880020602
+        },
+        "drop_bottom1": {
+          "dropped": [
+            "ep_117"
+          ],
+          "gain_pct": 2.068204973761644,
+          "gain_abs": 0.0016950085397791804
+        },
+        "drop_top2": {
+          "dropped": [
+            "ep_047",
+            "ep_009"
+          ],
+          "gain_pct": 0.31355131738255987,
+          "gain_abs": 0.00025029968215868706
+        },
+        "drop_bottom2": {
+          "dropped": [
+            "ep_117",
+            "ep_021"
+          ],
+          "gain_pct": 2.4755124165129834,
+          "gain_abs": 0.0020338770464959
+        },
+        "drop_top3": {
+          "dropped": [
+            "ep_047",
+            "ep_009",
+            "ep_105"
+          ],
+          "gain_pct": -0.09630867808264072,
+          "gain_abs": -7.730337711807599e-05
+        },
+        "drop_bottom3": {
+          "dropped": [
+            "ep_117",
+            "ep_021",
+            "ep_103"
+          ],
+          "gain_pct": 2.8498417024658944,
+          "gain_abs": 0.0023527850250067827
+        },
+        "drop_top4": {
+          "dropped": [
+            "ep_047",
+            "ep_009",
+            "ep_105",
+            "ep_081"
+          ],
+          "gain_pct": -0.43915266879747294,
+          "gain_abs": -0.0003536327372000162
+        },
+        "drop_bottom4": {
+          "dropped": [
+            "ep_117",
+            "ep_021",
+            "ep_103",
+            "ep_039"
+          ],
+          "gain_pct": 3.23563706243115,
+          "gain_abs": 0.002698975318366478
+        },
+        "drop_top5": {
+          "dropped": [
+            "ep_047",
+            "ep_009",
+            "ep_105",
+            "ep_081",
+            "ep_083"
+          ],
+          "gain_pct": -0.7999272283351422,
+          "gain_abs": -0.00062845542178562
+        },
+        "drop_bottom5": {
+          "dropped": [
+            "ep_117",
+            "ep_021",
+            "ep_103",
+            "ep_039",
+            "ep_088"
+          ],
+          "gain_pct": 3.6354186772681216,
+          "gain_abs": 0.003040426320007566
+        }
+      }
+    }
+  }
+}
