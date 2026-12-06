@@ -1,0 +1,52 @@
+{
+ "stage": "T2.1.4",
+ "kind": "frozen_contact_threshold",
+ "frozen": true,
+ "event_threshold_n": 0.04,
+ "classify_threshold_deg": 15.0,
+ "basis": {
+  "formula": "event_threshold_n = max(floor, 10*max_zero_force, 100*max_episode_std, 10*sensor_force_threshold, K_servo*settle_q_p2p)",
+  "terms_n": {
+   "floor_n": 1e-06,
+   "ten_times_max_zero_force_n": 0.0,
+   "hundred_times_max_episode_std_n": 0.0,
+   "ten_times_sensor_resolution_n": 1e-08,
+   "servo_resolution_n": 0.04
+  },
+  "dominant_term": "servo_resolution_n",
+  "n_zero_samples": 540,
+  "zero_force_max_n": 0.0,
+  "zero_force_std_n": 0.0,
+  "max_episode_std_n": 0.0,
+  "max_episode_max_n": 0.0,
+  "sensor_force_threshold_n": 1e-09,
+  "servo": {
+   "stiffness_n_per_m": 80000.0,
+   "damping_ns_per_m": 100.0,
+   "settle_q_p2p_um": 0.5,
+   "settle_q_p2p_m": 5e-07,
+   "rationale": "the force equivalent of the joint-position tolerance that the settling criterion requires; a smaller force cannot be told apart from the servo's own position quantisation"
+  },
+  "source": "zero-offset episodes only; no nonzero-offset result was consulted",
+  "frozen_unix": 1796558395.4693308,
+  "frozen_utc": "2026-12-06T11:59:55Z",
+  "margin_note": "expected smallest physical contact in this matrix: 10 um interference on the loose level -> K*10um = 0.8 N, i.e. >= 20x the frozen threshold"
+ },
+ "inputs_zero_offset_files": {
+  "tight": {
+   "file": "zero_tight_run1.json",
+   "sha256": "1ba0acef0bb8608abff3eca7fa31b9370ac2f29bd8d8cc18e6c643ce36c9707d"
+  },
+  "nominal": {
+   "file": "zero_nominal_run1.json",
+   "sha256": "701be1a73e50811babdc6def70481e487aa03aa3bd7efa7cdb547de0cdd1fa15"
+  },
+  "loose": {
+   "file": "zero_loose_run1.json",
+   "sha256": "7855f3fe1e2c0b927375b6d3e111781c27fabe63dbf40275d3b312c341e1336e"
+  }
+ },
+ "frozen_unix": 1796558395.4693308,
+ "frozen_utc": "2026-12-06T11:59:55Z",
+ "statement": "This threshold was derived from zero-offset noise and sensor resolution before any nonzero-offset sweep was run. It is not changed afterwards."
+}

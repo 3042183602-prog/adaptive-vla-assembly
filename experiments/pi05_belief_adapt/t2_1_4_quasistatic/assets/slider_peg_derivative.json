@@ -1,0 +1,83 @@
+{
+ "kind": "t2_1_4_slider_peg_derivative",
+ "source_derived_peg": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/derived_exact/factory_peg_8mm_convex.usd",
+ "source_derived_peg_sha256": "bca959355d03eec0baa7ab588d2e0eccf5b1919017c774a9af6686cdcf2dcee9",
+ "frozen_factory_peg": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_peg_8mm.usd",
+ "frozen_factory_peg_sha256": "b5040c8c639f3dc0731adfb6022c0d63383b7550354e413dc24e7417b600869d",
+ "derived": "/home/student4/experiments/pi05_belief_adapt/t2_1_4_quasistatic/assets/factory_peg_8mm_slider.usd",
+ "derived_sha256": "1562e4095fbc38ac022d16304d11be6cba9e876f2a7a07ab0361e5227c8b0992",
+ "geometry": {
+  "n_points": 1154,
+  "n_faces": 1152,
+  "points_faces_sha256": "15b7a35b2b00934f069716d8a63025b620a5cb15c8e6e12b7bbf418f09678dfa"
+ },
+ "hole_frame": {
+  "pos_w": [
+   0.568482697,
+   -0.018136233,
+   0.079850815
+  ],
+  "quat_xyzw": [
+   0.0,
+   0.0,
+   0.112951204,
+   -0.993600607
+  ],
+  "a_h": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "radial_e1_world": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "radial_e1_base_frame": [
+   0.974484047531018,
+   0.22445676890565014,
+   0.0
+  ],
+  "joint_frame_quat_wxyz": [
+   0.9936005473136902,
+   0.0,
+   0.0,
+   0.11295121163129807
+  ]
+ },
+ "servo": {
+  "type": "prismatic constraint joint + implicit position drive",
+  "stiffness_n_per_m": 80000.0,
+  "damping_ns_per_m": 200.0,
+  "max_force_n": 1000000.0,
+  "joint_limits_m": [
+   -0.0001,
+   0.0005
+  ],
+  "command": "cfg.task.held_asset actuators {slider: ImplicitActuatorCfg} + set_joint_position_target_index"
+ },
+ "checks": {
+  "source_derived_peg_unchanged": true,
+  "frozen_factory_peg_unchanged": true,
+  "mesh_points_faces_unchanged": true,
+  "n_points": 1154,
+  "n_faces": 1152,
+  "peg_has_no_articulation_root": true,
+  "base_is_articulation_root": true,
+  "base_is_rigid_body": true,
+  "joint_is_prismatic": true,
+  "joint_axis": "X",
+  "joint_body0": [
+   "/Root/slider_base"
+  ],
+  "joint_body1": [
+   "/Root/forge_round_peg_8mm"
+  ],
+  "drive_stiffness": 80000.0,
+  "drive_damping": 200.0,
+  "drive_max_force": 1000000.0,
+  "joint_lower_limit": -9.999999747378752e-05,
+  "joint_upper_limit": 0.0005000000237487257
+ },
+ "gate": "PASS"
+}

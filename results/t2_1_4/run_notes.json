@@ -1,0 +1,18 @@
+{
+ "stage": "T2.1.4",
+ "incidents": [
+  {
+   "when_utc": "2026-12-06T12:01:30Z",
+   "what": "first tight sweep attempt aborted with AttributeError: 'function' object has no attribute 'append'",
+   "where": "t214_run.py settle_and_measure: events_sink was a callable but was used as a list",
+   "reachable_only_on": "the sweep path (the zero phase passes events_sink=None, which is why the zero runs had passed)",
+   "effect": "process died during the first ramp hold of env0_tight_ep004; no sweep result file was written",
+   "repair": [
+    "events_sink(ev) when callable, events_sink.append(ev) otherwise",
+    "removed the partially written store episode env0_tight_ep004 (no footer, unregistered transition count)",
+    "relaunched the sweep from scratch; all three zero-offset episodes were untouched"
+   ],
+   "data_kept": "the three zero-offset episodes and the frozen threshold were not recomputed or changed"
+  }
+ ]
+}

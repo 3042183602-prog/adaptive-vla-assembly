@@ -1,0 +1,286 @@
+{
+ "stage": "T2.1.4",
+ "kind": "zero_offset_gate",
+ "tag": "run1",
+ "generated_unix": 1796558401.1992493,
+ "generated_utc": "2026-12-06T12:00:01Z",
+ "criterion": "zero commanded radial offset, fixed 14 mm insertion depth: no wall/bottom/edge contact, no tilt, actual radial offset < 2.0 um, force < frozen threshold, geometry gate PASS",
+ "threshold": {
+  "event_threshold_n": 0.04,
+  "classify_threshold_deg": 15.0,
+  "source_file": "config/contact_threshold.json",
+  "source_file_sha256": "e2a2db2bf980004256e4ae9aad441f2c363b207bb024eb111695ef985acef81c",
+  "frozen_utc": "2026-12-06T11:59:55Z"
+ },
+ "tolerances": {
+  "tilt_tol_deg": 0.5,
+  "radial_tol_um": 2.0
+ },
+ "levels": {
+  "tight": {
+   "file": "/home/student4/results/t2_1_4/zero_tight_run1.json",
+   "file_sha256": "1ba0acef0bb8608abff3eca7fa31b9370ac2f29bd8d8cc18e6c643ce36c9707d",
+   "exists": true,
+   "clearance_um": 20,
+   "measured_clearance_um": 20.000035490651268,
+   "geometry_gate": "PASS",
+   "n_episodes": 3,
+   "episode_ids": [
+    "env0_tight_ep001",
+    "env0_tight_ep002",
+    "env0_tight_ep003"
+   ],
+   "robot_reset_seeds": [
+    1101,
+    1102,
+    1103
+   ],
+   "n_samples": 228,
+   "max_force_n": 0.0,
+   "mean_force_n": 0.0,
+   "max_actual_offset_um": 1.431948478495329e-09,
+   "max_peg_tilt_deg": 0.0,
+   "max_body_speed_um_s": 0.0,
+   "force_wall_normal_component_max_n": 0.0,
+   "contact_class_counts": {
+    "wall": 0,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "checks": {
+    "geometry_gate_pass": true,
+    "measured_clearance_matches_level": true,
+    "insertion_depth_14mm": true,
+    "no_wall_contact": true,
+    "no_bottom_contact": true,
+    "no_edge_contact": true,
+    "no_unspecified_contact_class": true,
+    "no_tilt": true,
+    "actual_radial_error_below_2um": true,
+    "force_below_frozen_threshold": true,
+    "all_holds_settled": true,
+    "three_episodes_present": true
+   },
+   "pass": true,
+   "worst_sample": {
+    "window": "episode_zero",
+    "step_index": 0,
+    "actual_offset_um": 1.431948478495329e-09,
+    "radial_vec_um": [
+     -7.680240193858884e-10,
+     -1.2085592872140912e-09,
+     0.0
+    ],
+    "peg_tilt_deg": 0.0,
+    "force_norm_n": 0.0
+   }
+  },
+  "nominal": {
+   "file": "/home/student4/results/t2_1_4/zero_nominal_run1.json",
+   "file_sha256": "701be1a73e50811babdc6def70481e487aa03aa3bd7efa7cdb547de0cdd1fa15",
+   "exists": true,
+   "clearance_um": 57,
+   "measured_clearance_um": 57.00002003132358,
+   "geometry_gate": "PASS",
+   "n_episodes": 3,
+   "episode_ids": [
+    "env0_nominal_ep001",
+    "env0_nominal_ep002",
+    "env0_nominal_ep003"
+   ],
+   "robot_reset_seeds": [
+    1101,
+    1102,
+    1103
+   ],
+   "n_samples": 228,
+   "max_force_n": 0.0,
+   "mean_force_n": 0.0,
+   "max_actual_offset_um": 3.6852187199103633e-09,
+   "max_peg_tilt_deg": 0.0,
+   "max_body_speed_um_s": 0.0,
+   "force_wall_normal_component_max_n": 0.0,
+   "contact_class_counts": {
+    "wall": 0,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "checks": {
+    "geometry_gate_pass": true,
+    "measured_clearance_matches_level": true,
+    "insertion_depth_14mm": true,
+    "no_wall_contact": true,
+    "no_bottom_contact": true,
+    "no_edge_contact": true,
+    "no_unspecified_contact_class": true,
+    "no_tilt": true,
+    "actual_radial_error_below_2um": true,
+    "force_below_frozen_threshold": true,
+    "all_holds_settled": true,
+    "three_episodes_present": true
+   },
+   "pass": true,
+   "worst_sample": {
+    "window": "episode_zero",
+    "step_index": 0,
+    "actual_offset_um": 3.6852187199103633e-09,
+    "radial_vec_um": [
+     3.351175802371667e-09,
+     1.5331202676816943e-09,
+     0.0
+    ],
+    "peg_tilt_deg": 0.0,
+    "force_norm_n": 0.0
+   }
+  },
+  "loose": {
+   "file": "/home/student4/results/t2_1_4/zero_loose_run1.json",
+   "file_sha256": "7855f3fe1e2c0b927375b6d3e111781c27fabe63dbf40275d3b312c341e1336e",
+   "exists": true,
+   "clearance_um": 150,
+   "measured_clearance_um": 150.00003809057839,
+   "geometry_gate": "PASS",
+   "n_episodes": 3,
+   "episode_ids": [
+    "env0_loose_ep001",
+    "env0_loose_ep002",
+    "env0_loose_ep003"
+   ],
+   "robot_reset_seeds": [
+    1101,
+    1102,
+    1103
+   ],
+   "n_samples": 228,
+   "max_force_n": 0.0,
+   "mean_force_n": 0.0,
+   "max_actual_offset_um": 1.3094759362189618e-09,
+   "max_peg_tilt_deg": 0.0,
+   "max_body_speed_um_s": 0.0,
+   "force_wall_normal_component_max_n": 0.0,
+   "contact_class_counts": {
+    "wall": 0,
+    "bottom": 0,
+    "edge": 0,
+    "undefined": 0
+   },
+   "checks": {
+    "geometry_gate_pass": true,
+    "measured_clearance_matches_level": true,
+    "insertion_depth_14mm": true,
+    "no_wall_contact": true,
+    "no_bottom_contact": true,
+    "no_edge_contact": true,
+    "no_unspecified_contact_class": true,
+    "no_tilt": true,
+    "actual_radial_error_below_2um": true,
+    "force_below_frozen_threshold": true,
+    "all_holds_settled": true,
+    "three_episodes_present": true
+   },
+   "pass": true,
+   "worst_sample": {
+    "window": "episode_zero",
+    "step_index": 0,
+    "actual_offset_um": 1.3094759362189618e-09,
+    "radial_vec_um": [
+     -1.3064244118805638e-09,
+     -8.93447456711906e-11,
+     0.0
+    ],
+    "peg_tilt_deg": 0.0,
+    "force_norm_n": 0.0
+   }
+  }
+ },
+ "store_integrity": {
+  "env0_tight": {
+   "environment_id": "env0_tight",
+   "manifest": "/home/student4/results/t2_1_4/store/env0_tight/manifest.json",
+   "exists": true,
+   "environment_seed": 7101,
+   "n_episodes": 3,
+   "episodes": [
+    {
+     "episode_id": "env0_tight_ep001",
+     "episode_index": 1,
+     "n_transitions": 75,
+     "robot_reset_seed": 1101
+    },
+    {
+     "episode_id": "env0_tight_ep002",
+     "episode_index": 2,
+     "n_transitions": 75,
+     "robot_reset_seed": 1102
+    },
+    {
+     "episode_id": "env0_tight_ep003",
+     "episode_index": 3,
+     "n_transitions": 75,
+     "robot_reset_seed": 1103
+    }
+   ],
+   "all_nonzero_transitions": true
+  },
+  "env0_nominal": {
+   "environment_id": "env0_nominal",
+   "manifest": "/home/student4/results/t2_1_4/store/env0_nominal/manifest.json",
+   "exists": true,
+   "environment_seed": 7102,
+   "n_episodes": 3,
+   "episodes": [
+    {
+     "episode_id": "env0_nominal_ep001",
+     "episode_index": 1,
+     "n_transitions": 75,
+     "robot_reset_seed": 1101
+    },
+    {
+     "episode_id": "env0_nominal_ep002",
+     "episode_index": 2,
+     "n_transitions": 75,
+     "robot_reset_seed": 1102
+    },
+    {
+     "episode_id": "env0_nominal_ep003",
+     "episode_index": 3,
+     "n_transitions": 75,
+     "robot_reset_seed": 1103
+    }
+   ],
+   "all_nonzero_transitions": true
+  },
+  "env0_loose": {
+   "environment_id": "env0_loose",
+   "manifest": "/home/student4/results/t2_1_4/store/env0_loose/manifest.json",
+   "exists": true,
+   "environment_seed": 7103,
+   "n_episodes": 3,
+   "episodes": [
+    {
+     "episode_id": "env0_loose_ep001",
+     "episode_index": 1,
+     "n_transitions": 75,
+     "robot_reset_seed": 1101
+    },
+    {
+     "episode_id": "env0_loose_ep002",
+     "episode_index": 2,
+     "n_transitions": 75,
+     "robot_reset_seed": 1102
+    },
+    {
+     "episode_id": "env0_loose_ep003",
+     "episode_index": 3,
+     "n_transitions": 75,
+     "robot_reset_seed": 1103
+    }
+   ],
+   "all_nonzero_transitions": true
+  }
+ },
+ "diagnosis": [],
+ "overall_pass": true
+}
