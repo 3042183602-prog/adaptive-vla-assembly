@@ -210,6 +210,11 @@ def main() -> None:
     man = json.load(open(args.dataset_manifest))
     data_sha = sha256_file(args.data)
     assert data_sha == man["source_dataset_npz_sha256"], "dataset.npz does not match dataset_manifest.json"
+    unit_test_path = os.path.join(args.out_dir, "sequence_unit_test.json")
+    if not os.path.exists(unit_test_path):
+        raise SystemExit("missing sequence_unit_test.json; run test_sequence_construction.py first")
+    unit_test = json.load(open(unit_test_path))
+    assert unit_test["all_passed"] is True, "sequence-construction unit test did not pass"
     cfg = read_config(args.config)
     z = np.load(args.data)
     stats_t = stats_from_npz(z)
@@ -334,9 +339,18 @@ def main() -> None:
             "mean_improvement_pct_of_a": primary_raw["across_seeds_environment_mean"]["mean_improvement_pct_of_a"],
             "ci95_mean_improvement": primary_raw["across_seeds_environment_mean"]["ci95_mean_improvement"],
             "n_environments_b_better": primary_raw["across_seeds_environment_mean"]["n_environments_b_better"],
+            "ci_excludes_zero": bool(
+                primary_raw["across_seeds_environment_mean"]["ci95_mean_improvement"][0] > 0.0
+                or primary_raw["across_seeds_environment_mean"]["ci95_mean_improvement"][1] < 0.0
+            ),
+            "direction": ("B_better" if primary_raw["across_seeds_environment_mean"]["mean_improvement_a_minus_b"] > 0 else "B_worse"),
+            "agrees_in_sign_with_normalised": bool(
+                (primary_raw["across_seeds_environment_mean"]["mean_improvement_a_minus_b"] > 0)
+                == (across["mean_improvement_a_minus_b"] > 0)
+            ),
             "note": ("Raw MSE mixes 30 physical dimensions with different units and is dominated by "
                      "the high-variance dimensions; it is reported because the task requires it, not "
-                     "because it is the primary scale. It disagrees in sign with the normalised result."),
+                     "because it is the primary scale."),
         },
         "compared_to_t2_2_3_7_46pct": {
             "t2_2_3_reference_pct": 7.46,
@@ -463,9 +477,11 @@ def main() -> None:
             "n_test_environments": len(test_episode_ids),
             "test_episode_ids": test_episode_ids,
             "split": man["split"],
+            "padding_counts": man.get("padding_counts"),
             "normalization": ("train-fold-only per-dim mean/std; recomputed and verified in "
                               "dataset_manifest.json"),
         },
+        "sequence_unit_test": unit_test,
         "strict_architecture_matching": cfg["strict_architecture_matching"],
         "parameter_counts": {name: int(cfg["models"][name]["n_params"]) for name in MODEL_NAMES},
         "parameter_counts_exactly_equal": bool(

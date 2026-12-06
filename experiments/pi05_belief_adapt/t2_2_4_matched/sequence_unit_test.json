@@ -1,0 +1,42 @@
+{
+  "stage": "T2.2.4_sequence_construction_unit_test",
+  "L": 4,
+  "history_window": 3,
+  "synthetic_prior_tokens_in_main_case": 3,
+  "parameter_counts": {
+    "A_no_history": 45502,
+    "B_history": 45502
+  },
+  "checks": {
+    "B[0]_is_x_t_minus_3": true,
+    "B[1]_is_x_t_minus_2": true,
+    "B[2]_is_x_t_minus_1": true,
+    "B[3]_is_x_t": true,
+    "A_all_positions_are_x_t": true,
+    "A[3]_is_x_t": true,
+    "sequence_shapes_equal": true,
+    "mask_shapes_equal": true,
+    "last_valid_index_A_is_L_minus_1": true,
+    "last_valid_index_B_is_L_minus_1": true,
+    "A_all_positions_valid": true,
+    "B_all_positions_valid_when_three_prior": true,
+    "state_dict_keys_identical": true,
+    "parameter_counts_exactly_equal": true,
+    "initial_state_dict_max_abs_diff": 0.0,
+    "swapping_history_changes_B_last_hidden": true,
+    "swapping_history_leaves_A_last_hidden_unchanged": true,
+    "swapping_history_leaves_A_sequence_unchanged": true,
+    "B_last_hidden_max_abs_delta_after_swap": 0.1482715755701065,
+    "A_last_hidden_max_abs_delta_after_swap": 0.0,
+    "B[0]_is_zero_pad": true,
+    "B[1]_is_zero_pad": true,
+    "B_mask_is_false_false_true_true": true,
+    "B_last_valid_index_is_L_minus_1": true,
+    "A_all_positions_are_x_t_under_padding_case": true,
+    "A_all_positions_valid_under_padding_case": true,
+    "A_last_valid_index_is_L_minus_1": true
+  },
+  "all_passed": true,
+  "interpretation": "B receives real history then x_t at index L-1; A receives L copies of x_t. Both read out at L-1. Swapping history changes B's last hidden state but not A's, so the history channel is wired and A ignores it.",
+  "printed_output": "T2.2.4 sequence-construction unit test\nL=4, history_window=3, prior tokens in main case=3\nparameters: A=45502 B=45502\n  B[0]_is_x_t_minus_3                                  PASS\n  B[1]_is_x_t_minus_2                                  PASS\n  B[2]_is_x_t_minus_1                                  PASS\n  B[3]_is_x_t                                          PASS\n  A_all_positions_are_x_t                              PASS\n  A[3]_is_x_t                                          PASS\n  sequence_shapes_equal                                PASS\n  mask_shapes_equal                                    PASS\n  last_valid_index_A_is_L_minus_1                      PASS\n  last_valid_index_B_is_L_minus_1                      PASS\n  A_all_positions_valid                                PASS\n  B_all_positions_valid_when_three_prior               PASS\n  state_dict_keys_identical                            PASS\n  parameter_counts_exactly_equal                       PASS\n  initial_state_dict_max_abs_diff                      0\n  swapping_history_changes_B_last_hidden               PASS\n  swapping_history_leaves_A_last_hidden_unchanged      PASS\n  swapping_history_leaves_A_sequence_unchanged         PASS\n  B_last_hidden_max_abs_delta_after_swap               0.148272\n  A_last_hidden_max_abs_delta_after_swap               0\n  B[0]_is_zero_pad                                     PASS\n  B[1]_is_zero_pad                                     PASS\n  B_mask_is_false_false_true_true                      PASS\n  B_last_valid_index_is_L_minus_1                      PASS\n  A_all_positions_are_x_t_under_padding_case           PASS\n  A_all_positions_valid_under_padding_case             PASS\n  A_last_valid_index_is_L_minus_1                      PASS\nALL_PASSED=True"
+}

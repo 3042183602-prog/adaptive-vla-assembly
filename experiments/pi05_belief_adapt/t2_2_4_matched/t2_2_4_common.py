@@ -4,30 +4,25 @@
 Single question
 ---------------
 T2.2.3 measured a 7.46% test-MSE gain for a history GRU over a state-MLP control,
-but the two models had different paths for the current inputs (A encoded them,
-B concatenated them raw with the history code).  T2.2.4 removes that confound.
+but the two models had different paths for the current inputs.  T2.2.4 removes
+that confound and uses the tightened sequence construction:
 
-Both models here are the SAME class with the SAME modules and, per seed, the
-SAME initial weights:
+    x_t = concat(E_proprio(proprio_t), E_action(action_applied_t))   # 96-D
+    Model A: [x_t, x_t, ..., x_t]                                  # L copies
+    Model B: left-pad if needed, then [x_{t-L+1}, ..., x_{t-1}, x_t]
 
+The last element is ALWAYS x_t in both models, at index L-1.  B is never given a
+history-only sequence.  The readout is the hidden state at index L-1 for both.
+For B, masked leading steps do not update the hidden state; x_t at index L-1 is
+processed with the same GRU/head as A's repeated current token.  A has L valid
+steps, B has m = min(t, L-1) + 1 valid steps; that difference is the treatment.
+
+Both models use the SAME modules and, per seed, literally the SAME initial
+weights:
     E_proprio: Linear(30 -> 64) + ReLU
     E_action : Linear(6  -> 32) + ReLU
-    token(x_p, x_a) = concat(E_proprio(x_p), E_action(x_a))        # 96-D
-    GRU(input=96, hidden=64), last valid hidden state (mask-aware)
-    head: Linear(64 -> 128) + ReLU + Linear(128 -> 30)              # next_proprio
-
-Sequence construction (both models have shape (B, 33, 96) and the SAME mask):
-    H = 32 prior transitions, L = H + 1 = 33.
-    For a sample with history length m-1 = min(t, 32), valid steps are 0..m-1.
-    Model B: positions 0..m-2 are real history tokens j = t-m+1 .. t-1,
-             position m-1 is current_token, positions m..L-1 are exact zero padding.
-    Model A: positions 0..m-1 are current_token repeated m times,
-             positions m..L-1 are exact zero padding.
-    Both use exactly the same mask (1 on 0..m-1) and the same GRU/head.
-    Thus the only difference between A and B is the CONTENT of valid tokens.
-
-No history row may have j >= t, and no row may cross an episode boundary.  The
-dataset's context rows are left-aligned chronological j = max(0,t-32) ... t-1.
+    GRU(input=96, hidden=64)
+    head: Linear(64 -> 128) + ReLU + Linear(128 -> 30)   -> next_proprio
 
 This is an action-conditioned DYNAMICS-PREDICTION experiment.  action_applied_t
 is the executed action that produces next_proprio_t (contract:
@@ -46,13 +41,12 @@ import random
 import numpy as np
 import torch
 import torch.nn as nn
-from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence
 
 PROPRIO_DIM = 30
 ACTION_DIM = 6
 TOKEN_DIM = 96
-HISTORY_WINDOW = 32
-SEQ_LEN = HISTORY_WINDOW + 1
+SEQ_LEN = 33                 # 32 prior transitions + current token
+HISTORY_WINDOW = SEQ_LEN - 1
 GRU_HIDDEN = 64
 PROPRIO_HIDDEN = 64
 ACTION_HIDDEN = 32
@@ -63,8 +57,8 @@ MODEL_A = "A_no_history"
 MODEL_B = "B_history"
 MODEL_NAMES = (MODEL_A, MODEL_B)
 MODEL_LABELS = {
-    MODEL_A: "Model A: current token repeated, no history content",
-    MODEL_B: "Model B: strict causal history j<t plus current token",
+    MODEL_A: "Model A: L copies of the current token, no history content",
+    MODEL_B: "Model B: left-padded causal history j<t, with current token at index L-1",
 }
 
 
@@ -76,11 +70,16 @@ def set_seed(seed: int) -> None:
 
 
 class MatchedDynamicsModel(nn.Module):
-    """One architecture; `use_history` changes only token content, not modules."""
+    """One architecture; 'use_history' changes only the sequence content."""
 
-    def __init__(self, use_history: bool):
+    def __init__(self, use_history: bool, seq_len: int = SEQ_LEN):
         super().__init__()
         self.use_history = bool(use_history)
+        self.seq_len = int(seq_len)
+        if self.seq_len < 2:
+            raise ValueError("seq_len must be at least 2")
+        self.history_window = self.seq_len - 1
+        self.readout_index = self.seq_len - 1
         self.proprio_encoder = nn.Sequential(
             nn.Linear(PROPRIO_DIM, PROPRIO_HIDDEN), nn.ReLU()
         )
@@ -102,79 +101,105 @@ class MatchedDynamicsModel(nn.Module):
     def build_sequence(self, history_proprio: torch.Tensor, history_action: torch.Tensor,
                        history_mask: torch.Tensor, proprio_t: torch.Tensor,
                        action_t: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        """Build the identical-shape, identical-mask length-33 sequence for A or B.
+        """Build the required length-L sequence and mask.
 
-        Returns (tokens [B,33,96], augmented_mask [B,33], lengths [B]).
-        The augmented mask is literally the same tensor for A and B for a given
-        batch; only the values at valid positions differ.
+        Returns (tokens [B,L,96], mask [B,L] bool, valid_lengths [B]).
+
+        Inputs history_proprio/action are left-aligned chronological rows
+        j = max(0,t-H) ... t-1, with history_mask True only on the real prefix.
+        For B the real rows are shifted right by L-1-m, so that the current
+        token is at index L-1.  For A every index is the current token and every
+        index is valid.
         """
-        if history_proprio.ndim != 3 or history_proprio.size(1) != HISTORY_WINDOW:
-            raise ValueError("history_proprio must be (B, 32, 30)")
-        if history_action.shape != (history_proprio.size(0), HISTORY_WINDOW, ACTION_DIM):
+        if history_proprio.ndim != 3 or history_proprio.size(1) != self.history_window:
+            raise ValueError("history_proprio must be (B, %d, 30)" % self.history_window)
+        batch = history_proprio.size(0)
+        if history_action.shape != (batch, self.history_window, ACTION_DIM):
             raise ValueError("history_action shape mismatch")
-        if history_mask.shape != (history_proprio.size(0), HISTORY_WINDOW):
+        if history_mask.shape != (batch, self.history_window):
             raise ValueError("history_mask shape mismatch")
-        if proprio_t.shape != (history_proprio.size(0), PROPRIO_DIM):
+        if proprio_t.shape != (batch, PROPRIO_DIM):
             raise ValueError("proprio_t shape mismatch")
-        if action_t.shape != (history_proprio.size(0), ACTION_DIM):
+        if action_t.shape != (batch, ACTION_DIM):
             raise ValueError("action_t shape mismatch")
 
-        batch = history_proprio.size(0)
-        hist_tokens = self.encode_tokens(history_proprio, history_action)
-        current = self.encode_tokens(proprio_t, action_t).unsqueeze(1)  # B,1,96
-        lengths = history_mask.sum(dim=1).long() + 1                  # current counts
-        if int(lengths.min().item()) < 1 or int(lengths.max().item()) > SEQ_LEN:
-            raise ValueError("invalid history length")
-
-        aug_mask = torch.zeros(batch, SEQ_LEN, dtype=history_mask.dtype,
-                               device=history_mask.device)
-        for i, n in enumerate(lengths.tolist()):
-            aug_mask[i, :n] = 1.0
-
-        tokens = hist_tokens.new_zeros(batch, SEQ_LEN, TOKEN_DIM)
-        if self.use_history:
-            # Real history rows are left-aligned in 0..m-2; pad rows are exact zero.
-            tokens[:, :HISTORY_WINDOW, :] = hist_tokens * history_mask.unsqueeze(-1)
-            rows = torch.arange(batch, device=history_proprio.device)
-            tokens[rows, lengths - 1, :] = current[:, 0, :]
-        else:
-            # Every valid step is the current token repeated; pad steps stay zero.
-            repeated = current.expand(batch, SEQ_LEN, TOKEN_DIM)
-            tokens = repeated * aug_mask.unsqueeze(-1)
-        return tokens, aug_mask, lengths
-
-    def encode_sequence(self, tokens: torch.Tensor, lengths: torch.Tensor) -> torch.Tensor:
-        """Mask-aware GRU; returns the hidden state after the last valid step."""
-        lengths_cpu = lengths.detach().to("cpu").long()
-        packed = pack_padded_sequence(
-            tokens, lengths_cpu, batch_first=True, enforce_sorted=False
+        hist_mask_bool = history_mask.bool()
+        lengths = hist_mask_bool.sum(dim=1).long()
+        expected_prefix = (
+            torch.arange(self.history_window, device=history_mask.device).unsqueeze(0)
+            < lengths.unsqueeze(1)
         )
-        out, _ = self.gru(packed)
-        out, _ = pad_packed_sequence(out, batch_first=True, total_length=tokens.size(1))
-        rows = torch.arange(tokens.size(0), device=tokens.device)
-        return out[rows, lengths - 1, :]
+        if not torch.equal(hist_mask_bool, expected_prefix):
+            raise ValueError("history rows must be left-aligned with no holes")
+
+        current = self.encode_tokens(proprio_t, action_t).unsqueeze(1)  # B,1,96
+        tokens = current.new_zeros(batch, self.seq_len, TOKEN_DIM)
+        mask = torch.zeros(batch, self.seq_len, dtype=torch.bool, device=history_mask.device)
+
+        if self.use_history:
+            hist_tokens = self.encode_tokens(history_proprio, history_action)
+            pad = self.history_window - lengths
+            positions = torch.arange(self.history_window, device=history_proprio.device).unsqueeze(0)
+            src = positions - pad.unsqueeze(1)
+            valid = (src >= 0) & (src < lengths.unsqueeze(1))
+            src_clamped = src.clamp(min=0, max=self.history_window - 1)
+            gathered = torch.gather(
+                hist_tokens, 1,
+                src_clamped.unsqueeze(-1).expand(-1, -1, TOKEN_DIM),
+            )
+            tokens[:, :self.history_window, :] = gathered * valid.unsqueeze(-1).to(tokens.dtype)
+            mask[:, :self.history_window] = valid
+            tokens[:, self.readout_index, :] = current[:, 0, :]
+            mask[:, self.readout_index] = True
+            valid_lengths = lengths + 1
+        else:
+            tokens[:] = current.expand(batch, self.seq_len, TOKEN_DIM)
+            mask[:] = True
+            valid_lengths = torch.full((batch,), self.seq_len, dtype=torch.long,
+                                       device=history_mask.device)
+        return tokens, mask, valid_lengths
+
+    def encode_sequence(self, tokens: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
+        """Mask-aware GRU; readout is the hidden state at index L-1.
+
+        Leading masked positions (B's left padding) are skipped: the hidden
+        state is not updated there.  The final position L-1 is always valid and
+        contains x_t in both A and B, so a single readout rule serves both.
+        """
+        if tokens.ndim != 3 or tokens.size(1) != self.seq_len:
+            raise ValueError("tokens must be (B, %d, 96)" % self.seq_len)
+        if mask.shape != (tokens.size(0), self.seq_len):
+            raise ValueError("mask shape mismatch")
+        batch = tokens.size(0)
+        h = tokens.new_zeros(batch, GRU_HIDDEN)
+        for i in range(self.seq_len):
+            _, h_n = self.gru(tokens[:, i:i + 1, :], h.unsqueeze(0))
+            h_new = h_n[0]
+            keep = mask[:, i].bool().unsqueeze(-1)
+            h = torch.where(keep, h_new, h)
+        return h
 
     def forward(self, history_proprio: torch.Tensor, history_action: torch.Tensor,
                 history_mask: torch.Tensor, proprio_t: torch.Tensor,
                 action_t: torch.Tensor) -> torch.Tensor:
-        tokens, _, lengths = self.build_sequence(
+        tokens, mask, _ = self.build_sequence(
             history_proprio, history_action, history_mask, proprio_t, action_t
         )
-        return self.head(self.encode_sequence(tokens, lengths))
+        return self.head(self.encode_sequence(tokens, mask))
 
 
-def make_model(name: str) -> MatchedDynamicsModel:
+def make_model(name: str, seq_len: int = SEQ_LEN) -> MatchedDynamicsModel:
     if name == MODEL_A:
-        return MatchedDynamicsModel(use_history=False)
+        return MatchedDynamicsModel(use_history=False, seq_len=seq_len)
     if name == MODEL_B:
-        return MatchedDynamicsModel(use_history=True)
+        return MatchedDynamicsModel(use_history=True, seq_len=seq_len)
     raise ValueError("unknown model %r (expected one of %s)" % (name, MODEL_NAMES))
 
 
-def build_pair(seed: int) -> tuple[MatchedDynamicsModel, MatchedDynamicsModel]:
+def build_pair(seed: int, seq_len: int = SEQ_LEN) -> tuple[MatchedDynamicsModel, MatchedDynamicsModel]:
     """Return A and B with identical modules and literally identical initial weights."""
     set_seed(seed)
-    a = MatchedDynamicsModel(use_history=False)
+    a = MatchedDynamicsModel(use_history=False, seq_len=seq_len)
     b = copy.deepcopy(a)
     b.use_history = True
     return a, b
@@ -186,11 +211,11 @@ def count_params(model: nn.Module) -> int:
 
 def describe_model(name: str) -> str:
     common = ("E_proprio 30->64+ReLU; E_action 6->32+ReLU; token 96; "
-              "GRU(96->64); head 64->128+ReLU->30; sequence length 33")
+              "GRU(96->64); head 64->128+ReLU->30; sequence length 33; readout index 32")
     if name == MODEL_A:
-        return common + "; valid steps are current_token repeated, no history"
+        return common + "; all 33 positions are current_token"
     if name == MODEL_B:
-        return common + "; positions 0..m-2 are strict history j<t, then current_token"
+        return common + "; left-padded history j<t then current_token at index 32"
     raise ValueError(name)
 
 
@@ -220,6 +245,8 @@ def stats_from_npz(z) -> dict:
 def forward_batch(model: MatchedDynamicsModel, fold: dict, idx: torch.Tensor) -> torch.Tensor:
     context = fold["context"][idx]
     decision = fold["decision"][idx]
+    if context.size(1) != model.history_window:
+        raise ValueError("dataset context width does not match model history_window")
     return model(
         context[:, :, 0:PROPRIO_DIM],
         context[:, :, PROPRIO_DIM + 6:PROPRIO_DIM + 6 + ACTION_DIM],
@@ -365,7 +392,8 @@ def environment_dimension_metrics(pred: torch.Tensor, target: torch.Tensor,
         mse = ((p_raw - t_raw) ** 2).mean(dim=0)
         mae = (p_raw - t_raw).abs().mean(dim=0)
         tbar = t_raw.mean(dim=0, keepdim=True)
-        r2 = 1.0 - ((p_raw - t_raw) ** 2).sum(dim=0) /             ((t_raw - tbar) ** 2).sum(dim=0).clamp(min=1e-30)
+        r2 = 1.0 - ((p_raw - t_raw) ** 2).sum(dim=0) / \
+            ((t_raw - tbar) ** 2).sum(dim=0).clamp(min=1e-30)
         for dim in range(TARGET_DIM):
             out.append({
                 "episode_id": eid, "dim": dim,
@@ -465,7 +493,6 @@ def rankdata(x: np.ndarray) -> np.ndarray:
     order = np.argsort(x, kind="mergesort")
     ranks = np.empty(x.size, dtype=np.float64)
     ranks[order] = np.arange(1, x.size + 1, dtype=np.float64)
-    # Average ties.
     sx = x[order]
     i = 0
     while i < x.size:

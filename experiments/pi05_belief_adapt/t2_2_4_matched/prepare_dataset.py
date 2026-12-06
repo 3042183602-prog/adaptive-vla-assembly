@@ -194,17 +194,30 @@ def main() -> None:
 
     # 4) strict history checks and raw reconstruction ---------------------
     history_checks = {}
+    padding_counts = {}
     for fold in ("train", "val", "test"):
         ti = z[fold + "_transition_index"].astype(np.int64)
         mask = z[fold + "_mask"]
         lengths = mask.sum(axis=1).astype(np.int64)
         assert np.array_equal(lengths, np.minimum(ti, HISTORY_WINDOW)), \
             fold + ": history length != min(t,32)"
+        n_pad = int((ti < HISTORY_WINDOW).sum())
         history_checks[fold] = {
             "history_length_equals_min_t_32": True,
             "max_history_length": int(lengths.max()),
             "n_empty_histories_t0": int((lengths == 0).sum()),
             "n_samples_t_ge_32": int((ti >= HISTORY_WINDOW).sum()),
+            "n_rows_with_left_padding": n_pad,
+            "n_rows_without_padding": int(ti.size - n_pad),
+            "fraction_rows_with_left_padding": float(n_pad / ti.size),
+        }
+        padding_counts[fold] = {
+            "n_rows": int(ti.size),
+            "n_rows_with_left_padding": n_pad,
+            "n_rows_without_padding": int(ti.size - n_pad),
+            "fraction_rows_with_left_padding": float(n_pad / ti.size),
+            "n_rows_with_zero_history": int((ti == 0).sum()),
+            "note": "Model B needs L-1=32 prior tokens; rows with t<32 are left-padded. Model A has no padding.",
         }
     recon = {}
     pm = np.asarray(stored_stats["proprio_input"]["mean"], dtype=np.float32)
@@ -302,13 +315,15 @@ def main() -> None:
             ],
             "sequence_length": SEQ_LEN,
             "history_window": HISTORY_WINDOW,
+            "readout_index": SEQ_LEN - 1,
             "token_dim": 96,
-            "model_a_sequence": ("valid steps 0..m-1 are current_token repeated; steps m..32 are "
-                                 "exact zero padding, where m-1 = min(t,32)"),
-            "model_b_sequence": ("steps 0..m-2 are real history tokens j=t-m+1..t-1; step m-1 is "
-                                 "current_token; steps m..32 are exact zero padding"),
-            "identical_mask": ("both models receive exactly the same mask, 1 on 0..m-1 and 0 after; "
-                               "token values are the only difference"),
+            "model_a_sequence": "all 33 positions are current_token; all 33 positions valid; no padding",
+            "model_b_sequence": ("left-pad with mask if fewer than 32 prior tokens exist, then real "
+                                 "history tokens j=t-32..t-1, then current_token at index 32"),
+            "mask_semantics": ("A: all 33 positions True. B: False on leading padding, True on each real "
+                               "history token and on current at index 32. Masks differ by design because "
+                               "A has no padding; shapes and readout index are identical."),
+            "readout_rule": "hidden state at index L-1=32 in both models; x_t is at index 32 in both",
             "current_inputs": "proprio_t(30) and action_applied_t(6) both pass through the same encoders",
             "history_inputs": "proprio_j(30) and action_applied_j(6) only, for j<t",
             "not_used": "action_policy_j is present in the stored context but is NOT a T2.2.4 model input",
@@ -330,6 +345,7 @@ def main() -> None:
             "history_rule": "rows j with max(0,t-32) <= j <= t-1 only; never j == t and never across episodes",
         },
         "history_checks": history_checks,
+        "padding_counts": padding_counts,
         "history_reconstruction_check": recon,
         "array_shapes": shapes,
         "checks": {

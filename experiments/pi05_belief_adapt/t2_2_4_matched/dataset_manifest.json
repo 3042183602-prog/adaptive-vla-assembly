@@ -401,10 +401,12 @@
     ],
     "sequence_length": 33,
     "history_window": 32,
+    "readout_index": 32,
     "token_dim": 96,
-    "model_a_sequence": "valid steps 0..m-1 are current_token repeated; steps m..32 are exact zero padding, where m-1 = min(t,32)",
-    "model_b_sequence": "steps 0..m-2 are real history tokens j=t-m+1..t-1; step m-1 is current_token; steps m..32 are exact zero padding",
-    "identical_mask": "both models receive exactly the same mask, 1 on 0..m-1 and 0 after; token values are the only difference",
+    "model_a_sequence": "all 33 positions are current_token; all 33 positions valid; no padding",
+    "model_b_sequence": "left-pad with mask if fewer than 32 prior tokens exist, then real history tokens j=t-32..t-1, then current_token at index 32",
+    "mask_semantics": "A: all 33 positions True. B: False on leading padding, True on each real history token and on current at index 32. Masks differ by design because A has no padding; shapes and readout index are identical.",
+    "readout_rule": "hidden state at index L-1=32 in both models; x_t is at index 32 in both",
     "current_inputs": "proprio_t(30) and action_applied_t(6) both pass through the same encoders",
     "history_inputs": "proprio_j(30) and action_applied_j(6) only, for j<t",
     "not_used": "action_policy_j is present in the stored context but is NOT a T2.2.4 model input"
@@ -435,19 +437,54 @@
       "history_length_equals_min_t_32": true,
       "max_history_length": 32,
       "n_empty_histories_t0": 84,
-      "n_samples_t_ge_32": 9744
+      "n_samples_t_ge_32": 9744,
+      "n_rows_with_left_padding": 2688,
+      "n_rows_without_padding": 9744,
+      "fraction_rows_with_left_padding": 0.21621621621621623
     },
     "val": {
       "history_length_equals_min_t_32": true,
       "max_history_length": 32,
       "n_empty_histories_t0": 12,
-      "n_samples_t_ge_32": 1392
+      "n_samples_t_ge_32": 1392,
+      "n_rows_with_left_padding": 384,
+      "n_rows_without_padding": 1392,
+      "fraction_rows_with_left_padding": 0.21621621621621623
     },
     "test": {
       "history_length_equals_min_t_32": true,
       "max_history_length": 32,
       "n_empty_histories_t0": 24,
-      "n_samples_t_ge_32": 2784
+      "n_samples_t_ge_32": 2784,
+      "n_rows_with_left_padding": 768,
+      "n_rows_without_padding": 2784,
+      "fraction_rows_with_left_padding": 0.21621621621621623
+    }
+  },
+  "padding_counts": {
+    "train": {
+      "n_rows": 12432,
+      "n_rows_with_left_padding": 2688,
+      "n_rows_without_padding": 9744,
+      "fraction_rows_with_left_padding": 0.21621621621621623,
+      "n_rows_with_zero_history": 84,
+      "note": "Model B needs L-1=32 prior tokens; rows with t<32 are left-padded. Model A has no padding."
+    },
+    "val": {
+      "n_rows": 1776,
+      "n_rows_with_left_padding": 384,
+      "n_rows_without_padding": 1392,
+      "fraction_rows_with_left_padding": 0.21621621621621623,
+      "n_rows_with_zero_history": 12,
+      "note": "Model B needs L-1=32 prior tokens; rows with t<32 are left-padded. Model A has no padding."
+    },
+    "test": {
+      "n_rows": 3552,
+      "n_rows_with_left_padding": 768,
+      "n_rows_without_padding": 2784,
+      "fraction_rows_with_left_padding": 0.21621621621621623,
+      "n_rows_with_zero_history": 24,
+      "note": "Model B needs L-1=32 prior tokens; rows with t<32 are left-padded. Model A has no padding."
     }
   },
   "history_reconstruction_check": {

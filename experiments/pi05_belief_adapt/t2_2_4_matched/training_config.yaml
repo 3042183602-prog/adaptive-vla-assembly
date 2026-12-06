@@ -19,9 +19,35 @@ data:
   test_transitions: NOT LOADED BY train.py; evaluated once per seed by evaluate.py
   history_window: 32
   sequence_length: 33
+  readout_index: 32
   token_dim: 96
   decision_dim: 36
   target_dim: 30
+  padding_counts_by_fold:
+    train:
+      n_rows: 12432
+      n_rows_with_left_padding: 2688
+      n_rows_without_padding: 9744
+      fraction_rows_with_left_padding: 0.21621621621621623
+      n_rows_with_zero_history: 84
+      note: Model B needs L-1=32 prior tokens; rows with t<32 are left-padded. Model
+        A has no padding.
+    val:
+      n_rows: 1776
+      n_rows_with_left_padding: 384
+      n_rows_without_padding: 1392
+      fraction_rows_with_left_padding: 0.21621621621621623
+      n_rows_with_zero_history: 12
+      note: Model B needs L-1=32 prior tokens; rows with t<32 are left-padded. Model
+        A has no padding.
+    test:
+      n_rows: 3552
+      n_rows_with_left_padding: 768
+      n_rows_without_padding: 2784
+      fraction_rows_with_left_padding: 0.21621621621621623
+      n_rows_with_zero_history: 24
+      note: Model B needs L-1=32 prior tokens; rows with t<32 are left-padded. Model
+        A has no padding.
   normalization: per-dim train-fold-only mean/std; verified in dataset_manifest.json
 split:
   reused_t2_2_2: true
@@ -52,44 +78,51 @@ strict_architecture_matching:
   n_params_a: 45502
   n_params_b: 45502
   sequence_length: 33
-  mask: identical mask tensor for A and B; 1 on valid 0..m-1
-  difference: token content only
+  readout_index: 32
+  model_a_sequence: L copies of current_token; all L positions valid; no padding
+  model_b_sequence: left-pad if fewer than L-1 prior tokens; real history j<t; current_token
+    always at index L-1
+  mask_semantics: A all True; B False on leading padding, True on real tokens and
+    current. Masks differ by design because A has no padding.
+  readout_rule: hidden state at index L-1 in both; x_t is at index L-1 in both
+  difference: token content and B's leading-padding mask; shapes, modules, readout
+    index and parameter count are identical
 models:
   A_no_history:
-    label: 'Model A: current token repeated, no history content'
+    label: 'Model A: L copies of the current token, no history content'
     architecture: E_proprio 30->64+ReLU; E_action 6->32+ReLU; token 96; GRU(96->64);
-      head 64->128+ReLU->30; sequence length 33; valid steps are current_token repeated,
-      no history
+      head 64->128+ReLU->30; sequence length 33; readout index 32; all 33 positions
+      are current_token
     n_params: 45502
     seeds:
     - 0
     - 1
     - 2
     best_epoch_by_seed:
-      '0': 21
+      '0': 24
       '1': 24
       '2': 20
     best_val_loss_by_seed:
-      '0': 0.1069024088862422
-      '1': 0.10569545241805527
-      '2': 0.10436549659247871
+      '0': 0.10903488136268592
+      '1': 0.10758661149858355
+      '2': 0.10610363018047345
     epochs_run_by_seed:
-      '0': 36
+      '0': 39
       '1': 39
       '2': 35
     wall_time_s_by_seed:
-      '0': 41.759
-      '1': 44.817
-      '2': 40.696
+      '0': 58.799
+      '1': 58.383
+      '2': 52.29
     checkpoint_sha256_by_seed:
-      '0': fae37b42ff432d58e2d6353777f02c2bfdeab760d73772fd9c9520639a580eb7
-      '1': fe1596ce2d6b25535413661726da82a1cd8d06f80e33cdd71fc0dde0fc6b10c5
-      '2': 937ca6bd38ae9949a17f8a456bc793add6ca89c21712e738ce5c2355ba682cd9
+      '0': c28135870e9ab2299ed716ff7f7379ac05da3aa7810795b7d5832e54cb758144
+      '1': f927c4cc208fb90de83c722376287adc993870d9ebb7347eeac49075beb3f510
+      '2': 1107c092122bbc69a1dded32c2e2ca6368f2d2cd98f965d4f7869d63b56bac37
   B_history:
-    label: 'Model B: strict causal history j<t plus current token'
+    label: 'Model B: left-padded causal history j<t, with current token at index L-1'
     architecture: E_proprio 30->64+ReLU; E_action 6->32+ReLU; token 96; GRU(96->64);
-      head 64->128+ReLU->30; sequence length 33; positions 0..m-2 are strict history
-      j<t, then current_token
+      head 64->128+ReLU->30; sequence length 33; readout index 32; left-padded history
+      j<t then current_token at index 32
     n_params: 45502
     seeds:
     - 0
@@ -100,30 +133,30 @@ models:
       '1': 17
       '2': 20
     best_val_loss_by_seed:
-      '0': 0.10610669683049749
-      '1': 0.10395771461922128
-      '2': 0.10460958738584776
+      '0': 0.10572681255168744
+      '1': 0.10396575011290587
+      '2': 0.10474494097827075
     epochs_run_by_seed:
       '0': 39
       '1': 32
       '2': 35
     wall_time_s_by_seed:
-      '0': 47.091
-      '1': 40.07
-      '2': 42.295
+      '0': 62.403
+      '1': 51.267
+      '2': 56.003
     checkpoint_sha256_by_seed:
-      '0': f04b1f9ca56ff8060b06ca6e2f23898d85182a944da59a17460193344501f8fd
-      '1': c4708cb05ef77022c2299e8dbfbe60434eb1dc1cba83a31204412bf2a3594e36
-      '2': 6dc14925fed7de266a7b8597cfa80c1d417845324bace2bc1c813b390c62fdb6
+      '0': a015bf742239c1784aa1f16264553bcf4dcf8ee8a867de88b7ac0fae9cb2287a
+      '1': 16b9ed627f3fe3c0c652909072b290c8f156246343e393d97d216bc5ddd9fc07
+      '2': 06405ac07a328582f420115a326ba96a430bafe1ae4b00f4e368f056480da72d
 wall_clock_training_seconds:
   per_run:
-    A_no_history_seed0: 41.759
-    B_history_seed0: 47.091
-    A_no_history_seed1: 44.817
-    B_history_seed1: 40.07
-    A_no_history_seed2: 40.696
-    B_history_seed2: 42.295
-  total_all_runs: 256.728
+    A_no_history_seed0: 58.799
+    B_history_seed0: 62.403
+    A_no_history_seed1: 58.383
+    B_history_seed1: 51.267
+    A_no_history_seed2: 52.29
+    B_history_seed2: 56.003
+  total_all_runs: 339.145
 training_history_csv: /home/student4/experiments/pi05_belief_adapt/t2_2_4_matched/training_history.csv
 training_runs_json: /home/student4/experiments/pi05_belief_adapt/t2_2_4_matched/training_runs.json
 architecture_check_json: /home/student4/experiments/pi05_belief_adapt/t2_2_4_matched/architecture_check.json

@@ -82,6 +82,14 @@ def architecture_check(train_fold: dict, seeds: list[int]) -> dict:
         at = train_fold["decision"][idx, PROPRIO_DIM:PROPRIO_DIM + ACTION_DIM]
         ta, ma, la = a.build_sequence(hp, ha, mask, pt, at)
         tb, mb, lb = b.build_sequence(hp, ha, mask, pt, at)
+        with torch.no_grad():
+            current_a = a.encode_tokens(pt, at)
+            current_b = b.encode_tokens(pt, at)
+        first_valid_b = mb.float().argmax(dim=1)
+        expected_b = (
+            torch.arange(mb.size(1)).unsqueeze(0).to(mb.device)
+            >= first_valid_b.unsqueeze(1)
+        )
         rec = {
             "state_dict_key_sets_identical": bool(keys_a == keys_b),
             "state_dict_keys": keys_a,
@@ -95,16 +103,31 @@ def architecture_check(train_fold: dict, seeds: list[int]) -> dict:
             "sequence_shapes_identical": bool(ta.shape == tb.shape),
             "mask_shape_a": list(ma.shape),
             "mask_shape_b": list(mb.shape),
+            "mask_shapes_identical": bool(ma.shape == mb.shape),
             "masks_elementwise_identical": bool(torch.equal(ma, mb)),
-            "lengths_identical": bool(torch.equal(la, lb)),
-            "valid_steps_min": int(la.min().item()),
-            "valid_steps_max": int(la.max().item()),
+            "mask_semantics_differ_by_design": not bool(torch.equal(ma, mb)),
+            "readout_index_a": int(a.readout_index),
+            "readout_index_b": int(b.readout_index),
+            "readout_indices_identical": bool(a.readout_index == b.readout_index),
+            "last_valid_index_a": int(ma.long().cumsum(1).argmax(1).max().item()),
+            "last_valid_index_b": int(mb.long().cumsum(1).argmax(1).max().item()),
+            "last_valid_index_is_L_minus_1_a": bool(int(ma.long().cumsum(1).argmax(1).max().item()) == a.readout_index),
+            "last_valid_index_is_L_minus_1_b": bool(int(mb.long().cumsum(1).argmax(1).max().item()) == b.readout_index),
+            "a_all_positions_valid": bool(ma.all()),
+            "b_mask_is_left_padded_prefix": bool(torch.equal(mb, expected_b)),
+            "x_t_at_index_L_minus_1_a": bool(torch.allclose(ta[:, -1, :], current_a, atol=1e-6, rtol=0.0)),
+            "x_t_at_index_L_minus_1_b": bool(torch.allclose(tb[:, -1, :], current_b, atol=1e-6, rtol=0.0)),
+            "valid_steps_min_a": int(la.min().item()),
+            "valid_steps_max_a": int(la.max().item()),
+            "valid_steps_min_b": int(lb.min().item()),
+            "valid_steps_max_b": int(lb.max().item()),
             "padded_positions_exactly_zero_a": bool(torch.all(ta[ma == 0] == 0.0)),
             "padded_positions_exactly_zero_b": bool(torch.all(tb[mb == 0] == 0.0)),
             "n_samples_with_different_token_content": int(
                 (torch.abs(ta - tb).sum(dim=-1) > 0).any(dim=1).sum().item()
             ),
-            "n_samples_with_history": int((la > 1).sum().item()),
+            "n_samples_with_history": int((lb > 1).sum().item()),
+            "n_samples_with_left_padding_b": int((first_valid_b > 0).sum().item()),
             "output_shape_a": None,
             "output_shape_b": None,
         }
@@ -118,16 +141,22 @@ def architecture_check(train_fold: dict, seeds: list[int]) -> dict:
         rec["passed"] = bool(
             rec["state_dict_key_sets_identical"] and rec["parameter_counts_exactly_equal"]
             and rec["initial_weights_identical"] and rec["sequence_shapes_identical"]
-            and rec["masks_elementwise_identical"] and rec["lengths_identical"]
+            and rec["mask_shapes_identical"] and rec["readout_indices_identical"]
+            and rec["last_valid_index_is_L_minus_1_a"] and rec["last_valid_index_is_L_minus_1_b"]
+            and rec["a_all_positions_valid"] and rec["b_mask_is_left_padded_prefix"]
+            and rec["x_t_at_index_L_minus_1_a"] and rec["x_t_at_index_L_minus_1_b"]
             and rec["padded_positions_exactly_zero_a"] and rec["padded_positions_exactly_zero_b"]
             and rec["output_shapes_identical"] and rec["outputs_finite"]
             and rec["n_samples_with_different_token_content"] > 0
         )
         out["seeds"][str(seed)] = rec
         out["passed"] = bool(out["passed"] and rec["passed"])
-        print("[arch] seed=%d keys=%d params A=%d B=%d equal=%s mask_equal=%s init_diff=%.3g" %
+        print("[arch] seed=%d keys=%d params A=%d B=%d equal=%s shapes_equal=%s "
+              "readout=%d/%d x_t_at_last=%s/%s left_pad_rows=%d init_diff=%.3g" %
               (seed, len(keys_a), pa, pb, rec["parameter_counts_exactly_equal"],
-               rec["masks_elementwise_identical"], init_diff), flush=True)
+               rec["sequence_shapes_identical"], rec["readout_index_a"], rec["readout_index_b"],
+               rec["x_t_at_index_L_minus_1_a"], rec["x_t_at_index_L_minus_1_b"],
+               rec["n_samples_with_left_padding_b"], init_diff), flush=True)
         assert rec["passed"], "strict architecture check failed for seed %d" % seed
     return out
 
@@ -321,9 +350,11 @@ def main() -> None:
             "test_transitions": "NOT LOADED BY train.py; evaluated once per seed by evaluate.py",
             "history_window": 32,
             "sequence_length": SEQ_LEN,
+            "readout_index": SEQ_LEN - 1,
             "token_dim": 96,
             "decision_dim": 36,
             "target_dim": 30,
+            "padding_counts_by_fold": man.get("padding_counts"),
             "normalization": "per-dim train-fold-only mean/std; verified in dataset_manifest.json",
         },
         "split": {
@@ -348,8 +379,15 @@ def main() -> None:
             "n_params_a": parameter_counts.get(MODEL_A),
             "n_params_b": parameter_counts.get(MODEL_B),
             "sequence_length": SEQ_LEN,
-            "mask": "identical mask tensor for A and B; 1 on valid 0..m-1",
-            "difference": "token content only",
+            "readout_index": SEQ_LEN - 1,
+            "model_a_sequence": "L copies of current_token; all L positions valid; no padding",
+            "model_b_sequence": ("left-pad if fewer than L-1 prior tokens; real history j<t; "
+                                 "current_token always at index L-1"),
+            "mask_semantics": ("A all True; B False on leading padding, True on real tokens and current. "
+                               "Masks differ by design because A has no padding."),
+            "readout_rule": "hidden state at index L-1 in both; x_t is at index L-1 in both",
+            "difference": ("token content and B's leading-padding mask; shapes, modules, readout index "
+                           "and parameter count are identical"),
         },
         "models": model_cfg,
         "wall_clock_training_seconds": {
