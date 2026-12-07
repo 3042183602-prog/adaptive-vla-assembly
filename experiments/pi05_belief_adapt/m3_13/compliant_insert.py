@@ -242,6 +242,22 @@ def set_hole(r, offset_um, tilt_deg, azimuth):
     return r.raw._get_observations()
 
 
+_PIN = {"fp": None, "fq": None}
+
+
+def pin_hole(r):
+    """Write the pinned hole pose again (the Factory env pulls the articulation root back)."""
+    if _PIN["fp"] is None:
+        return
+    fixed = r.hole
+    dev = r.raw.device      # root_pos_w.device is a warp Device, not a torch device
+    with torch.no_grad():
+        fixed.write_root_pose_to_sim_index(
+            root_pose=torch.tensor([*_PIN["fp"], *_PIN["fq"]], dtype=torch.float32,
+                                   device=dev).unsqueeze(0),
+            env_ids=torch.tensor([0], device=dev))
+
+
 def place_hole_below_peg(r, offset_um, tilt_deg, azimuth, gap_mm):
     """Put the bore mouth (25 mm above the hole root) gap_mm below the peg tip, laterally offset."""
     st = r.state()
@@ -261,6 +277,8 @@ def place_hole_below_peg(r, offset_um, tilt_deg, azimuth, gap_mm):
     fixed = r.hole
     pb = fixed.data.root_pos_w[0].detach().clone()
     dev, dtp = pb.device, pb.dtype
+    _PIN["fp"] = np.asarray(fp_new, float).copy()
+    _PIN["fq"] = np.asarray(q_new, float).copy()
     with torch.no_grad():
         fixed.write_root_pose_to_sim_index(
             root_pose=torch.tensor([*fp_new, *q_new], dtype=torch.float32,
@@ -358,6 +376,7 @@ def run_episode(r, ep, offset_um, tilt_deg, azimuth):
                 phase = "SEARCH"
                 spiral_ang, spiral_r = 0.0, 0.0
                 searching = True
+        pin_hole(r)
         obs, rew, term, _info = r.act(dpos)
         if t % 5 == 0 or phase != (log[-1]["phase"] if log else None):
             log.append({"t": t, "phase": phase, "depth_mm": round(depth, 3),
