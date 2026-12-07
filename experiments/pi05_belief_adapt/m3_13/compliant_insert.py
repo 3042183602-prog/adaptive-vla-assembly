@@ -78,7 +78,19 @@ ap.add_argument("--all-envs", action="store_true")
 ap.add_argument("--episodes", type=int, default=5)
 ap.add_argument("--out", default=OUT)
 ap.add_argument("--device", default="cuda:0")
+ap.add_argument("--usd", default="", help="raw USD override (skips the Stage 0 registry)")
+ap.add_argument("--label", default="", help="label for --usd runs")
+ap.add_argument("--v-axial-mm-s", type=float, default=0.0)
+ap.add_argument("--v-lateral-mm-s", type=float, default=0.0)
+ap.add_argument("--settle-steps", type=int, default=45)
+ap.add_argument("--spiral-r-max-mm", type=float, default=0.0)
 args, _ = ap.parse_known_args()
+if args.v_axial_mm_s > 0:
+    P["v_axial_m_s"] = args.v_axial_mm_s * 1e-3
+if args.v_lateral_mm_s > 0:
+    P["v_lateral_m_s"] = args.v_lateral_mm_s * 1e-3
+if args.spiral_r_max_mm > 0:
+    P["spiral_r_max_mm"] = args.spiral_r_max_mm
 
 os.environ.setdefault("OMNI_KIT_ACCEPT_EULA", "YES")
 from isaaclab.app import AppLauncher  # noqa: E402
@@ -123,6 +135,10 @@ class Rig:
     def __init__(self, row):
         self.row = row
         cfg = parse_env_cfg(DESIGN["task"], device=args.device, num_envs=1)
+        # the task's own 149-step episode budget is shorter than this controller needs (settle +
+        # approach + search), and it silently truncated the first run at 103 control steps
+        cfg.episode_length_s = 1.0e6
+        cfg.task.duration_s = 1.0e6
         cfg.task.fixed_asset_cfg.usd_path = row["usd_path"]
         cfg.task.fixed_asset.spawn.usd_path = row["usd_path"]
         cfg.task.fixed_asset_cfg.friction = float(row["friction"])
@@ -224,6 +240,10 @@ def set_hole(r, offset_um, tilt_deg, azimuth):
 def run_episode(r, ep, offset_um, tilt_deg, azimuth):
     r.env.reset()
     set_hole(r, offset_um, tilt_deg, azimuth)
+    # the reset leaves a large transient (measured: 7.12 mm lateral, needs 34-48 control steps),
+    # so hold still before closing the loop
+    for _ in range(max(0, args.settle_steps)):
+        r.act(np.zeros(3))
     st = r.state()
     # ---- go to the hover point above the bore mouth
     phase = "APPROACH"
@@ -326,8 +346,14 @@ def episode_conditions(row, ep):
 
 
 def main():
-    envs = ([r for r in REG["environments"]] if args.all_envs
-            else [BY_ID[args.env]])
+    if args.usd:
+        row = {"env_id": args.label or os.path.basename(args.usd).replace(".usd", ""),
+               "usd_path": args.usd, "clearance_um": 0.0, "friction": 0.75, "taper_um": 0.0,
+               "chamfer_um": 0.0, "mount_tilt_deg": 0.0, "level_um": 0, "slot": 0,
+               "split": "adhoc", "usd_sha256": "adhoc"}
+        envs = [row]
+    else:
+        envs = ([r for r in REG["environments"]] if args.all_envs else [BY_ID[args.env]])
     os.makedirs(args.out, exist_ok=True)
     for row in envs:
         eid = row["env_id"]
