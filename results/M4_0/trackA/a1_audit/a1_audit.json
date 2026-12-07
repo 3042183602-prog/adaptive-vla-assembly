@@ -1,0 +1,140 @@
+{
+ "stage": "M4.0 Track A / A1 read-only action-chain audit",
+ "source_rows": "/srv/drone/Desktop/\u96f6\u6b21\u65b9/adaptive_vla_assembly/results/m3_13_vla_closed_loop/pi05_inference/closed_loop/pi05_closed_loop_main_steps.jsonl",
+ "source_loop_json": "/srv/drone/Desktop/\u96f6\u6b21\u65b9/adaptive_vla_assembly/results/m3_13_vla_closed_loop/pi05_inference/closed_loop/pi05_closed_loop_main.json",
+ "source_inference_json": "/srv/drone/Desktop/\u96f6\u6b21\u65b9/adaptive_vla_assembly/results/m3_13_vla_closed_loop/pi05_inference/pi05_inference.json",
+ "n_steps": 30,
+ "answers": {
+  "a_6d_semantics": "DELTA, not absolute pose",
+  "b_units": "6-D are environment action units; pos x 0.02 m/unit and rot x 0.097 rad/unit; they are NOT metres/radians before that multiplication",
+  "c_frame": "world-frame position increment relative to the CURRENT fingertip; rotation is an axis-angle increment applied to the current tool quat; position target is clipped to +/-0.05 m around fixed_pos_obs_frame",
+  "d_authority": {
+   "pos_x": "WORLD +x, authoritative",
+   "pos_y": "WORLD +y, authoritative",
+   "pos_z": "WORLD +z, authoritative",
+   "rot_roll_dim3": "NO AUTHORITY: env overwrites target roll=pi every step",
+   "rot_pitch_dim4": "NO AUTHORITY: env overwrites target pitch=0 every step",
+   "rot_yaw_dim5": "authoritative yaw increment"
+  },
+  "effective_dof": 4,
+  "ema_contract": "action_applied[t] == action_ema[t+1] is the env EMA state carried in prev_actions; measured below"
+ },
+ "decode": {
+  "formula": "a=(y+1)/2*(q99-q01+1e-6)+q01",
+  "stats_q01": [
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -0.4196,
+   -1.0
+  ],
+  "stats_q99": [
+   0.9996,
+   0.9996,
+   -0.6368,
+   0.9996,
+   0.9996,
+   0.9996
+  ],
+  "max_abs_diff_recomputed_vs_recorded_6d": 5.851501216902477e-08,
+  "all_rows_within_1e-5": true,
+  "padding_dims_discarded": true
+ },
+ "ema": {
+  "ema_factor": 0.2,
+  "formula": "ema_out = 0.2*a_raw + 0.8*prev_action_ema_in",
+  "max_abs_formula_error_fp32": 0.0,
+  "max_abs_formula_error_fp64_vs_fp32_records": 7.152557368605983e-08,
+  "n_steps_formula_exact": 30,
+  "contract": "action_applied[t] == action_ema[t+1]",
+  "contract_pairs": 29,
+  "contract_pairs_exact": 29,
+  "contract_max_abs_diff": 0.0,
+  "contract_holds": true,
+  "note": "applied and ema_action are the same env-internal post-EMA 6-D vector; final_action sent to env.step is the pre-EMA raw action"
+ },
+ "action_stats": {
+  "raw_6d_min": [
+   -1.1185147762298584,
+   -1.0845404863357544,
+   -1.0247808694839478,
+   -0.8918436169624329,
+   -0.39485785365104675,
+   -1.2506269216537476
+  ],
+  "raw_6d_max": [
+   1.2081042528152466,
+   1.13912832736969,
+   -0.753191351890564,
+   0.8766239285469055,
+   1.0404387712478638,
+   0.9900565147399902
+  ],
+  "raw_6d_mean": [
+   0.5938356174776952,
+   -0.4097938495377699,
+   -0.9933887799580892,
+   -0.1445841581871112,
+   0.6920515686273575,
+   -0.4254294283688068
+  ],
+  "raw_6d_std": [
+   0.6054931554020676,
+   0.6897235877754279,
+   0.04735371594979389,
+   0.5307161455121648,
+   0.38080719143994657,
+   0.6716557477581406
+  ],
+  "max_abs_raw": 1.2506269216537476,
+  "unit_box_violations_gt_1": 26,
+  "z_pushes_down_lt_minus_0_5": 30,
+  "physical_delta_pos_m_min": [
+   -0.02237029552459717,
+   -0.02169080972671509,
+   -0.020495617389678956
+  ],
+  "physical_delta_pos_m_max": [
+   0.024162085056304933,
+   0.022782566547393798,
+   -0.01506382703781128
+  ],
+  "physical_delta_rot_rad_max_abs": [
+   0.08650883084535599,
+   0.10092256081104278,
+   0.12131081140041351
+  ]
+ },
+ "outcome": {
+  "depth_mm_first": -44.5002,
+  "depth_mm_last": -31.7302,
+  "downstroke_mm": 12.77,
+  "depth_mm_min": -44.5002,
+  "lateral_mm_first": 14.4273,
+  "lateral_mm_last": 1.5846,
+  "lateral_reduction_mm": 12.8427,
+  "tilt_deg_last": 0.317,
+  "first_contact_step_zero_based": 8,
+  "lateral_mm_at_first_contact": 9.2783,
+  "depth_mm_at_first_contact": -32.1186,
+  "depth_change_after_first_contact_mm": 0.38840000000000074,
+  "max_contact_force_n": 22.8463,
+  "n_contact_steps": 17,
+  "success_any": false,
+  "inserted": false,
+  "loop_reported_any_success": false,
+  "loop_reported_steps": 30
+ },
+ "root_cause": {
+  "why_12_8_mm_then_stall": [
+   "The decoded pos_z is -0.9967 +/- 0.0050 in every one of the 30 steps; the policy never slows down (30/30 steps z < -0.5).",
+   "The peg reaches the hole top face with lateral error still ~9.3 mm at the first 22.85 N contact (step 8), so it presses on the face, not inside the bore.",
+   "After contact, depth changes by only the measured residual/actuator tracking; the arm cannot convert the 0.02 m/step command into axial motion while the peg is blocked.  Lateral error shrinks from 14.4 to 1.58 mm but never reaches the ~50 um centering needed by the 8.1 mm/7.986 mm bore/peg pair.",
+   "Dims 3/4 (roll/pitch) have no authority, so the policy cannot correct the 2.026 deg residual tilt measured in the failure-frame audit; 25*tan(2.026 deg)=884 um exceeds the 20/70/700 um clearances.",
+   "The action interface itself has 0-250 um non-repeatable single-command response and ~15 um/step closed-loop descent at the fine scale, while the task needs sub-50 um lateral centering."
+  ],
+  "not_a_task_success": true,
+  "vision_caveat": "vision channel is a real M3.12.1 recording, not a per-step render of the current state; state feedback is closed, vision is not"
+ }
+}

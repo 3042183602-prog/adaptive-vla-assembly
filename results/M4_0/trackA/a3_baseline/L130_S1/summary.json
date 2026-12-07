@@ -1,0 +1,75 @@
+{
+ "mode": "a3",
+ "n_episodes": 1,
+ "n_success": 0,
+ "episodes": [
+  {
+   "environment_id": "L130_S1",
+   "episode_id": 0,
+   "seed": 20270601,
+   "steps_executed": 149,
+   "max_steps": 149,
+   "success": false,
+   "ever_in_contact": true,
+   "n_contact_steps": 87,
+   "max_contact_force_n": 7.5399,
+   "depth_mm_first": -44.4459,
+   "depth_mm_last": -37.8435,
+   "depth_mm_max": -0.1893,
+   "downstroke_mm": 6.602400000000003,
+   "n_steps_depth_gt_25mm": 0,
+   "lateral_mm_first": 14.6948,
+   "lateral_mm_last": 8.6632,
+   "lateral_mm_min": 1.3998,
+   "tilt_deg_last": 0.0047,
+   "auto_reset_steps": 1,
+   "ema_contract_pairs": 147,
+   "ema_contract_pairs_exact": 147,
+   "ema_contract_max_abs": 0.0,
+   "clamp_hits_total": 0,
+   "warmup_seconds": 0.085,
+   "wall_seconds": 48.6
+  }
+ ],
+ "bridge_provenance": {
+  "bridge": "M4_0.external_action_bridge.v1",
+  "norm_stats_path": "/home/student4/experiments/pi05_zerith_workspace/assets/pi05_belief_zerith/zerith_m3_11_0/norm_stats.json",
+  "norm_stats_sha256": "7c730c6855d47beba70ed54a1aa9464301c8eb50c348eb16ba4083ef0e539e5a",
+  "first_six_dimensions_only": true,
+  "padding_dims_discarded": true,
+  "unnormalize_formula": "a=(y+1)/2*(q99-q01+1e-6)+q01",
+  "pos_action_threshold_m": [
+   0.02,
+   0.02,
+   0.02
+  ],
+  "rot_action_threshold_rad": [
+   0.097,
+   0.097,
+   0.097
+  ],
+  "limits_action_units": [
+   [
+    -2.5,
+    -2.5,
+    -2.5,
+    -2.5,
+    -2.5,
+    -2.5
+   ],
+   [
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5
+   ]
+  ],
+  "limits_source": "pos_action_bounds/pos_action_threshold = 0.05/0.02 = 2.5",
+  "ema_applied_here": false,
+  "env_owns_ema": "0.2*new + 0.8*prev, inside factory_env._pre_physics_step",
+  "dims_3_4_authority": "NONE (env overwrites roll=pi, pitch=0 each control step)"
+ },
+ "wall_seconds": 48.64
+}

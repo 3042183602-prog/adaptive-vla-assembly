@@ -1,0 +1,150 @@
+{
+ "stage": "M4.0 A2 real env.step bridge equivalence",
+ "device": "cuda:0",
+ "norm_stats": "/home/student4/experiments/pi05_zerith_workspace/assets/pi05_belief_zerith/zerith_m3_11_0/norm_stats.json",
+ "action_source": "/home/student4/results/m3_13_vla_closed_loop/pi05_inference/closed_loop/pi05_closed_loop_main_steps.jsonl row 0",
+ "bridge_provenance": {
+  "bridge": "M4_0.external_action_bridge.v1",
+  "norm_stats_path": "/home/student4/experiments/pi05_zerith_workspace/assets/pi05_belief_zerith/zerith_m3_11_0/norm_stats.json",
+  "norm_stats_sha256": "7c730c6855d47beba70ed54a1aa9464301c8eb50c348eb16ba4083ef0e539e5a",
+  "first_six_dimensions_only": true,
+  "padding_dims_discarded": true,
+  "unnormalize_formula": "a=(y+1)/2*(q99-q01+1e-6)+q01",
+  "pos_action_threshold_m": [
+   0.02,
+   0.02,
+   0.02
+  ],
+  "rot_action_threshold_rad": [
+   0.097,
+   0.097,
+   0.097
+  ],
+  "limits_action_units": [
+   [
+    -2.5,
+    -2.5,
+    -2.5,
+    -2.5,
+    -2.5,
+    -2.5
+   ],
+   [
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5
+   ]
+  ],
+  "limits_source": "pos_action_bounds/pos_action_threshold = 0.05/0.02 = 2.5",
+  "ema_applied_here": false,
+  "env_owns_ema": "0.2*new + 0.8*prev, inside factory_env._pre_physics_step",
+  "dims_3_4_authority": "NONE (env overwrites roll=pi, pitch=0 each control step)"
+ },
+ "base_action": [
+  0.6460986733436584,
+  -1.0755387544631958,
+  -0.9575589299201965,
+  -0.5209725499153137,
+  0.6742356419563293,
+  -0.5289286971092224
+ ],
+ "delta": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "final_action": [
+  0.6460986733436584,
+  -1.0755387544631958,
+  -0.9575589299201965,
+  -0.5209725499153137,
+  0.6742356419563293,
+  -0.5289286971092224
+ ],
+ "direct_decoded_action": [
+  0.6460986733436584,
+  -1.0755387544631958,
+  -0.9575589299201965,
+  -0.5209725499153137,
+  0.6742356419563293,
+  -0.5289286971092224
+ ],
+ "bridge_equals_direct_bitwise": true,
+ "bridge_vs_direct_max_abs": 0.0,
+ "prev_action": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "ema_expected": [
+  0.12921974062919617,
+  -0.2151077538728714,
+  -0.19151179492473602,
+  -0.1041945144534111,
+  0.13484713435173035,
+  -0.10578574240207672
+ ],
+ "ema_observed": [
+  0.12921974062919617,
+  -0.2151077538728714,
+  -0.19151179492473602,
+  -0.1041945144534111,
+  0.13484713435173035,
+  -0.10578574240207672
+ ],
+ "ema_contract_max_abs": 0.0,
+ "bridge_run_pose_after": [
+  [
+   0.5474459528923035,
+   0.02324487827718258,
+   0.13055431842803955
+  ],
+  [
+   0.9999549984931946,
+   0.009484181180596352,
+   -3.525177453411743e-05,
+   -2.601139567559585e-05
+  ],
+  [
+   0.5580330491065979,
+   0.013443881645798683,
+   0.06105406954884529
+  ]
+ ],
+ "direct_run_pose_after": [
+  [
+   0.5474459528923035,
+   0.02324487827718258,
+   0.13055431842803955
+  ],
+  [
+   0.9999549984931946,
+   0.009484181180596352,
+   -3.525177453411743e-05,
+   -2.601139567559585e-05
+  ],
+  [
+   0.5580330491065979,
+   0.013443881645798683,
+   0.06105406954884529
+  ]
+ ],
+ "same_seed_state_max_abs": 0.0,
+ "same_seed_ema_max_abs": 0.0,
+ "elapsed_seconds": 3.396,
+ "tests": {
+  "A_bridge_equals_direct": true,
+  "B_env_ema_contract": true,
+  "C_same_seed_replay_state": true
+ },
+ "all_pass": true
+}
