@@ -1,0 +1,98 @@
+{
+  "gate": "G13",
+  "status": "PASS",
+  "declaration": "The 20 A1 baseline episodes are 20 repeated episodes in ONE physical environment, not 20 independent environment samples.",
+  "n_episodes": 20,
+  "n_physical_environments": 1,
+  "environment_identity": {
+    "environment_id": "FACTORY_NATIVE_ORIGINAL_E0",
+    "asset": "factory_hole_8mm.usd",
+    "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "friction": 0.75,
+    "friction_source": "Factory FixedAssetCfg/Peg8mm default; unchanged; not read back from PhysX in this gate",
+    "env_index": 0,
+    "episode_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "seeds": [
+      20270601,
+      20270602,
+      20270603,
+      20270604,
+      20270605,
+      20270606,
+      20270607,
+      20270608,
+      20270609,
+      20270610,
+      20270611,
+      20270612,
+      20270613,
+      20270614,
+      20270615,
+      20270616,
+      20270617,
+      20270618,
+      20270619,
+      20270620
+    ]
+  },
+  "splits": {
+    "train": [
+      "FACTORY_NATIVE_ORIGINAL_E0"
+    ],
+    "val": [],
+    "test": [],
+    "note": "No friction split exists in this baseline; all 20 episodes share the same asset SHA and friction."
+  },
+  "episode_level": {
+    "n": 20,
+    "successes": 0,
+    "rate": 0,
+    "ci95": [
+      0,
+      0.16843347098308536
+    ],
+    "ci_method": "Clopper-Pearson exact binomial, two-sided 95%",
+    "interpretation": "Allowed: descriptive episode-level rate and exact CI."
+  },
+  "environment_level": {
+    "n_clusters": 1,
+    "rate": 0,
+    "ci95": null,
+    "paired_test": "NOT RUN",
+    "note": "With one physical environment there is no independent environment-level CI or paired cross-environment test. No cross-environment significance may be claimed."
+  },
+  "allowed_claims": [
+    "A1 official success was 0/20 in the single original Factory environment.",
+    "Episode-level exact 95% CI for 0/20 is [0, 0.1684]."
+  ],
+  "forbidden_claims": [
+    "20 independent environment samples",
+    "cross-environment statistical significance",
+    "train/val/test generalization",
+    "friction-condition generalization"
+  ],
+  "environment_level_status": "BLOCKED",
+  "generated_unix": 1796641556.1150553,
+  "scope": "A1 baseline 20 episodes only; Stage2 friction environments are not part of this statistic"
+}
