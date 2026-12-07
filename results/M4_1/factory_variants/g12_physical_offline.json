@@ -1,0 +1,1057 @@
+{
+  "schema": "m4_1.g12.physical_offline.v1",
+  "generated_unix": 1796643901.5173488,
+  "source": "recomputed offline from results/M4_1/factory_variants/friction_verification/FR*.json probes[0] (fixed open-loop reference replay); no simulator, no new rollout, no change to the frozen policy/asset/success criterion",
+  "window_k": [
+    11,
+    30
+  ],
+  "levels": [
+    0.15,
+    0.3,
+    0.5,
+    0.75,
+    1.0,
+    1.25
+  ],
+  "envs": {
+    "0.15": "FR0150_E00",
+    "0.3": "FR0300_E00",
+    "0.5": "FR0500_E00",
+    "0.75": "FR0750_E00",
+    "1.0": "FR1000_E00",
+    "1.25": "FR1250_E00"
+  },
+  "preconditions": {
+    "same_action_sequence": {
+      "n_distinct_action_sha256": 1,
+      "pass": true,
+      "action_sha256": "5a7000f4312ec1bccbc95c591f157b3e9372eae888060357301a403d4352a413"
+    },
+    "same_reset_seed": {
+      "n_distinct_probe_seed": 1,
+      "pass": true,
+      "probe_seed": 20273601,
+      "note": "probe_seed is the seed that drives the reset and is identical everywhere; registry_seed is a per-environment identity field (G13) and is NOT expected to match, so it is recorded separately below",
+      "registry_seeds_by_env": {
+        "FR0150_E00": 20270601,
+        "FR0300_E00": 20271601,
+        "FR0500_E00": 20272601,
+        "FR0500_E04": 20272669,
+        "FR0750_E00": 20273601,
+        "FR1000_E00": 20274601,
+        "FR1250_E00": 20275601,
+        "FR1250_E02": 20275635
+      }
+    },
+    "matched_initial_state": {
+      "depth_mm_spread": 0.0,
+      "lateral_mm_spread": 0.0,
+      "held_pos_bitwise_identical": true,
+      "pass": true
+    },
+    "all_pass": true
+  },
+  "tables": {
+    "per_level": [
+      {
+        "friction": 0.15,
+        "env_id": "FR0150_E00",
+        "split": "test",
+        "f_norm": {
+          "mean": 2.104099,
+          "std": 1.25792
+        },
+        "f_axial": {
+          "mean": 1.010032,
+          "std": 0.814402
+        },
+        "f_radial": {
+          "mean": 1.730383,
+          "std": 1.154106
+        },
+        "d_depth_mm": {
+          "mean": 1.384682,
+          "std": 1.81624
+        },
+        "d_lat_mm": {
+          "mean": 0.133967,
+          "std": 0.258494
+        },
+        "depth_mm": {
+          "mean": 20.332465,
+          "std": 7.784134
+        },
+        "lateral_mm": {
+          "mean": 0.474296,
+          "std": 0.059965
+        },
+        "peak_force_n": 5.51006,
+        "peak_force_step": 60,
+        "n_contact_steps_all": 134,
+        "n_contact_steps_window": 17,
+        "contact_slide_total_mm": 21.85431,
+        "max_depth_mm": 25.0013,
+        "min_lateral_mm": 0.3944,
+        "final_depth_mm": -22.2391
+      },
+      {
+        "friction": 0.3,
+        "env_id": "FR0300_E00",
+        "split": "train",
+        "f_norm": {
+          "mean": 2.513501,
+          "std": 1.712222
+        },
+        "f_axial": {
+          "mean": 1.522808,
+          "std": 1.582347
+        },
+        "f_radial": {
+          "mean": 1.782407,
+          "std": 1.117875
+        },
+        "d_depth_mm": {
+          "mean": 1.384265,
+          "std": 1.787018
+        },
+        "d_lat_mm": {
+          "mean": 0.132931,
+          "std": 0.26225
+        },
+        "depth_mm": {
+          "mean": 20.246728,
+          "std": 7.823581
+        },
+        "lateral_mm": {
+          "mean": 0.444125,
+          "std": 0.073757
+        },
+        "peak_force_n": 6.71336,
+        "peak_force_step": 19,
+        "n_contact_steps_all": 135,
+        "n_contact_steps_window": 18,
+        "contact_slide_total_mm": 23.15098,
+        "max_depth_mm": 24.9975,
+        "min_lateral_mm": 0.3827,
+        "final_depth_mm": -22.2391
+      },
+      {
+        "friction": 0.5,
+        "env_id": "FR0500_E00",
+        "split": "train",
+        "f_norm": {
+          "mean": 3.249956,
+          "std": 4.382537
+        },
+        "f_axial": {
+          "mean": 2.188173,
+          "std": 4.364198
+        },
+        "f_radial": {
+          "mean": 1.99359,
+          "std": 1.40004
+        },
+        "d_depth_mm": {
+          "mean": 1.384403,
+          "std": 1.750371
+        },
+        "d_lat_mm": {
+          "mean": 0.130407,
+          "std": 0.261543
+        },
+        "depth_mm": {
+          "mean": 20.077201,
+          "std": 7.919124
+        },
+        "lateral_mm": {
+          "mean": 0.465555,
+          "std": 0.068456
+        },
+        "peak_force_n": 21.57587,
+        "peak_force_step": 18,
+        "n_contact_steps_all": 134,
+        "n_contact_steps_window": 17,
+        "contact_slide_total_mm": 20.33096,
+        "max_depth_mm": 25.0489,
+        "min_lateral_mm": 0.4098,
+        "final_depth_mm": -22.2391
+      },
+      {
+        "friction": 0.75,
+        "env_id": "FR0750_E00",
+        "split": "train",
+        "f_norm": {
+          "mean": 2.91037,
+          "std": 3.562622
+        },
+        "f_axial": {
+          "mean": 1.808375,
+          "std": 3.15147
+        },
+        "f_radial": {
+          "mean": 2.128038,
+          "std": 1.85257
+        },
+        "d_depth_mm": {
+          "mean": 1.384162,
+          "std": 1.739597
+        },
+        "d_lat_mm": {
+          "mean": 0.126044,
+          "std": 0.257012
+        },
+        "depth_mm": {
+          "mean": 19.972817,
+          "std": 7.977897
+        },
+        "lateral_mm": {
+          "mean": 0.448594,
+          "std": 0.081176
+        },
+        "peak_force_n": 17.54618,
+        "peak_force_step": 18,
+        "n_contact_steps_all": 135,
+        "n_contact_steps_window": 18,
+        "contact_slide_total_mm": 24.16311,
+        "max_depth_mm": 25.0385,
+        "min_lateral_mm": 0.3674,
+        "final_depth_mm": -22.2391
+      },
+      {
+        "friction": 1.0,
+        "env_id": "FR1000_E00",
+        "split": "val",
+        "f_norm": {
+          "mean": 1.915236,
+          "std": 1.448176
+        },
+        "f_axial": {
+          "mean": 0.885492,
+          "std": 0.994163
+        },
+        "f_radial": {
+          "mean": 1.560381,
+          "std": 1.248234
+        },
+        "d_depth_mm": {
+          "mean": 1.383832,
+          "std": 1.689901
+        },
+        "d_lat_mm": {
+          "mean": 0.125488,
+          "std": 0.254741
+        },
+        "depth_mm": {
+          "mean": 19.736686,
+          "std": 8.093651
+        },
+        "lateral_mm": {
+          "mean": 0.403481,
+          "std": 0.115647
+        },
+        "peak_force_n": 4.87026,
+        "peak_force_step": 11,
+        "n_contact_steps_all": 134,
+        "n_contact_steps_window": 17,
+        "contact_slide_total_mm": 21.68198,
+        "max_depth_mm": 24.9966,
+        "min_lateral_mm": 0.2796,
+        "final_depth_mm": -22.2391
+      },
+      {
+        "friction": 1.25,
+        "env_id": "FR1250_E00",
+        "split": "test",
+        "f_norm": {
+          "mean": 2.34423,
+          "std": 1.628225
+        },
+        "f_axial": {
+          "mean": 1.420261,
+          "std": 1.426778
+        },
+        "f_radial": {
+          "mean": 1.54645,
+          "std": 1.304679
+        },
+        "d_depth_mm": {
+          "mean": 1.382163,
+          "std": 1.592596
+        },
+        "d_lat_mm": {
+          "mean": 0.123001,
+          "std": 0.235956
+        },
+        "depth_mm": {
+          "mean": 19.204054,
+          "std": 8.320335
+        },
+        "lateral_mm": {
+          "mean": 0.28363,
+          "std": 0.170133
+        },
+        "peak_force_n": 6.77216,
+        "peak_force_step": 11,
+        "n_contact_steps_all": 134,
+        "n_contact_steps_window": 17,
+        "contact_slide_total_mm": 22.76462,
+        "max_depth_mm": 24.978,
+        "min_lateral_mm": 0.108,
+        "final_depth_mm": -22.2391
+      }
+    ],
+    "physical_separability": {
+      "per_feature": {
+        "f_norm": {
+          "cohen_d_lo_vs_hi": 0.1609,
+          "mean_lo": 2.104099,
+          "mean_hi": 2.34423,
+          "sd_lo": 1.25792,
+          "sd_hi": 1.628225,
+          "eta_squared": 0.02956,
+          "perm_p": 0.6640839790052487
+        },
+        "f_axial": {
+          "cohen_d_lo_vs_hi": 0.3442,
+          "mean_lo": 1.010032,
+          "mean_hi": 1.420261,
+          "sd_lo": 0.814402,
+          "sd_hi": 1.426778,
+          "eta_squared": 0.03269,
+          "perm_p": 0.6048487878030493
+        },
+        "f_radial": {
+          "cohen_d_lo_vs_hi": -0.1456,
+          "mean_lo": 1.730383,
+          "mean_hi": 1.54645,
+          "sd_lo": 1.154106,
+          "sd_hi": 1.304679,
+          "eta_squared": 0.02359,
+          "perm_p": 0.7420644838790302
+        },
+        "d_depth_mm": {
+          "cohen_d_lo_vs_hi": -0.0014,
+          "mean_lo": 1.384682,
+          "mean_hi": 1.382163,
+          "sd_lo": 1.81624,
+          "sd_hi": 1.592596,
+          "eta_squared": 0.0,
+          "perm_p": 1.0
+        },
+        "d_lat_mm": {
+          "cohen_d_lo_vs_hi": -0.0432,
+          "mean_lo": 0.133967,
+          "mean_hi": 0.123001,
+          "sd_lo": 0.258494,
+          "sd_hi": 0.235956,
+          "eta_squared": 0.00025,
+          "perm_p": 0.9997500624843789
+        },
+        "depth_mm": {
+          "cohen_d_lo_vs_hi": -0.1365,
+          "mean_lo": 20.332465,
+          "mean_hi": 19.204054,
+          "sd_lo": 7.784134,
+          "sd_hi": 8.320335,
+          "eta_squared": 0.00222,
+          "perm_p": 0.9975006248437891
+        },
+        "lateral_mm": {
+          "cohen_d_lo_vs_hi": -1.4569,
+          "mean_lo": 0.474296,
+          "mean_hi": 0.28363,
+          "sd_lo": 0.059965,
+          "sd_hi": 0.170133,
+          "eta_squared": 0.28767,
+          "perm_p": 0.00024993751562109475
+        }
+      },
+      "loo_sample_accuracy": 0.2,
+      "loo_sample_note": "leave-one-sample-out nearest centroid; samples within a level are autocorrelated, so this is an optimistic separability bound, not a generalisation estimate",
+      "linear_readout": {
+        "mae": 0.5178,
+        "held_out": {
+          "0.15": {
+            "true_mu": 0.15,
+            "pred_mu_mean": 0.5051,
+            "pred_mu_std": 0.0209,
+            "abs_error": 0.3551
+          },
+          "1.0": {
+            "true_mu": 1.0,
+            "pred_mu_mean": 0.5148,
+            "pred_mu_std": 0.0308,
+            "abs_error": 0.4852
+          },
+          "1.25": {
+            "true_mu": 1.25,
+            "pred_mu_mean": 0.5369,
+            "pred_mu_std": 0.0447,
+            "abs_error": 0.7131
+          }
+        },
+        "train_levels": [
+          0.3,
+          0.5,
+          0.75
+        ]
+      },
+      "n_samples": 120,
+      "n_levels": 6,
+      "chance": 0.16666666666666666,
+      "monotonic_trend": {
+        "spearman_mu_vs_mean_depth": -1.0,
+        "spearman_mu_vs_insertion_rate": -0.942857142857143,
+        "mean_depth_by_level": [
+          20.3325,
+          20.2467,
+          20.0772,
+          19.9728,
+          19.7367,
+          19.2041
+        ],
+        "insertion_rate_by_level": [
+          1.3847,
+          1.3843,
+          1.3844,
+          1.3842,
+          1.3838,
+          1.3822
+        ],
+        "note": "monotonic ORDERING is a weaker requirement than G12's criterion; it is reported to reconcile with STAGE2 B2, not to satisfy the gate"
+      }
+    },
+    "same_level_replication": {
+      "0.5": {
+        "env_a": "FR0500_E00",
+        "env_b": "FR0500_E04",
+        "max_abs_diff_f_norm_n": 0.0,
+        "max_abs_diff_depth_mm": 0.0,
+        "max_abs_diff_lateral_mm": 0.0,
+        "note": "same friction, different env instance: any difference is env-instance identity (G13: same friction != different physical environment)"
+      },
+      "1.25": {
+        "env_a": "FR1250_E00",
+        "env_b": "FR1250_E02",
+        "max_abs_diff_f_norm_n": 0.0,
+        "max_abs_diff_depth_mm": 0.0,
+        "max_abs_diff_lateral_mm": 0.0,
+        "note": "same friction, different env instance: any difference is env-instance identity (G13: same friction != different physical environment)"
+      }
+    },
+    "window_sensitivity": {
+      "g12_prespecified": {
+        "window": [
+          11,
+          30
+        ],
+        "label": "g12_prespecified",
+        "note": "K_LO..K_HI of g12_aggregate.py, fixed for every level",
+        "gate": {
+          "PASS": false,
+          "max_abs_cohen_d": 1.4569,
+          "min_perm_p": 0.00024993751562109475,
+          "linear_readout_mae_mu": 0.5178,
+          "loo_sample_accuracy": 0.2,
+          "chance": 0.16666666666666666
+        },
+        "stats": {
+          "per_feature": {
+            "f_norm": {
+              "cohen_d_lo_vs_hi": 0.1609,
+              "mean_lo": 2.104099,
+              "mean_hi": 2.34423,
+              "sd_lo": 1.25792,
+              "sd_hi": 1.628225,
+              "eta_squared": 0.02956,
+              "perm_p": 0.6640839790052487
+            },
+            "f_axial": {
+              "cohen_d_lo_vs_hi": 0.3442,
+              "mean_lo": 1.010032,
+              "mean_hi": 1.420261,
+              "sd_lo": 0.814402,
+              "sd_hi": 1.426778,
+              "eta_squared": 0.03269,
+              "perm_p": 0.6048487878030493
+            },
+            "f_radial": {
+              "cohen_d_lo_vs_hi": -0.1456,
+              "mean_lo": 1.730383,
+              "mean_hi": 1.54645,
+              "sd_lo": 1.154106,
+              "sd_hi": 1.304679,
+              "eta_squared": 0.02359,
+              "perm_p": 0.7420644838790302
+            },
+            "d_depth_mm": {
+              "cohen_d_lo_vs_hi": -0.0014,
+              "mean_lo": 1.384682,
+              "mean_hi": 1.382163,
+              "sd_lo": 1.81624,
+              "sd_hi": 1.592596,
+              "eta_squared": 0.0,
+              "perm_p": 1.0
+            },
+            "d_lat_mm": {
+              "cohen_d_lo_vs_hi": -0.0432,
+              "mean_lo": 0.133967,
+              "mean_hi": 0.123001,
+              "sd_lo": 0.258494,
+              "sd_hi": 0.235956,
+              "eta_squared": 0.00025,
+              "perm_p": 0.9997500624843789
+            },
+            "depth_mm": {
+              "cohen_d_lo_vs_hi": -0.1365,
+              "mean_lo": 20.332465,
+              "mean_hi": 19.204054,
+              "sd_lo": 7.784134,
+              "sd_hi": 8.320335,
+              "eta_squared": 0.00222,
+              "perm_p": 0.9975006248437891
+            },
+            "lateral_mm": {
+              "cohen_d_lo_vs_hi": -1.4569,
+              "mean_lo": 0.474296,
+              "mean_hi": 0.28363,
+              "sd_lo": 0.059965,
+              "sd_hi": 0.170133,
+              "eta_squared": 0.28767,
+              "perm_p": 0.00024993751562109475
+            }
+          },
+          "loo_sample_accuracy": 0.2,
+          "linear_readout": {
+            "mae": 0.5178,
+            "held_out": {
+              "0.15": {
+                "true_mu": 0.15,
+                "pred_mu_mean": 0.5051,
+                "pred_mu_std": 0.0209,
+                "abs_error": 0.3551
+              },
+              "1.0": {
+                "true_mu": 1.0,
+                "pred_mu_mean": 0.5148,
+                "pred_mu_std": 0.0308,
+                "abs_error": 0.4852
+              },
+              "1.25": {
+                "true_mu": 1.25,
+                "pred_mu_mean": 0.5369,
+                "pred_mu_std": 0.0447,
+                "abs_error": 0.7131
+              }
+            },
+            "train_levels": [
+              0.3,
+              0.5,
+              0.75
+            ]
+          },
+          "n_samples": 120,
+          "n_levels": 6,
+          "chance": 0.16666666666666666,
+          "monotonic_trend": {
+            "spearman_mu_vs_mean_depth": -1.0,
+            "spearman_mu_vs_insertion_rate": -0.942857142857143,
+            "mean_depth_by_level": [
+              20.3325,
+              20.2467,
+              20.0772,
+              19.9728,
+              19.7367,
+              19.2041
+            ],
+            "insertion_rate_by_level": [
+              1.3847,
+              1.3843,
+              1.3844,
+              1.3842,
+              1.3838,
+              1.3822
+            ],
+            "note": "monotonic ORDERING is a weaker requirement than G12's criterion; it is reported to reconcile with STAGE2 B2, not to satisfy the gate"
+          }
+        }
+      },
+      "stage2_sliding": {
+        "window": [
+          11,
+          17
+        ],
+        "label": "stage2_sliding",
+        "note": "the narrow k=11..17 window STAGE2 B1/B2 quotes as 'the sliding period'",
+        "gate": {
+          "PASS": false,
+          "max_abs_cohen_d": 1.0378,
+          "min_perm_p": 0.3709072731817046,
+          "linear_readout_mae_mu": 0.1758,
+          "loo_sample_accuracy": 0.0,
+          "chance": 0.16666666666666666
+        },
+        "stats": {
+          "per_feature": {
+            "f_norm": {
+              "cohen_d_lo_vs_hi": 0.0505,
+              "mean_lo": 1.215441,
+              "mean_hi": 1.317056,
+              "sd_lo": 1.340598,
+              "sd_hi": 2.270144,
+              "eta_squared": 0.01586,
+              "perm_p": 0.9925018745313672
+            },
+            "f_axial": {
+              "cohen_d_lo_vs_hi": 0.4244,
+              "mean_lo": 0.130986,
+              "mean_hi": 0.683743,
+              "sd_lo": 0.320848,
+              "sd_hi": 1.674821,
+              "eta_squared": 0.04322,
+              "perm_p": 0.9822544363909023
+            },
+            "f_radial": {
+              "cohen_d_lo_vs_hi": -0.0798,
+              "mean_lo": 1.161224,
+              "mean_hi": 1.034044,
+              "sd_lo": 1.343859,
+              "sd_hi": 1.595748,
+              "eta_squared": 0.02334,
+              "perm_p": 0.9750062484378905
+            },
+            "d_depth_mm": {
+              "cohen_d_lo_vs_hi": -1.0378,
+              "mean_lo": 3.7919,
+              "mean_hi": 3.04421,
+              "sd_lo": 0.591297,
+              "sd_hi": 0.734921,
+              "eta_squared": 0.13469,
+              "perm_p": 0.3709072731817046
+            },
+            "d_lat_mm": {
+              "cohen_d_lo_vs_hi": -0.115,
+              "mean_lo": 0.3111,
+              "mean_hi": 0.265546,
+              "sd_lo": 0.376513,
+              "sd_hi": 0.356987,
+              "eta_squared": 0.00187,
+              "perm_p": 0.9970007498125468
+            },
+            "depth_mm": {
+              "cohen_d_lo_vs_hi": -0.3683,
+              "mean_lo": 11.679543,
+              "mean_hi": 8.963454,
+              "sd_lo": 7.611339,
+              "sd_hi": 5.939528,
+              "eta_squared": 0.01664,
+              "perm_p": 0.9850037490627344
+            },
+            "lateral_mm": {
+              "cohen_d_lo_vs_hi": -0.3588,
+              "mean_lo": 0.511194,
+              "mean_hi": 0.458707,
+              "sd_lo": 0.086912,
+              "sd_hi": 0.170661,
+              "eta_squared": 0.03811,
+              "perm_p": 0.9337665583604099
+            }
+          },
+          "loo_sample_accuracy": 0.0,
+          "linear_readout": {
+            "mae": 0.1758,
+            "held_out": {
+              "0.15": {
+                "true_mu": 0.15,
+                "pred_mu_mean": 0.3578,
+                "pred_mu_std": 0.107,
+                "abs_error": 0.2078
+              },
+              "1.0": {
+                "true_mu": 1.0,
+                "pred_mu_mean": 0.8349,
+                "pred_mu_std": 0.3681,
+                "abs_error": 0.1651
+              },
+              "1.25": {
+                "true_mu": 1.25,
+                "pred_mu_mean": 1.0956,
+                "pred_mu_std": 0.589,
+                "abs_error": 0.1544
+              }
+            },
+            "train_levels": [
+              0.3,
+              0.5,
+              0.75
+            ]
+          },
+          "n_samples": 42,
+          "n_levels": 6,
+          "chance": 0.16666666666666666,
+          "monotonic_trend": {
+            "spearman_mu_vs_mean_depth": -1.0,
+            "spearman_mu_vs_insertion_rate": -1.0,
+            "mean_depth_by_level": [
+              11.6795,
+              11.4416,
+              10.942,
+              10.6514,
+              10.0847,
+              8.9635
+            ],
+            "insertion_rate_by_level": [
+              3.7919,
+              3.724,
+              3.5839,
+              3.4974,
+              3.3456,
+              3.0442
+            ],
+            "note": "monotonic ORDERING is a weaker requirement than G12's criterion; it is reported to reconcile with STAGE2 B2, not to satisfy the gate"
+          }
+        }
+      },
+      "contact_onset": {
+        "window": [
+          11,
+          17
+        ],
+        "label": "contact_onset",
+        "note": "contact onset .. +6 steps, anchored on the first step any level is in contact",
+        "gate": {
+          "PASS": false,
+          "max_abs_cohen_d": 1.0378,
+          "min_perm_p": 0.3709072731817046,
+          "linear_readout_mae_mu": 0.1758,
+          "loo_sample_accuracy": 0.0,
+          "chance": 0.16666666666666666
+        },
+        "stats": {
+          "per_feature": {
+            "f_norm": {
+              "cohen_d_lo_vs_hi": 0.0505,
+              "mean_lo": 1.215441,
+              "mean_hi": 1.317056,
+              "sd_lo": 1.340598,
+              "sd_hi": 2.270144,
+              "eta_squared": 0.01586,
+              "perm_p": 0.9925018745313672
+            },
+            "f_axial": {
+              "cohen_d_lo_vs_hi": 0.4244,
+              "mean_lo": 0.130986,
+              "mean_hi": 0.683743,
+              "sd_lo": 0.320848,
+              "sd_hi": 1.674821,
+              "eta_squared": 0.04322,
+              "perm_p": 0.9822544363909023
+            },
+            "f_radial": {
+              "cohen_d_lo_vs_hi": -0.0798,
+              "mean_lo": 1.161224,
+              "mean_hi": 1.034044,
+              "sd_lo": 1.343859,
+              "sd_hi": 1.595748,
+              "eta_squared": 0.02334,
+              "perm_p": 0.9750062484378905
+            },
+            "d_depth_mm": {
+              "cohen_d_lo_vs_hi": -1.0378,
+              "mean_lo": 3.7919,
+              "mean_hi": 3.04421,
+              "sd_lo": 0.591297,
+              "sd_hi": 0.734921,
+              "eta_squared": 0.13469,
+              "perm_p": 0.3709072731817046
+            },
+            "d_lat_mm": {
+              "cohen_d_lo_vs_hi": -0.115,
+              "mean_lo": 0.3111,
+              "mean_hi": 0.265546,
+              "sd_lo": 0.376513,
+              "sd_hi": 0.356987,
+              "eta_squared": 0.00187,
+              "perm_p": 0.9970007498125468
+            },
+            "depth_mm": {
+              "cohen_d_lo_vs_hi": -0.3683,
+              "mean_lo": 11.679543,
+              "mean_hi": 8.963454,
+              "sd_lo": 7.611339,
+              "sd_hi": 5.939528,
+              "eta_squared": 0.01664,
+              "perm_p": 0.9850037490627344
+            },
+            "lateral_mm": {
+              "cohen_d_lo_vs_hi": -0.3588,
+              "mean_lo": 0.511194,
+              "mean_hi": 0.458707,
+              "sd_lo": 0.086912,
+              "sd_hi": 0.170661,
+              "eta_squared": 0.03811,
+              "perm_p": 0.9337665583604099
+            }
+          },
+          "loo_sample_accuracy": 0.0,
+          "linear_readout": {
+            "mae": 0.1758,
+            "held_out": {
+              "0.15": {
+                "true_mu": 0.15,
+                "pred_mu_mean": 0.3578,
+                "pred_mu_std": 0.107,
+                "abs_error": 0.2078
+              },
+              "1.0": {
+                "true_mu": 1.0,
+                "pred_mu_mean": 0.8349,
+                "pred_mu_std": 0.3681,
+                "abs_error": 0.1651
+              },
+              "1.25": {
+                "true_mu": 1.25,
+                "pred_mu_mean": 1.0956,
+                "pred_mu_std": 0.589,
+                "abs_error": 0.1544
+              }
+            },
+            "train_levels": [
+              0.3,
+              0.5,
+              0.75
+            ]
+          },
+          "n_samples": 42,
+          "n_levels": 6,
+          "chance": 0.16666666666666666,
+          "monotonic_trend": {
+            "spearman_mu_vs_mean_depth": -1.0,
+            "spearman_mu_vs_insertion_rate": -1.0,
+            "mean_depth_by_level": [
+              11.6795,
+              11.4416,
+              10.942,
+              10.6514,
+              10.0847,
+              8.9635
+            ],
+            "insertion_rate_by_level": [
+              3.7919,
+              3.724,
+              3.5839,
+              3.4974,
+              3.3456,
+              3.0442
+            ],
+            "note": "monotonic ORDERING is a weaker requirement than G12's criterion; it is reported to reconcile with STAGE2 B2, not to satisfy the gate"
+          }
+        }
+      },
+      "insertion_and_bottom": {
+        "window": [
+          20,
+          60
+        ],
+        "label": "insertion_and_bottom",
+        "note": "after the chamfer entry, through wall sliding and the blind-hole bottom impact",
+        "gate": {
+          "PASS": false,
+          "max_abs_cohen_d": 15.223,
+          "min_perm_p": 0.00024993751562109475,
+          "linear_readout_mae_mu": 0.2781,
+          "loo_sample_accuracy": 0.42276422764227645,
+          "chance": 0.16666666666666666
+        },
+        "stats": {
+          "per_feature": {
+            "f_norm": {
+              "cohen_d_lo_vs_hi": -0.2548,
+              "mean_lo": 3.003528,
+              "mean_hi": 2.85485,
+              "sd_lo": 0.63054,
+              "sd_hi": 0.51659,
+              "eta_squared": 0.01447,
+              "perm_p": 0.6315921019745063
+            },
+            "f_axial": {
+              "cohen_d_lo_vs_hi": 0.0012,
+              "mean_lo": 1.960684,
+              "mean_hi": 1.961488,
+              "sd_lo": 0.587789,
+              "sd_hi": 0.775276,
+              "eta_squared": 0.0111,
+              "perm_p": 0.7378155461134717
+            },
+            "f_radial": {
+              "cohen_d_lo_vs_hi": -0.45,
+              "mean_lo": 2.174111,
+              "mean_hi": 1.83665,
+              "sd_lo": 0.708679,
+              "sd_hi": 0.771536,
+              "eta_squared": 0.02177,
+              "perm_p": 0.3664083979005249
+            },
+            "d_depth_mm": {
+              "cohen_d_lo_vs_hi": -0.0881,
+              "mean_lo": -0.000197,
+              "mean_hi": -0.000519,
+              "sd_lo": 0.00275,
+              "sd_hi": 0.004318,
+              "eta_squared": 0.01562,
+              "perm_p": 0.6520869782554362
+            },
+            "d_lat_mm": {
+              "cohen_d_lo_vs_hi": 0.3678,
+              "mean_lo": 0.016236,
+              "mean_hi": 0.021823,
+              "sd_lo": 0.012285,
+              "sd_hi": 0.017295,
+              "eta_squared": 0.02821,
+              "perm_p": 0.22019495126218444
+            },
+            "depth_mm": {
+              "cohen_d_lo_vs_hi": -15.223,
+              "mean_lo": 24.993193,
+              "mean_hi": 24.943472,
+              "sd_lo": 0.002564,
+              "sd_hi": 0.003774,
+              "eta_squared": 0.96533,
+              "perm_p": 0.00024993751562109475
+            },
+            "lateral_mm": {
+              "cohen_d_lo_vs_hi": -0.3986,
+              "mean_lo": 0.434259,
+              "mean_hi": 0.392676,
+              "sd_lo": 0.012444,
+              "sd_hi": 0.145185,
+              "eta_squared": 0.04565,
+              "perm_p": 0.03949012746813297
+            }
+          },
+          "loo_sample_accuracy": 0.42276422764227645,
+          "linear_readout": {
+            "mae": 0.2781,
+            "held_out": {
+              "0.15": {
+                "true_mu": 0.15,
+                "pred_mu_mean": 0.4172,
+                "pred_mu_std": 0.0496,
+                "abs_error": 0.2672
+              },
+              "1.0": {
+                "true_mu": 1.0,
+                "pred_mu_mean": 0.6298,
+                "pred_mu_std": 0.0704,
+                "abs_error": 0.3702
+              },
+              "1.25": {
+                "true_mu": 1.25,
+                "pred_mu_mean": 1.053,
+                "pred_mu_std": 0.1168,
+                "abs_error": 0.197
+              }
+            },
+            "train_levels": [
+              0.3,
+              0.5,
+              0.75
+            ]
+          },
+          "n_samples": 246,
+          "n_levels": 6,
+          "chance": 0.16666666666666666,
+          "monotonic_trend": {
+            "spearman_mu_vs_mean_depth": -0.942857142857143,
+            "spearman_mu_vs_insertion_rate": -0.3714285714285715,
+            "mean_depth_by_level": [
+              24.9932,
+              24.9853,
+              24.9887,
+              24.9837,
+              24.977,
+              24.9435
+            ],
+            "insertion_rate_by_level": [
+              -0.0002,
+              -0.0001,
+              -0.0002,
+              -0.0003,
+              0.0013,
+              -0.0005
+            ],
+            "note": "monotonic ORDERING is a weaker requirement than G12's criterion; it is reported to reconcile with STAGE2 B2, not to satisfy the gate"
+          }
+        }
+      }
+    },
+    "window_sensitivity_summary": {
+      "g12_prespecified": {
+        "window": [
+          11,
+          30
+        ],
+        "PASS": false,
+        "max_abs_cohen_d": 1.4569,
+        "min_perm_p": 0.00024993751562109475,
+        "linear_readout_mae_mu": 0.5178,
+        "spearman_mu_vs_depth": -1.0,
+        "spearman_mu_vs_rate": -0.942857142857143
+      },
+      "stage2_sliding": {
+        "window": [
+          11,
+          17
+        ],
+        "PASS": false,
+        "max_abs_cohen_d": 1.0378,
+        "min_perm_p": 0.3709072731817046,
+        "linear_readout_mae_mu": 0.1758,
+        "spearman_mu_vs_depth": -1.0,
+        "spearman_mu_vs_rate": -1.0
+      },
+      "contact_onset": {
+        "window": [
+          11,
+          17
+        ],
+        "PASS": false,
+        "max_abs_cohen_d": 1.0378,
+        "min_perm_p": 0.3709072731817046,
+        "linear_readout_mae_mu": 0.1758,
+        "spearman_mu_vs_depth": -1.0,
+        "spearman_mu_vs_rate": -1.0
+      },
+      "insertion_and_bottom": {
+        "window": [
+          20,
+          60
+        ],
+        "PASS": false,
+        "max_abs_cohen_d": 15.223,
+        "min_perm_p": 0.00024993751562109475,
+        "linear_readout_mae_mu": 0.2781,
+        "spearman_mu_vs_depth": -0.942857142857143,
+        "spearman_mu_vs_rate": -0.3714285714285715
+      }
+    }
+  },
+  "gates": {
+    "physical_response_distinguishable": {
+      "PASS": false,
+      "max_abs_cohen_d": 1.4569,
+      "min_perm_p": 0.00024993751562109475,
+      "linear_readout_mae_mu": 0.5178,
+      "loo_sample_accuracy": 0.2,
+      "chance": 0.16666666666666666,
+      "criterion": "max |Cohen d| (min vs max level) >= 1.0 AND permutation p < 0.01 AND held-out-level linear friction read-out MAE <= 0.2 (mu units)"
+    }
+  },
+  "belief_identifiable": {
+    "status": "NOT RUN (cannot be computed offline)",
+    "reason": "the frozen Stage-0 belief outputs (mu_um / sigma_um / contact_level) were never recorded by the friction probes: g12_probe.py, which instantiates online_belief_features.py + the Stage-0 ensemble inside the Isaac process, is the only recorder of them and it has not been run (no Isaac on this machine; the remote simulator host m361-lab is not configured in this session)",
+    "consequence": "G12 can therefore NOT be declared PASS. Per GATES_G11_G12_G13.md, C group stays BLOCKED and contact_level must not be read as a friction estimate."
+  },
+  "physical_half_status": "FAIL"
+}
