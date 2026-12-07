@@ -1,0 +1,329 @@
+{
+ "generated_from": {
+  "design_json": "/home/student4/experiments/pi05_belief_adapt/stage0/stage0_design.json",
+  "stock_runner": "/home/student4/experiments/pi05_belief_adapt/stage0/stage0_stock_test.py",
+  "reach_runner": "/home/student4/experiments/pi05_belief_adapt/stage0/stage0_reach.py",
+  "stock_log": "/tmp/bis_stock.log",
+  "reach_log": "/tmp/reach700.log",
+  "reach_lat_log": "/tmp/reach_lat.log",
+  "registry": "/home/student4/results/stage0/registry/environments.json"
+ },
+ "task": "IsaacContrib-Factory-PegInsert-Direct",
+ "peg": {
+  "path": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_peg_8mm.usd",
+  "sha256": "b5040c8c639f3dc0731adfb6022c0d63383b7550354e413dc24e7417b600869d",
+  "radius_m": 0.003993,
+  "diameter_m": 0.007986,
+  "cfg_diameter_m": 0.007986
+ },
+ "experiments": {
+  "507_original": {
+   "label": "original factory hole, stock task",
+   "runner_mode": "stage0_stock_test.py --mode stock",
+   "fixed_asset": {
+    "usd_path": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+    "sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "cfg_diameter_m": 0.0081,
+    "cfg_height_m": 0.025,
+    "cfg_friction": 0.75
+   },
+   "runner": {
+    "loop_steps": 149,
+    "tip_reference_m": 0.025,
+    "success_rule": "max(dep) > 20.0",
+    "sets_fixed_usd": false,
+    "sets_friction": false,
+    "contact_sensor": false
+   },
+   "trials": [
+    {
+     "trial": 0,
+     "final_depth_mm": 24.99,
+     "max_depth_mm": 25.0,
+     "final_lat_mm": 0.53,
+     "max_force_n": 0.0,
+     "inserted": true
+    },
+    {
+     "trial": 1,
+     "final_depth_mm": 24.94,
+     "max_depth_mm": 24.94,
+     "final_lat_mm": 0.54,
+     "max_force_n": 0.0,
+     "inserted": true
+    },
+    {
+     "trial": 2,
+     "final_depth_mm": 24.96,
+     "max_depth_mm": 24.97,
+     "final_lat_mm": 0.53,
+     "max_force_n": 0.0,
+     "inserted": true
+    }
+   ],
+   "summary": {
+    "n_trials": 3,
+    "n_inserted": 3,
+    "max_depth_mm": 25.0,
+    "min_lateral_mm": 0.53,
+    "max_force_n": null,
+    "force_note": "stock mode has no contact sensor; /tmp/stock.log only prints final depth"
+   }
+  },
+  "700_custom": {
+   "label": "Stage0 L700_S0, generated SDF bore",
+   "runner_mode": "stage0_reach.py L700_S0 2",
+   "fixed_asset": {
+    "usd_path": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L700_S0.usd",
+    "sha256": "910da3416cf755b336bd8be978f253b53b5f65fd709fe1cd4adee98ab078850c",
+    "cfg_diameter_m": 0.0081,
+    "cfg_height_m": 0.025,
+    "cfg_friction": 0.75,
+    "registry_clearance_um": 700.0,
+    "registry_taper_um": 0.0,
+    "registry_chamfer_frac": 0.0,
+    "registry_mount_tilt_deg": 0.0
+   },
+   "runner": {
+    "loop_steps": 149,
+    "tip_reference_m": 0.025,
+    "success_rule": "max(dep) > 20.0",
+    "sets_fixed_usd": true,
+    "sets_friction": true,
+    "contact_sensor": true
+   },
+   "trials": [
+    {
+     "env_id": "L700_S0",
+     "level_um": 700,
+     "clearance_um": 700.0,
+     "trial": 0,
+     "max_depth_mm": 0.49,
+     "max_force_n": 5.87,
+     "inserted": false
+    },
+    {
+     "env_id": "L700_S0",
+     "level_um": 700,
+     "clearance_um": 700.0,
+     "trial": 1,
+     "max_depth_mm": 0.03,
+     "max_force_n": 13.3,
+     "inserted": false
+    }
+   ],
+   "lateral_trials": [
+    {
+     "env_id": "L700_S0",
+     "level_um": 700,
+     "clearance_um": 700.0,
+     "trial": 0,
+     "max_depth_mm": 0.33,
+     "lateral_at_max_depth_mm": 0.714,
+     "min_lateral_mm": 0.714,
+     "final_lateral_mm": 3.802,
+     "max_force_n": 7.13,
+     "inserted": false
+    },
+    {
+     "env_id": "L700_S0",
+     "level_um": 700,
+     "clearance_um": 700.0,
+     "trial": 1,
+     "max_depth_mm": 0.48,
+     "lateral_at_max_depth_mm": 0.365,
+     "min_lateral_mm": 0.033,
+     "final_lateral_mm": 0.204,
+     "max_force_n": 4.55,
+     "inserted": false
+    }
+   ],
+   "summary": {
+    "n_trials": 2,
+    "n_inserted": 0,
+    "max_depth_mm": 0.49,
+    "min_lateral_mm": 0.033,
+    "max_force_n": 13.3
+   }
+  }
+ },
+ "comparison": [
+  {
+   "item": "task id",
+   "v507": "IsaacContrib-Factory-PegInsert-Direct",
+   "v700": "IsaacContrib-Factory-PegInsert-Direct",
+   "same": true,
+   "source": "stage0_design.json + both runners"
+  },
+  {
+   "item": "runner",
+   "v507": "stock mode, no asset injection",
+   "v700": "reach mode, injects row asset",
+   "same": false,
+   "source": "stage0_stock_test.py vs stage0_reach.py"
+  },
+  {
+   "item": "fixed USD",
+   "v507": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "v700": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L700_S0.usd",
+   "same": false,
+   "source": "stock cfg vs registry L700_S0"
+  },
+  {
+   "item": "fixed USD SHA256",
+   "v507": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "v700": "910da3416cf755b336bd8be978f253b53b5f65fd709fe1cd4adee98ab078850c",
+   "same": false,
+   "source": "sha256sum"
+  },
+  {
+   "item": "visual mesh",
+   "v507": "1897 pts / 3806 tris, collisionEnabled=True",
+   "v700": "1897 pts / 3806 tris, collisionEnabled=False",
+   "same": false,
+   "source": "geometry_audit.json"
+  },
+  {
+   "item": "collision mesh",
+   "v507": "same 1897/3806 mesh (visual==collision)",
+   "v700": "bore_collision 3072 pts / 6144 tris",
+   "same": false,
+   "source": "geometry_audit.json"
+  },
+  {
+   "item": "collision approximation",
+   "v507": "sdf (no explicit sdfResolution)",
+   "v700": "sdf + PhysxSDFMeshCollisionAPI + 8192",
+   "same": false,
+   "source": "USD attributes"
+  },
+  {
+   "item": "radial clearance (measured)",
+   "v507": "505.9-507.0 um",
+   "v700": "698.7-700.0 um",
+   "same": false,
+   "source": "geometry_audit.json"
+  },
+  {
+   "item": "diametral clearance (measured)",
+   "v507": "1011.8-1014.0 um",
+   "v700": "1397.5-1400.0 um",
+   "same": false,
+   "source": "geometry_audit.json"
+  },
+  {
+   "item": "visual radial clearance",
+   "v507": "507.0 um",
+   "v700": "507.0 um (visual unchanged)",
+   "same": true,
+   "source": "geometry_audit.json"
+  },
+  {
+   "item": "bore floor",
+   "v507": "z=0 (3 mm solid base; blind)",
+   "v700": "z=-3 (through)",
+   "same": false,
+   "source": "geometry_audit.json"
+  },
+  {
+   "item": "mouth chamfer",
+   "v507": "45 deg, 1.0 mm axial",
+   "v700": "0 (combo 0)",
+   "same": false,
+   "source": "geometry_audit.json"
+  },
+  {
+   "item": "friction",
+   "v507": 0.75,
+   "v700": 0.75,
+   "same": true,
+   "source": "Hole8mm default + registry L700_S0"
+  },
+  {
+   "item": "controller",
+   "v507": "frozen rl_games PPO Factory.pth, deterministic",
+   "v700": "same",
+   "same": true,
+   "source": "both runners"
+  },
+  {
+   "item": "control steps",
+   "v507": 149,
+   "v700": 149,
+   "same": true,
+   "source": "runner source"
+  },
+  {
+   "item": "tip reference",
+   "v507": 0.025,
+   "v700": 0.025,
+   "same": true,
+   "source": "runner source"
+  },
+  {
+   "item": "success rule",
+   "v507": "max(dep) > 20.0",
+   "v700": "max(dep) > 20.0",
+   "same": true,
+   "source": "runner source"
+  },
+  {
+   "item": "contact sensor",
+   "v507": false,
+   "v700": true,
+   "same": false,
+   "source": "stock mode vs reach mode"
+  },
+  {
+   "item": "trials",
+   "v507": 3,
+   "v700": 2,
+   "same": false,
+   "source": "logs"
+  },
+  {
+   "item": "result",
+   "v507": "3/3 inserted, max 25.00 mm",
+   "v700": "0/2 inserted, max 0.49 mm",
+   "same": false,
+   "source": "logs"
+  }
+ ],
+ "report_table_pairing": {
+  "claim_507": {
+   "max_depth_mm": 24.99,
+   "source": "/tmp/stock.log (single trial)"
+  },
+  "claim_700": {
+   "max_depth_mm": 0.48,
+   "max_force_n": 13.3
+  },
+  "single_trial_with_both": false,
+  "why": "0.48 mm is /tmp/reach_lat.log trial 1 (force 4.55 N); 13.30 N is /tmp/reach700.log trial 1 (depth 0.03 mm). The table combines two runs.",
+  "alternatives": {
+   "reach700_trial0": {
+    "max_depth_mm": 0.49,
+    "max_force_n": 5.87
+   },
+   "reach700_trial1": {
+    "max_depth_mm": 0.03,
+    "max_force_n": 13.3
+   },
+   "reach_lat_trial0": {
+    "max_depth_mm": 0.33,
+    "max_force_n": 7.13,
+    "min_lateral_mm": 0.714
+   },
+   "reach_lat_trial1": {
+    "max_depth_mm": 0.48,
+    "max_force_n": 4.55,
+    "min_lateral_mm": 0.033
+   }
+  }
+ },
+ "interpretation": {
+  "507_vs_700_are_not_one_sweep": true,
+  "why": "507 um is the ORIGINAL single-mesh asset's physical bore; 700 um is a generated collision-only SDF bore while its visual mesh still shows 507 um. The comparison therefore changes clearance, asset pipeline, collider type, bore floor depth and mouth chamfer at the same time.",
+  "missing_raw_result_files": "No JSON episode artifact was found for these two runs; the only primary records are /tmp/bis_stock.log, /tmp/reach700.log and /tmp/reach_lat.log."
+ }
+}
