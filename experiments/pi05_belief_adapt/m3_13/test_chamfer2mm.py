@@ -108,7 +108,7 @@ def build(clearance_um, chamfer_m):
     return out
 
 
-TARGETS = [(700.0, 2.0e-3), (130.0, 2.0e-3)]
+TARGETS = [(700.0, 2.0e-3)]
 paths = {}
 for cl, ch in TARGETS:
     p = build(cl, ch)

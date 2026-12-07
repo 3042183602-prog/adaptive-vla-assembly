@@ -5,9 +5,11 @@ import os
 import numpy as np
 
 ASSETS = {
+    "chamfer2mm_700": "/home/student4/experiments/pi05_belief_adapt/m3_13/assets_chamfer/hole_chamfer02mm_700um.usd",
+    "chamfer2mm_130": "/home/student4/experiments/pi05_belief_adapt/m3_13/assets_chamfer/hole_chamfer02mm_130um.usd",
     "L700_S0": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L700_S0.usd",
     "L020_S0": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L020_S0.usd",
-    "chamfer_700": "/home/student4/experiments/pi05_belief_adapt/m3_13/assets_chamfer/hole_chamfer_700um.usd",
+    "chamfer1mm_700": "/home/student4/experiments/pi05_belief_adapt/m3_13/assets_chamfer/hole_chamfer_700um.usd",
     "ORIGINAL": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
     "T214_LOOSE": "/home/student4/experiments/pi05_belief_adapt/t2_1_pilot/assets/factory/hole_factory_loose.usd",
 }
