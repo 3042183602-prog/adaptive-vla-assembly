@@ -1,0 +1,719 @@
+{
+ "schema": "m4_1.factory_variants.friction_verification.v1",
+ "generated_unix": 1796641137.0857086,
+ "verified_env_ids": [
+  "FR0150_E00",
+  "FR0300_E00",
+  "FR0500_E00",
+  "FR0500_E04",
+  "FR0750_E00",
+  "FR1000_E00",
+  "FR1250_E00",
+  "FR1250_E02"
+ ],
+ "friction_levels_verified": [
+  0.15,
+  0.3,
+  0.5,
+  0.75,
+  1.0,
+  1.25
+ ],
+ "friction_levels_missing": [],
+ "n_envs_in_registry": 30,
+ "note": "Material readback + live set_friction sweep is verified on every distinct friction level; instances of one level share the physical parameter and differ only by the reset seed, so the per-level result covers the whole level.",
+ "gates": {
+  "A_runtime_material": {
+   "PASS": true,
+   "rows": [
+    {
+     "friction": 0.15,
+     "env_id": "FR0150_E00",
+     "configured": 0.15,
+     "observed_before_reset": [
+      [
+       0.150000006,
+       0.150000006
+      ]
+     ],
+     "observed_after_reset": [
+      [
+       0.150000006,
+       0.150000006
+      ]
+     ],
+     "observed_after_steps": [
+      [
+       0.150000006,
+       0.150000006
+      ]
+     ],
+     "observed_after_restore": [
+      [
+       0.150000006,
+       0.150000006
+      ]
+     ],
+     "live_sweep_ok": true,
+     "held_asset_values": [
+      [
+       0.75,
+       0.75
+      ]
+     ],
+     "PASS": true
+    },
+    {
+     "friction": 0.3,
+     "env_id": "FR0300_E00",
+     "configured": 0.3,
+     "observed_before_reset": [
+      [
+       0.300000012,
+       0.300000012
+      ]
+     ],
+     "observed_after_reset": [
+      [
+       0.300000012,
+       0.300000012
+      ]
+     ],
+     "observed_after_steps": [
+      [
+       0.300000012,
+       0.300000012
+      ]
+     ],
+     "observed_after_restore": [
+      [
+       0.300000012,
+       0.300000012
+      ]
+     ],
+     "live_sweep_ok": true,
+     "held_asset_values": [
+      [
+       0.75,
+       0.75
+      ]
+     ],
+     "PASS": true
+    },
+    {
+     "friction": 0.5,
+     "env_id": "FR0500_E00",
+     "configured": 0.5,
+     "observed_before_reset": [
+      [
+       0.5,
+       0.5
+      ]
+     ],
+     "observed_after_reset": [
+      [
+       0.5,
+       0.5
+      ]
+     ],
+     "observed_after_steps": [
+      [
+       0.5,
+       0.5
+      ]
+     ],
+     "observed_after_restore": [
+      [
+       0.5,
+       0.5
+      ]
+     ],
+     "live_sweep_ok": true,
+     "held_asset_values": [
+      [
+       0.75,
+       0.75
+      ]
+     ],
+     "PASS": true
+    },
+    {
+     "friction": 0.75,
+     "env_id": "FR0750_E00",
+     "configured": 0.75,
+     "observed_before_reset": [
+      [
+       0.75,
+       0.75
+      ]
+     ],
+     "observed_after_reset": [
+      [
+       0.75,
+       0.75
+      ]
+     ],
+     "observed_after_steps": [
+      [
+       0.75,
+       0.75
+      ]
+     ],
+     "observed_after_restore": [
+      [
+       0.75,
+       0.75
+      ]
+     ],
+     "live_sweep_ok": true,
+     "held_asset_values": [
+      [
+       0.75,
+       0.75
+      ]
+     ],
+     "PASS": true
+    },
+    {
+     "friction": 1.0,
+     "env_id": "FR1000_E00",
+     "configured": 1.0,
+     "observed_before_reset": [
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "observed_after_reset": [
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "observed_after_steps": [
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "observed_after_restore": [
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "live_sweep_ok": true,
+     "held_asset_values": [
+      [
+       0.75,
+       0.75
+      ]
+     ],
+     "PASS": true
+    },
+    {
+     "friction": 1.25,
+     "env_id": "FR1250_E00",
+     "configured": 1.25,
+     "observed_before_reset": [
+      [
+       1.25,
+       1.25
+      ]
+     ],
+     "observed_after_reset": [
+      [
+       1.25,
+       1.25
+      ]
+     ],
+     "observed_after_steps": [
+      [
+       1.25,
+       1.25
+      ]
+     ],
+     "observed_after_restore": [
+      [
+       1.25,
+       1.25
+      ]
+     ],
+     "live_sweep_ok": true,
+     "held_asset_values": [
+      [
+       0.75,
+       0.75
+      ]
+     ],
+     "PASS": true
+    }
+   ],
+   "live_sweep": [
+    {
+     "set_value": 0.15,
+     "material": {
+      "n_shape_entries": 1,
+      "unique": [
+       {
+        "static_friction": 0.150000006,
+        "dynamic_friction": 0.150000006,
+        "restitution": 0.0,
+        "count": 1
+       }
+      ]
+     }
+    },
+    {
+     "set_value": 0.3,
+     "material": {
+      "n_shape_entries": 1,
+      "unique": [
+       {
+        "static_friction": 0.300000012,
+        "dynamic_friction": 0.300000012,
+        "restitution": 0.0,
+        "count": 1
+       }
+      ]
+     }
+    },
+    {
+     "set_value": 0.5,
+     "material": {
+      "n_shape_entries": 1,
+      "unique": [
+       {
+        "static_friction": 0.5,
+        "dynamic_friction": 0.5,
+        "restitution": 0.0,
+        "count": 1
+       }
+      ]
+     }
+    },
+    {
+     "set_value": 0.75,
+     "material": {
+      "n_shape_entries": 1,
+      "unique": [
+       {
+        "static_friction": 0.75,
+        "dynamic_friction": 0.75,
+        "restitution": 0.0,
+        "count": 1
+       }
+      ]
+     }
+    },
+    {
+     "set_value": 1.0,
+     "material": {
+      "n_shape_entries": 1,
+      "unique": [
+       {
+        "static_friction": 1.0,
+        "dynamic_friction": 1.0,
+        "restitution": 0.0,
+        "count": 1
+       }
+      ]
+     }
+    },
+    {
+     "set_value": 1.25,
+     "material": {
+      "n_shape_entries": 1,
+      "unique": [
+       {
+        "static_friction": 1.25,
+        "dynamic_friction": 1.25,
+        "restitution": 0.0,
+        "count": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "A2_identical_initial_task_state": {
+   "PASS": true,
+   "depth_spread_mm": 0.0,
+   "lateral_spread_mm": 0.0,
+   "tolerance_mm": 0.001,
+   "initial_depth_mm": {
+    "0.15": -24.49003,
+    "0.3": -24.49003,
+    "0.5": -24.49003,
+    "0.75": -24.49003,
+    "1.0": -24.49003,
+    "1.25": -24.49003
+   },
+   "initial_lateral_mm": {
+    "0.15": 19.34246,
+    "0.3": 19.34246,
+    "0.5": 19.34246,
+    "0.75": 19.34246,
+    "1.0": 19.34246,
+    "1.25": 19.34246
+   },
+   "note": "same probe seed + same reset path -> only the fixed-asset friction differs"
+  },
+  "A3_replay_self_consistency_at_0.75": {
+   "PASS": true,
+   "reference_file": "/home/student4/results/M4_1/factory_variants/smoke_ppo/FR0750_E00_ep000.json",
+   "n_steps_compared": 148,
+   "excluded_final_reset_step": true,
+   "max_depth_delta_mm": 0.0,
+   "max_force_delta_n": 0.0,
+   "tolerance": {
+    "depth_mm": 0.05,
+    "force_n": 0.05
+   },
+   "note": "at the nominal friction the open-loop replay must reproduce the closed-loop reference episode; otherwise the matched-state claim fails"
+  },
+  "B0_no_contact_control": {
+   "PASS": true,
+   "max_depth_spread_mm": 0.0,
+   "max_lateral_spread_mm": 0.0,
+   "tolerance_mm": 0.05,
+   "per_level_final_depth_mm": {
+    "0.15": -20.78365,
+    "0.3": -20.78365,
+    "0.5": -20.78365,
+    "0.75": -20.78365,
+    "1.0": -20.78365,
+    "1.25": -20.78365
+   },
+   "per_level_contact_steps": {
+    "0.15": 0,
+    "0.3": 0,
+    "0.5": 0,
+    "0.75": 0,
+    "1.0": 0,
+    "1.25": 0
+   }
+  },
+  "B1_response_contrast": {
+   "PASS": true,
+   "lo": 0.15,
+   "hi": 1.25,
+   "contrast": {
+    "mouth_contact_force_n": {
+     "unit": "N",
+     "value_lo": 4.14854,
+     "value_hi": 6.77216,
+     "delta": 2.62362,
+     "threshold": 0.5,
+     "expected_sign": "+",
+     "sign_matches": true,
+     "PASS": true
+    },
+    "depth_at_fc_plus_3_mm": {
+     "unit": "mm",
+     "value_lo": 10.9454,
+     "value_hi": 8.13366,
+     "delta": 2.81174,
+     "threshold": 0.5,
+     "expected_sign": "-",
+     "sign_matches": true,
+     "PASS": true
+    },
+    "insertion_rate_fc_to_fc6_mm_per_step": {
+     "unit": "mm/step",
+     "value_lo": 3.754572,
+     "value_hi": 2.89508,
+     "delta": 0.859492,
+     "threshold": 0.05,
+     "expected_sign": "-",
+     "sign_matches": true,
+     "PASS": true
+    },
+    "mean_force_fc_to_fc6_n": {
+     "unit": "N",
+     "value_lo": 1.21544,
+     "value_hi": 1.31706,
+     "delta": 0.10162,
+     "threshold": 0.1,
+     "expected_sign": "+",
+     "sign_matches": true,
+     "PASS": true
+    }
+   }
+  },
+  "B2_response_trend": {
+   "PASS": true,
+   "spearman": {
+    "mouth_contact_force_n": {
+     "spearman": 0.4286,
+     "expected_sign": "+",
+     "sign_matches": true,
+     "PASS": false
+    },
+    "depth_at_fc_plus_3_mm": {
+     "spearman": -1.0,
+     "expected_sign": "-",
+     "sign_matches": true,
+     "PASS": true
+    },
+    "insertion_rate_fc_to_fc6_mm_per_step": {
+     "spearman": -1.0,
+     "expected_sign": "-",
+     "sign_matches": true,
+     "PASS": true
+    },
+    "mean_force_fc_to_fc6_n": {
+     "spearman": -0.0857,
+     "expected_sign": "+",
+     "sign_matches": false,
+     "PASS": false
+    }
+   },
+   "criterion": "|rho| >= 0.8 with the expected sign"
+  }
+ },
+ "metrics": {
+  "P1_nominal_replay_table": [
+   {
+    "friction": 0.15,
+    "env_id": "FR0150_E00",
+    "first_contact_k": 11,
+    "mouth_contact_force_n": 4.14854,
+    "depth_at_fc_plus_3_mm": 10.9454,
+    "insertion_rate_fc_to_fc6_mm_per_step": 3.754572,
+    "mean_force_fc_to_fc6_n": 1.21544,
+    "max_force_n": 5.51006,
+    "max_depth_mm": 25.00129,
+    "force_integral_ns": 25.746483,
+    "n_contact_steps": 134,
+    "n_steps_depth_gt_5mm": 135,
+    "mean_force_n_depth_gt_5mm": 2.82038,
+    "mean_force_ratio_depth_gt_5mm": 1.04953,
+    "median_force_ratio_depth_gt_5mm": 0.92262,
+    "max_force_ratio_during_contact": 4.2608,
+    "success_official_any": true,
+    "success_first_k": 18,
+    "final_lateral_mm": 16.31784
+   },
+   {
+    "friction": 0.3,
+    "env_id": "FR0300_E00",
+    "first_contact_k": 11,
+    "mouth_contact_force_n": 3.69795,
+    "depth_at_fc_plus_3_mm": 10.6942,
+    "insertion_rate_fc_to_fc6_mm_per_step": 3.675948,
+    "mean_force_fc_to_fc6_n": 0.93867,
+    "max_force_n": 6.71336,
+    "max_depth_mm": 24.99746,
+    "force_integral_ns": 25.643864,
+    "n_contact_steps": 135,
+    "n_steps_depth_gt_5mm": 135,
+    "mean_force_n_depth_gt_5mm": 2.81056,
+    "mean_force_ratio_depth_gt_5mm": 1.18083,
+    "median_force_ratio_depth_gt_5mm": 0.99496,
+    "max_force_ratio_during_contact": 4.62043,
+    "success_official_any": true,
+    "success_first_k": 18,
+    "final_lateral_mm": 16.31784
+   },
+   {
+    "friction": 0.5,
+    "env_id": "FR0500_E00",
+    "first_contact_k": 11,
+    "mouth_contact_force_n": 3.32076,
+    "depth_at_fc_plus_3_mm": 10.16929,
+    "insertion_rate_fc_to_fc6_mm_per_step": 3.513657,
+    "mean_force_fc_to_fc6_n": 0.99366,
+    "max_force_n": 21.57587,
+    "max_depth_mm": 25.04887,
+    "force_integral_ns": 25.768099,
+    "n_contact_steps": 134,
+    "n_steps_depth_gt_5mm": 135,
+    "mean_force_n_depth_gt_5mm": 2.82375,
+    "mean_force_ratio_depth_gt_5mm": 1.0673,
+    "median_force_ratio_depth_gt_5mm": 0.96659,
+    "max_force_ratio_during_contact": 5.17019,
+    "success_official_any": true,
+    "success_first_k": 18,
+    "final_lateral_mm": 16.31784
+   },
+   {
+    "friction": 0.75,
+    "env_id": "FR0750_E00",
+    "first_contact_k": 11,
+    "mouth_contact_force_n": 2.97767,
+    "depth_at_fc_plus_3_mm": 9.88618,
+    "insertion_rate_fc_to_fc6_mm_per_step": 3.415693,
+    "mean_force_fc_to_fc6_n": 0.82151,
+    "max_force_n": 17.54618,
+    "max_depth_mm": 25.0385,
+    "force_integral_ns": 24.951723,
+    "n_contact_steps": 135,
+    "n_steps_depth_gt_5mm": 135,
+    "mean_force_n_depth_gt_5mm": 2.75021,
+    "mean_force_ratio_depth_gt_5mm": 1.07008,
+    "median_force_ratio_depth_gt_5mm": 0.91332,
+    "max_force_ratio_during_contact": 4.74192,
+    "success_official_any": true,
+    "success_first_k": 18,
+    "final_lateral_mm": 16.31784
+   },
+   {
+    "friction": 1.0,
+    "env_id": "FR1000_E00",
+    "first_contact_k": 11,
+    "mouth_contact_force_n": 4.87026,
+    "depth_at_fc_plus_3_mm": 9.30467,
+    "insertion_rate_fc_to_fc6_mm_per_step": 3.245492,
+    "mean_force_fc_to_fc6_n": 0.80143,
+    "max_force_n": 4.87026,
+    "max_depth_mm": 24.99657,
+    "force_integral_ns": 25.137382,
+    "n_contact_steps": 134,
+    "n_steps_depth_gt_5mm": 135,
+    "mean_force_n_depth_gt_5mm": 2.75697,
+    "mean_force_ratio_depth_gt_5mm": 1.23759,
+    "median_force_ratio_depth_gt_5mm": 0.99568,
+    "max_force_ratio_during_contact": 7.83951,
+    "success_official_any": true,
+    "success_first_k": 18,
+    "final_lateral_mm": 16.31784
+   },
+   {
+    "friction": 1.25,
+    "env_id": "FR1250_E00",
+    "first_contact_k": 11,
+    "mouth_contact_force_n": 6.77216,
+    "depth_at_fc_plus_3_mm": 8.13366,
+    "insertion_rate_fc_to_fc6_mm_per_step": 2.89508,
+    "mean_force_fc_to_fc6_n": 1.31706,
+    "max_force_n": 6.77216,
+    "max_depth_mm": 24.97804,
+    "force_integral_ns": 25.020032,
+    "n_contact_steps": 134,
+    "n_steps_depth_gt_5mm": 135,
+    "mean_force_n_depth_gt_5mm": 2.72984,
+    "mean_force_ratio_depth_gt_5mm": 1.33329,
+    "median_force_ratio_depth_gt_5mm": 1.1797,
+    "max_force_ratio_during_contact": 5.68369,
+    "success_official_any": true,
+    "success_first_k": 19,
+    "final_lateral_mm": 16.31784
+   }
+  ],
+  "secondary_metrics_not_used_for_gate": {
+   "note": "peak force is the blind-hole floor impact transient and is not a friction gate",
+   "values": {
+    "FR0150_E00": {
+     "max_force_n": 5.51006,
+     "max_depth_mm": 25.00129,
+     "force_integral_ns": 25.746483,
+     "n_steps_depth_gt_5mm": 135,
+     "mean_force_ratio_depth_gt_5mm": 1.04953
+    },
+    "FR0300_E00": {
+     "max_force_n": 6.71336,
+     "max_depth_mm": 24.99746,
+     "force_integral_ns": 25.643864,
+     "n_steps_depth_gt_5mm": 135,
+     "mean_force_ratio_depth_gt_5mm": 1.18083
+    },
+    "FR0500_E00": {
+     "max_force_n": 21.57587,
+     "max_depth_mm": 25.04887,
+     "force_integral_ns": 25.768099,
+     "n_steps_depth_gt_5mm": 135,
+     "mean_force_ratio_depth_gt_5mm": 1.0673
+    },
+    "FR0750_E00": {
+     "max_force_n": 17.54618,
+     "max_depth_mm": 25.0385,
+     "force_integral_ns": 24.951723,
+     "n_steps_depth_gt_5mm": 135,
+     "mean_force_ratio_depth_gt_5mm": 1.07008
+    },
+    "FR1000_E00": {
+     "max_force_n": 4.87026,
+     "max_depth_mm": 24.99657,
+     "force_integral_ns": 25.137382,
+     "n_steps_depth_gt_5mm": 135,
+     "mean_force_ratio_depth_gt_5mm": 1.23759
+    },
+    "FR1250_E00": {
+     "max_force_n": 6.77216,
+     "max_depth_mm": 24.97804,
+     "force_integral_ns": 25.020032,
+     "n_steps_depth_gt_5mm": 135,
+     "mean_force_ratio_depth_gt_5mm": 1.33329
+    }
+   }
+  },
+  "pairwise_vs_nominal": [
+   {
+    "friction": 0.15,
+    "vs_nominal": 0.75,
+    "max_abs_force_delta_n": 17.54618,
+    "max_abs_depth_delta_mm": 2.06161
+   },
+   {
+    "friction": 0.3,
+    "vs_nominal": 0.75,
+    "max_abs_force_delta_n": 11.84918,
+    "max_abs_depth_delta_mm": 1.58652
+   },
+   {
+    "friction": 0.5,
+    "vs_nominal": 0.75,
+    "max_abs_force_delta_n": 4.02969,
+    "max_abs_depth_delta_mm": 0.60563
+   },
+   {
+    "friction": 0.75,
+    "vs_nominal": 0.75,
+    "max_abs_force_delta_n": 0.0,
+    "max_abs_depth_delta_mm": 0.0
+   },
+   {
+    "friction": 1.0,
+    "vs_nominal": 0.75,
+    "max_abs_force_delta_n": 14.41918,
+    "max_abs_depth_delta_mm": 1.06258
+   },
+   {
+    "friction": 1.25,
+    "vs_nominal": 0.75,
+    "max_abs_force_delta_n": 14.64489,
+    "max_abs_depth_delta_mm": 3.17222
+   }
+  ]
+ },
+ "overall_status": "PASS",
+ "summary": {
+  "material_levels_ok": 6,
+  "material_levels_total": 6,
+  "initial_state_spread_mm": [
+   0.0,
+   0.0
+  ],
+  "replay_self_consistency": {
+   "max_depth_delta_mm": 0.0,
+   "max_force_delta_n": 0.0
+  },
+  "no_contact_spread_mm": 0.0,
+  "contrast_lo_hi": [
+   0.15,
+   1.25
+  ],
+  "contrast_passed_metrics": [
+   "mouth_contact_force_n",
+   "depth_at_fc_plus_3_mm",
+   "insertion_rate_fc_to_fc6_mm_per_step",
+   "mean_force_fc_to_fc6_n"
+  ],
+  "trend_passed_metrics": [
+   "depth_at_fc_plus_3_mm",
+   "insertion_rate_fc_to_fc6_mm_per_step"
+  ],
+  "max_pairwise_force_delta_n": 17.54618
+ }
+}

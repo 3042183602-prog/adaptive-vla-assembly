@@ -1,0 +1,716 @@
+{
+ "schema": "m4_1.factory_variants.registry.v1",
+ "stage": "M4.1 Stage 2 - friction-only derived Factory environments",
+ "generated_unix": 1796638132.007297,
+ "task": "IsaacContrib-Factory-PegInsert-Direct",
+ "baseline": {
+  "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+  "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+  "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+  "asset_bytes": 7508864,
+  "geometry": {
+   "hole_topology": "blind hole, 45deg x 1mm mouth chamfer, floor at z=0",
+   "hole_radial_clearance_um": [
+    505.9,
+    507.0
+   ],
+   "hole_height_mm": 25.0,
+   "hole_nominal_diameter_m": 0.0081,
+   "hole_plate_outer_radius_mm": 20.0,
+   "peg_diameter_m": 0.007986,
+   "peg_body_name": "forge_round_peg_8mm",
+   "peg_geometry_unchanged": true,
+   "robot_unchanged": "Franka, Factory control cfg",
+   "success_criterion_unchanged": "env._get_curr_successes(success_threshold) with default check_rot=False",
+   "action_contract": {
+    "pos_action_m": "action[0:3] * [0.02, 0.02, 0.02]",
+    "rot_action_rad": "action[3:6] * 0.097",
+    "ema_factor": 0.2,
+    "effective_dof": 4
+   }
+  },
+  "note": "Original factory hole asset, byte-identical copy. No geometry, peg, robot, control, reward or success-criterion change."
+ },
+ "variant_axis": {
+  "name": "fixed_asset_friction",
+  "cfg_field": "cfg.task.fixed_asset_cfg.friction",
+  "applied_by": "factory_utils.set_friction at scene construction",
+  "levels": [
+   0.15,
+   0.3,
+   0.5,
+   0.75,
+   1.0,
+   1.25
+  ],
+  "unchanged": [
+   "hole geometry",
+   "peg geometry",
+   "robot",
+   "control cfg",
+   "reward",
+   "official success criterion",
+   "action contract"
+  ]
+ },
+ "identity_rule": "geometry is fixed, so an environment is uniquely identified by (asset_sha256, friction, instance_index); physical_id is the SHA-derived tag",
+ "split_policy": "splits are assigned per friction LEVEL, not per episode; no test friction value appears in train or val",
+ "splits": {
+  "test": 6,
+  "train": 18,
+  "val": 6
+ },
+ "levels": [
+  {
+   "friction": 0.15,
+   "split": "test",
+   "role": "held-out very low friction",
+   "n_envs": 3,
+   "env_ids": [
+    "FR0150_E00",
+    "FR0150_E01",
+    "FR0150_E02"
+   ]
+  },
+  {
+   "friction": 0.3,
+   "split": "train",
+   "role": "low friction (in-distribution)",
+   "n_envs": 6,
+   "env_ids": [
+    "FR0300_E00",
+    "FR0300_E01",
+    "FR0300_E02",
+    "FR0300_E03",
+    "FR0300_E04",
+    "FR0300_E05"
+   ]
+  },
+  {
+   "friction": 0.5,
+   "split": "train",
+   "role": "medium friction (in-distribution)",
+   "n_envs": 6,
+   "env_ids": [
+    "FR0500_E00",
+    "FR0500_E01",
+    "FR0500_E02",
+    "FR0500_E03",
+    "FR0500_E04",
+    "FR0500_E05"
+   ]
+  },
+  {
+   "friction": 0.75,
+   "split": "train",
+   "role": "ORIGINAL factory friction (nominal / frozen-PPO baseline)",
+   "n_envs": 6,
+   "env_ids": [
+    "FR0750_E00",
+    "FR0750_E01",
+    "FR0750_E02",
+    "FR0750_E03",
+    "FR0750_E04",
+    "FR0750_E05"
+   ]
+  },
+  {
+   "friction": 1.0,
+   "split": "val",
+   "role": "high friction (validation)",
+   "n_envs": 6,
+   "env_ids": [
+    "FR1000_E00",
+    "FR1000_E01",
+    "FR1000_E02",
+    "FR1000_E03",
+    "FR1000_E04",
+    "FR1000_E05"
+   ]
+  },
+  {
+   "friction": 1.25,
+   "split": "test",
+   "role": "held-out very high friction",
+   "n_envs": 3,
+   "env_ids": [
+    "FR1250_E00",
+    "FR1250_E01",
+    "FR1250_E02"
+   ]
+  }
+ ],
+ "env_count": 30,
+ "environments": [
+  {
+   "env_id": "FR0150_E00",
+   "friction": 0.15,
+   "instance_index": 0,
+   "split": "test",
+   "role": "held-out very low friction",
+   "seed": 20270601,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "c6a1277674e13a31",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 0.15
+   }
+  },
+  {
+   "env_id": "FR0150_E01",
+   "friction": 0.15,
+   "instance_index": 1,
+   "split": "test",
+   "role": "held-out very low friction",
+   "seed": 20270618,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "51b458133e40a004",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 0.15
+   }
+  },
+  {
+   "env_id": "FR0150_E02",
+   "friction": 0.15,
+   "instance_index": 2,
+   "split": "test",
+   "role": "held-out very low friction",
+   "seed": 20270635,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "1a64a96185981e70",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 0.15
+   }
+  },
+  {
+   "env_id": "FR0300_E00",
+   "friction": 0.3,
+   "instance_index": 0,
+   "split": "train",
+   "role": "low friction (in-distribution)",
+   "seed": 20271601,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "e7579ae319957afd",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 0.3
+   }
+  },
+  {
+   "env_id": "FR0300_E01",
+   "friction": 0.3,
+   "instance_index": 1,
+   "split": "train",
+   "role": "low friction (in-distribution)",
+   "seed": 20271618,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "f49c9de67940cec7",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 0.3
+   }
+  },
+  {
+   "env_id": "FR0300_E02",
+   "friction": 0.3,
+   "instance_index": 2,
+   "split": "train",
+   "role": "low friction (in-distribution)",
+   "seed": 20271635,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "4d26817b5ea27fd8",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 0.3
+   }
+  },
+  {
+   "env_id": "FR0300_E03",
+   "friction": 0.3,
+   "instance_index": 3,
+   "split": "train",
+   "role": "low friction (in-distribution)",
+   "seed": 20271652,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "549c7a87651007a1",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 0.3
+   }
+  },
+  {
+   "env_id": "FR0300_E04",
+   "friction": 0.3,
+   "instance_index": 4,
+   "split": "train",
+   "role": "low friction (in-distribution)",
+   "seed": 20271669,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "a896b497707fbf82",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 0.3
+   }
+  },
+  {
+   "env_id": "FR0300_E05",
+   "friction": 0.3,
+   "instance_index": 5,
+   "split": "train",
+   "role": "low friction (in-distribution)",
+   "seed": 20271686,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "070ecf6cb63f883d",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 0.3
+   }
+  },
+  {
+   "env_id": "FR0500_E00",
+   "friction": 0.5,
+   "instance_index": 0,
+   "split": "train",
+   "role": "medium friction (in-distribution)",
+   "seed": 20272601,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "a290902b93bf1324",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 0.5
+   }
+  },
+  {
+   "env_id": "FR0500_E01",
+   "friction": 0.5,
+   "instance_index": 1,
+   "split": "train",
+   "role": "medium friction (in-distribution)",
+   "seed": 20272618,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "b3b8985a90c11574",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 0.5
+   }
+  },
+  {
+   "env_id": "FR0500_E02",
+   "friction": 0.5,
+   "instance_index": 2,
+   "split": "train",
+   "role": "medium friction (in-distribution)",
+   "seed": 20272635,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "a028f70273fd154f",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 0.5
+   }
+  },
+  {
+   "env_id": "FR0500_E03",
+   "friction": 0.5,
+   "instance_index": 3,
+   "split": "train",
+   "role": "medium friction (in-distribution)",
+   "seed": 20272652,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "95e464952cf977f8",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 0.5
+   }
+  },
+  {
+   "env_id": "FR0500_E04",
+   "friction": 0.5,
+   "instance_index": 4,
+   "split": "train",
+   "role": "medium friction (in-distribution)",
+   "seed": 20272669,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "4e56397887b70d3c",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 0.5
+   }
+  },
+  {
+   "env_id": "FR0500_E05",
+   "friction": 0.5,
+   "instance_index": 5,
+   "split": "train",
+   "role": "medium friction (in-distribution)",
+   "seed": 20272686,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "1ba186d7eaf325c4",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 0.5
+   }
+  },
+  {
+   "env_id": "FR0750_E00",
+   "friction": 0.75,
+   "instance_index": 0,
+   "split": "train",
+   "role": "ORIGINAL factory friction (nominal / frozen-PPO baseline)",
+   "seed": 20273601,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "50b94bc374da39a9",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 0.75
+   }
+  },
+  {
+   "env_id": "FR0750_E01",
+   "friction": 0.75,
+   "instance_index": 1,
+   "split": "train",
+   "role": "ORIGINAL factory friction (nominal / frozen-PPO baseline)",
+   "seed": 20273618,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "d66e8f9efab6e471",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 0.75
+   }
+  },
+  {
+   "env_id": "FR0750_E02",
+   "friction": 0.75,
+   "instance_index": 2,
+   "split": "train",
+   "role": "ORIGINAL factory friction (nominal / frozen-PPO baseline)",
+   "seed": 20273635,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "618e6e7101bb87f3",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 0.75
+   }
+  },
+  {
+   "env_id": "FR0750_E03",
+   "friction": 0.75,
+   "instance_index": 3,
+   "split": "train",
+   "role": "ORIGINAL factory friction (nominal / frozen-PPO baseline)",
+   "seed": 20273652,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "055a14dddfeb341d",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 0.75
+   }
+  },
+  {
+   "env_id": "FR0750_E04",
+   "friction": 0.75,
+   "instance_index": 4,
+   "split": "train",
+   "role": "ORIGINAL factory friction (nominal / frozen-PPO baseline)",
+   "seed": 20273669,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "2d169fb6fc61e9e9",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 0.75
+   }
+  },
+  {
+   "env_id": "FR0750_E05",
+   "friction": 0.75,
+   "instance_index": 5,
+   "split": "train",
+   "role": "ORIGINAL factory friction (nominal / frozen-PPO baseline)",
+   "seed": 20273686,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "180cc3d09e7e38f8",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 0.75
+   }
+  },
+  {
+   "env_id": "FR1000_E00",
+   "friction": 1.0,
+   "instance_index": 0,
+   "split": "val",
+   "role": "high friction (validation)",
+   "seed": 20274601,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "e1f996d69d879fbb",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 1.0
+   }
+  },
+  {
+   "env_id": "FR1000_E01",
+   "friction": 1.0,
+   "instance_index": 1,
+   "split": "val",
+   "role": "high friction (validation)",
+   "seed": 20274618,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "30aafa084c18bdff",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 1.0
+   }
+  },
+  {
+   "env_id": "FR1000_E02",
+   "friction": 1.0,
+   "instance_index": 2,
+   "split": "val",
+   "role": "high friction (validation)",
+   "seed": 20274635,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "97757cdd636929f7",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 1.0
+   }
+  },
+  {
+   "env_id": "FR1000_E03",
+   "friction": 1.0,
+   "instance_index": 3,
+   "split": "val",
+   "role": "high friction (validation)",
+   "seed": 20274652,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "c29e4381cc34010f",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 1.0
+   }
+  },
+  {
+   "env_id": "FR1000_E04",
+   "friction": 1.0,
+   "instance_index": 4,
+   "split": "val",
+   "role": "high friction (validation)",
+   "seed": 20274669,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "5b41196b55db5fde",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 1.0
+   }
+  },
+  {
+   "env_id": "FR1000_E05",
+   "friction": 1.0,
+   "instance_index": 5,
+   "split": "val",
+   "role": "high friction (validation)",
+   "seed": 20274686,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "c6d0d61c5234d10f",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 1.0
+   }
+  },
+  {
+   "env_id": "FR1250_E00",
+   "friction": 1.25,
+   "instance_index": 0,
+   "split": "test",
+   "role": "held-out very high friction",
+   "seed": 20275601,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "e746494ec9ef49cf",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 1.25
+   }
+  },
+  {
+   "env_id": "FR1250_E01",
+   "friction": 1.25,
+   "instance_index": 1,
+   "split": "test",
+   "role": "held-out very high friction",
+   "seed": 20275618,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "4cba43b7e92335a7",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 1.25
+   }
+  },
+  {
+   "env_id": "FR1250_E02",
+   "friction": 1.25,
+   "instance_index": 2,
+   "split": "test",
+   "role": "held-out very high friction",
+   "seed": 20275635,
+   "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+   "asset_usd_source": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+   "asset_bytes": 7508864,
+   "physical_id": "011ae65118afc267",
+   "derived_by": "cfg.task.fixed_asset_cfg.friction",
+   "geometry_unchanged": true,
+   "config_overrides": {
+    "task.fixed_asset_cfg.usd_path": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+    "task.fixed_asset_cfg.friction": 1.25
+   }
+  }
+ ]
+}
