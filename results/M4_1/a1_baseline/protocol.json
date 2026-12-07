@@ -1,0 +1,103 @@
+{
+  "experiment": "M4.1 Stage 1 - A1 baseline",
+  "repo_commit": "010647a",
+  "branch": "m4.1-factory-abc",
+  "remote_host": "m361-lab",
+  "environment": "IsaacContrib-Factory-PegInsert-Direct",
+  "native_asset": {
+    "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+    "local_cache": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+    "sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28"
+  },
+  "checkpoint": {
+    "dir": "/home/student4/experiments/pi05_belief_adapt/checkpoints/pi05_belief_zerith/lora_a1_best",
+    "restored_step": 750,
+    "frozen": true,
+    "server_params": {
+      "n_params_trainable": 52153376,
+      "n_params_frozen": 3351268080,
+      "all_trainable_are_lora": false
+    }
+  },
+  "action_contract": {
+    "pos_action_threshold_m": [
+      0.02,
+      0.02,
+      0.02
+    ],
+    "rot_action_threshold_rad": [
+      0.097,
+      0.097,
+      0.097
+    ],
+    "pos_action_bounds_m": [
+      0.05,
+      0.05,
+      0.05
+    ],
+    "ema": "0.2*new + 0.8*prev inside factory_env._pre_physics_step",
+    "effective_dof": 4,
+    "env_overwrites": "roll=pi, pitch=0 each control step"
+  },
+  "official_success": {
+    "function": "raw._get_curr_successes(success_threshold, check_rot=False)",
+    "xy_dist_m": 0.0025,
+    "z_disp_m": 0.001,
+    "changed": false
+  },
+  "measurement": {
+    "peg_tip": "held_pos (peg lower face), not fingertip_midpoint_pos",
+    "check_rot": false,
+    "fingertip_to_peg_offset_m_at_seed_20270601": 0.032306495711308274
+  },
+  "protocol": {
+    "n_episodes": 20,
+    "max_steps": 149,
+    "step_dt_s": 0.06666666666666667,
+    "seeds": [
+      20270601,
+      20270602,
+      20270603,
+      20270604,
+      20270605,
+      20270606,
+      20270607,
+      20270608,
+      20270609,
+      20270610,
+      20270611,
+      20270612,
+      20270613,
+      20270614,
+      20270615,
+      20270616,
+      20270617,
+      20270618,
+      20270619,
+      20270620
+    ],
+    "noise_key_formula": "(seed * 1000 + k + 1) mod 2**31",
+    "seed_policy": "contiguous, pre-registered before first reset, no replacement, no filtering"
+  },
+  "stage_rules": {
+    "Approach": "max depth < -5 mm (never reached mouth-plane vicinity)",
+    "Alignment": "reached mouth plane but neither aligned (lateral<=1.0 mm) nor acceptable mouth contact (lateral<=5.5 mm, F>0.2 N)",
+    "First Contact": "aligned or acceptable mouth contact, but never >=1 mm inside bore",
+    "Insertion": ">=1 mm inside bore, max inside-bore depth <24 mm",
+    "Final Completion": ">=24 mm inside bore but official success never true",
+    "Success": "official success true (failure_stage null)"
+  },
+  "vision": {
+    "closed_loop": false,
+    "source": "/home/student4/adaptive_vla_assembly/data/m3_12_1/raw/formal/ep_000_b",
+    "caveat": "real recording, meta.success=true; not a render of current simulator state"
+  },
+  "shadow": {
+    "belief": "Stage0 5-member ensemble, frozen",
+    "candidate_sent_to_env": false,
+    "status": "2980 calls, 2980/2980 OOD"
+  },
+  "gate": {
+    "B/C": "BLOCKED (paused): A1 never entered the bore; physical-belief adaptation has no insertion data"
+  }
+}

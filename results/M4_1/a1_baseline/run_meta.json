@@ -1,0 +1,154 @@
+{
+ "experiment": "M4.1 Stage1 A1 baseline",
+ "tag": "a1_baseline",
+ "args": {
+  "out_dir": "/home/student4/adaptive_vla_assembly/results/M4_1/a1_baseline",
+  "episodes": 20,
+  "start_ep": 0,
+  "max_steps": 149,
+  "device": "cuda:0",
+  "vision": "recorded",
+  "episode": "/home/student4/adaptive_vla_assembly/data/m3_12_1/raw/formal/ep_000_b",
+  "server_host": "127.0.0.1",
+  "server_port": 47831,
+  "wait_server_s": 900.0,
+  "shadow": "on",
+  "m3_14_dir": "/home/student4/experiments/pi05_belief_adapt/m3_14",
+  "stage0_ensemble": "/home/student4/results/stage0/belief/ensemble_C_plus_history_and_last_H.pkl",
+  "stage0_dataset": "/home/student4/results/stage0/belief/dataset.npz",
+  "norm_stats": "/home/student4/experiments/pi05_zerith_workspace/assets/pi05_belief_zerith/zerith_m3_11_0/norm_stats.json",
+  "seeds_file": "/home/student4/adaptive_vla_assembly/experiments/M4_1_FACTORY_ABC/01_A1_baseline/seeds.json",
+  "skip_existing": true,
+  "repo_commit": "010647a",
+  "tag": "a1_baseline"
+ },
+ "repo_commit": "010647a",
+ "host": "shanghai-System-Product-Name",
+ "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+ "python": "3.12.13 (main, Aug  5 2026, 15:44:22) [Clang 22.1.3 ]",
+ "started_unix": 1796639177.547849,
+ "started_utc": "2026-12-07T10:26:17Z",
+ "seeds_sha256": "a5dfb1b41a7d108ac1fac17332514640bfc5ec5a6c626638303ce3663d6e9c23",
+ "norm_stats_sha256": "7c730c6855d47beba70ed54a1aa9464301c8eb50c348eb16ba4083ef0e539e5a",
+ "m3_13_server_sha256": "1c5963c63ac5cf5b29abfddb9324dfb0a2925bf1a4cffd1a474c04911789a0fd",
+ "m3_14_belief_sha256": "bb6428e8d318a21b9035682e5cd220cf93980616e9c3e0c3a633be271941e337",
+ "stage0_ensemble_sha256": "13a1a52fb5eeab5e6ddd1278fd5d4b7ab5a3380478ac0328e00897dd9c275454",
+ "stage0_dataset_sha256": "95306b93135d8dc83e5d5fee167c329f82732bfede588ab74a90c9caf591e055",
+ "vision_meta": {
+  "tag": "ep_000_b",
+  "pair_index": 0,
+  "member": "baseline",
+  "seed": 20270601,
+  "band": 0,
+  "band_lo_deg": 0.35,
+  "band_hi_deg": 0.7308333333333333,
+  "tilt_requested_deg": 0.566653553124721,
+  "tilt_measured_deg": 0.5307512627937818,
+  "offset_mm_requested": 3.0,
+  "perturbation": {
+   "offset_vec_m": [
+    -0.0028890640741276933,
+    -0.0008082751855554493,
+    0.0
+   ],
+   "offset_direction_rad": 3.4143886202043086,
+   "tilt_axis": [
+    0.45233597863393493,
+    -0.88903132913678,
+    -0.07081990006760408
+   ],
+   "tilt_deg_actual": 0.566653553124721
+  },
+  "block": "A",
+  "steps": 149,
+  "step_dt": 0.06666666666666667,
+  "success": true,
+  "abort_reason": null,
+  "with_probe": false,
+  "probe_start_step": -1,
+  "probe_killed": null,
+  "probe": {
+   "amplitude": 0.004,
+   "bit_clock": 3,
+   "bits": 12,
+   "seed": 17,
+   "channel": 0,
+   "precompensated": true,
+   "trigger": {
+    "depth_lo_mm": 0.5,
+    "depth_hi_mm": 20.0,
+    "track_max": 1.01,
+    "consecutive": 1
+   }
+  },
+  "action_protocol": "frozen_ppo_closed_loop",
+  "policy_ckpt": "/home/student4/IsaacLab/logs/rl_games/Factory/2026-11-27_19-38-27/nn/Factory.pth",
+  "cameras": [
+   "cam_a",
+   "cam_b"
+  ],
+  "intrinsics": {
+   "fx": 461.2503749950867,
+   "fy": 461.2503749950867,
+   "cx": 192.0,
+   "cy": 192.0,
+   "width": 384,
+   "height": 384,
+   "focal_length": 24.0,
+   "horizontal_aperture": 19.98047156080506,
+   "vertical_aperture": 19.98047156080506,
+   "metres_per_pixel_at_1m": 0.002168019917622077,
+   "metres_per_pixel_at_target": 0.0005636851785817401
+  },
+  "isaac_intrinsics": {
+   "cam_a": {
+    "fx": 461.2503967285156,
+    "fy": 461.2503967285156,
+    "cx": 192.0,
+    "cy": 192.0
+   },
+   "cam_b": {
+    "fx": 461.2503967285156,
+    "fy": 461.2503967285156,
+    "cx": 192.0,
+    "cy": 192.0
+   }
+  },
+  "camera_poses": [
+   {
+    "name": "cam_a",
+    "pos": [
+     0.7221600407021681,
+     -0.17446261863233692,
+     0.224129873451272
+    ],
+    "rot_xyzw": [
+     0.44037747942542493,
+     0.13885048591250923,
+     0.26672930175951826,
+     0.845957267099024
+    ]
+   },
+   {
+    "name": "cam_b",
+    "pos": [
+     0.7221600407021681,
+     0.17446261863233692,
+     0.224129873451272
+    ],
+    "rot_xyzw": [
+     0.13885048591250923,
+     0.44037747942542493,
+     0.845957267099024,
+     0.26672930175951826
+    ]
+   }
+  ],
+  "depth_encoding": "uint16 png, metres * 10000",
+  "privileged_used_as_input": false,
+  "probe_used_for_trigger_selection": false,
+  "created_unix": 1796127914.122855
+ },
+ "server_wait_seconds": 0.0005612373352050781,
+ "shadow_enabled": true
+}

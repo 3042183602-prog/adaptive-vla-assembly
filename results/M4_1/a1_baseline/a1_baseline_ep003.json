@@ -1,0 +1,443 @@
+{
+ "summary": {
+  "episode_id": 3,
+  "seed": 20270604,
+  "success": false,
+  "reward": 41.359244,
+  "steps": 149,
+  "max_steps": 149,
+  "completion_time_wall_s": 66.3966,
+  "completion_time_sim_s": 9.933333,
+  "peak_force_n": 11.927788,
+  "force_integral_n_s": 3.51726,
+  "lateral_error_mm": 4.6903,
+  "lateral_error_final_mm": 61.8957,
+  "lateral_error_at_max_depth_mm": 42.0253,
+  "angular_error_deg": 5.3989,
+  "angular_error_min_deg": 0.0072,
+  "angular_error_max_deg": 10.6451,
+  "angular_error_final_deg": 10.4459,
+  "insertion_depth_mm": null,
+  "insertion_depth_overall_mm": 29.3407,
+  "max_depth_mm": 29.3407,
+  "max_depth_inside_bore_mm": null,
+  "max_penetration_mm": null,
+  "max_penetration_overall_mm": 4.3407,
+  "max_depth_step": 50,
+  "n_contact_steps": 22,
+  "n_contact_steps_outside_bore": 22,
+  "ever_in_contact": true,
+  "first_contact_k": 8,
+  "first_contact_phase": "after",
+  "first_contact_lateral_mm": 7.7546,
+  "first_contact_depth_mm": -0.0185,
+  "first_contact_outside_bore": true,
+  "post_contact_depth_gain_mm": 29.3592,
+  "post_contact_max_depth_mm": 29.3407,
+  "initial_lateral_mm": 5.514,
+  "initial_depth_mm": -4.1122,
+  "initial_tilt_deg": 0.0072,
+  "initial_in_contact": false,
+  "approach_reached": true,
+  "aligned_at_mouth": false,
+  "contact_ok": false,
+  "inserted_ge_1mm": false,
+  "near_final_depth": false,
+  "official_success": false,
+  "failure_stage": "Alignment",
+  "e_x_mm": {
+   "n": 148,
+   "mean": 21.539907445945946,
+   "median": 20.5288575,
+   "min": 4.171395,
+   "max": 27.675857,
+   "p10": 19.1933745,
+   "p90": 26.8342155
+  },
+  "e_R_deg": {
+   "n": 148,
+   "mean": 2.8358694527027026,
+   "median": 2.8638114999999997,
+   "min": 0.142531,
+   "max": 4.678965,
+   "p10": 1.7036254000000002,
+   "p90": 4.170788300000001
+  },
+  "tracking_ratio": {
+   "n": 148,
+   "mean": 0.021047486486486487,
+   "median": 0.0037485,
+   "min": -0.020933,
+   "max": 0.240956,
+   "p10": -3.6399999999999916e-05,
+   "p90": 0.05351370000000003
+  },
+  "yaw_error_deg": {
+   "n": 148,
+   "mean": 0.04046285135135143,
+   "median": 1.72966,
+   "min": -4.678775,
+   "max": 3.738327,
+   "p10": -4.170588899999999,
+   "p90": 3.4654937000000006
+  },
+  "joint_limit_margin_rad": {
+   "n": 149,
+   "mean": 1.0118246518525502,
+   "median": 0.9848212599754333,
+   "min": 0.9689013957977295,
+   "max": 1.1192681789398193,
+   "p10": 0.9702633500099183,
+   "p90": 1.0818119764328002
+  },
+  "ema_lag_norm": {
+   "n": 149,
+   "mean": 0.4640903256633538,
+   "median": 0.3143528699874878,
+   "min": 0.033579107373952866,
+   "max": 1.817877173423767,
+   "p10": 0.09515974521636963,
+   "p90": 1.0886735439300539
+  },
+  "n_action_unit_box_violations": 109,
+  "n_bridge_would_clamp": 0,
+  "n_env_clip_steps": 98,
+  "env_clip_components_total": 103,
+  "ema_contract_max_abs": 0.0,
+  "final_equals_base_all": true,
+  "post_auto_reset_state_used": true,
+  "shadow": {
+   "status": "PASS",
+   "recorder_ok": true,
+   "recorder_error": null,
+   "n_rows": 149,
+   "n_belief_calls": 149,
+   "n_shadow_errors": 0,
+   "n_not_run": 0,
+   "belief_mu_um_first": 1274223.5,
+   "belief_mu_um_last": 2005921664.0,
+   "belief_mu_um_min": 1274223.5,
+   "belief_mu_um_max": 2044205696.0,
+   "belief_sigma_um_last": 740729856.0,
+   "belief_sigma_um_max": 754868480.0,
+   "ood_score_max": 45235536.0,
+   "ood_score_last": 44389052.0,
+   "n_ood_rows": 149,
+   "candidate_delta_norm_mean": 0.01975590085312046,
+   "candidate_delta_norm_max": 0.022761702772306863,
+   "candidate_step_um_mean": 395.11801706242363,
+   "candidate_not_executed_all": true,
+   "stats": {
+    "ok": true,
+    "error": null,
+    "n_calls": 596,
+    "n_errors": 0,
+    "predictor": {
+     "n_calls": 596,
+     "latency_ms_mean": 0.6482308182002814,
+     "latency_ms_max": 10.610249824821949,
+     "nan_count": 0,
+     "nonfinite_count": 0,
+     "out_of_train_range_count": 596,
+     "max_abs_z": 45235536.0,
+     "dim": 77
+    }
+   }
+  },
+  "initial_checks": {
+   "all_vectors_finite": {
+    "pass": true,
+    "value": {
+     "fixed_pos": true,
+     "fixed_quat": true,
+     "held_pos": true,
+     "held_quat": true,
+     "fingertip_pos": true,
+     "fingertip_quat": true,
+     "hole_axis": true,
+     "peg_axis": true,
+     "hole_entrance": true,
+     "lat_vec_mm": true
+    },
+    "expected": "all finite"
+   },
+   "hole_axis_is_vertical": {
+    "pass": true,
+    "value": [
+     0.0,
+     0.0,
+     0.9999999999989999
+    ],
+    "expected": "z component > 0.999"
+   },
+   "initial_tilt_lt_1deg": {
+    "pass": true,
+    "value": 0.0072,
+    "expected": "< 1 deg"
+   },
+   "initial_lateral_in_range": {
+    "pass": true,
+    "value": 5.514,
+    "expected": "0..80 mm"
+   },
+   "initial_depth_in_range": {
+    "pass": true,
+    "value": -4.1122,
+    "expected": "-80..5 mm"
+   },
+   "fixed_pos_xyz_in_range": {
+    "pass": true,
+    "value": [
+     0.597282350063324,
+     -0.028497859835624695,
+     0.0016698911786079407
+    ],
+    "expected": "x 0.50..0.70, y -0.10..0.10, z 0.00..0.20 m"
+   },
+   "fingertip_to_peg_offset": {
+    "pass": true,
+    "value": 0.03339219538248621,
+    "expected": "0.03230 +/- 0.008 m (measured asset geometry; constant offset)"
+   },
+   "joint_limit_margin_positive": {
+    "pass": true,
+    "value": 1.0659058094024658,
+    "expected": "> 0 rad"
+   },
+   "reset_not_success": {
+    "pass": true,
+    "value": false,
+    "expected": "false at reset"
+   },
+   "episode_length_zero": {
+    "pass": true,
+    "value": 0,
+    "expected": "0 after reset"
+   },
+   "frames_cover_episode": {
+    "pass": true,
+    "value": 149,
+    "expected": ">= 149 frames"
+   },
+   "torch_seed_recorded": {
+    "pass": true,
+    "value": 20270604,
+    "expected": "recorded only; env.reset(seed) is authoritative"
+   },
+   "overall": "PASS",
+   "seed": 20270604
+  },
+  "wall_seconds": 66.3966,
+  "steps_executed": 149,
+  "recomputed_summary": true
+ },
+ "initial": {
+  "episode_id": 3,
+  "seed": 20270604,
+  "checks": {
+   "all_vectors_finite": {
+    "pass": true,
+    "value": {
+     "fixed_pos": true,
+     "fixed_quat": true,
+     "held_pos": true,
+     "held_quat": true,
+     "fingertip_pos": true,
+     "fingertip_quat": true,
+     "hole_axis": true,
+     "peg_axis": true,
+     "hole_entrance": true,
+     "lat_vec_mm": true
+    },
+    "expected": "all finite"
+   },
+   "hole_axis_is_vertical": {
+    "pass": true,
+    "value": [
+     0.0,
+     0.0,
+     0.9999999999989999
+    ],
+    "expected": "z component > 0.999"
+   },
+   "initial_tilt_lt_1deg": {
+    "pass": true,
+    "value": 0.0072,
+    "expected": "< 1 deg"
+   },
+   "initial_lateral_in_range": {
+    "pass": true,
+    "value": 5.514,
+    "expected": "0..80 mm"
+   },
+   "initial_depth_in_range": {
+    "pass": true,
+    "value": -4.1122,
+    "expected": "-80..5 mm"
+   },
+   "fixed_pos_xyz_in_range": {
+    "pass": true,
+    "value": [
+     0.597282350063324,
+     -0.028497859835624695,
+     0.0016698911786079407
+    ],
+    "expected": "x 0.50..0.70, y -0.10..0.10, z 0.00..0.20 m"
+   },
+   "fingertip_to_peg_offset": {
+    "pass": true,
+    "value": 0.03339219538248621,
+    "expected": "0.03230 +/- 0.008 m (measured asset geometry; constant offset)"
+   },
+   "joint_limit_margin_positive": {
+    "pass": true,
+    "value": 1.0659058094024658,
+    "expected": "> 0 rad"
+   },
+   "reset_not_success": {
+    "pass": true,
+    "value": false,
+    "expected": "false at reset"
+   },
+   "episode_length_zero": {
+    "pass": true,
+    "value": 0,
+    "expected": "0 after reset"
+   },
+   "frames_cover_episode": {
+    "pass": true,
+    "value": 149,
+    "expected": ">= 149 frames"
+   },
+   "torch_seed_recorded": {
+    "pass": true,
+    "value": 20270604,
+    "expected": "recorded only; env.reset(seed) is authoritative"
+   },
+   "overall": "PASS",
+   "seed": 20270604
+  },
+  "state": {
+   "fixed_pos": [
+    0.597282350063324,
+    -0.028497859835624695,
+    0.0016698911786079407
+   ],
+   "fixed_quat": [
+    0.0,
+    0.0,
+    0.9217808246612549,
+    0.3877113461494446
+   ],
+   "held_pos": [
+    0.6017797589302063,
+    -0.02530764229595661,
+    0.030782081186771393
+   ],
+   "held_quat": [
+    -3.8564015994779766e-05,
+    4.933596937917173e-05,
+    0.9585901498794556,
+    -0.28478944301605225
+   ],
+   "fingertip_pos": [
+    0.6031540632247925,
+    -0.02441299706697464,
+    0.06413398683071136
+   ],
+   "fingertip_quat": [
+    0.9585661292076111,
+    0.2848700284957886,
+    4.8058042011689395e-05,
+    9.277063509216532e-05
+   ],
+   "hole_axis": [
+    0.0,
+    0.0,
+    0.9999999999989999
+   ],
+   "peg_axis": [
+    -0.00010203489822497983,
+    7.26206992919533e-05,
+    0.9999999921565567
+   ],
+   "hole_entrance": [
+    0.597282350063324,
+    -0.028497859835624695,
+    0.02666989117858294
+   ],
+   "depth_mm": -4.1122,
+   "lateral_mm": 5.514,
+   "lat_vec_mm": [
+    4.497408866882324,
+    3.190217539668083,
+    8.224323999606042e-12
+   ],
+   "tilt_deg": 0.0072,
+   "contact_force_n": 0.0,
+   "in_contact": false,
+   "success_recomputed": false,
+   "joint_limit_margin_rad": 1.0659058094024658
+  }
+ },
+ "env": {
+  "task": "IsaacContrib-Factory-PegInsert-Direct",
+  "native_factory_hole": true,
+  "fixed_asset_usd": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+  "fixed_asset_usd_local": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+  "fixed_asset_usd_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+  "held_asset_usd": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_peg_8mm.usd",
+  "action_space": "Box(-inf, inf, (1, 6), float32)",
+  "num_envs": 1,
+  "decimation": 8,
+  "physics_dt": 0.008333333333333333,
+  "step_dt": 0.06666666666666667,
+  "control_hz": 15.0,
+  "ema_factor": 0.2,
+  "pos_action_threshold_m": [
+   0.02,
+   0.02,
+   0.02
+  ],
+  "rot_action_threshold_rad": [
+   0.097,
+   0.097,
+   0.097
+  ],
+  "pos_action_bounds_m": [
+   0.05,
+   0.05,
+   0.05
+  ],
+  "success_threshold": 0.04,
+  "hole_height_m": 0.025,
+  "success_xy_threshold_m": 0.0025,
+  "success_z_threshold_m": 0.001,
+  "success_check_rot": false,
+  "official_success_function": "raw._get_curr_successes(success_threshold, check_rot=False)",
+  "obs_order": [
+   "fingertip_pos_rel_fixed",
+   "fingertip_quat",
+   "ee_linvel",
+   "ee_angvel"
+  ],
+  "peg_body_prim": "/World/envs/env_.*/HeldAsset/forge_round_peg_8mm",
+  "hole_body_prim": "/World/envs/env_.*/FixedAsset/forge_hole_8mm/forge_hole_8mm",
+  "contact_threshold_n": 0.2,
+  "measurement_peg_tip": "held_pos (peg lower face), NOT fingertip_midpoint_pos",
+  "h_hole_m": 0.025,
+  "renderer": "NONE (enable_cameras=False; host camera path unavailable)"
+ },
+ "vision": {
+  "mode": "recorded",
+  "episode": "/home/student4/adaptive_vla_assembly/data/m3_12_1/raw/formal/ep_000_b",
+  "n_frames": 149,
+  "closed_loop": false,
+  "caveat": "real recording, not a render of the current state"
+ },
+ "measurement": {
+  "peg_tip": "held_pos",
+  "check_rot": false,
+  "legacy_depth_key": "depth_fingertip_mm_legacy"
+ }
+}
