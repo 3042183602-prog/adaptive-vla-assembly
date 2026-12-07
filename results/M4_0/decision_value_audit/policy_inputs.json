@@ -1,0 +1,733 @@
+{
+ "schema": "m4_0.review1.policy_inputs.v1",
+ "stage": "M4.0-0 Review 1 - policy input contract of the A1 pi05+LoRA player",
+ "read_only": true,
+ "provenance": {
+  "git_head": "3b8bc745b4f9bd1a6b147698dd15a9e5b73f42f3",
+  "repo_root": "/srv/drone/Desktop/零次方/adaptive_vla_assembly",
+  "sources": {
+   "results/m3_13_vla_closed_loop/pi05_inference/pi05_inference.json": "ce8b5e8bf4473d742fe15d0d3f4cb9d51c9a0d516049fc095bc383e56aaedd1b",
+   "results/m3_13_vla_closed_loop/pi05_inference/closed_loop/pi05_closed_loop_main.json": "0ebe7b837d0b195171c934f6348bf8207e5cde7412eda7407bb528337e7d7c8d",
+   "results/m3_13_vla_closed_loop/pi05_inference/closed_loop/pi05_closed_loop_main_steps.jsonl": "eb8c2523f4cba1f7e4cfc0fb3d02e5f593d8e586a9d66bc5855a912a1a228e82",
+   "experiments/pi05_zerith_adapter/assets/pi05_zerith/zerith_m3_11_0/norm_stats.json": "e6dd6816bd3b9621f47ae118a96b98ca06886dcd168a16ee4dd5edc42dea462c",
+   "experiments/pi05_zerith_adapter/feature_contract.json": "0d16b7da2f72db9f0a07f21534f6a22d477cba247aed193ab239b617b6f08ee5",
+   "experiments/pi05_zerith_adapter/camera_mapping.json": "3ca53ec998612731026c7c266df3c6543b1bc2eb5022cdabe028a5b086bf0491",
+   "experiments/pi05_belief_adapt/m3_13/pi05/pi05_common.py": "938af17847e5c4b4d1459b16ea21f5bc604ca731417b1bb73af35e8f3114720f",
+   "experiments/pi05_belief_adapt/m3_13/pi05/obs_check.py": "797a82a9d3fbfa2f115427a43711171ae193e62dc1ca62b7f893a06776f510a1",
+   "experiments/pi05_belief_adapt/m3_13/pi05/pi05_decode.py": "b631368b478a2551e2681534fc5e93667054caa26852f1d9311af8646cb91cfc",
+   "experiments/pi05_belief_adapt/m3_13/pi05/pi05_server.py": "1c5963c63ac5cf5b29abfddb9324dfb0a2925bf1a4cffd1a474c04911789a0fd",
+   "experiments/pi05_belief_adapt/m3_13/pi05/pi05_closed_loop.py": "448c9c03993fdd910bf70a686d3cf8740dd54030480eaadf5c57bfdfb0191972",
+   "experiments/pi05_belief_adapt/m3_13/pi05/pi05_infer_once.py": "471927159212f08358100027633fdbd029d5129f25a1ffad5733fec8c774e51f",
+   "experiments/pi05_zerith_adapter/configs/pi05_zerith.py": "b8dfb05c681fd568cb133ee7eb23d797b2f47b13099a0802484bb7dc9074dfeb"
+  },
+  "checkpoint": {
+   "dir": "/home/student4/experiments/pi05_belief_adapt/checkpoints/pi05_belief_zerith/lora_a1_best",
+   "restored_step": 750,
+   "sha256": "876d0023964d9ce3c5c4cddc530967af3d32a1fc7520e47c0950551962571056",
+   "weights_modified": false
+  }
+ },
+ "q1_images": {
+  "question": "Is the image channel single-frame or multi-frame? how many cameras, which keys, which resolution?",
+  "answer": "Single frame per camera per inference. 2 real cameras, both EXTERIOR; the model has 3 image slots, the third is zero-filled and mask=False. 384x384 recorded -> resize_with_pad 224x224 -> float32 in [-1,1].",
+  "status": "PASS",
+  "n_real_cameras": 2,
+  "camera_names": [
+   "cam_a",
+   "cam_b"
+  ],
+  "model_slots": [
+   "base_0_rgb",
+   "left_wrist_0_rgb",
+   "right_wrist_0_rgb"
+  ],
+  "slot_to_camera": {
+   "base_0_rgb": "cam_a",
+   "left_wrist_0_rgb": "cam_b"
+  },
+  "slot_masks": {
+   "base_0_rgb": true,
+   "left_wrist_0_rgb": true
+  },
+  "third_slot_zero_and_masked": true,
+  "recorded_resolution_px": [
+   384,
+   384,
+   3
+  ],
+  "model_resolution_px": [
+   224,
+   224
+  ],
+  "frames_per_camera_per_inference": 1,
+  "frame_stacking": false,
+  "image_keys_in_observation": [
+   "base_0_rgb",
+   "left_wrist_0_rgb",
+   "right_wrist_0_rgb"
+  ],
+  "observation_image_shapes": {
+   "base_0_rgb": [
+    1,
+    224,
+    224,
+    3
+   ],
+   "left_wrist_0_rgb": [
+    1,
+    224,
+    224,
+    3
+   ],
+   "right_wrist_0_rgb": [
+    1,
+    224,
+    224,
+    3
+   ]
+  },
+  "camera_geometry": {
+   "azimuth_deg": [
+    -55.0,
+    55.0
+   ],
+   "elevation_deg": 35.0,
+   "radius_m": 0.26,
+   "look_at": [
+    0.6,
+    0.0,
+    0.075
+   ],
+   "fov_deg": 45.2,
+   "focal_length_mm": 24.0,
+   "fx_px": 461.2503749950867
+  },
+  "GROUND_SAMPLING_at_work_distance_m": 0.000563685,
+  "GROUND_SAMPLING_at_model_input_m": 0.000966317,
+  "geometry_seen_by_the_model": {
+   "peg_diameter_m": 0.007986,
+   "bore_diameter_m": 0.0081,
+   "radial_clearance_m": 5.7e-05,
+   "peg_diameter_model_px": 8.264,
+   "radial_clearance_model_px": 0.059,
+   "verdict": "the whole part is ~8 model pixels wide and the clearance that decides success is 0.06 of one pixel - the visual channel cannot resolve the insertion margin",
+   "source": "peg/bore diameters from results/m3_13_vla_closed_loop/task_config_audit.json"
+  },
+  "fingertip_occluded_in_depth_channel": "the fingertip midpoint projects INTO the gripper and is occluded (a ~23 mm depth offset, as expected), which is why the peg base and the table plane are used as the probes instead",
+  "evidence": [
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_common.py",
+    "line": 48,
+    "text": "IMAGE_KEYS = (\"base_0_rgb\", \"left_wrist_0_rgb\", \"right_wrist_0_rgb\")"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_common.py",
+    "line": 106,
+    "text": "T.ResizeImages(224, 224),"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_common.py",
+    "line": 103,
+    "text": "Z.ZerithInputs(model_type=ns[\"M\"].ModelType.PI05, camera_slots=(\"cam_a\", \"cam_b\")),"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_common.py",
+    "line": 25,
+    "text": "images      base_0_rgb <- cam_a, left_wrist_0_rgb <- cam_b, right_wrist_0_rgb masked out"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/obs_check.py",
+    "line": 15,
+    "text": "print(\"OBS\", {k: tuple(v.shape) for k,v in obs.images.items()}, tuple(obs.state.shape), tuple(obs.tokenized_prompt.shape))"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_closed_loop.py",
+    "line": 298,
+    "text": "rgb_a, rgb_b = frames[\"cam_a\"][fi], frames[\"cam_b\"][fi]"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_closed_loop.py",
+    "line": 296,
+    "text": "fi = k if args.vision == \"recorded\" else 0"
+   },
+   {
+    "file": "experiments/pi05_zerith_adapter/configs/pi05_zerith.py",
+    "line": 87,
+    "text": "right_wrist_0_rgb<- zeros, masked out"
+   },
+   {
+    "file": "experiments/pi05_zerith_adapter/camera_mapping.json",
+    "line": 41,
+    "text": "\"used\": false,"
+   }
+  ]
+ },
+ "q2_proprio": {
+  "question": "Is history proprio kept? what is the state dimension and the per-dimension semantics?",
+  "answer": "30 real dims (padded to 32). NO history: one instantaneous snapshot. The only temporal content is prev_actions(6) = the single previous POST-EMA action.",
+  "status": "PASS",
+  "state_dim_env": 30,
+  "state_dim_model": 32,
+  "zero_pad_dims": 2,
+  "layout": [
+   {
+    "index": [
+     0,
+     7
+    ],
+    "width": 7,
+    "name": "joint_pos",
+    "unit": "rad",
+    "frame": "Franka arm joints, IsaacLab URDF order",
+    "training_quantile_span": [
+     0.211177,
+     0.345975,
+     0.184458,
+     0.3751,
+     0.268019,
+     0.178042,
+     1.65517
+    ],
+    "discrete_bin_width_in_unit": [
+     0.000824911,
+     0.001351463,
+     0.000720539,
+     0.001465234,
+     0.00104695,
+     0.000695477,
+     0.006465509
+    ],
+    "evidence": "raw.joint_pos[0,:7]; not independently checkable from the episode"
+   },
+   {
+    "index": [
+     7,
+     14
+    ],
+    "width": 7,
+    "name": "joint_vel",
+    "unit": "rad/s",
+    "frame": "same joint order",
+    "training_quantile_span": [
+     1.128388,
+     0.181505,
+     1.091691,
+     0.197012,
+     0.805847,
+     0.198001,
+     0.765545
+    ],
+    "discrete_bin_width_in_unit": [
+     0.004407767,
+     0.000709004,
+     0.004264418,
+     0.000769578,
+     0.003147841,
+     0.000773443,
+     0.002990411
+    ],
+    "evidence": "raw.joint_vel[0,:7]"
+   },
+   {
+    "index": [
+     14,
+     18
+    ],
+    "width": 4,
+    "name": "fingertip_quat",
+    "unit": "quaternion xyzw",
+    "frame": "world",
+    "training_quantile_span": [
+     0.094324,
+     0.846596,
+     0.00407,
+     0.004482
+    ],
+    "discrete_bin_width_in_unit": [
+     0.000368451,
+     0.003307016,
+     1.5899e-05,
+     1.7508e-05
+    ],
+    "evidence": "max |‖q‖-1| = 1.30e-07 over all episodes -> this really is a quaternion"
+   },
+   {
+    "index": [
+     18,
+     21
+    ],
+    "width": 3,
+    "name": "ee_linvel",
+    "unit": "m/s",
+    "frame": "world",
+    "training_quantile_span": [
+     0.054009,
+     0.029514,
+     0.062195
+    ],
+    "discrete_bin_width_in_unit": [
+     0.000210972,
+     0.000115291,
+     0.00024295
+    ],
+    "evidence": "correlation with the finite difference of the privileged fingertip position: median 0.952 (min 0.594)"
+   },
+   {
+    "index": [
+     21,
+     24
+    ],
+    "width": 3,
+    "name": "ee_angvel",
+    "unit": "rad/s",
+    "frame": "world",
+    "training_quantile_span": [
+     0.021724,
+     0.048737,
+     0.514346
+    ],
+    "discrete_bin_width_in_unit": [
+     8.4858e-05,
+     0.000190379,
+     0.002009162
+    ],
+    "evidence": null
+   },
+   {
+    "index": [
+     24,
+     30
+    ],
+    "width": 6,
+    "name": "prev_actions",
+    "unit": "EMA action units",
+    "frame": "the 6-D action applied at the previous control step",
+    "training_quantile_span": [
+     1.783623,
+     1.539919,
+     0.7998,
+     1.977775,
+     1.544701,
+     1.931002
+    ],
+    "discrete_bin_width_in_unit": [
+     0.006967278,
+     0.006015309,
+     0.003124218,
+     0.007725682,
+     0.006033987,
+     0.007542975
+    ],
+    "evidence": "proprio[24:30] equals action_ema at the SAME index to 0.0e+00 (the lag-1 hypothesis is off by 0.395, so the alignment is proven, not assumed)"
+   }
+  ],
+  "history_steps_instantaneous_proprio": 0,
+  "history_steps_action": 1,
+  "env_observation_channels": {
+   "env_obs_order": [
+    "fingertip_pos_rel_fixed",
+    "fingertip_quat",
+    "ee_linvel",
+    "ee_angvel"
+   ],
+   "env_policy_vector_dim": 19,
+   "used_by_the_30d_contract": {
+    "joint_pos": "raw.joint_pos[:, :7]  (state[0:7])",
+    "joint_vel": "raw.joint_vel[:, :7]  (state[7:14])",
+    "fingertip_quat": "env obs x[3:7]  (state[14:18])",
+    "ee_linvel": "env obs x[7:10]  (state[18:21])",
+    "ee_angvel": "env obs x[10:13]  (state[21:24])",
+    "prev_actions": "env obs x[13:19]  (state[24:30])"
+   },
+   "computed_by_the_env_then_DROPPED": {
+    "fingertip_pos_rel_fixed": "env obs x[0:3] - the fingertip position RELATIVE TO THE HOLE, which the environment does compute and the 30-D contract does not carry"
+   },
+   "consequence": "the policy is given the joint angles and the fingertip ORIENTATION and VELOCITY, but not the fingertip POSITION. Cartesian position is only implicit, through forward kinematics that the network has to internalise from 32 training episodes."
+  },
+  "state_enters_model_twice": {
+   "continuous_branch": "state[:32] -> the action expert's adaLN conditioning; NOT clipped, so an out-of-quantile state extrapolates linearly",
+   "discrete_branch": "state[:30] digitised into 256 bins and appended to the prompt text (pi05-only, discrete_state_input=True)",
+   "discretisation_rule": "np.digitize(x, np.linspace(-1,1,257)[:-1]) - 1",
+   "bin_width_normalised": 0.0078125,
+   "joint_pos_bin_width_rad": [
+    0.000824911,
+    0.001351463,
+    0.000720539,
+    0.001465234,
+    0.00104695,
+    0.000695477,
+    0.006465509
+   ],
+   "joint_pos_bin_width_deg": [
+    0.047264,
+    0.077433,
+    0.041284,
+    0.083952,
+    0.059986,
+    0.039848,
+    0.370446
+   ],
+   "prompt_tokens_used": null
+  },
+  "evidence": [
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_common.py",
+    "line": 44,
+    "text": "ZERITH_STATE_DIM = 30"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_common.py",
+    "line": 60,
+    "text": "STATE_LAYOUT = ("
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_common.py",
+    "line": 23,
+    "text": "state  30-D  [joint_pos(7) | joint_vel(7) | fingertip_quat(4) | ee_linvel(3) | ee_angvel(3) | prev_actions(6)]"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_common.py",
+    "line": 108,
+    "text": "T.PadStatesAndActions(action_dim),"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_common.py",
+    "line": 107,
+    "text": "T.TokenizePrompt(tok, discrete_state_input=discrete),"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_closed_loop.py",
+    "line": 277,
+    "text": "s = np.concatenate((jp, jv, x[3:7], x[7:10], x[10:13], x[13:19]), 0).astype(np.float32)"
+   },
+   {
+    "file": "experiments/pi05_zerith_adapter/configs/pi05_zerith.py",
+    "line": 20,
+    "text": "prev_actions(6)]   -- prev_actions are the EMA actions at the SAME step index"
+   }
+  ],
+  "closed_loop_state_coverage": {
+   "n_steps": 30,
+   "joint_entries_outside_training_quantile": 72,
+   "joint_entries_total": 210,
+   "steps_with_at_least_one_joint_outside": 30,
+   "joint_entries_outside_fraction": 0.34285714285714286,
+   "per_joint_fraction_outside": [
+    0.0667,
+    1.0,
+    0.9,
+    0.3333,
+    0.1,
+    0.0,
+    0.0
+   ],
+   "max_abs_normalised_joint": 2.017877343264088,
+   "per_joint_normalised_range": [
+    [
+     -0.8381,
+     -1.6167,
+     -1.426,
+     -1.0545,
+     0.3506,
+     -0.4749,
+     -0.1444
+    ],
+    [
+     2.0179,
+     -1.0666,
+     1.6556,
+     -0.7936,
+     1.7879,
+     -0.2365,
+     0.3225
+    ]
+   ],
+   "initial_state_full_30d_out_of_range_dims": 8,
+   "initial_state_full_30d_max_abs_normalised": 2.017877343264088,
+   "note": "|z|>1 means the state lies outside the A1 training [q01,q99] band. The discrete branch SATURATES there (digitize clamps to bin 0 or 255); the continuous branch extrapolates linearly."
+  }
+ },
+ "q3_action_history": {
+  "question": "Is past action fed to the model?",
+  "answer": "Yes, exactly ONE step: state[24:30] is the 6-D action the environment applied at the previous control step, AFTER the environment EMA. There is no multi-step action history, and the policy never sees more than the most recent row of its own chunk.",
+  "status": "PASS",
+  "action_history_dims": 6,
+  "action_history_lag_steps": 1,
+  "action_history_post_ema": true,
+  "executed_rows_per_chunk": 1,
+  "chunk_rows_fed_back": 0,
+  "evidence": [
+   {
+    "file": "experiments/pi05_zerith_adapter/configs/pi05_zerith.py",
+    "line": 53,
+    "text": "(\"prev_actions\", 24, 30, \"EMA action units\", \"the 6-D action the environment applied at the PREVIOUS control step (post-EMA)\"),"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_common.py",
+    "line": 23,
+    "text": "state  30-D  [joint_pos(7) | joint_vel(7) | fingertip_quat(4) | ee_linvel(3) | ee_angvel(3) | prev_actions(6)]"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_closed_loop.py",
+    "line": 278,
+    "text": "return s, np.asarray(raw.actions[0].detach().cpu().numpy(), np.float32)"
+   }
+  ]
+ },
+ "q4_memory": {
+  "question": "Is there any internal memory across inference steps (KV cache / RNN state / any persistent state), or is every sample_actions call stateless?",
+  "answer": "Stateless. The model call is fn(rng, observation, noise=...); the observation is a closed 5-field contract (images, image_masks, state, tokenized_prompt, tokenized_prompt_mask). The socket protocol carries no session, cache or state field, and the per-call latency is flat across 30 sequential control steps, so nothing is amortised.",
+  "status": "PASS",
+  "kv_cache_across_calls": false,
+  "rnn_or_recurrent_state": false,
+  "any_persistent_model_state": false,
+  "observation_contract_fields": [
+   "images",
+   "image_masks",
+   "state",
+   "tokenized_prompt",
+   "tokenized_prompt_mask"
+  ],
+  "call_signature": "fn(rng, observation, noise) -> (horizon, 32)",
+  "socket_request_fields": [
+   "state30",
+   "img_a_png_b64",
+   "img_b_png_b64",
+   "prompt",
+   "noise_key"
+  ],
+  "latency_flat_across_30_steps": {
+   "per_step_infer_seconds": [
+    0.0548,
+    0.053,
+    0.0635,
+    0.0528,
+    0.0599,
+    0.0548,
+    0.0589,
+    0.0591,
+    0.0614,
+    0.0662,
+    0.0546,
+    0.0569,
+    0.0706,
+    0.0651,
+    0.0538,
+    0.0565,
+    0.0552,
+    0.0605,
+    0.0532,
+    0.0549,
+    0.0587,
+    0.0539,
+    0.0578,
+    0.0659,
+    0.0585,
+    0.0613,
+    0.0609,
+    0.0559,
+    0.0605,
+    0.053
+   ],
+   "median_s": 0.0582,
+   "first_vs_last_s": [
+    0.0548,
+    0.053
+   ]
+  },
+  "determinism_repeat_with_fixed_obs_and_noise": true,
+  "evidence": [
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_server.py",
+    "line": 12,
+    "text": "Request  {\"state30\": [30 floats], \"img_a_png_b64\": str, \"img_b_png_b64\": str,"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_server.py",
+    "line": 167,
+    "text": "out = fn(jax.random.key(7), obs, noise=noise)"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_common.py",
+    "line": 157,
+    "text": "tokenized_prompt=jnp.asarray(obs.tokenized_prompt)[None],"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_infer_once.py",
+    "line": 250,
+    "text": "rep[\"deterministic_fixed_noise\"] = bool(np.array_equal(ref, np.asarray(out)))"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_closed_loop.py",
+    "line": 305,
+    "text": "a32, a6, srep = client.sample(st, rgb_a, rgb_b, noise_key=9000 + k)"
+   }
+  ],
+  "caveat": "Source-level inspection of the pinned openpi checkout (commit 215abfb..., Pi0.sample_actions) was NOT possible from this session: the checkout lives only on m361-lab and no remote host is configured. The conclusion is carried by the callable contract, the closed Observation field set, and the flat latency - none of which depends on the internals. See report S4 for the one-line reproduction."
+ },
+ "q5_contact_feedback": {
+  "question": "Can the policy use previous contact feedback? Does the state contain force / torque / contact channels?",
+  "answer": "No. The 30-D state contains no force, torque, contact flag or current estimate. Contact force exists in the simulator (ContactSensor, force_matrix_w) and in the A1 training record (arrays.npz), but it is measurement-only: it is never a policy input. The contact sensor is created with history_length=0, so even the measurement has no history buffer.",
+  "status": "PASS",
+  "force_channels_in_state": 0,
+  "torque_channels_in_state": 0,
+  "contact_flag_channels_in_state": 0,
+  "current_channels_in_state": 0,
+  "env_obs_order": [
+   "fingertip_pos_rel_fixed",
+   "fingertip_quat",
+   "ee_linvel",
+   "ee_angvel"
+  ],
+  "env_obs_contains_force": false,
+  "depth_image_recorded": true,
+  "depth_image_used_as_input": false,
+  "contact_sensor_history_length": 0,
+  "contact_sensor_reaches_policy": false,
+  "privileged_recorded_but_never_an_input": true,
+  "evidence": [
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_closed_loop.py",
+    "line": 193,
+    "text": "history_length=0, debug_vis=False, track_air_time=False, track_contact_points=False,"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_closed_loop.py",
+    "line": 220,
+    "text": "\"obs_order\": list(raw.cfg.obs_order),"
+   },
+   {
+    "file": "experiments/pi05_zerith_adapter/configs/pi05_zerith.py",
+    "line": 47,
+    "text": "ZERITH_STATE_LAYOUT = ("
+   }
+  ],
+  "note": "The tilt of the peg and the lateral offset are likewise NOT in the state; they are reconstructed in the closed loop from privileged simulator poses (measure()) and are used only for logging."
+ },
+ "q6_execution": {
+  "question": "Is a 15x32 action chunk executed open loop, or resampled every step (receding horizon)?",
+  "answer": "Receding horizon. A fresh chunk is sampled from the CURRENT state and CURRENT image on every control step and only row 0 is executed; the remaining 14 rows are discarded. The open-loop variant exists behind --execute-chunk and was not used.",
+  "status": "PASS",
+  "chunk_shape": [
+   15,
+   32
+  ],
+  "executed_rows_per_chunk": 1,
+  "resample_every_step": true,
+  "open_loop_chunk_flag_used": false,
+  "control_hz": 15.0,
+  "evidence": [
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_closed_loop.py",
+    "line": 305,
+    "text": "a32, a6, srep = client.sample(st, rgb_a, rgb_b, noise_key=9000 + k)"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_closed_loop.py",
+    "line": 310,
+    "text": "a6_row, a32_row = a6[0], a32[0]"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_closed_loop.py",
+    "line": 300,
+    "text": "if (args.execute_chunk and chunk is not None and (k - chunk_t) < chunk.shape[0]):"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_closed_loop.py",
+    "line": 35,
+    "text": "Execution policy: receding horizon - a fresh chunk every control step, row 0 executed."
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_common.py",
+    "line": 47,
+    "text": "ACTION_HORIZON = 15"
+   }
+  ],
+  "consequence": "The chunk's own temporal consistency is thrown away: rows 1..14 are never executed, so the model's multi-step plan is not a source of information either."
+ },
+ "owns": [
+  {
+   "category": "instantaneous joint state",
+   "content": "joint_pos(7) + joint_vel(7), rad, rad/s",
+   "source": "state[0:14]"
+  },
+  {
+   "category": "instantaneous end-effector orientation",
+   "content": "fingertip_quat(4), world",
+   "source": "state[14:18]"
+  },
+  {
+   "category": "instantaneous end-effector velocity",
+   "content": "ee_linvel(3) m/s, ee_angvel(3) rad/s",
+   "source": "state[18:24]"
+  },
+  {
+   "category": "one-step action history",
+   "content": "the previous POST-EMA 6-D action",
+   "source": "state[24:30]"
+  },
+  {
+   "category": "two exterior RGB views",
+   "content": "224x224, ~0.97 mm/px at the work distance",
+   "source": "base_0_rgb, left_wrist_0_rgb"
+  },
+  {
+   "category": "task identity",
+   "content": "the frozen prompt 'insert the peg into the hole'",
+   "source": "tokenized_prompt"
+  },
+  {
+   "category": "learned prior over this task",
+   "content": "pi05_base + LoRA (step 750) trained on 32 episodes / 4,768 frames of this exact task",
+   "source": "checkpoint lora_a1_best"
+  }
+ ],
+ "lacks": [
+  {
+   "category": "multi-step proprio history",
+   "consequence": "no velocity/acceleration profile beyond the 1-step finite difference",
+   "matters_for": "distinguishing a transient from a steady state"
+  },
+  {
+   "category": "multi-step action history beyond 1 step",
+   "consequence": "cannot see its own oscillation or limit cycle",
+   "matters_for": "damping / anti-windup reasoning"
+  },
+  {
+   "category": "contact force / torque / contact flag (current OR history)",
+   "consequence": "cannot detect contact, cannot regulate force, cannot tell 'pressing on the rim' from 'in free air'",
+   "matters_for": "the entire compliant-insertion loop; inherited R2 shows force integral is the decisive metric"
+  },
+  {
+   "category": "peg tilt and lateral offset relative to the bore",
+   "consequence": "the failure mode (tilt x engagement) is invisible",
+   "matters_for": "the 25*tan(tilt) criterion"
+  },
+  {
+   "category": "sub-millimetre lateral geometry from vision",
+   "consequence": "1 model pixel ~ 0.97 mm at 0.26 m, vs a 57 um radial clearance",
+   "matters_for": "any visual alignment finer than ~1 mm"
+  },
+  {
+   "category": "depth / point cloud",
+   "consequence": "recorded but never fed (used_in_stage_1=false)",
+   "matters_for": "metric 3-D pose of the hole"
+  },
+  {
+   "category": "episode-level physical attributes (clearance, friction)",
+   "consequence": "must be inferred, never observed",
+   "matters_for": "exactly what the Stage-0 Belief is supposed to supply"
+  },
+  {
+   "category": "cross-episode memory in the model",
+   "consequence": "every call is stateless; the adapter must carry any belief",
+   "matters_for": "the whole M4.0 premise"
+  },
+  {
+   "category": "internal memory across inference steps (KV cache / RNN)",
+   "consequence": "the 21 Hz budget is spent recomputing the prefix every step",
+   "matters_for": "latency only, not information"
+  }
+ ],
+ "failed_anchors": []
+}

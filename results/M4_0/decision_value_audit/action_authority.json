@@ -1,0 +1,665 @@
+{
+ "schema": "m4_0.review3.action_authority.v1",
+ "stage": "M4.0-0 Review 3 - control authority of the A1 action system",
+ "read_only": true,
+ "provenance": {
+  "git_head": "3b8bc745b4f9bd1a6b147698dd15a9e5b73f42f3",
+  "sources": {
+   "results/m3_13_vla_closed_loop/pi05_inference/closed_loop/pi05_closed_loop_main.json": "0ebe7b837d0b195171c934f6348bf8207e5cde7412eda7407bb528337e7d7c8d",
+   "results/m3_13_vla_closed_loop/pi05_inference/closed_loop/pi05_closed_loop_main_steps.jsonl": "eb8c2523f4cba1f7e4cfc0fb3d02e5f593d8e586a9d66bc5855a912a1a228e82",
+   "data/m3_12_2/results/control_audit.json": "56bd536f30570861ef144bee679d4b285b21a0a250989b4c5e83640075fa5844",
+   "results/m3_13_vla_closed_loop/task_config_audit.json": "58a5b38c2f5d0e37a7a99fbb43dbe0734bbb9daaebe14e1de07928eb4658d401",
+   "experiments/pi05_belief_adapt/m3_13/pi05/pi05_decode.py": "b631368b478a2551e2681534fc5e93667054caa26852f1d9311af8646cb91cfc",
+   "experiments/pi05_belief_adapt/m3_13/pi05/pi05_closed_loop.py": "448c9c03993fdd910bf70a686d3cf8740dd54030480eaadf5c57bfdfb0191972"
+  },
+  "n_telemetry_steps": 30,
+  "telemetry_source": "the only real pi05 closed-loop run in the repository (M3.13 T4b)"
+ },
+ "q1_resolution_and_jacobian": {
+  "question": "Read the arm's joint limits and the Jacobian in the current configuration; give the reachable resolution and the rate bound of the end effector in x / y / z / yaw.",
+  "status": "BLOCKED (live Isaac readout) / PASS (empirical, from recorded telemetry)",
+  "live_isaac_readout": {
+   "status": "BLOCKED",
+   "what": "edu. Isaac joint limits (soft_joint_pos_limits from the Franka asset cfg) and Isaac's own J(q) at the operating configuration",
+   "why": "the Isaac interpreter exists only on m361-lab and this session has no remote host configured (ssh_list = 0 hosts, remote_exec: 'no hosts configured')",
+   "minimal_repro": "on m361-lab: /home/student4/IsaacLab/env_isaaclab/bin/python - <<'PY'\nimport json, torch, gymnasium as gym\nfrom isaaclab.app import AppLauncher\napp = AppLauncher({'headless': True, 'enable_cameras': False}).app\nimport isaaclab_tasks  # noqa\nfrom isaaclab_tasks.utils import parse_env_cfg\ncfg = parse_env_cfg('IsaacContrib-Factory-PegInsert-Direct', device='cuda:0', num_envs=1)\nenv = gym.make('IsaacContrib-Factory-PegInsert-Direct', cfg=cfg); raw = env.unwrapped\nenv.reset()\nlim = raw.robot.data.soft_joint_pos_limits[0].cpu().numpy()\nprint(json.dumps({'joint_names': raw.robot.joint_names,\n                  'limit_lower': lim[0].tolist(), 'limit_upper': lim[1].tolist(),\n                  'q_now': raw.robot.data.joint_pos[0].cpu().numpy().tolist()}))\nJ = raw.robot.root_physx_view.get_jacobians()[0].cpu().numpy()\nprint(json.dumps({'jacobian_shape': list(J.shape)}))\nPY"
+  },
+  "empirical_jacobian": {
+   "method": "least squares fit of d(tip_pos)/d(joint_pos) over the 29 finite differences of the real 30-step closed-loop rollout; 3x7 translational block only (no orientation rows - the env overwrites roll/pitch)",
+   "J_3x7_m_per_rad": [
+    [
+     -0.094482,
+     -0.106732,
+     -0.060167,
+     0.337723,
+     0.038178,
+     0.196128,
+     0.009905
+    ],
+    [
+     0.838695,
+     0.211136,
+     0.933398,
+     0.110607,
+     0.161505,
+     0.413416,
+     -0.009469
+    ],
+    [
+     0.760843,
+     0.138198,
+     0.940048,
+     0.232457,
+     0.290917,
+     0.50856,
+     -0.005754
+    ]
+   ],
+   "singular_values_m_per_rad": [
+    1.918776,
+    0.443268,
+    0.085878
+   ],
+   "condition_number": 22.343,
+   "max_um_per_mrad_frobenius": 1918.7763,
+   "joint_excursion_for_500um_lateral_minimum_norm_rad": [
+    0.000349287,
+    7.4373e-05,
+    -0.000480972,
+    0.001371463,
+    -0.001397254,
+    0.000519101,
+    3.6308e-05
+   ],
+   "joint_excursion_for_500um_lateral_max_abs_rad": 0.001397254,
+   "caveat": "29 samples, 3 rows, 7 columns -> J is only determined up to the null space; the row space (what J+ uses) is what carries the 500 um requirement. The live Isaac Jacobian is the BLOCKED item above."
+  },
+  "interface_gain": {
+   "M_3x3_dtip_dcommanded": [
+    [
+     0.018222,
+     0.025905,
+     -0.019923
+    ],
+    [
+     0.135448,
+     0.074566,
+     0.071864
+    ],
+    [
+     0.207225,
+     0.095932,
+     0.109206
+    ]
+   ],
+   "diagonal_per_axis_gain": [
+    0.018222,
+    0.074566,
+    0.109206
+   ],
+   "fit_r2": 0.5517,
+   "lateral_gain_free_space_scalar": {
+    "gain": 0.09144279563938026,
+    "r2": -0.7386866700317747,
+    "n": 12
+   },
+   "lateral_gain_all_steps_scalar": {
+    "gain": 0.03715019655449838,
+    "r2": -0.741567110267678,
+    "n": 29
+   },
+   "lateral_gain_matrix_2x2_free_space": [
+    [
+     0.064865,
+     0.014837
+    ],
+    [
+     0.040862,
+     0.165892
+    ]
+   ],
+   "lateral_gain_singular_values": [
+    0.173792,
+    0.058428
+   ],
+   "lateral_fit_r2": 0.3408,
+   "n_free_steps": 12,
+   "n_contact_steps_among_diffs": 17,
+   "z_gain_free_space": {
+    "gain": 0.04777847926005412,
+    "r2": -0.09525842473191881,
+    "n": 12
+   },
+   "z_gain_in_contact": {
+    "gain": 0.008107909318289258,
+    "r2": -0.013772821689752801,
+    "n": 17
+   },
+   "yaw_gain": {
+    "gain": 0.18609837116349973,
+    "r2": 0.999446977862688,
+    "n": 29
+   },
+   "reading": "a gain of 1.0 means the fingertip realises the whole commanded delta within one control step; the measured lateral gain is the fraction that survives the controller, the joint limits and any contact."
+  },
+  "regimes": {
+   "approach_no_contact": {
+    "name": "k <= first_contact (8): approaching, free space",
+    "n": 8,
+    "command_magnitude_um_p50": 15734.0,
+    "achieved_displacement_um_p50": 1955.3,
+    "achieved_displacement_um_p90": 3350.9,
+    "achieved_displacement_um_max": 3366.8,
+    "realised_fraction_scalar": 0.135979,
+    "achieved_rate_mm_per_s_p90": 50.2635
+   },
+   "post_contact_all": {
+    "name": "every step after first contact",
+    "n": 21,
+    "command_magnitude_um_p50": 24842.0,
+    "achieved_displacement_um_p50": 412.9,
+    "achieved_displacement_um_p90": 1258.3,
+    "achieved_displacement_um_max": 1406.6,
+    "realised_fraction_scalar": 0.018839,
+    "achieved_rate_mm_per_s_p90": 18.8747
+   },
+   "post_contact_axially_frozen": {
+    "name": "after first contact with |d depth| < 50 um in the step",
+    "n": 20,
+    "command_magnitude_um_p50": 24033.3,
+    "achieved_displacement_um_p50": 400.2,
+    "achieved_displacement_um_p90": 1106.0,
+    "achieved_displacement_um_max": 1279.8,
+    "realised_fraction_scalar": 0.016915,
+    "achieved_rate_mm_per_s_p90": 16.59
+   },
+   "first_contact_step": 8,
+   "blocked_threshold_um": 50.0
+  },
+  "saturation": {
+   "model": "the interface SATURATES: achieved displacement is capped, it does not track large commands, so the effective per-step authority is the cap and not the 20 mm unit clamp",
+   "realised_fraction_by_command_bin": [
+    {
+     "commanded_um_range": [
+      8000.0,
+      15000.0
+     ],
+     "n": 3,
+     "command_um_p50": 12590.6,
+     "achieved_um_p50": 970.8,
+     "realised_fraction_p50": 0.06549
+    },
+    {
+     "commanded_um_range": [
+      15000.0,
+      22000.0
+     ],
+     "n": 12,
+     "command_um_p50": 19983.8,
+     "achieved_um_p50": 1184.4,
+     "realised_fraction_p50": 0.05845
+    },
+    {
+     "commanded_um_range": [
+      22000.0,
+      null
+     ],
+     "n": 14,
+     "command_um_p50": 27498.9,
+     "achieved_um_p50": 400.2,
+     "realised_fraction_p50": 0.01665
+    }
+   ],
+   "achieved_ceiling_um_p90_all_steps": 2348.6,
+   "achieved_ceiling_um_max_all_steps": 3366.8,
+   "spearman_like_sign": "realised fraction falls monotonically with command magnitude in the first three bins",
+   "reading": "a ~20 mm/step command buys ~0.4-1.8 mm of actual motion.  So 'the unit clamp is 1.0 = 20 mm' overstates the real authority by 10-50x; the honest per-step authority is the measured ceiling."
+  },
+  "axial_picture": {
+   "first_contact_step": 8,
+   "depth_at_first_contact_mm": -32.1186,
+   "depth_at_end_mm": -31.7302,
+   "axial_progress_after_first_contact_mm": 0.3884,
+   "n_steps_after_first_contact": 21,
+   "mean_z_command_after_first_contact_mm_per_step": 19.4252,
+   "tilt_deg_at_first_contact": 0.0498,
+   "tilt_deg_at_end": 0.317,
+   "tilt_growth_deg": 0.2672,
+   "peak_contact_force_n": 22.8463,
+   "reading": "after the 22.85 N first-contact spike the peg makes 0.388 mm of axial progress in 21 further steps while being commanded ~19.4 mm/step downward, and the tilt grows monotonically.  That is the jam, measured."
+  },
+  "reachable_resolution_and_rate": {
+   "per_axis_achieved_step_size": {
+    "x": {
+     "median_um_per_step": 341.2962,
+     "p90_um_per_step": 1075.3393,
+     "max_um_per_step": 1278.8177,
+     "max_rate_per_s": 19182.2648
+    },
+    "y": {
+     "median_um_per_step": 168.8367,
+     "p90_um_per_step": 1366.2137,
+     "max_um_per_step": 1812.1237,
+     "max_rate_per_s": 27181.8554
+    },
+    "z": {
+     "median_um_per_step": 21.5545,
+     "p90_um_per_step": 1898.3066,
+     "max_um_per_step": 2836.5701,
+     "max_rate_per_s": 42548.5522
+    },
+    "yaw": {
+     "median_mrad_per_step": 10.7152,
+     "p90_mrad_per_step": 16.7476,
+     "max_mrad_per_step": 17.0265,
+     "max_rate_per_s": 255.3979
+    }
+   },
+   "single_command_response_floor_um": {
+    "min": 0.0,
+    "max": 250.0,
+    "repeatable": false,
+    "source": "docs/M3.13_VLA_CLOSED_LOOP_REPORT.md §3.1"
+   },
+   "static_hold_p2p_um": 0.0,
+   "closed_loop_axial_descent_rate_um_per_step": 15.0,
+   "closed_loop_axial_descent_rate_source": "docs/M3.13_VLA_CLOSED_LOOP_REPORT.md §10.7",
+   "rate_bound_mm_per_s": {
+    "x": 19.1823,
+    "y": 27.1819,
+    "z": 42.5486,
+    "yaw_mrad_per_s": 255.3979
+   },
+   "measured_lateral_convergence": {
+    "from_mm": 14.4273,
+    "to_mm": 1.4965,
+    "min_step": 24,
+    "mean_reduction_um_per_step": 538.78
+   },
+   "measured_axial": {
+    "depth_start_mm": -44.5002,
+    "depth_end_mm": -31.7302,
+    "net_descent_mm": 12.77,
+    "um_per_step": 440.34
+   }
+  },
+  "evidence": [
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_closed_loop.py",
+    "line": 218,
+    "text": "\"pos_action_bounds\": np.asarray(raw.cfg.ctrl.pos_action_bounds, float).tolist(),"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_closed_loop.py",
+    "line": 215,
+    "text": "\"ema_factor\": float(raw.cfg.ctrl.ema_factor),"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_decode.py",
+    "line": 50,
+    "text": "POS_ACTION_THRESHOLD = (0.02, 0.02, 0.02)   # m per action unit, per world axis"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_decode.py",
+    "line": 61,
+    "text": "(\"rot_yaw\", 5, \"world z\", \"rad\", \"rot_threshold = 0.097 rad/unit\", True),"
+   },
+   {
+    "file": "docs/M3.13_VLA_CLOSED_LOOP_REPORT.md",
+    "line": 77,
+    "text": "| 单命令位移响应（settle 后） | 5/10/20/50/100 µm 命令 → **0–40 µm**（多数为 0）；200 µm → 223 µm；500 µm → 250 µm |"
+   },
+   {
+    "file": "docs/M3.13_VLA_CLOSED_LOOP_REPORT.md",
+    "line": 365,
+    "text": "2. **该臂在闭环指令下的实际下降速率只有 ~15 µm/步（约 0.22 mm/s）**，"
+   }
+  ]
+ },
+ "q2_residual_space": {
+  "question": "Formal definition of the Adapter residual space: delta in R^6, which dimensions actually take effect, and the maximum executable amplitude per dimension under pos_action_threshold, pos_action_bounds, the EMA and the joint limits.",
+  "status": "PASS",
+  "formal_space": {
+   "residual_lives_in": "R^32 (model output width) -> truncated to R^6 by ZerithOutputs",
+   "application_point": "a_exec = decode(a_A1) + r, added in ENVIRONMENT ACTION UNITS, before the env EMA and before _apply_action",
+   "effective_dimension_count": 4,
+   "inert_dims": [
+    3,
+    4
+   ],
+   "rank_of_authority": 4
+  },
+  "constraints": {
+   "pos_action_threshold_m_per_unit": 0.02,
+   "rot_action_threshold_rad_per_unit": 0.09700000000000002,
+   "pos_action_bounds_m": 0.05000000000000001,
+   "ema_factor": 0.2,
+   "env_action_clip_units_in_rl_games_wrapper": 1.0,
+   "unit_clamp_applicability": {
+    "applies": false,
+    "why": "the M3.13 loop calls gym.make('...PegInsert-Direct') directly, without the RlGamesVecEnvWrapper, so the sum(probing + policy) clip to +-1 does not run",
+    "measured_evidence": {
+     "steps_with_abs_action_gt_1": 26,
+     "n_steps": 30,
+     "max_abs_env_action_units": 1.2506
+    },
+    "implication": "the residual's per-step ceiling in THIS loop is pos_action_bounds on the accumulated target, not a +-1 unit clamp; if M4.0 ever switches to the rl_games wrapper the clip becomes live and the residual room shrinks to 1 - a_A1 in the direction the policy is already saturated"
+   },
+   "task_space_gains": {
+    "kp_lin": 100.0,
+    "kd_lin": 20.0,
+    "kp_rot": 30.0,
+    "kd_rot": 10.954
+   }
+  },
+  "per_dimension": [
+   {
+    "dim": 0,
+    "name": "pos_x",
+    "authority": true,
+    "unit": "m",
+    "unit_clamp_env_units": 1.0,
+    "per_step_command_ceiling": 0.02,
+    "ema_first_step_fraction": 0.2,
+    "ema_steady_state_fraction": 1.0,
+    "ema_tau_steps_63pct": 4.481,
+    "cumulative_ceiling": 0.05000000000000001,
+    "cumulative_ceiling_note": "pos_action_bounds: the TARGET is clipped to +-50 mm around fixed_pos_obs_frame, i.e. it bounds the accumulated offset, not the per-step delta",
+    "binding_constraint": "per-step unit clamp (20 mm) is 2.5x tighter than the cumulative 50 mm bound",
+    "joint_limit_headroom": "for a 500 um command the minimum-norm joint excursion is 1.40e-03 rad (see empirical_jacobian); against a Franka joint range of order 2.9 rad that is ~1e3x headroom. The exact soft limits are the BLOCKED live-Isaac item."
+   },
+   {
+    "dim": 1,
+    "name": "pos_y",
+    "authority": true,
+    "unit": "m",
+    "unit_clamp_env_units": 1.0,
+    "per_step_command_ceiling": 0.02,
+    "ema_first_step_fraction": 0.2,
+    "ema_steady_state_fraction": 1.0,
+    "ema_tau_steps_63pct": 4.481,
+    "cumulative_ceiling": 0.05000000000000001,
+    "cumulative_ceiling_note": "pos_action_bounds: the TARGET is clipped to +-50 mm around fixed_pos_obs_frame, i.e. it bounds the accumulated offset, not the per-step delta",
+    "binding_constraint": "per-step unit clamp (20 mm) is 2.5x tighter than the cumulative 50 mm bound",
+    "joint_limit_headroom": "for a 500 um command the minimum-norm joint excursion is 1.40e-03 rad (see empirical_jacobian); against a Franka joint range of order 2.9 rad that is ~1e3x headroom. The exact soft limits are the BLOCKED live-Isaac item."
+   },
+   {
+    "dim": 2,
+    "name": "pos_z",
+    "authority": true,
+    "unit": "m",
+    "unit_clamp_env_units": 1.0,
+    "per_step_command_ceiling": 0.02,
+    "ema_first_step_fraction": 0.2,
+    "ema_steady_state_fraction": 1.0,
+    "ema_tau_steps_63pct": 4.481,
+    "cumulative_ceiling": 0.05000000000000001,
+    "cumulative_ceiling_note": "pos_action_bounds: the TARGET is clipped to +-50 mm around fixed_pos_obs_frame, i.e. it bounds the accumulated offset, not the per-step delta",
+    "binding_constraint": "per-step unit clamp (20 mm) is 2.5x tighter than the cumulative 50 mm bound",
+    "joint_limit_headroom": "for a 500 um command the minimum-norm joint excursion is 1.40e-03 rad (see empirical_jacobian); against a Franka joint range of order 2.9 rad that is ~1e3x headroom. The exact soft limits are the BLOCKED live-Isaac item."
+   },
+   {
+    "dim": 3,
+    "name": "rot_roll",
+    "authority": false,
+    "max_executable_amplitude": 0.0,
+    "unit": "rad",
+    "binding_constraint": "environment overwrite: target roll <- pi and pitch <- 0 on every control step, so any value on this dim is discarded",
+    "unit_clamp_env_units": 1.0,
+    "per_step_if_it_acted": 0.09700000000000002
+   },
+   {
+    "dim": 4,
+    "name": "rot_pitch",
+    "authority": false,
+    "max_executable_amplitude": 0.0,
+    "unit": "rad",
+    "binding_constraint": "environment overwrite: target roll <- pi and pitch <- 0 on every control step, so any value on this dim is discarded",
+    "unit_clamp_env_units": 1.0,
+    "per_step_if_it_acted": 0.09700000000000002
+   },
+   {
+    "dim": 5,
+    "name": "rot_yaw",
+    "authority": true,
+    "unit": "rad",
+    "unit_clamp_env_units": 1.0,
+    "per_step_command_ceiling": 0.09700000000000002,
+    "ema_first_step_fraction": 0.2,
+    "ema_steady_state_fraction": 1.0,
+    "ema_tau_steps_63pct": 4.481,
+    "cumulative_ceiling": null,
+    "cumulative_ceiling_note": "no cumulative bound on yaw; the yaw target is not clipped",
+    "binding_constraint": "per-step unit clamp (97.0 mrad); no cumulative bound",
+    "joint_limit_headroom": "for a 500 um command the minimum-norm joint excursion is 1.40e-03 rad (see empirical_jacobian); against a Franka joint range of order 2.9 rad that is ~1e3x headroom. The exact soft limits are the BLOCKED live-Isaac item."
+   }
+  ],
+  "ema_transfer": {
+   "recurrence": "a_k = 0.2 * delta_k + 0.8 * a_{k-1}, a_0 = 0",
+   "steady_state_gain": 1.0,
+   "first_step_gain": 0.2,
+   "tau_steps_63pct": 4.481,
+   "accumulated_displacement_um_after_n_steps": {
+    "formula": "threshold * delta_units * (n - 4*(1 - 0.8^n))",
+    "delta_units_0p025": [
+     100.0,
+     280.0,
+     524.0,
+     819.2,
+     1155.36,
+     1524.29,
+     1919.43,
+     2335.54,
+     2768.44,
+     3214.75,
+     3671.8,
+     4137.44
+    ],
+    "delta_units_1p0": [
+     4000.0,
+     11200.0,
+     20960.0,
+     32768.0,
+     46214.4,
+     60971.52,
+     76777.22,
+     93421.77,
+     110737.42,
+     128589.93,
+     146871.95,
+     165497.56
+    ]
+   }
+  },
+  "evidence": [
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_decode.py",
+    "line": 52,
+    "text": "EMA_FACTOR = 0.2                            # env: actions = 0.2*new + 0.8*actions_prev"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_decode.py",
+    "line": 59,
+    "text": "(\"rot_roll\", 3, \"-\", \"rad\", \"rot_threshold = 0.097 rad/unit\", False),"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_decode.py",
+    "line": 60,
+    "text": "(\"rot_pitch\", 4, \"-\", \"rad\", \"rot_threshold = 0.097 rad/unit\", False),"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_decode.py",
+    "line": 133,
+    "text": "pos = a[0:3] * np.asarray(pos_threshold, dtype=np.float64)"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_decode.py",
+    "line": 27,
+    "text": "* dims 3 and 4 (roll, pitch) of the decoded 6-D action are INERT: factory_env._apply_action"
+   },
+   {
+    "file": "data/m3_12_2/results/control_audit.json",
+    "line": 15,
+    "text": "\"action_clip\": 1.0"
+   }
+  ]
+ },
+ "q3_reachability": {
+  "question": "Under 'only dims 0-5, dims 3/4 have no authority, EMA 0.2/0.8, pos_action_bounds = 5 cm', can a deliberately chosen BOUNDED residual actually move the peg laterally to the target?",
+  "status": "PASS (the lateral correction is physically executable and NOT authority-limited)",
+  "target_lateral_error_um": 500.0,
+  "required_residual_in_env_units": 0.025,
+  "required_residual_as_fraction_of_unit_clamp": 0.025,
+  "required_residual_as_fraction_of_pos_action_bounds": 0.01,
+  "per_step_commanded_displacement_um": 500.0,
+  "three_independent_estimates_of_the_time_to_null_500um": {
+   "a_ideal_tracking_command_integral_steps": 3,
+   "a_note": "integral of the COMMANDED deltas under the EMA, i.e. assumes the controller realises 100%% of what it is asked for. Upper bound on speed.",
+   "b_measured_scalar_lateral_gain": 0.173792,
+   "b_steps": 5.75,
+   "b_note": "the calibrated interface only realises ~17.4% of the commanded lateral delta in free space, so the same residual needs more steps.",
+   "b2_measured_lateral_gain_best_direction": 0.173792,
+   "b2_steps": 5.75,
+   "d_measured_single_command_ladder_um": {
+    "5": 0.0,
+    "10": 0.0,
+    "20": 0.0,
+    "50": 0.0,
+    "100": 40.0,
+    "200": 223.0,
+    "500": 250.0,
+    "source": "docs/M3.13_VLA_CLOSED_LOOP_REPORT.md §3.1 (settled arm, one command, then measure)",
+    "max_realisable_per_command_um": 250.0,
+    "commands_needed_for_500um_minimum": 2,
+    "commands_needed_for_500um_at_the_measured_realisation": 4,
+    "note": "this ladder is the sharpest statement of the resolution problem: below 100 um a command realises nothing at all, and no single command ever realises more than 250 um."
+   },
+   "c_directly_observed_convergence_steps": 0.93,
+   "c_note": "the recorded run itself collapsed the lateral error from 14.43 mm to 1.50 mm in 24 control steps = 539 um/step (measured, not modelled).",
+   "verdict": "the estimates bracket 1-5.8 control steps (at most 0.38 s at 15 Hz) to null a 500 um lateral error; the single-command ladder taken alone says 2-4 commands. Either way the correction is comfortably achievable."
+  },
+  "measured_lateral_gain_used_for_b": 0.17379166527982962,
+  "achieved_per_step_um_at_that_residual": 86.8958,
+  "steps_to_null_500um_at_measured_gain": 5.75,
+  "steps_at_constant_residual_until_500um_reached": 3,
+  "commanded_accumulated_um_profile_delta_0p025": [
+   100.0,
+   280.0,
+   524.0,
+   819.2,
+   1155.36,
+   1524.29,
+   1919.43,
+   2335.54
+  ],
+  "achieved_accumulated_um_profile_delta_0p025": [
+   17.38,
+   48.66,
+   91.07,
+   142.37,
+   200.79,
+   264.91,
+   333.58,
+   405.9
+  ],
+  "one_shot_pulse_argument": "a SINGLE residual of 0.025 units (25%% of one action unit, 0.5 mm of command) delivers exactly 500 um in total, because sum_k 0.2*0.8^(k-1) = 1.0; 63%% of it arrives within 4.5 control steps (300 ms)",
+  "headroom": {
+   "vs_per_step_unit_clamp": 40.0,
+   "vs_pos_action_bounds": 100.0,
+   "vs_joint_range": "~1e3 (minimum-norm joint excursion ~1.4e-03 rad for a 500 um move)"
+  },
+  "resolution_caveat": "the lateral POSITIONING is not authority-limited, but the interface cannot resolve it finely: a single command of 5-500 um returns 0-250 um non-repeatably, so a 500 um correction has to be delivered as >=2 commands whose individual effect is inside the non-repeatable band. The correction is therefore feasible open-loop in magnitude and unreliable open-loop in precision - which is exactly why a closed loop is needed.",
+  "answer": "YES. A bounded residual can move the peg 500 um laterally. Required amplitude is 0.025 action units = 2.5%% of one unit, 1.0%% of the 5 cm bound - 40x and 100x inside the limits - and it is delivered in one pulse plus a 4.5-step EMA tail.",
+  "evidence": [
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_decode.py",
+    "line": 145,
+    "text": "return ema_factor * np.asarray(action_new, dtype=np.float64) + (1.0 - ema_factor) * np.asarray("
+   },
+   {
+    "file": "docs/M3.13_VLA_CLOSED_LOOP_REPORT.md",
+    "line": 80,
+    "text": "**结论**：该接口在 5–500 µm 量级的单命令位移响应为 **0 到约 250 µm，不可重复**，"
+   }
+  ]
+ },
+ "q4_insertion_sufficiency": {
+  "question": "If the verdict is 'the corrective action exists physically but is not enough to complete the insertion', say so explicitly and give the qualitative cause (tilt x engagement, the known 25*tan(theta) criterion).",
+  "status": "FAIL - the residual has authority over POSITION but none over TILT, and tilt x engagement is the failure mode",
+  "verdict": "The corrective action exists physically. It is NOT sufficient to complete the insertion.",
+  "numbers": {
+   "peg_radius_m": 0.003993,
+   "bore_radius_m": 0.00405,
+   "radial_clearance_um": 57.0,
+   "engagement_length_mm": 25.0,
+   "failure_frame_tilt_deg": 2.026,
+   "failure_frame_lateral_offset_um": 0.44,
+   "failure_frame_immersion_mm": 0.464,
+   "tilt_induced_lateral_sweep_um": 884.38,
+   "sweep_over_clearance": 15.52,
+   "max_tilt_that_can_pass_deg": 0.13063,
+   "required_tilt_reduction_factor": 15.509,
+   "lateral_offset_already_inside_clearance_by": 129.55
+  },
+  "qualitative_cause": [
+   "1. The measured failure frame has a lateral offset of 0.44 um - 130x INSIDE the 57 um radial clearance. The peg was centred; position was never the problem. So even an ideal, infinite-authority lateral residual would have changed nothing at that frame.",
+   "2. The failure frame has a 2.026 deg tilt. A 25 mm engagement converts it into a 25*tan(theta) = 884 um lateral excursion of the peg axis - 15.5x the 57 um clearance. No amount of lateral re-centring can cancel an axis that is not parallel to the bore: the criterion is a necessary condition on the ANGLE, not on the position.",
+   "3. The residual has ZERO authority over the angle. dims 3 (roll) and 4 (pitch) are discarded by _apply_action every control step (target roll <- pi, pitch <- 0), and dim 5 (yaw) rotates about the peg axis and leaves the tilt invariant. The 2.026 deg tilt is produced by the task-space controller's compliance under contact, not by the command, so it cannot be commanded away by any delta in the authorised 4 dimensions.",
+   "4. Retreating on z does have authority (a positive dim-2 residual lifts the peg and clears the contact, which does zero the tilt in free space), but it does not change the RECURRENCE: re-approaching with the same controller compliance regenerates the same tilt. The measured policy shows no retreat behaviour at all - pos_z was < -0.5 for 30/30 steps and its std over the run was 0.005 - so this escape is not even attempted.",
+   "5. Consequence for M4.0: a Belief that supplies clearance / friction / a better lateral target cannot fix this. The information the policy is missing here is the TILT and the CONTACT FORCE, and it is missing them both from its observation and from its action space. That is a capability limit of the task definition, not of the belief."
+  ],
+  "criterion_applied_to_the_recorded_pi05_run_itself": {
+   "tilt_deg_at_end_of_run": 0.317,
+   "tilt_deg_at_first_contact": 0.0498,
+   "sweep_um_at_end_of_run": 138.32,
+   "sweep_over_clearance_at_end_of_run": 2.43,
+   "passes_the_criterion": false,
+   "reading": "the run's OWN end tilt already exceeds the passage limit by 2.4x, and the measured outcome was exactly the predicted stall (0.388 mm of axial progress in 21 steps under a ~19 mm/step downward command). So the criterion is consistent with this run too - it is not only the L700_S0 baseline at 2.026 deg."
+  },
+  "criterion_status": "DERIVED, not experimentally confirmed (the confirming run needs ~2600 control steps per episode at 15 um/step and was not executed; see M3.13 report §10.7 and the 2 mm-chamfer prediction in §10.4 that is still NOT RUN)",
+  "evidence": [
+   {
+    "file": "docs/M3.13_VLA_CLOSED_LOOP_REPORT.md",
+    "line": 252,
+    "text": "| **peg 轴 vs 孔轴夹角** | **2.026°** |"
+   },
+   {
+    "file": "docs/M3.13_VLA_CLOSED_LOOP_REPORT.md",
+    "line": 265,
+    "text": "代入 θ=2.026°，左侧 = **884 µm**："
+   },
+   {
+    "file": "docs/M3.13_VLA_CLOSED_LOOP_REPORT.md",
+    "line": 278,
+    "text": "该任务的动作空间把目标 roll/pitch 强制为竖直（dim 3/4 无权限，§5.1），所以 ~2° 的残余倾斜**无法被策略修正**；"
+   },
+   {
+    "file": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_decode.py",
+    "line": 28,
+    "text": "overwrites the target roll to pi and pitch to 0 every control step.  Only dim 5 (yaw)"
+   },
+   {
+    "file": "results/m3_13_vla_closed_loop/task_config_audit.json",
+    "line": 15,
+    "text": "\"radius_m\": 0.003993,"
+   }
+  ]
+ },
+ "summary": {
+  "action_space_dof": 4,
+  "authorised_dims": [
+   "pos_x",
+   "pos_y",
+   "pos_z",
+   "rot_yaw"
+  ],
+  "inert_dims": [
+   "rot_roll",
+   "rot_pitch"
+  ],
+  "lateral_correction_reachable": true,
+  "tilt_correction_reachable": false,
+  "insertion_completable_by_a_bounded_residual": false
+ },
+ "failed_anchors": []
+}
