@@ -1,0 +1,109 @@
+{
+ "schema": "m4.trackb.policy_distribution.v1",
+ "status": "PASS",
+ "data_status": "SELFTEST_ONLY",
+ "input_root": "/srv/drone/Desktop/零次方/adaptive_vla_assembly/results/M4_0/trackB/policy_distribution/selftest/_selftest_input",
+ "source_files": [
+  "results/M4_0/trackB/policy_distribution/selftest/_selftest_input/synthetic_shadow_fixture.jsonl"
+ ],
+ "source_sha256": {
+  "synthetic_shadow_fixture.jsonl": "96e4b177a94fb9422114d8316258b49af804d8ec7fd7b328e829e3a7696eecfe"
+ },
+ "n_rows": 140,
+ "n_envs": 2,
+ "env_ids": [
+  "L020_S0",
+  "L070_S0"
+ ],
+ "split_by_env": {
+  "L020_S0": "train",
+  "L070_S0": "train"
+ },
+ "n_envs_by_split": {
+  "train": 2,
+  "val": 0,
+  "test": 0
+ },
+ "rows_per_env": {
+  "L020_S0": 60,
+  "L070_S0": 80
+ },
+ "feature_names": {
+  "current": [
+   "tgt",
+   "q",
+   "act",
+   "F",
+   "Frad",
+   "Fax",
+   "Fx",
+   "Fy",
+   "Fz",
+   "contact",
+   "tilt",
+   "s_mm",
+   "hold_idx",
+   "nrows",
+   "penetr"
+  ],
+  "history": [
+   "n_holds",
+   "n_contact",
+   "maxF",
+   "meanF_contact",
+   "first_contact_act",
+   "first_contact_tgt",
+   "slope",
+   "n_eps_done",
+   "prev_ep_maxF",
+   "prev_ep_first_contact",
+   "exposure",
+   "ep_meanF",
+   "dF",
+   "dact"
+  ],
+  "sequence_channels": [
+   "tgt",
+   "act",
+   "F",
+   "Frad",
+   "Fax",
+   "contact"
+  ],
+  "seq_len": 8
+ },
+ "targets": {
+  "y_clearance": "clearance_um / 300",
+  "y_tilt": "tilt_deg / 1.0",
+  "y_contact": "contact_level / 2"
+ },
+ "label_coverage": {
+  "clearance": 140,
+  "tilt": 140,
+  "contact": 140,
+  "contact_source": "derived from measured force threshold 0.04/1.0 N"
+ },
+ "label_counts": {
+  "clearance_available": 4,
+  "tilt_available": 4
+ },
+ "rejected": [],
+ "n_rejected": 0,
+ "normalization_scope": "train_feature_stats.json fitted ONLY on split=train; val/test are never used for fitting or thresholds",
+ "test_policy": "test environments rejected unless --allow-test",
+ "history_protocol": "persistent across episodes within an environment",
+ "env_isolation": {
+  "each_env_in_one_split_only": true,
+  "env_splits": {
+   "L020_S0": [
+    "train"
+   ],
+   "L070_S0": [
+    "train"
+   ]
+  }
+ },
+ "causality": "features at (episode k, hold i) use only past holds/episodes in the same environment",
+ "leakage_rule": "physical ground truth appears only in y_* arrays",
+ "created_utc": "2026-12-07T06:23:47Z"
+}

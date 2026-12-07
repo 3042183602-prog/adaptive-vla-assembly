@@ -1,0 +1,53 @@
+{
+ "schema": "m4.trackb.b3a_adaptation.v1",
+ "stage": "M4.0-TrackB",
+ "status": "NOT_RUN",
+ "generated_utc": "2026-12-07T06:28:06Z",
+ "policy_data": "results/M4_0/trackB/policy_distribution/dataset.npz",
+ "policy_data_exists": false,
+ "identifiability": {
+  "gap": {
+   "status": "IDENTIFIABLE",
+   "reason": "gap is the radial clearance label y_clearance"
+  },
+  "clearance": {
+   "status": "IDENTIFIABLE",
+   "reason": "y_clearance exists in Stage 0 and policy GT"
+  },
+  "tilt": {
+   "status": "IDENTIFIABLE",
+   "reason": "y_tilt exists in Stage 0 and policy GT"
+  },
+  "contact": {
+   "status": "IDENTIFIABLE",
+   "reason": "y_contact is derived from measured force"
+  },
+  "friction": {
+   "status": "NOT_IDENTIFIABLE",
+   "reason": "no friction label in Stage 0; force response is confounded by clearance/taper"
+  },
+  "taper": {
+   "status": "NOT_IDENTIFIABLE",
+   "reason": "taper is not a Stage-0 target and is not observable in the 77 features"
+  },
+  "chamfer": {
+   "status": "NOT_IDENTIFIABLE",
+   "reason": "chamfer is not a Stage-0 target and is not observable in the 77 features"
+  }
+ },
+ "stage0_checkpoint": {
+  "path": "results/stage0/belief/ensemble_C_plus_history_and_last_H.pkl",
+  "sha256": "13a1a52fb5eeab5e6ddd1278fd5d4b7ab5a3380478ac0328e00897dd9c275454",
+  "preserved": true
+ },
+ "required_physical_quantities": [
+  "gap",
+  "clearance",
+  "tilt",
+  "contact",
+  "friction",
+  "taper",
+  "chamfer"
+ ],
+ "reason": "Track A pi0.5 Shadow Mode policy dataset is absent; B3a cannot be evaluated without deployment-policy supervision. B3b protocol alignment was run instead."
+}

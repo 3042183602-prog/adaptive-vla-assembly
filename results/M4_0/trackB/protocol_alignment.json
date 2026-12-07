@@ -1,0 +1,331 @@
+{
+ "schema": "m4.trackb.b3_protocol_alignment.v1",
+ "stage": "M4.0-TrackB",
+ "status": "PASS",
+ "generated_utc": "2026-12-07T06:27:49Z",
+ "question": "Can protocol alignment alone reduce the R2 OOD rate without widening Stage-0 thresholds?",
+ "method": {
+  "simulator": "steady-state response-curve re-sampling from Stage-0 TRAIN probe",
+  "not_a_transient_simulator": true,
+  "cadence": "5 um cold start; 8+0.06*remaining clipped [8,18] before contact; 6.4 um at contact",
+  "offset_plan_fractions_of_clearance": [
+   0.0,
+   0.5,
+   -0.5,
+   0.25,
+   -0.25
+  ],
+  "train_scope": "18 split=train environments only",
+  "val_scope": "6 split=val environments, evaluation only",
+  "test_scope": "6 split=test environments: untouched"
+ },
+ "protocol_match": {
+  "dact": {
+   "sim_p5": 0.0,
+   "sim_p50": 0.12513865987733125,
+   "sim_p95": 0.36,
+   "r2_p5": 0.0,
+   "r2_p50": 0.09999967366456985,
+   "r2_p95": 0.3392106711864471,
+   "ks_stat": 0.22965327143478886,
+   "ks_p": 0.0032431085902842184
+  },
+  "dF": {
+   "sim_p5": 0.0,
+   "sim_p50": 0.0,
+   "sim_p95": 0.04045886383798187,
+   "r2_p5": 0.0,
+   "r2_p50": 0.0,
+   "r2_p95": 0.04098602831363677,
+   "ks_stat": 0.10416364427680258,
+   "ks_p": 0.5021464792844942
+  },
+  "nrows": {
+   "sim_p5": 0.0,
+   "sim_p50": 0.0,
+   "sim_p95": 0.2,
+   "r2_p5": 0.0,
+   "r2_p50": 0.0,
+   "r2_p95": 0.20000000298023224,
+   "ks_stat": 0.3008849557522124,
+   "ks_p": 3.2607941819706725e-05
+  },
+  "penetr": {
+   "sim_p5": 0.0,
+   "sim_p50": 0.0,
+   "sim_p95": 0.6091859160308927,
+   "r2_p5": 0.0,
+   "r2_p50": 0.0,
+   "r2_p95": 0.5535642743110657,
+   "ks_stat": 0.10416364427680258,
+   "ks_p": 0.5021464792844942
+  },
+  "tgt": {
+   "sim_p5": -0.0625,
+   "sim_p50": 0.1317,
+   "sim_p95": 0.42729980000000006,
+   "r2_p5": 0.004059108067303897,
+   "r2_p50": 0.18155257403850555,
+   "r2_p95": 0.4154605567455291,
+   "ks_stat": 0.21746699550268395,
+   "ks_p": 0.006284155778898708
+  },
+  "act": {
+   "sim_p5": -0.0625,
+   "sim_p50": 0.1317,
+   "sim_p95": 0.37777399476826634,
+   "r2_p5": 0.004059104435145856,
+   "r2_p50": 0.15447483956813812,
+   "r2_p95": 0.38051487803459166,
+   "ks_stat": 0.21978819091832302,
+   "ks_p": 0.005557434773940266
+  }
+ },
+ "variants": {
+  "baseline": {
+   "description": "frozen Stage-0 C ensemble; no retraining",
+   "n_fit_rows": 7862
+  },
+  "adaptive_aug_only": {
+   "description": "5-member C ensemble trained only on re-sampled train rows",
+   "n_fit_rows": 1886
+  },
+  "adaptive_plus_orig": {
+   "description": "5-member C ensemble trained on original + re-sampled train rows",
+   "n_fit_rows": 9748
+  }
+ },
+ "r2": {
+  "baseline": {
+   "n": 113,
+   "mae_um": 93.82511955868881,
+   "rmse_um": 116.20515504938116,
+   "bias_um": 93.5458189702667,
+   "mae_contact_um": 55.12198531627655,
+   "mae_late_um": 95.35362494481753,
+   "median_abs_err_um": 73.11163330078125,
+   "mu_min_um": 28.347537994384766,
+   "mu_max_um": 323.35394287109375,
+   "sigma_mean_um": 38.19327163696289,
+   "per_env": {
+    "L020_S1": {
+     "n": 38,
+     "mae_um": 91.03996768750642,
+     "rmse_um": 113.07282940307414,
+     "bias_um": 91.03996768750642
+    },
+    "L070_S1": {
+     "n": 75,
+     "mae_um": 95.23626317342122,
+     "rmse_um": 117.76040309688119,
+     "bias_um": 94.81545028686523
+    }
+   },
+   "baseline_mu_mean_um": 147.40422772095266,
+   "delta_mae_vs_baseline_um": -2.1436573121036417e-06
+  },
+  "adaptive_aug_only": {
+   "n": 113,
+   "mae_um": 28.462433412214793,
+   "rmse_um": 38.363270789486066,
+   "bias_um": -9.31551169744571,
+   "mae_contact_um": 22.1702592287189,
+   "mae_late_um": 28.631682404973848,
+   "median_abs_err_um": 23.1873792662769,
+   "mu_min_um": -29.54042650137681,
+   "mu_max_um": 191.4822980341799,
+   "sigma_mean_um": 40.48331874584006,
+   "per_env": {
+    "L020_S1": {
+     "n": 38,
+     "mae_um": 30.68231381944622,
+     "rmse_um": 44.71255009038639,
+     "bias_um": 3.152995871185639
+    },
+    "L070_S1": {
+     "n": 75,
+     "mae_um": 27.337694005884206,
+     "rmse_um": 34.70573833593485,
+     "bias_um": -15.632888865552259
+    }
+   },
+   "baseline_mu_mean_um": 147.40422772095266,
+   "delta_mae_vs_baseline_um": -65.36268829013133
+  },
+  "adaptive_plus_orig": {
+   "n": 113,
+   "mae_um": 37.196092904871676,
+   "rmse_um": 70.67219112322931,
+   "bias_um": 29.174604535714735,
+   "mae_contact_um": 10.084811173504416,
+   "mae_late_um": 44.56418758500201,
+   "median_abs_err_um": 10.294496181308666,
+   "mu_min_um": 4.217717127209592,
+   "mu_max_um": 291.6150746298832,
+   "sigma_mean_um": 23.425337523784105,
+   "per_env": {
+    "L020_S1": {
+     "n": 38,
+     "mae_um": 31.53687889322315,
+     "rmse_um": 62.85176198319858,
+     "bias_um": 28.018261531508564
+    },
+    "L070_S1": {
+     "n": 75,
+     "mae_um": 40.06342800410693,
+     "rmse_um": 74.32110962438257,
+     "bias_um": 29.7604849911792
+    }
+   },
+   "baseline_mu_mean_um": 147.40422772095266,
+   "delta_mae_vs_baseline_um": -56.62902879747445
+  }
+ },
+ "stage0_val": {
+  "baseline": {
+   "n": 2616,
+   "clearance_mae_um": 51.22805306030614,
+   "clearance_rmse_um": 91.84711212048586,
+   "clearance_bias_um": -28.02190103245164,
+   "tilt_mae_deg": 0.22518100483167983,
+   "contact_mae": 0.023330328118162685,
+   "mean_member_sigma_um": 23.092571258544922
+  },
+  "adaptive_aug_only": {
+   "n": 2616,
+   "clearance_mae_um": 378.85858516062945,
+   "clearance_rmse_um": 464.16419228216927,
+   "clearance_bias_um": 328.08764485407283,
+   "tilt_mae_deg": 1.344045919511521,
+   "contact_mae": 0.2626210799935493,
+   "mean_member_sigma_um": 407.7609517345595
+  },
+  "adaptive_plus_orig": {
+   "n": 2616,
+   "clearance_mae_um": 51.7417015541274,
+   "clearance_rmse_um": 93.97178025389832,
+   "clearance_bias_um": -23.429951737157946,
+   "tilt_mae_deg": 0.215772256953487,
+   "contact_mae": 0.01632772109286456,
+   "mean_member_sigma_um": 21.4243682542994
+  }
+ },
+ "ood": {
+  "baseline": {
+   "n_eval": 113,
+   "range_ood_rows": 63,
+   "range_ood_fraction": 0.5575221238938053,
+   "range_ood_dims": 20,
+   "dact_ood_rows": 49,
+   "origin_ood_rows": 37,
+   "z3_ood_rows": 32,
+   "z3_ood_fraction": 0.2831858407079646,
+   "max_abs_z": 5.028909421375327
+  },
+  "adaptive_aug_only": {
+   "n_eval": 113,
+   "range_ood_rows": 34,
+   "range_ood_fraction": 0.3008849557522124,
+   "range_ood_dims": 1,
+   "dact_ood_rows": 0,
+   "origin_ood_rows": 0,
+   "z3_ood_rows": 93,
+   "z3_ood_fraction": 0.8230088495575221,
+   "max_abs_z": 5.725285754095149
+  },
+  "adaptive_plus_orig": {
+   "n_eval": 113,
+   "range_ood_rows": 0,
+   "range_ood_fraction": 0.0,
+   "range_ood_dims": 0,
+   "dact_ood_rows": 0,
+   "origin_ood_rows": 0,
+   "z3_ood_rows": 1,
+   "z3_ood_fraction": 0.008849557522123894,
+   "max_abs_z": 3.1505864141375284
+  }
+ },
+ "r2_coverage": {
+  "baseline": {
+   "n_train": 7862,
+   "n_eval": 113,
+   "median_nearest_distance": 4.508632002276501,
+   "p95_nearest_distance": 6.263399147721492,
+   "max_nearest_distance": 6.941093929779269
+  },
+  "adaptive_aug_only": {
+   "n_train": 1886,
+   "n_eval": 113,
+   "median_nearest_distance": 2.430150491634611,
+   "p95_nearest_distance": 3.906853438227052,
+   "max_nearest_distance": 4.267932071110815
+  },
+  "adaptive_plus_orig": {
+   "n_train": 9748,
+   "n_eval": 113,
+   "median_nearest_distance": 2.370533017320483,
+   "p95_nearest_distance": 3.872250830754293,
+   "max_nearest_distance": 4.1355978134503655
+  }
+ },
+ "dataset": {
+  "n_sim_rows": 1886,
+  "n_original_train_rows": 7862,
+  "n_envs": 18,
+  "sim_rows_per_env": {
+   "L020_S0": 48,
+   "L020_S1": 52,
+   "L020_S2": 52,
+   "L040_S0": 74,
+   "L040_S1": 72,
+   "L040_S2": 84,
+   "L070_S0": 90,
+   "L070_S1": 70,
+   "L070_S2": 80,
+   "L130_S0": 110,
+   "L130_S1": 120,
+   "L130_S2": 122,
+   "L260_S0": 135,
+   "L260_S1": 160,
+   "L260_S2": 137,
+   "L700_S0": 160,
+   "L700_S1": 160,
+   "L700_S2": 160
+  }
+ },
+ "conclusions": [
+  {
+   "variant": "adaptive_aug_only",
+   "range_ood_reduction_pp": 25.663716814159287,
+   "baseline_mae_um": 93.82511955868881,
+   "variant_mae_um": 28.462433412214793,
+   "baseline_bias_um": 93.5458189702667,
+   "variant_bias_um": -9.31551169744571,
+   "val_clearance_mae_um": 378.85858516062945,
+   "verdict": "OOD reduced and R2 error improved",
+   "val_regression_um": 327.6305321003233,
+   "acceptable_as_standalone": false
+  },
+  {
+   "variant": "adaptive_plus_orig",
+   "range_ood_reduction_pp": 55.75221238938053,
+   "baseline_mae_um": 93.82511955868881,
+   "variant_mae_um": 37.196092904871676,
+   "baseline_bias_um": 93.5458189702667,
+   "variant_bias_um": 29.174604535714735,
+   "val_clearance_mae_um": 51.7417015541274,
+   "verdict": "OOD reduced and R2 error improved",
+   "val_regression_um": 0.5136484938212647,
+   "acceptable_as_standalone": true
+  }
+ ],
+ "artifacts": {
+  "protocol_aligned_dataset": "results/M4_0/trackB/protocol_aligned_dataset.npz",
+  "ensemble_C_protocol_augmented": "results/M4_0/trackB/ensemble_C_protocol_augmented.pkl",
+  "stage0_checkpoint_untouched": true
+ },
+ "counterfactual_threshold_widening": {
+  "not_used_as_fix": true,
+  "why": "The original min/max thresholds are a symptom, not the cause.  B3b changes the training distribution/cadence and re-fits the scaler; it does not evaluate the old model with widened thresholds."
+ }
+}
