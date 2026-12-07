@@ -60,12 +60,18 @@ def main():
     ap.add_argument("--max-steps", type=int, default=149)
     ap.add_argument("--write-reference", action="store_true",
                     help="freeze episode-0 actions as the open-loop sequence replayed by friction_probe.py")
+    ap.add_argument("--seed", type=int, default=None,
+                    help="override the registry seed (used for the matched-seed paired analysis: "
+                         "the same seed gives the same reset states across friction levels)")
     args = ap.parse_args()
 
     out = os.path.abspath(args.out_dir)
     reg = json.load(open(os.path.join(out, "registry.json"), encoding="utf-8"))
     envs = {e["env_id"]: e for e in reg["environments"]}
-    env_row = envs[args.env_id]
+    env_row = dict(envs[args.env_id])
+    if args.seed is not None:
+        env_row["registry_seed"] = envs[args.env_id]["seed"]
+        env_row["seed"] = int(args.seed)
     paths = V.design_paths()
     ckpt, cfg_path = paths["ppo_ckpt"], paths["ppo_cfg"]
     ckpt_sha = V.sha256_file(ckpt)
@@ -162,7 +168,9 @@ def main():
         imax = int(np.argmax(depths)) if depths else 0
         summary = {
             "env_id": args.env_id, "friction": env_row["friction"], "split": env_row["split"],
-            "seed": env_row["seed"], "episode": ep,
+            "seed": env_row["seed"], "registry_seed": env_row.get("registry_seed"),
+            "matched_seed_run": args.seed is not None,
+            "episode": ep,
             "asset_usd": env_row["asset_usd"], "asset_sha256": env_row["asset_sha256"],
             "checkpoint": ckpt, "checkpoint_sha256": ckpt_sha,
             "steps": len(rows),

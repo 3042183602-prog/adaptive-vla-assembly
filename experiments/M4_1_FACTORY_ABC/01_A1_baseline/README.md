@@ -91,7 +91,14 @@ Stage0 belief 在 Factory 分布上预期 OOD；这不是通过归一化掩盖�
     # 结果重算（可选，不改 JSONL）
     /home/student4/IsaacLab/env_isaaclab/bin/python reprocess.py       --out-dir .../results/M4_1/a1_baseline --seeds seeds.json --episodes 20
 
-## 7. 硬约束
+## 7. 补充门禁
+
+- G11 代码在 ../03_g11_control_authority/；数据在 results/M4_1/g11_control_authority/；
+  详细报告 docs/M4.1_G11_CONTROL_AUTHORITY.md。结论：dim3/4 在真实 env.step 中恒为零，B/C 不能用残差修倾角。
+- G13 声明在 results/M4_1/g13_environment_independence.json：20 Episode = **1 个物理环境**，
+  不是 20 个独立环境；只报 episode-level 0/20 与精确 95% CI [0, 0.168433]，不报跨环境显著。
+
+## 8. 硬约束
 
 未改 A1 checkpoint、官方 success、reward、原始 Factory 几何/物理。未使用 Stage 0 v1 通孔资产。
 未挑选种子、未删除失败 Episode。状态只使用 PASS/FAIL/BLOCKED/NOT RUN；未跑过的不标 PASS。
