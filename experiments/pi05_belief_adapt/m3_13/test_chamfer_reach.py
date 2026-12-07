@@ -53,7 +53,16 @@ for lvl in ("20", "70", "700"):
     for trial in range(2):
         env.reset()
         o = raw._get_observations()
-        o = o["policy"] if isinstance(o, dict) else o
+        # unwrap any nesting: rl_games get_action needs a TENSOR, and a dict here fails deep inside
+        # the model with "unsupported operand type(s) for -: 'dict' and 'Tensor'"
+        depth = 0
+        while isinstance(o, dict) and depth < 4:
+            key = "policy" if "policy" in o else ("obs" if "obs" in o else next(iter(o)))
+            o = o[key]
+            depth += 1
+        print("OBS type=%s shape=%s keys_depth=%d" % (type(o).__name__,
+                                                      tuple(o.shape) if hasattr(o, "shape") else None,
+                                                      depth), flush=True)
         try:
             player.reset()
         except Exception:
@@ -74,7 +83,12 @@ for lvl in ("20", "70", "700"):
             pol = player.get_action(o, is_deterministic=True)
             pol = torch.as_tensor(pol, dtype=torch.float32, device="cuda:0").reshape(1, 6)
             obs, rew, term, trunc, info = env.step(pol)
-            o = obs["policy"] if isinstance(o, dict) else obs
+            o = obs
+            d2 = 0
+            while isinstance(o, dict) and d2 < 4:
+                key = "policy" if "policy" in o else ("obs" if "obs" in o else next(iter(o)))
+                o = o[key]
+                d2 += 1
             if bool(torch.as_tensor(term).reshape(-1)[0].item()):
                 break
         print("CHAMFER %s trial %d max_depth=%.2fmm maxF=%.2fN inserted=%s"
