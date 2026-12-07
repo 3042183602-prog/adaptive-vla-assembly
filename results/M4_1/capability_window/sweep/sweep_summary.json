@@ -1,0 +1,539 @@
+{
+ "theory": {
+  "r_wall_mm": 4.4993136401809135,
+  "r_mouth_mm": 5.5,
+  "chamfer_depth_mm": 1.0000000000000426,
+  "peg_r_body_mm": 3.993002855603489,
+  "peg_r_tip_rim_mm": 3.492967001886216,
+  "peg_cone_len_mm": 0.5005,
+  "radial_clearance_um": 506.310784577425,
+  "capture_radius_um": 2007.032998113784,
+  "capture_argument": "the peg can be captured while its tip rim stays inside the mouth radius: rho + r_tip_rim <= r_mouth  =>  rho <= 2.007 mm.  Because the peg tip cone and the hole chamfer are BOTH 45 deg the two surfaces are parallel, so the peg slides in at 1:1 (1 mm down = 1 mm inward) and the same 2.007 mm is the total lateral travel the chamfer can supply before the straight wall is reached.",
+  "required_offset_at_junction_um": 506.310784577425,
+  "self_centering": {
+   "mu": 0.75,
+   "tan_45deg": 1.0,
+   "slides": true,
+   "inward_force_per_unit_normal": 0.176777,
+   "note": "face-on-face 45 deg contact: the peg slides down-and-inward iff mu < tan(45 deg). With mu = 0.75 the sliding margin is 25% and the inward component is only 0.177 N per newton of normal force."
+  }
+ },
+ "capture_radius": [
+  {
+   "theta_deg": 0.0,
+   "free_entry_radius_worst_mm": 0.5063,
+   "free_entry_radius_best_mm": 0.5063,
+   "chamfer_capture_radius_worst_mm": 2.0063,
+   "chamfer_capture_radius_best_mm": 2.0063,
+   "free_entry_by_phi_mm": {
+    "0.0": 0.5063,
+    "45.0": 0.5063,
+    "90.0": 0.5063,
+    "135.0": 0.5063,
+    "180.0": 0.5063,
+    "225.0": 0.5063,
+    "270.0": 0.5063,
+    "315.0": 0.5063
+   },
+   "chamfer_capture_by_phi_mm": {
+    "0.0": 2.0063,
+    "90.0": 2.0063,
+    "180.0": 2.0063,
+    "270.0": 2.0063
+   }
+  },
+  {
+   "theta_deg": 0.05,
+   "free_entry_radius_worst_mm": 0.4859,
+   "free_entry_radius_best_mm": 0.5092,
+   "chamfer_capture_radius_worst_mm": 2.0063,
+   "chamfer_capture_radius_best_mm": 2.0063,
+   "free_entry_by_phi_mm": {
+    "0.0": 0.4859,
+    "45.0": 0.4919,
+    "90.0": 0.5063,
+    "135.0": 0.5084,
+    "180.0": 0.5092,
+    "225.0": 0.5084,
+    "270.0": 0.5063,
+    "315.0": 0.4919
+   },
+   "chamfer_capture_by_phi_mm": {
+    "0.0": 2.0063,
+    "90.0": 2.0063,
+    "180.0": 2.0063,
+    "270.0": 2.0063
+   }
+  },
+  {
+   "theta_deg": 0.1,
+   "free_entry_radius_worst_mm": 0.4656,
+   "free_entry_radius_best_mm": 0.5121,
+   "chamfer_capture_radius_worst_mm": 2.0063,
+   "chamfer_capture_radius_best_mm": 2.0063,
+   "free_entry_by_phi_mm": {
+    "0.0": 0.4656,
+    "45.0": 0.4774,
+    "90.0": 0.5052,
+    "135.0": 0.5104,
+    "180.0": 0.5121,
+    "225.0": 0.5104,
+    "270.0": 0.5052,
+    "315.0": 0.4774
+   },
+   "chamfer_capture_by_phi_mm": {
+    "0.0": 2.0063,
+    "90.0": 2.0063,
+    "180.0": 2.0063,
+    "270.0": 2.0063
+   }
+  },
+  {
+   "theta_deg": 0.2,
+   "free_entry_radius_worst_mm": 0.4249,
+   "free_entry_radius_best_mm": 0.518,
+   "chamfer_capture_radius_worst_mm": 2.0063,
+   "chamfer_capture_radius_best_mm": 2.0063,
+   "free_entry_by_phi_mm": {
+    "0.0": 0.4249,
+    "45.0": 0.4455,
+    "90.0": 0.4999,
+    "135.0": 0.5145,
+    "180.0": 0.518,
+    "225.0": 0.5145,
+    "270.0": 0.4999,
+    "315.0": 0.4455
+   },
+   "chamfer_capture_by_phi_mm": {
+    "0.0": 2.0063,
+    "90.0": 2.0063,
+    "180.0": 2.0063,
+    "270.0": 2.0063
+   }
+  },
+  {
+   "theta_deg": 0.314,
+   "free_entry_radius_worst_mm": 0.3785,
+   "free_entry_radius_best_mm": 0.5246,
+   "chamfer_capture_radius_worst_mm": 2.0063,
+   "chamfer_capture_radius_best_mm": 2.0063,
+   "free_entry_by_phi_mm": {
+    "0.0": 0.3785,
+    "45.0": 0.4083,
+    "90.0": 0.4899,
+    "135.0": 0.5192,
+    "180.0": 0.5246,
+    "225.0": 0.5192,
+    "270.0": 0.4899,
+    "315.0": 0.4083
+   },
+   "chamfer_capture_by_phi_mm": {
+    "0.0": 2.0063,
+    "90.0": 2.0063,
+    "180.0": 2.0063,
+    "270.0": 2.0063
+   }
+  },
+  {
+   "theta_deg": 0.5,
+   "free_entry_radius_worst_mm": 0.3028,
+   "free_entry_radius_best_mm": 0.5355,
+   "chamfer_capture_radius_worst_mm": 2.0063,
+   "chamfer_capture_radius_best_mm": 2.0063,
+   "free_entry_by_phi_mm": {
+    "0.0": 0.3028,
+    "45.0": 0.3417,
+    "90.0": 0.4637,
+    "135.0": 0.5269,
+    "180.0": 0.5355,
+    "225.0": 0.5269,
+    "270.0": 0.4637,
+    "315.0": 0.3417
+   },
+   "chamfer_capture_by_phi_mm": {
+    "0.0": 2.0063,
+    "90.0": 2.0063,
+    "180.0": 2.0063,
+    "270.0": 2.0063
+   }
+  },
+  {
+   "theta_deg": 1.0,
+   "free_entry_radius_worst_mm": 0.0997,
+   "free_entry_radius_best_mm": 0.5651,
+   "chamfer_capture_radius_worst_mm": 2.0063,
+   "chamfer_capture_radius_best_mm": 2.0063,
+   "free_entry_by_phi_mm": {
+    "0.0": 0.0997,
+    "45.0": 0.1299,
+    "90.0": 0.3016,
+    "135.0": 0.5466,
+    "180.0": 0.5651,
+    "225.0": 0.5466,
+    "270.0": 0.3016,
+    "315.0": 0.1299
+   },
+   "chamfer_capture_by_phi_mm": {
+    "0.0": 2.0063,
+    "90.0": 2.0063,
+    "180.0": 2.0063,
+    "270.0": 2.0063
+   }
+  },
+  {
+   "theta_deg": 2.0,
+   "free_entry_radius_worst_mm": 0.0,
+   "free_entry_radius_best_mm": 0.0,
+   "chamfer_capture_radius_worst_mm": 0.0,
+   "chamfer_capture_radius_best_mm": 0.0,
+   "free_entry_by_phi_mm": {
+    "0.0": 0.0,
+    "45.0": 0.0,
+    "90.0": 0.0,
+    "135.0": 0.0,
+    "180.0": 0.0,
+    "225.0": 0.0,
+    "270.0": 0.0,
+    "315.0": 0.0
+   },
+   "chamfer_capture_by_phi_mm": {
+    "0.0": 0.0,
+    "90.0": 0.0,
+    "180.0": 0.0,
+    "270.0": 0.0
+   }
+  }
+ ],
+ "cases": [
+  {
+   "at_measured_depth": {
+    "depth_mm": -4.3158,
+    "pen_mm": 0.0,
+    "free": true,
+    "worst_s_mm": 0.0,
+    "worst_z_mm": 4.316805902271064,
+    "class": "above-mouth"
+   },
+   "name": "stage1_ep003_closest_approach",
+   "source": "Stage 1 (corrected convention: peg tip = held_pos)",
+   "rho_mm": 4.6903,
+   "theta_deg": 0.0165,
+   "phi_deg": -52.769,
+   "note": "k=2",
+   "straight_descent_max_depth_mm": -0.001,
+   "straight_descent_blocking_class": "chamfer-peg-tip",
+   "straight_descent_blocking": {
+    "pen_mm": 2.6825039042674916,
+    "s_mm": 0.0,
+    "z_mm": -0.000638137645294808,
+    "depth_from_mouth_mm": 0.000638137645294808
+   },
+   "sliding_contact_max_depth_mm": 0.0,
+   "sliding_contact_end_rho_mm": 4.6903,
+   "sliding_contact_jammed": true,
+   "lateral_travel_supplied_by_chamfer_mm": 0.0,
+   "lateral_offset_excess_over_clearance_um": 4184.0,
+   "geometric_verdict": "misses the bore entirely (lands on the boss top face / base plate)"
+  },
+  {
+   "at_measured_depth": {
+    "depth_mm": -0.0871,
+    "pen_mm": 2.7482289754836757,
+    "free": false,
+    "worst_s_mm": 0.0,
+    "worst_z_mm": -0.0006237595056978872,
+    "class": "chamfer-peg-tip"
+   },
+   "name": "stage1_ep012_closest_approach",
+   "source": "Stage 1 (corrected convention: peg tip = held_pos)",
+   "rho_mm": 5.2391,
+   "theta_deg": 1.4673,
+   "phi_deg": 50.385,
+   "note": "k=24",
+   "straight_descent_max_depth_mm": -0.0894,
+   "straight_descent_blocking_class": "chamfer-peg-tip",
+   "straight_descent_blocking": {
+    "pen_mm": 3.2383325433167527,
+    "s_mm": 0.0,
+    "z_mm": -0.0067416385665261085,
+    "depth_from_mouth_mm": 0.0067416385665261085
+   },
+   "sliding_contact_max_depth_mm": -0.08,
+   "sliding_contact_end_rho_mm": 5.2391,
+   "sliding_contact_jammed": true,
+   "lateral_travel_supplied_by_chamfer_mm": 0.0,
+   "lateral_offset_excess_over_clearance_um": 4732.8,
+   "geometric_verdict": "misses the bore entirely (lands on the boss top face / base plate)"
+  },
+  {
+   "at_measured_depth": {
+    "depth_mm": -0.0839,
+    "pen_mm": 2.538311717260988,
+    "free": false,
+    "worst_s_mm": 0.0,
+    "worst_z_mm": -0.001382100416018011,
+    "class": "chamfer-peg-tip"
+   },
+   "name": "stage1_ep012_first_contact",
+   "source": "Stage 1 (corrected convention: peg tip = held_pos)",
+   "rho_mm": 5.3992,
+   "theta_deg": 1.4484,
+   "phi_deg": 66.942,
+   "note": "k=14",
+   "straight_descent_max_depth_mm": -0.0883,
+   "straight_descent_blocking_class": "chamfer-peg-tip",
+   "straight_descent_blocking": {
+    "pen_mm": 3.3119946884738165,
+    "s_mm": 0.0,
+    "z_mm": -0.006010917495758037,
+    "depth_from_mouth_mm": 0.006010917495758037
+   },
+   "sliding_contact_max_depth_mm": -0.08,
+   "sliding_contact_end_rho_mm": 5.3992,
+   "sliding_contact_jammed": true,
+   "lateral_travel_supplied_by_chamfer_mm": 0.0,
+   "lateral_offset_excess_over_clearance_um": 4892.9,
+   "geometric_verdict": "misses the bore entirely (lands on the boss top face / base plate)"
+  },
+  {
+   "at_measured_depth": {
+    "depth_mm": -2.9117,
+    "pen_mm": 0.0,
+    "free": true,
+    "worst_s_mm": 0.0,
+    "worst_z_mm": 2.916473462084675,
+    "class": "above-mouth"
+   },
+   "name": "stage1_ep013_closest_approach",
+   "source": "Stage 1 (corrected convention: peg tip = held_pos)",
+   "rho_mm": 2.9431,
+   "theta_deg": 0.0783,
+   "phi_deg": 115.716,
+   "note": "k=7",
+   "straight_descent_max_depth_mm": -0.0027,
+   "straight_descent_blocking_class": "chamfer-peg-tip",
+   "straight_descent_blocking": {
+    "pen_mm": 0.7758729684175852,
+    "s_mm": 0.0,
+    "z_mm": -7.807132512655059e-15,
+    "depth_from_mouth_mm": 7.807132512655059e-15
+   },
+   "sliding_contact_max_depth_mm": 0.0,
+   "sliding_contact_end_rho_mm": 2.9431,
+   "sliding_contact_jammed": true,
+   "lateral_travel_supplied_by_chamfer_mm": 0.0,
+   "lateral_offset_excess_over_clearance_um": 2436.8,
+   "geometric_verdict": "misses the bore entirely (lands on the boss top face / base plate)"
+  },
+  {
+   "at_measured_depth": {
+    "depth_mm": -0.034,
+    "pen_mm": 2.2631800163223463,
+    "free": false,
+    "worst_s_mm": 0.0,
+    "worst_z_mm": -0.0034418633877364778,
+    "class": "chamfer-peg-tip"
+   },
+   "name": "stage1_ep013_first_contact",
+   "source": "Stage 1 (corrected convention: peg tip = held_pos)",
+   "rho_mm": 4.2682,
+   "theta_deg": 0.6486,
+   "phi_deg": 20.802,
+   "note": "k=9",
+   "straight_descent_max_depth_mm": -0.0395,
+   "straight_descent_blocking_class": "chamfer-peg-tip",
+   "straight_descent_blocking": {
+    "pen_mm": 2.2966866819396174,
+    "s_mm": 0.0,
+    "z_mm": -0.03653043679311888,
+    "depth_from_mouth_mm": 0.03653043679311888
+   },
+   "sliding_contact_max_depth_mm": -0.02,
+   "sliding_contact_end_rho_mm": 4.2682,
+   "sliding_contact_jammed": true,
+   "lateral_travel_supplied_by_chamfer_mm": 0.0,
+   "lateral_offset_excess_over_clearance_um": 3761.9,
+   "geometric_verdict": "misses the bore entirely (lands on the boss top face / base plate)"
+  },
+  {
+   "at_measured_depth": {
+    "depth_mm": 0.234,
+    "pen_mm": 0.05883670330896016,
+    "free": false,
+    "worst_s_mm": 0.0,
+    "worst_z_mm": -0.235937439167527,
+    "class": "chamfer-peg-tip"
+   },
+   "name": "stage1_ep015_closest_approach",
+   "source": "Stage 1 (corrected convention: peg tip = held_pos)",
+   "rho_mm": 1.8306,
+   "theta_deg": 0.1629,
+   "phi_deg": -80.879,
+   "note": "k=28",
+   "straight_descent_max_depth_mm": 0.1752,
+   "straight_descent_blocking_class": "chamfer-peg-tip",
+   "straight_descent_blocking": {
+    "pen_mm": 0.024813367075121433,
+    "s_mm": 0.0,
+    "z_mm": -0.20193743916753532,
+    "depth_from_mouth_mm": 0.20193743916753532
+   },
+   "sliding_contact_max_depth_mm": 24.5,
+   "sliding_contact_end_rho_mm": 0.4929,
+   "sliding_contact_jammed": false,
+   "lateral_travel_supplied_by_chamfer_mm": 1.3377,
+   "lateral_offset_excess_over_clearance_um": 1324.3,
+   "geometric_verdict": "can touch the chamfer, cannot pass it by a straight descent"
+  },
+  {
+   "at_measured_depth": {
+    "depth_mm": 0.234,
+    "pen_mm": 0.05883670330896016,
+    "free": false,
+    "worst_s_mm": 0.0,
+    "worst_z_mm": -0.235937439167527,
+    "class": "chamfer-peg-tip"
+   },
+   "name": "stage1_ep015_closest_inside_mouth",
+   "source": "Stage 1 (corrected convention: peg tip = held_pos)",
+   "rho_mm": 1.8306,
+   "theta_deg": 0.1629,
+   "phi_deg": -80.879,
+   "note": "k=28",
+   "straight_descent_max_depth_mm": 0.1752,
+   "straight_descent_blocking_class": "chamfer-peg-tip",
+   "straight_descent_blocking": {
+    "pen_mm": 0.024813367075121433,
+    "s_mm": 0.0,
+    "z_mm": -0.20193743916753532,
+    "depth_from_mouth_mm": 0.20193743916753532
+   },
+   "sliding_contact_max_depth_mm": 24.5,
+   "sliding_contact_end_rho_mm": 0.4929,
+   "sliding_contact_jammed": false,
+   "lateral_travel_supplied_by_chamfer_mm": 1.3377,
+   "lateral_offset_excess_over_clearance_um": 1324.3,
+   "geometric_verdict": "can touch the chamfer, cannot pass it by a straight descent"
+  },
+  {
+   "at_measured_depth": {
+    "depth_mm": 0.0199,
+    "pen_mm": 3.5167511083051735,
+    "free": false,
+    "worst_s_mm": 0.0,
+    "worst_z_mm": -0.014278875887236,
+    "class": "chamfer-peg-tip"
+   },
+   "name": "stage1_ep015_first_contact",
+   "source": "Stage 1 (corrected convention: peg tip = held_pos)",
+   "rho_mm": 5.5095,
+   "theta_deg": 0.093,
+   "phi_deg": -172.512,
+   "note": "k=7",
+   "straight_descent_max_depth_mm": -0.0022,
+   "straight_descent_blocking_class": "chamfer-peg-tip",
+   "straight_descent_blocking": {
+    "pen_mm": 1.3971906974823318,
+    "s_mm": 0.0,
+    "z_mm": -7.80590847727153e-15,
+    "depth_from_mouth_mm": 7.80590847727153e-15
+   },
+   "sliding_contact_max_depth_mm": 0.0,
+   "sliding_contact_end_rho_mm": 5.5095,
+   "sliding_contact_jammed": true,
+   "lateral_travel_supplied_by_chamfer_mm": 0.0,
+   "lateral_offset_excess_over_clearance_um": 5003.2,
+   "geometric_verdict": "misses the bore entirely (lands on the boss top face / base plate)"
+  },
+  {
+   "at_measured_depth": {
+    "depth_mm": 1.2906000000000013,
+    "pen_mm": 0.0,
+    "free": true,
+    "worst_s_mm": 0.0,
+    "worst_z_mm": -1.2713965076634333,
+    "class": "cylinder"
+   },
+   "name": "legacy_C_ep0_fingertip_convention",
+   "source": "M4.0-R C group, OLD convention (fingertip_midpoint): the 0.4866 mm / 0.314 deg frame",
+   "rho_mm": 0.4866,
+   "theta_deg": 0.315,
+   "phi_deg": 36.7,
+   "note": "old convention; depth is the reconstructed peg-tip depth",
+   "straight_descent_max_depth_mm": 6.2412,
+   "straight_descent_blocking_class": "cylinder",
+   "straight_descent_blocking": {
+    "pen_mm": 0.003670702646072291,
+    "s_mm": 5.263157973164006,
+    "z_mm": -1.0051744620381298,
+    "depth_from_mouth_mm": 1.0051744620381298
+   },
+   "sliding_contact_max_depth_mm": 24.5,
+   "sliding_contact_end_rho_mm": 0.4055,
+   "sliding_contact_jammed": false,
+   "lateral_travel_supplied_by_chamfer_mm": 0.0811,
+   "lateral_offset_excess_over_clearance_um": -19.7,
+   "geometric_verdict": "can touch the chamfer, cannot pass it by a straight descent"
+  },
+  {
+   "at_measured_depth": {
+    "depth_mm": 0.0,
+    "pen_mm": 0.0,
+    "free": true,
+    "worst_s_mm": 0.0,
+    "worst_z_mm": 0.0,
+    "class": "boss-top-face(peg tip rim) / chamfer-outer"
+   },
+   "name": "analytic_capture_edge_2p007",
+   "source": "analytic: exactly at the chamfer capture radius",
+   "rho_mm": 2.007,
+   "theta_deg": 0.0,
+   "phi_deg": 0.0,
+   "note": null,
+   "straight_descent_max_depth_mm": 0.0,
+   "straight_descent_blocking_class": "chamfer-peg-tip",
+   "straight_descent_blocking": {
+    "pen_mm": 0.050001319877176,
+    "s_mm": 0.0,
+    "z_mm": -0.05000000000000794,
+    "depth_from_mouth_mm": 0.05000000000000794
+   },
+   "sliding_contact_max_depth_mm": 24.5,
+   "sliding_contact_end_rho_mm": 0.5063,
+   "sliding_contact_jammed": false,
+   "lateral_travel_supplied_by_chamfer_mm": 1.5007,
+   "lateral_offset_excess_over_clearance_um": 1500.7,
+   "geometric_verdict": "can touch the chamfer, cannot pass it by a straight descent"
+  },
+  {
+   "at_measured_depth": {
+    "depth_mm": -18.0,
+    "pen_mm": 0.0,
+    "free": true,
+    "worst_s_mm": 0.0,
+    "worst_z_mm": 18.00377975330283,
+    "class": "above-mouth"
+   },
+   "name": "stage1_typical_median_17p17",
+   "source": "Stage 1 median initial lateral (20 episodes)",
+   "rho_mm": 17.173,
+   "theta_deg": 0.062,
+   "phi_deg": 0.0,
+   "note": null,
+   "straight_descent_max_depth_mm": 0.0033,
+   "straight_descent_blocking_class": "chamfer-peg-tip",
+   "straight_descent_blocking": {
+    "pen_mm": 8.735045705450288,
+    "s_mm": 0.0,
+    "z_mm": -0.04666655518825249,
+    "depth_from_mouth_mm": 0.04666655518825249
+   },
+   "sliding_contact_max_depth_mm": 0.02,
+   "sliding_contact_end_rho_mm": 17.173,
+   "sliding_contact_jammed": true,
+   "lateral_travel_supplied_by_chamfer_mm": 0.0,
+   "lateral_offset_excess_over_clearance_um": 16666.7,
+   "geometric_verdict": "can touch the chamfer, cannot pass it by a straight descent"
+  }
+ ]
+}

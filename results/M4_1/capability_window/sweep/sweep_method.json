@@ -1,0 +1,66 @@
+{
+ "method": {
+  "generated_utc": "2026-12-07T10:56:28.395023+00:00",
+  "hole_model": {
+   "r_wall_m": 0.004499313640180914,
+   "r_mouth_m": 0.0055,
+   "z_junction_m": -0.0010000000000000425,
+   "z_mouth_m": 0.0,
+   "r_boss_m": 0.0143265,
+   "r_ledge_m": 0.0208751,
+   "z_floor_m": -0.025000000372529023
+  },
+  "peg_model": {
+   "r_body_m": 0.003993002855603489,
+   "r_tip_m": 0.0034929670018862156,
+   "cone_len_m": 0.0005005,
+   "length_m": 0.05000000074505806
+  },
+  "penetration_rule": "inside the boss column (r <= r_boss, z_floor <= z <= z_mouth) a peg sample is inside solid material iff r > R(z); below z_floor the base plate is solid for r <= r_ledge; above z_mouth everything is free",
+  "sweep": {
+   "d_step_mm": 0.005,
+   "n_s": 40,
+   "n_psi": 96,
+   "theta_deg": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.314,
+    0.5,
+    1.0,
+    2.0,
+    5.0
+   ],
+   "phi_deg": [
+    0.0,
+    45.0,
+    90.0,
+    135.0,
+    180.0,
+    225.0,
+    270.0,
+    315.0
+   ]
+  }
+ },
+ "theory": {
+  "r_wall_mm": 4.4993136401809135,
+  "r_mouth_mm": 5.5,
+  "chamfer_depth_mm": 1.0000000000000426,
+  "peg_r_body_mm": 3.993002855603489,
+  "peg_r_tip_rim_mm": 3.492967001886216,
+  "peg_cone_len_mm": 0.5005,
+  "radial_clearance_um": 506.310784577425,
+  "capture_radius_um": 2007.032998113784,
+  "capture_argument": "the peg can be captured while its tip rim stays inside the mouth radius: rho + r_tip_rim <= r_mouth  =>  rho <= 2.007 mm.  Because the peg tip cone and the hole chamfer are BOTH 45 deg the two surfaces are parallel, so the peg slides in at 1:1 (1 mm down = 1 mm inward) and the same 2.007 mm is the total lateral travel the chamfer can supply before the straight wall is reached.",
+  "required_offset_at_junction_um": 506.310784577425,
+  "self_centering": {
+   "mu": 0.75,
+   "tan_45deg": 1.0,
+   "slides": true,
+   "inward_force_per_unit_normal": 0.176777,
+   "note": "face-on-face 45 deg contact: the peg slides down-and-inward iff mu < tan(45 deg). With mu = 0.75 the sliding margin is 25% and the inward component is only 0.177 N per newton of normal force."
+  }
+ }
+}
