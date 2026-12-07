@@ -1,0 +1,51 @@
+{
+  "schema": "m4_1.figures.numbers.v1",
+  "sources": [
+    "results/M4_1/a1_baseline/analysis.json",
+    "results/M4_1/factory_variants/g12_physical_offline.json",
+    "results/M4_1/factory_variants/friction_verification/FR*.json"
+  ],
+  "headline": {
+    "a1_success": "0/20",
+    "a1_ci95": [
+      0.0,
+      0.16843347098308536
+    ],
+    "a1_failure_stages": {
+      "Approach": 0,
+      "Alignment": 17,
+      "First Contact": 3,
+      "Insertion": 0,
+      "Final Completion": 0
+    },
+    "a1_best_min_lateral_mm": 1.8306,
+    "a1_median_min_lateral_mm": 14.0182,
+    "a1_first_contact_outside_bore": 15,
+    "friction_depth_span_mm": 5.2338,
+    "friction_mean_depth_by_level": {
+      "0.15": 20.3325,
+      "0.3": 20.2467,
+      "0.5": 20.0772,
+      "0.75": 19.9728,
+      "1.0": 19.7367,
+      "1.25": 19.2041
+    },
+    "friction_spearman_depth": -1.0,
+    "g12_physical_status": "FAIL",
+    "g12_belief_status": "NOT RUN (cannot be computed offline)",
+    "g12_readout_mae_prespecified": 0.5178,
+    "three_channel": {
+      "visual_px_for_57um": 0.059,
+      "tilt_need_um": 884.38,
+      "clearance_mid_um": 506.45,
+      "tilt_over_clearance": 1.746,
+      "tilt_over_57um_gap": 15.52
+    }
+  },
+  "figures": [
+    "/srv/drone/Desktop/零次方/adaptive_vla_assembly/results/M4_1/figures/fig1_friction_sweep.png",
+    "/srv/drone/Desktop/零次方/adaptive_vla_assembly/results/M4_1/figures/fig2_g12_window_sensitivity.png",
+    "/srv/drone/Desktop/零次方/adaptive_vla_assembly/results/M4_1/figures/fig3_a1_baseline_failure.png",
+    "/srv/drone/Desktop/零次方/adaptive_vla_assembly/results/M4_1/figures/fig4_three_channel_upper_bound.png"
+  ]
+}
