@@ -1,0 +1,24 @@
+[
+ {
+  "tag": "PROBE_ENV",
+  "t": 2.727,
+  "obj": {
+   "extra": {
+    "visualizer": [],
+    "headless": true,
+    "hide_ui": true,
+    "create_new_stage": false,
+    "physics_gpu": 0,
+    "active_gpu": 0
+   }
+  }
+ },
+ {
+  "tag": "PROBE_ERROR",
+  "t": 9.718,
+  "obj": {
+   "error": "KeyError(\"No articulations matching pattern '/World/envs/env_*/FixedAsset/forge_hole_8mm'\")",
+   "traceback": "Traceback (most recent call last):\n  File \"/home/student4/experiments/pi05_belief_adapt/m3_13/pi05/probe_newton_factory.py\", line 250, in main\n    env = gym.make(args.task, cfg=cfg)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/student4/IsaacLab/env_isaaclab/lib/python3.12/site-packages/gymnasium/envs/registration.py\", line 735, in make\n    env = env_creator(**env_spec_kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/student4/IsaacLab/source/isaaclab_tasks/isaaclab_tasks/contrib/factory/factory_env.py\", line 34, in __init__\n    super().__init__(cfg, render_mode, **kwargs)\n  File \"/home/student4/IsaacLab/source/isaaclab/isaaclab/envs/direct_rl_env.py\", line 124, in __init__\n    self._init_sim(render_mode, **kwargs)\n  File \"/home/student4/IsaacLab/source/isaaclab/isaaclab/envs/direct_rl_env.py\", line 186, in _init_sim\n    self.sim.reset()\n  File \"/home/student4/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py\", line 698, in reset\n    self.physics_manager.reset(soft)\n  File \"/home/student4/IsaacLab/source/isaaclab_newton/isaaclab_newton/physics/newton_manager.py\", line 562, in reset\n    cls.start_simulation()\n  File \"/home/student4/IsaacLab/source/isaaclab_newton/isaaclab_newton/physics/newton_manager.py\", line 1556, in start_simulation\n    cls.dispatch_event(PhysicsEvent.PHYSICS_READY)\n  File \"/home/student4/IsaacLab/source/isaaclab/isaaclab/physics/physics_manager.py\", line 274, in dispatch_event\n    callback(payload)\n  File \"/home/student4/IsaacLab/source/isaaclab/isaaclab/assets/asset_base.py\", line 440, in <lambda>\n    lambda payload: PhysicsManager.safe_callback_invoke(\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/student4/IsaacLab/source/isaaclab/isaaclab/physics/physics_manager.py\", line 553, in safe_callback_invoke\n    fn(*args)\n  File \"/home/student4/IsaacLab/source/isaaclab/isaaclab/assets/asset_base.py\", line 436, in _invoke\n    getattr(obj_ref, callback_name)(event)\n  File \"/home/student4/IsaacLab/source/isaaclab/isaaclab/assets/asset_base.py\", line 476, in _initialize_callback\n    self._initialize_impl()\n  File \"/home/student4/IsaacLab/source/isaaclab_newton/isaaclab_newton/assets/articulation/articulation.py\", line 3657, in _initialize_impl\n    self._root_view = ArticulationView(\n                      ^^^^^^^^^^^^^^^^^\n  File \"/home/student4/experiments/pi05_belief_adapt/m3_13/pi05/probe_newton_factory.py\", line 196, in __init__\n    super().__init__(model, pattern, **kw)\n  File \"/home/student4/IsaacLab/env_isaaclab/lib/python3.12/site-packages/newton/_src/utils/deprecation.py\", line 41, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/student4/IsaacLab/env_isaaclab/lib/python3.12/site-packages/newton/_src/utils/selection.py\", line 634, in __init__\n    raise KeyError(f\"No articulations matching pattern '{pattern}'\")\nKeyError: \"No articulations matching pattern '/World/envs/env_*/FixedAsset/forge_hole_8mm'\"\n"
+  }
+ }
+]

@@ -1,0 +1,41 @@
+{
+ "newton_version": "1.5.0.dev0",
+ "assets": {
+  "hole_8mm": {
+   "usd": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "exists": true,
+   "n_articulations": 0,
+   "n_bodies": 1,
+   "n_joints": 1,
+   "articulation_label": [],
+   "joint_type": [
+    3
+   ],
+   "body_label": [
+    "/Root/forge_hole_8mm/forge_hole_8mm"
+   ]
+  },
+  "peg_8mm": {
+   "usd": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_peg_8mm.usd",
+   "exists": true,
+   "n_articulations": 1,
+   "n_bodies": 1,
+   "n_joints": 1,
+   "articulation_label": [
+    "/Root/forge_round_peg_8mm"
+   ],
+   "joint_type": [
+    4
+   ],
+   "body_label": [
+    "/Root/forge_round_peg_8mm"
+   ]
+  }
+ },
+ "verdict": {
+  "hole_parses_as_articulation": false,
+  "peg_parses_as_articulation": true,
+  "blocked_reason": "the Factory hole USD roots its body on a PhysicsFixedJoint carrying PhysicsArticulationRootAPI; Newton drops FIXED-rooted bodies, so the hole yields 0 articulations while IsaacLab's factory_env constructs it as an Articulation (Articulation(self.cfg_task.fixed_asset)) with an ArticulationView lookup that then has nothing to bind to",
+  "consequence": "IsaacContrib-Factory-PegInsert-Direct cannot be instantiated under Newton physics, so the NewtonWarpRenderer cannot render it, so no camera image of THIS task can be produced on this host"
+ }
+}

@@ -1,0 +1,137 @@
+PASS stats width is the 6 ZERITH channels  (6,)
+PASS unnormalize is not a no-op  1.6072428181670997
+PASS padding dims 6..31 pass through
+PASS round trip error < 1e-9  2.220446049250313e-16
+PASS zero residual == A1 action (bitwise)
+PASS pos threshold is 0.02 m/unit
+PASS rot threshold is 0.097 rad/unit
+{
+ "action_stats": {
+  "q01": [
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -0.4196,
+   -1.0
+  ],
+  "q99": [
+   0.9996,
+   0.9996,
+   -0.6368,
+   0.9996,
+   0.9996,
+   0.9996
+  ],
+  "mean": [
+   -0.10762753302697124,
+   -0.8322157638910518,
+   -0.990255661490029,
+   -0.2624259692528469,
+   0.6275846026447164,
+   0.2581495142746143
+  ],
+  "std": [
+   0.5387329257973736,
+   0.4767159560662539,
+   0.07296731366989703,
+   0.5200167226138642,
+   0.2983283183201062,
+   0.6036403623560789
+  ]
+ },
+ "quantile_range_q99_minus_q01": [
+  1.999601,
+  1.999601,
+  0.36320099999999994,
+  1.999601,
+  1.419201,
+  1.999601
+ ],
+ "normalised_unit_to_env_unit_scale": [
+  0.9998005,
+  0.9998005,
+  0.18160049999999997,
+  0.9998005,
+  0.7096005,
+  0.9998005
+ ],
+ "unnormalize_changes_real_dims": true,
+ "unnormalize_real_dim_max_abs_delta": 1.6072428181670997,
+ "padding_dims_untouched": true,
+ "roundtrip_unnormalize_then_normalize_max_abs_err": 2.220446049250313e-16,
+ "zero_residual_bitwise_equal_to_a1_action": true,
+ "zero_residual_max_abs_diff": 0.0,
+ "example_first_action_units": [
+  0.2736692269296672,
+  -0.46053421737105116,
+  -0.9851183751328502,
+  -0.9669513234695177,
+  0.7345939367432659,
+  0.8251469650801095
+ ],
+ "example_first_delta_pos_m": [
+  0.005473384538593345,
+  -0.009210684347421023,
+  -0.019702367502657005
+ ],
+ "example_first_delta_rot_rad": [
+  -0.09379427837654322,
+  0.07125561186409679,
+  0.08003925561277063
+ ],
+ "env_ema_factor": 0.2,
+ "ema_tau_steps_63pct": 4.481,
+ "action_layout": [
+  {
+   "name": "pos_x",
+   "index": 0,
+   "frame": "world +x",
+   "unit": "m",
+   "scale": "pos_threshold[0] = 0.02 m/unit",
+   "authority": true
+  },
+  {
+   "name": "pos_y",
+   "index": 1,
+   "frame": "world +y",
+   "unit": "m",
+   "scale": "pos_threshold[1] = 0.02 m/unit",
+   "authority": true
+  },
+  {
+   "name": "pos_z",
+   "index": 2,
+   "frame": "world +z",
+   "unit": "m",
+   "scale": "pos_threshold[2] = 0.02 m/unit",
+   "authority": true
+  },
+  {
+   "name": "rot_roll",
+   "index": 3,
+   "frame": "-",
+   "unit": "rad",
+   "scale": "rot_threshold = 0.097 rad/unit",
+   "authority": false
+  },
+  {
+   "name": "rot_pitch",
+   "index": 4,
+   "frame": "-",
+   "unit": "rad",
+   "scale": "rot_threshold = 0.097 rad/unit",
+   "authority": false
+  },
+  {
+   "name": "rot_yaw",
+   "index": 5,
+   "frame": "world z",
+   "unit": "rad",
+   "scale": "rot_threshold = 0.097 rad/unit",
+   "authority": true
+  }
+ ],
+ "control_hz": 15.0,
+ "step_dt_s": 0.06666666666666667
+}

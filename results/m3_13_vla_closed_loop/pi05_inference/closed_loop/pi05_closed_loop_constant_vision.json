@@ -1,0 +1,257 @@
+{
+ "stage": "M3.13 T4 real pi05/A1 loop in the real Factory env",
+ "tag": "constant_vision",
+ "args": {
+  "out_dir": "/home/student4/results/m3_13_vla_closed_loop/pi05_inference/closed_loop",
+  "steps": 30,
+  "device": "cuda:0",
+  "seed": 20270601,
+  "vision": "constant",
+  "execute_chunk": false,
+  "server_host": "127.0.0.1",
+  "server_port": 47811,
+  "episode": "/home/student4/adaptive_vla_assembly/data/m3_12_1/raw/formal/ep_000_b",
+  "tag": "constant_vision"
+ },
+ "hole_usd": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+ "hole_usd_is_native_factory_hole": true,
+ "parse_env_cfg_seconds": 0.04,
+ "env": {
+  "env_make_seconds": 4.16,
+  "task": "IsaacContrib-Factory-PegInsert-Direct",
+  "action_space": "Box(-inf, inf, (1, 6), float32)",
+  "num_envs": 1,
+  "decimation": 8,
+  "physics_dt": 0.008333333333333333,
+  "step_dt": 0.06666666666666667,
+  "control_hz": 15.0,
+  "ema_factor": 0.2,
+  "pos_action_threshold": [
+   0.02,
+   0.02,
+   0.02
+  ],
+  "rot_action_threshold": [
+   0.097,
+   0.097,
+   0.097
+  ],
+  "pos_action_bounds": [
+   0.05,
+   0.05,
+   0.05
+  ],
+  "success_threshold": 0.04,
+  "obs_order": [
+   "fingertip_pos_rel_fixed",
+   "fingertip_quat",
+   "ee_linvel",
+   "ee_angvel"
+  ],
+  "renderer": "NONE (enable_cameras=False; RTX unavailable on this host)"
+ },
+ "reset_seconds": 3.12,
+ "vision": {
+  "mode": "constant",
+  "source": "/home/student4/adaptive_vla_assembly/data/m3_12_1/raw/formal/ep_000_b",
+  "reason": "no working camera renderer on this host (T4 renderer path BLOCKED)",
+  "cameras": [
+   "cam_a",
+   "cam_b"
+  ],
+  "n_frames": 149,
+  "camera_poses": [
+   {
+    "name": "cam_a",
+    "pos": [
+     0.7221600407021681,
+     -0.17446261863233692,
+     0.224129873451272
+    ],
+    "rot_xyzw": [
+     0.44037747942542493,
+     0.13885048591250923,
+     0.26672930175951826,
+     0.845957267099024
+    ]
+   },
+   {
+    "name": "cam_b",
+    "pos": [
+     0.7221600407021681,
+     0.17446261863233692,
+     0.224129873451272
+    ],
+    "rot_xyzw": [
+     0.13885048591250923,
+     0.44037747942542493,
+     0.845957267099024,
+     0.26672930175951826
+    ]
+   }
+  ],
+  "intrinsics": {
+   "fx": 461.2503749950867,
+   "fy": 461.2503749950867,
+   "cx": 192.0,
+   "cy": 192.0,
+   "width": 384,
+   "height": 384,
+   "focal_length": 24.0,
+   "horizontal_aperture": 19.98047156080506,
+   "vertical_aperture": 19.98047156080506,
+   "metres_per_pixel_at_1m": 0.002168019917622077,
+   "metres_per_pixel_at_target": 0.0005636851785817401
+  }
+ },
+ "server_connect_seconds": 0.0,
+ "initial": {
+  "proprio30": [
+   -0.22126081585884094,
+   0.29724204540252686,
+   0.26055189967155457,
+   -2.2281997203826904,
+   -0.1280812919139862,
+   2.512066602706909,
+   0.8966825604438782,
+   -1.2681262493133545,
+   0.09114660322666168,
+   1.253226399421692,
+   0.005899857264012098,
+   -0.635217010974884,
+   -0.044552821666002274,
+   0.4430038630962372,
+   0.9999459385871887,
+   0.010391727089881897,
+   4.536159849521937e-06,
+   -0.00012434800737537444,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "action_ema": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "fixed_pos": [
+   0.5580330491065979,
+   0.013443881645798683,
+   0.06105406954884529
+  ],
+  "fixed_quat": [
+   0.0,
+   0.0,
+   0.5396134853363037,
+   0.8419128656387329
+  ],
+  "tip_pos": [
+   0.5476243495941162,
+   0.02344011329114437,
+   0.13052216172218323
+  ],
+  "tip_quat": [
+   0.9999459385871887,
+   0.010391727089881897,
+   4.536159849521937e-06,
+   -0.00012434800737537444
+  ],
+  "depth_mm": -44.4681,
+  "lateral_mm": 14.4314,
+  "lat_vec_mm": [
+   -10.40869951248169,
+   9.996231645345688,
+   8.894274206028285e-11
+  ],
+  "tilt_deg": 0.0143,
+  "contact_force_n": 0.0,
+  "contact_force": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "in_contact": false
+ },
+ "warmup": {
+  "seconds": 1.896,
+  "server_compile_seconds": 1.4978623390197754,
+  "server_infer_seconds": 1.49786
+ },
+ "loop": {
+  "steps_executed": 30,
+  "policy": "receding horizon (fresh 15-step chunk per control step, execute row 0)",
+  "vision_mode": "constant",
+  "infer_median_seconds": 0.0576,
+  "infer_min_seconds": 0.0524,
+  "infer_max_seconds": 0.0707,
+  "rtt_median_seconds": 0.0977,
+  "env_step_median_seconds": 0.3452,
+  "env_step_max_seconds": 0.425,
+  "control_budget_seconds": 0.06666666666666667,
+  "realtime_ratio_median": 6.042,
+  "depth_mm_first": -44.5002,
+  "depth_mm_last": -31.3829,
+  "depth_mm_min": -44.5002,
+  "depth_mm_max": -31.3,
+  "lateral_mm_first": 14.4273,
+  "lateral_mm_last": 1.8856,
+  "lateral_mm_min": 1.3989,
+  "lateral_mm_max": 14.4273,
+  "tilt_deg_first": 0.005,
+  "tilt_deg_last": 0.3389,
+  "ever_in_contact": true,
+  "n_contact_steps": 17,
+  "max_contact_force_n": 23.6106,
+  "any_success": false,
+  "ema_identity_max_abs_error_over_loop": 0.0,
+  "action_unit_box_violations": 27,
+  "steps_where_z_pushes_down": 30
+ },
+ "env_action_stats_over_loop": {
+  "min": [
+   -1.2061372995376587,
+   -1.0755387544631958,
+   -1.0333120822906494,
+   -0.9215848445892334,
+   -0.5922276973724365,
+   -1.1913173198699951
+  ],
+  "max": [
+   1.3629956245422363,
+   1.0093722343444824,
+   -0.8034687042236328,
+   0.8141369819641113,
+   1.0845742225646973,
+   0.9533558487892151
+  ],
+  "mean": [
+   0.6606045365333557,
+   -0.40114784240722656,
+   -0.9959498047828674,
+   -0.17606399953365326,
+   0.7207990884780884,
+   -0.4258967638015747
+  ],
+  "std": [
+   0.5831177830696106,
+   0.6567657589912415,
+   0.039631932973861694,
+   0.4762371778488159,
+   0.4003094434738159,
+   0.6248893737792969
+  ]
+ },
+ "total_seconds": 25.28
+}
