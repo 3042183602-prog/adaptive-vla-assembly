@@ -1,0 +1,224 @@
+{
+ "stage": "M3.14-actuator-audit",
+ "env": "L130_S1",
+ "clearance_um": 134.0,
+ "friction": 0.3,
+ "hole_usd": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L130_S1.usd",
+ "park": {
+  "robot_root_pos_w": [
+   2.9802322387695312e-08,
+   1.1641532182693481e-10,
+   3.0
+  ],
+  "robot_joint_pos": [
+   -0.004467533901333809,
+   -0.020891694352030754,
+   -0.0044839829206466675,
+   -0.06979989260435104,
+   0.022373497486114502,
+   -0.017500007525086403,
+   0.013311628252267838,
+   0.039008282124996185,
+   0.03900826722383499
+  ],
+  "method": "arm folded, root parked at z=3 m, per-episode joint offsets from robot_reset_seed"
+ },
+ "control_input": {
+  "channel": "set_joint_position_target_index on PhysicsPrismaticJoint 'slider'",
+  "units": "metres along the hole radial direction e1",
+  "servo": {
+   "stiffness_n_per_m": 80000,
+   "damping_ns_per_m": 100,
+   "max_force_n": 1000000,
+   "joint_limits_m": [
+    -0.0001,
+    0.0005
+   ],
+   "command_channel": "cfg.task.held_asset.actuators[slider] ImplicitActuatorCfg + set_joint_position_target_index on a PhysicsPrismaticJoint"
+  },
+  "physics_dt_s": 0.008333333333333333,
+  "decimation": 1,
+  "force_feedback_hz": 120.0
+ },
+ "dof": {
+  "joint_names": [
+   "slider"
+  ],
+  "body_names": [
+   "slider_base",
+   "forge_round_peg_8mm"
+  ],
+  "n_dof": 1
+ },
+ "frames": {
+  "e1_world": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "a_h_world": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "force_frame": "world (ContactSensor force_matrix_w, peg filtered to hole)",
+  "note": "radial component = F - (F.a_h) a_h; the slider axis is e1"
+ },
+ "resolution": [
+  {
+   "cmd_um": 0.05,
+   "actual_um": 0.05,
+   "error_um": -0.0,
+   "settle_steps": 5,
+   "world_um": 28000.005
+  },
+  {
+   "cmd_um": 0.1,
+   "actual_um": 0.1,
+   "error_um": -0.0,
+   "settle_steps": 5,
+   "world_um": 28000.005
+  },
+  {
+   "cmd_um": 0.2,
+   "actual_um": 0.2,
+   "error_um": -0.0,
+   "settle_steps": 5,
+   "world_um": 28000.005
+  },
+  {
+   "cmd_um": 0.5,
+   "actual_um": 0.5,
+   "error_um": -0.0,
+   "settle_steps": 5,
+   "world_um": 28000.005
+  },
+  {
+   "cmd_um": 1.0,
+   "actual_um": 1.0,
+   "error_um": -0.0,
+   "settle_steps": 5,
+   "world_um": 28000.005
+  },
+  {
+   "cmd_um": 2.0,
+   "actual_um": 2.0,
+   "error_um": -0.0,
+   "settle_steps": 5,
+   "world_um": 28000.005
+  },
+  {
+   "cmd_um": 5.0,
+   "actual_um": 5.0,
+   "error_um": -0.0,
+   "settle_steps": 5,
+   "world_um": 28000.005
+  },
+  {
+   "cmd_um": 10.0,
+   "actual_um": 10.0,
+   "error_um": -0.0,
+   "settle_steps": 5,
+   "world_um": 28000.007
+  },
+  {
+   "cmd_um": 20.0,
+   "actual_um": 20.0,
+   "error_um": -0.0,
+   "settle_steps": 5,
+   "world_um": 28000.012
+  }
+ ],
+ "step_response": {
+  "cmd_um": 10.0,
+  "t63_steps": 0,
+  "t95_steps": 0,
+  "t63_ms": null,
+  "t95_ms": null,
+  "overshoot_um": -0.0,
+  "trace_um": [
+   9.9958,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ]
+ },
+ "repeatability": {
+  "upper_um": {
+   "mean": 10.0,
+   "p2p": 0.0,
+   "std": 0.0
+  },
+  "lower_um": {
+   "mean": 0.0,
+   "p2p": 0.0,
+   "std": 0.0
+  }
+ },
+ "hysteresis": {
+  "from_below_mean_um": 10.0,
+  "from_above_mean_um": 10.0,
+  "gap_um": -0.0
+ },
+ "free_travel_force": {
+  "norm_n": 0.0,
+  "matrix_available": true
+ },
+ "created_unix": 1796618925.0961726
+}
