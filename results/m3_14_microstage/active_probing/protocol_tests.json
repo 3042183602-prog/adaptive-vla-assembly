@@ -1,0 +1,52 @@
+{
+ "schema": "m3.14.r2.protocol_tests.v1",
+ "protocol_id": "M3.14-R2-multiep-v1",
+ "generated_utc": "2026-12-07T05:43:03Z",
+ "constants": {
+  "DETECT_N": 0.04,
+  "TARGET_N": 0.5,
+  "SAFETY_N": 4.0,
+  "MAX_CMD_UM": 250.0,
+  "STEP_MIN_UM": 0.5,
+  "PHYSICS_DT_S": 0.008333333333333333,
+  "STEPS_PER_CMD": 6
+ },
+ "offset_fractions": [
+  0.5,
+  -0.5,
+  0.25,
+  -0.25,
+  0.0
+ ],
+ "offset_plan_sha256": "d6031f77f41ece36ab208b32c4a95cfeb099180fecc1bee693f155f592c11e50",
+ "code_sha256": "6751bcebfe49c1a0944cf5f48000986348459ccea60f18456c5e8df96fda6892",
+ "tests": [
+  {
+   "name": "offset_plan_deterministic",
+   "passed": true,
+   "detail": "10 episodes, fractions [0.5, -0.5, 0.25, -0.25, 0.0, 0.5, -0.5, 0.25, -0.25, 0.0], two modes, deterministic",
+   "elapsed_ms": 0.067
+  },
+  {
+   "name": "geometry_identity",
+   "passed": true,
+   "detail": "start + dir*(c+d+bias) = dir*(c+bias) for strict and fallback plans",
+   "elapsed_ms": 0.041
+  },
+  {
+   "name": "history_environment_and_group_isolation",
+   "passed": true,
+   "detail": "env switch clears; B never sees prior; C sees only same-environment C",
+   "elapsed_ms": 0.04
+  },
+  {
+   "name": "qc_rules",
+   "passed": true,
+   "detail": "good passes; negative force, NaN, reversal, geometry, sign, no-contact all fail",
+   "elapsed_ms": 0.075
+  }
+ ],
+ "all_passed": true,
+ "n_passed": 4,
+ "n_tests": 4
+}

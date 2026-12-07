@@ -1,0 +1,27 @@
+{
+ "schema": "m3.14.r2.run_provenance.v1",
+ "host": "m361-lab",
+ "python": "/home/student4/IsaacLab/env_isaaclab/bin/python",
+ "branch": "m3.14-microstage-belief-closed-loop",
+ "head_at_task_start": "bf0682c",
+ "gpu": "CUDA_VISIBLE_DEVICES=0 (shared GPU; one serial single-environment process)",
+ "data_run_utc": "2026-12-07T05:35:22Z",
+ "data_run_command": "probe_multiep.py --envs L020_S1,L070_S1,L020_S3 --episodes 10 --groups A,B --out /home/student4/results/m3_14_microstage/active_probing",
+ "execution_mode": "positive_wall_fallback (allow_negative_probe=false)",
+ "data_run_code_sha256": {
+  "probe_protocol.py": "f829063d63d0170dbc8b62b9022a8f7380da90e06071f31e0e8151c89a1f78a9",
+  "probe_multiep.py": "94956587e64804f34982129d2c289b19ab7a87e72a5e7b8f1dc26a1225f7c859"
+ },
+ "repository_final_code_sha256": {
+  "probe_protocol.py": "6751bcebfe49c1a0944cf5f48000986348459ccea60f18456c5e8df96fda6892",
+  "probe_multiep.py": "94956587e64804f34982129d2c289b19ab7a87e72a5e7b8f1dc26a1225f7c859"
+ },
+ "code_diff_note": "probe_protocol.py differs from the data-run version only by the addition of _test_geometry_identity and the replacement of the duplicate geometry test binding. No runtime constant, offset-plan, HistoryCache or QC function changed. probe_multiep.py is byte-identical to the data-run version.",
+ "protocol_tests_sha256": "638e97ac1b24d6ef79ba956badf43c4cab2c8beeeceea3810b472b8ed365a79b",
+ "notes": [
+  "No git write operation was performed; one read-only git status was run before any file work.",
+  "The R1 pilot files under active_probing/L020_S1 and L070_S1 were not overwritten.",
+  "All 60 R2 episodes are retained; none was deleted.",
+  "The -e1 capability test is stored per environment as negative_capability.json; it detected no contact before the -100 um joint limit."
+ ]
+}

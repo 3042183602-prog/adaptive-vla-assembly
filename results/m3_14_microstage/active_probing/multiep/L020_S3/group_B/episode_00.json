@@ -1,0 +1,105 @@
+{
+ "schema": "m3.14.r2.episode.v1",
+ "protocol_id": "M3.14-R2-multiep-v1",
+ "env_id": "L020_S3",
+ "split": "val",
+ "group": "B",
+ "episode": 0,
+ "clearance_um": 26.0,
+ "clearance_um_true": 26.0,
+ "offset_fraction": 0.5,
+ "init_offset_um": 13.0,
+ "init_joint_um": -12.999993,
+ "init_joint_target_um": -13.0,
+ "init_error_um": 7e-06,
+ "probe_direction": 1,
+ "probe_direction_requested": 1,
+ "fallback_positive": false,
+ "history_view": {
+  "env_id": "L020_S3",
+  "group": "B",
+  "episode": 0,
+  "can_see_previous": false,
+  "episodes_seen": 0,
+  "records": []
+ },
+ "steps": 3,
+ "cmd_total_um": 60.0,
+ "actual_total_um": 48.117067,
+ "final_F_norm": 0.987045,
+ "final_F_e1": -0.982028,
+ "peak_F_norm": 0.987045,
+ "overshoot_N": 0.487045,
+ "force_integral_ns": 0.024676123,
+ "force_integral_convention": "trapezoid over 6 physics steps per command (0.05 s)",
+ "contact_onset_um": 48.117067,
+ "contact_onset_bracket_um": [
+  39.999984,
+  48.117067
+ ],
+ "contact_abs_um": 35.117075,
+ "contact_F_e1": -0.982028,
+ "reached_target": true,
+ "over_safety": false,
+ "stop_reason": "target",
+ "expected_geometry": {
+  "formula": "contact_onset = clearance + init_offset + bias",
+  "clearance_um": 26.0,
+  "init_offset_um": 13.0,
+  "bias_um": 8.209854,
+  "predicted_contact_onset_um": 47.209854,
+  "predicted_contact_abs_um": 34.209854
+ },
+ "geometry_residual_um": 0.907213,
+ "traj": [
+  {
+   "i": 1,
+   "x_um": 6.999998,
+   "travel_um": 19.99999,
+   "cmd_pos_um": 7.0,
+   "cmd_um": 20.0,
+   "actual_delta_um": 19.99999,
+   "F_e1": 0.0,
+   "F_norm": 0.0,
+   "contact": false
+  },
+  {
+   "i": 2,
+   "x_um": 26.999991,
+   "travel_um": 39.999984,
+   "cmd_pos_um": 27.0,
+   "cmd_um": 20.0,
+   "actual_delta_um": 19.999993,
+   "F_e1": 0.0,
+   "F_norm": 0.0,
+   "contact": false
+  },
+  {
+   "i": 3,
+   "x_um": 35.117075,
+   "travel_um": 48.117067,
+   "cmd_pos_um": 47.0,
+   "cmd_um": 20.0,
+   "actual_delta_um": 8.117084,
+   "F_e1": -0.982028,
+   "F_norm": 0.987045,
+   "contact": true
+  }
+ ],
+ "qc": {
+  "qc_pass": true,
+  "qc_issues": [],
+  "checks": {
+   "finite": true,
+   "force_nonnegative": true,
+   "motion_direction": true,
+   "budget": true,
+   "init": true,
+   "contact": true,
+   "geometry": true,
+   "contact_force_sign": true
+  }
+ },
+ "qc_pass": true,
+ "qc_issues": []
+}
