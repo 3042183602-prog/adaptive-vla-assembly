@@ -1,0 +1,167 @@
+{
+ "schema": "m4_0.review4.oracle_belief.merged.v1",
+ "stage": "M4.0-0 Review 4 (diagnostic offline simulation)",
+ "generated_unix": 1796628573.580008,
+ "purpose": "Can a perfect physical belief change or improve the frozen pi0.5 policy? The residual is a fixed diagnostic rule, NOT a trained Adapter.",
+ "envs": [
+  {
+   "env_id": "L020_S0",
+   "status": "PASS",
+   "truth": {
+    "clearance_um": 20.0,
+    "taper_um": 0.0,
+    "chamfer_um": 0.0,
+    "friction": 0.75,
+    "mount_tilt_deg": 0.0
+   },
+   "oracle_belief_3d": [
+    20.0,
+    0.4,
+    0.0
+   ],
+   "estimated_belief_3d": [
+    22.397336959838867,
+    0.23170968890190125,
+    1.9869778156280518
+   ],
+   "findings": {
+    "oracle_changes_action": true,
+    "estimated_changes_action": true,
+    "oracle_improves_peak_force": true,
+    "oracle_improves_depth": false,
+    "oracle_enters_where_raw_does_not": false,
+    "estimated_improves_peak_force": true,
+    "any_condition_success": false,
+    "max_pi05_residual_norm": 0.8216103911399841
+   },
+   "comparison": [
+    {
+     "state": "near_axis",
+     "raw_peak_force_n": 7.551457786414395,
+     "oracle_peak_force_n": 8.349927297294975,
+     "estimated_peak_force_n": 1.4485717886260534,
+     "raw_max_depth_mm": 0.23076067126645486,
+     "oracle_max_depth_mm": 0.0008657962939387575,
+     "estimated_max_depth_mm": 0.10417369787868344,
+     "raw_entered": false,
+     "oracle_entered": false,
+     "estimated_entered": false,
+     "raw_success": false,
+     "oracle_success": false,
+     "estimated_success": false,
+     "same_state_delta_oracle_norm": 0.8031352162361145,
+     "same_state_delta_estimated_norm": 0.7863248586654663,
+     "belief_gap_um": -2.397336959838867
+    },
+    {
+     "state": "off_axis",
+     "raw_peak_force_n": 6.535744213658961,
+     "oracle_peak_force_n": 2.399858991486873,
+     "estimated_peak_force_n": 2.572308661272496,
+     "raw_max_depth_mm": -0.029869651660484883,
+     "oracle_max_depth_mm": -0.04580830866390581,
+     "estimated_max_depth_mm": -0.04462125121728541,
+     "raw_entered": false,
+     "oracle_entered": false,
+     "estimated_entered": false,
+     "raw_success": false,
+     "oracle_success": false,
+     "estimated_success": false,
+     "same_state_delta_oracle_norm": 0.8216103911399841,
+     "same_state_delta_estimated_norm": 0.7815006971359253,
+     "belief_gap_um": -2.397336959838867
+    }
+   ],
+   "conclusion": "Oracle belief changes the action and improves at least one physical metric; compare with the estimated-belief condition to see whether estimation error is the remaining gap."
+  },
+  {
+   "env_id": "L260_S0",
+   "status": "PASS",
+   "truth": {
+    "clearance_um": 266.0,
+    "taper_um": 3.0,
+    "chamfer_um": 20.0,
+    "friction": 0.45,
+    "mount_tilt_deg": 0.3
+   },
+   "oracle_belief_3d": [
+    266.0,
+    0.7,
+    0.0
+   ],
+   "estimated_belief_3d": [
+    495.11474609375,
+    0.37799055874347687,
+    0.011957351583987474
+   ],
+   "findings": {
+    "oracle_changes_action": true,
+    "estimated_changes_action": true,
+    "oracle_improves_peak_force": true,
+    "oracle_improves_depth": false,
+    "oracle_enters_where_raw_does_not": false,
+    "estimated_improves_peak_force": true,
+    "any_condition_success": false,
+    "max_pi05_residual_norm": 0.2567320168018341
+   },
+   "comparison": [
+    {
+     "state": "near_axis",
+     "raw_peak_force_n": 9.714594602736511,
+     "oracle_peak_force_n": 4.58812324068429,
+     "estimated_peak_force_n": 7.065443883792127,
+     "raw_max_depth_mm": 0.3358388050918581,
+     "oracle_max_depth_mm": 0.04435576601714074,
+     "estimated_max_depth_mm": 0.33958226974585304,
+     "raw_entered": false,
+     "oracle_entered": false,
+     "estimated_entered": false,
+     "raw_success": false,
+     "oracle_success": false,
+     "estimated_success": false,
+     "same_state_delta_oracle_norm": 0.2061716467142105,
+     "same_state_delta_estimated_norm": 0.0795947015285492,
+     "belief_gap_um": -229.11474609375
+    },
+    {
+     "state": "off_axis",
+     "raw_peak_force_n": 5.158249301674762,
+     "oracle_peak_force_n": 6.8043964939279755,
+     "estimated_peak_force_n": 4.694471033740038,
+     "raw_max_depth_mm": -0.03332314471261314,
+     "oracle_max_depth_mm": -0.036171106373128786,
+     "estimated_max_depth_mm": -0.005253068650970705,
+     "raw_entered": false,
+     "oracle_entered": false,
+     "estimated_entered": false,
+     "raw_success": false,
+     "oracle_success": false,
+     "estimated_success": false,
+     "same_state_delta_oracle_norm": 0.2567320168018341,
+     "same_state_delta_estimated_norm": 0.07780031859874725,
+     "belief_gap_um": -229.11474609375
+    }
+   ],
+   "conclusion": "Oracle belief changes the action and improves at least one physical metric; compare with the estimated-belief condition to see whether estimation error is the remaining gap."
+  }
+ ],
+ "aggregate": {
+  "oracle_changes_action": true,
+  "estimated_changes_action": true,
+  "oracle_improves_any_physical_metric": true,
+  "estimated_improves_peak_force": true,
+  "any_success": false,
+  "max_pi05_residual_norm": 0.8216103911399841,
+  "n_state_env": 4,
+  "oracle_peak_force_better_than_raw": 2,
+  "oracle_peak_force_worse_than_raw": 2,
+  "estimated_peak_force_better_than_raw": 4,
+  "n_entered_any_condition": 0,
+  "n_success_any_condition": 0,
+  "corr_abs_belief_gap_vs_oracle_est_action_difference": 0.950752144905847,
+  "oracle_improvement_consistent": false
+ },
+ "status": "PASS",
+ "strategy_status": "FAIL",
+ "conclusion": "Oracle belief changes the action and improves peak force in 2/4 state-env cases, but worsens it in 2/4; entry=0 and success=0 across all conditions. This PASSES the narrow decision-value criterion (an Oracle can change and sometimes improve a physical quantity), but FAILS the strategy-improvement criterion: perfect belief plus this fixed rule does not produce insertion. The dominant bottleneck is the policy/executor and the limited rule authority, not belief estimation alone."
+}
