@@ -1,0 +1,1311 @@
+{
+  "schema": "m3.13.vision_diagnosis.v1",
+  "generated_at": "2026-12-07T02:14:48Z",
+  "host": null,
+  "kernel": null,
+  "python": "/home/student4/IsaacLab/env_isaaclab/bin/python",
+  "run_manifest": "/home/student4/results/m3_13_vla_closed_loop/vision/logs/run_manifest.json",
+  "summary": {
+    "n": 17,
+    "pass": 3,
+    "fail": 12,
+    "blocked": 2,
+    "pass_tests": [
+      "newton_warp",
+      "newton_warp_64",
+      "newton_warp_nortx"
+    ],
+    "fail_tests": [
+      "rtx_camera_64_fast",
+      "rtx_camera_baseline",
+      "rtx_cuda_visible_0",
+      "rtx_direct_replicator",
+      "rtx_enabled_false",
+      "rtx_noshadow",
+      "rtx_path",
+      "rtx_rtl",
+      "rtx_software_gl",
+      "rtx_software_vulkan",
+      "rtx_tiled_camera",
+      "rtx_verifydrv_off"
+    ],
+    "blocked_tests": [
+      "isaacsim_camera_direct",
+      "viewport_capture"
+    ],
+    "rtx_camera_path_usable": false,
+    "alternate_path_usable": true,
+    "recommended_path": "newton_warp_nortx"
+  },
+  "environment_evidence": {
+    "nvidia_proc_version": null,
+    "nvidia_sys_module_version": null,
+    "nvidia_smi": null,
+    "nvidia_libs": null,
+    "vulkan": null,
+    "tools": null,
+    "mesa_packages": null,
+    "display": null,
+    "import_probes": null,
+    "warp_selftest": {
+      "torch_matmul_sum": 134217728.0,
+      "warp_version": "1.16.0.dev20260723",
+      "warp_device": "cuda:0",
+      "warp_launch_ok": true,
+      "warp_sample": [
+        1.0,
+        1.0
+      ],
+      "status": "PASS"
+    }
+  },
+  "renderer_inventory": {
+    "isaac_rtx": {
+      "available": true,
+      "package": "isaaclab_physx.renderers.IsaacRtxRendererCfg",
+      "status": "installed but unusable on this host while the RTX device cannot be created"
+    },
+    "newton_warp": {
+      "available": true,
+      "package": "isaaclab_newton.renderers.NewtonWarpRendererCfg + newton 1.5.0.dev0 + warp 1.16.0.dev20260723",
+      "status": "usable; produced real RGB frames"
+    },
+    "ovrtx": {
+      "available": false,
+      "package": "isaaclab_ov.renderers.OVRTXRendererCfg",
+      "reason": "Python module 'ovrtx' is not installed (ModuleNotFoundError); configuration exists but backend cannot be constructed"
+    },
+    "direct_replicator": {
+      "available": true,
+      "package": "omni.replicator.core",
+      "status": "present; uses the same RTX render product, therefore inherits RTX failure"
+    },
+    "deprecated_isaacsim_camera": {
+      "available": true,
+      "package": "isaacsim.sensors.camera (extsDeprecated)",
+      "status": "present in install; also uses RTX render products"
+    },
+    "viewport_capture": {
+      "available": true,
+      "package": "omni.kit.viewport.utility / omni.kit.capture.viewport",
+      "status": "headless active viewport is not guaranteed; test result below"
+    },
+    "usdrecord": {
+      "available": false,
+      "reason": "no usdrecord executable on PATH"
+    },
+    "settings_found_in_install": [
+      "/rtx/rendermode (RayTracedLighting, PathTracing; RealTimePathTracing in rtx-ui tests)",
+      "/rtx/enabled",
+      "/rtx/verifyDriverVersion/enabled (Kit key rtx.verifyDriverVersion.enabled)",
+      "/rtx/shadows/enabled, /rtx/reflections/enabled",
+      "/renderer/multiGpu/enabled, /renderer/multiGpu/autoEnable",
+      "renderer.asyncInit, renderer.gpuEnumeration.glInterop.enabled",
+      "/app/vulkan"
+    ]
+  },
+  "nature_judgment": {
+    "classification": "a",
+    "label": "driver/NVML version mismatch prevents RTX device creation; the cudaErrorIllegalAddress is downstream of that failed initialisation",
+    "evidence": [
+      "kernel module: /proc/driver/nvidia/version = 595.99.02",
+      "userspace: libcuda.so.595.112.07 and libnvidia-ml.so.595.112.07 are installed and loaded",
+      "nvidia-smi exit 18: 'Failed to initialize NVML: Driver/library version mismatch' / 'NVML library version: 595.112'",
+      "Kit omni.rtx: 'Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)'",
+      "Kit omni.rtx prints 'Driver Version: 0.00' with an empty GPU table, then 'No device could be created' and 'Failed to create any GPU devices'",
+      "fresh-process camera probe reaches read of cam.data.output['rgb'] and then raises cudaErrorIllegalAddress; this is consistent with a failed/sticky RTX context, not with bad pixels",
+      "Warp self-test PASS (kernel compiled and ran on cuda:0) and torch matmul PASS: Warp JIT/kernel-cache corruption is refuted",
+      "fresh process, GPU0 free ~93.8 GiB, pure physics works: memory exhaustion/context contamination is refuted"
+    ],
+    "excluded": {
+      "b_warp_jit_or_cache": "refuted by warp_selftest PASS on a fresh process",
+      "c_memory_or_context_pollution": "refuted by fresh process + 93.8 GiB free + working torch/Warp kernels; failure occurs before any frame is produced",
+      "d_other": "no evidence of a scene/API bug: the same scene renders through NewtonWarpRenderer"
+    }
+  },
+  "external_actions_required_for_rtx": [
+    "Reboot the host so the loaded kernel module becomes 595.112.07 (the installed userspace version); requires host owner approval and violates the current no-reboot constraint, so it was NOT done.",
+    "Or stop all GPU users and reload nvidia/nvidia_uvm/nvidia_drm/nvidia_modeset modules so kernel module = userspace 595.112.07; not done (would affect other users).",
+    "Or install userspace NVIDIA 595.99.02 libraries to match the loaded kernel module; not done (host-level change).",
+    "For an immediate workaround, use the NewtonWarpRenderer path (newton_warp) for RGB observations; it is a flat-shaded ray tracer, not RTX quality."
+  ],
+  "not_run": [
+    {
+      "test_name": "ovrtx",
+      "status": "NOT RUN",
+      "reason": "isaaclab_ov.renderers.OVRTXRendererCfg exists, but the required Python module 'ovrtx' is absent (ModuleNotFoundError); the backend constructor cannot run."
+    },
+    {
+      "test_name": "usdrecord",
+      "status": "NOT RUN",
+      "reason": "No usdrecord executable on PATH."
+    }
+  ],
+  "results": [
+    {
+      "test_name": "isaacsim_camera_direct",
+      "description": "Bypass IsaacLab: isaacsim.sensors.camera.Camera + get_rgb()",
+      "status": "BLOCKED",
+      "command": "timeout --kill-after=15 300 /home/student4/IsaacLab/env_isaaclab/bin/python /home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py --case isaacsim_camera_direct --out-dir /home/student4/results/m3_13_vla_closed_loop/vision",
+      "exit_code": 1,
+      "timed_out": false,
+      "duration_s": 12.095,
+      "log": "/home/student4/results/m3_13_vla_closed_loop/vision/logs/isaacsim_camera_direct.log",
+      "error": "ModuleNotFoundError(\"No module named 'isaacsim.sensors'\")",
+      "pixel_stats": null,
+      "frames": [],
+      "png": null,
+      "image_structure": null,
+      "key_log_lines": [
+        "PROBE_LAUNCHER {\"extra\": {\"headless\": true, \"enable_cameras\": false}, \"env\": {}}",
+        "PROBE_ERROR {\"error\": \"ModuleNotFoundError(\\\"No module named 'isaacsim.sensors'\\\")\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 432, in run_isaacsim_camera\\n    from isaacsim.sensors.camera import Camera as DirectCamera\\nModuleNotFoundError: No module named 'isaacsim.sensors'\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 438, in run_isaacsim_camera\\n    from isaacsim.sensors.camera import Camera as DirectCamera\\nModuleNotFoundError: No module named 'isaacsim.sensors'\\n\"}",
+        "PROBE_RESULT {\"case\": \"isaacsim_camera_direct\", \"kind\": \"isaacsim_camera\", \"frames\": [], \"ok\": false, \"error\": \"ModuleNotFoundError(\\\"No module named 'isaacsim.sensors'\\\")\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 432, in run_isaacsim_camera\\n    from isaacsim.sensors.camera import Camera as DirectCamera\\nModuleNotFoundError: No module named 'isaacsim.sensors'\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 438, in run_isaacsim_camera\\n    from isaacsim.sensors.camera import Camera as DirectCamera\\nModuleNotFoundError: No module named 'isaacsim.sensors'\\n\", \"elapsed_s\": 11.811, \"pixel_stats\": null, \"all_frames_content_ok\": false, \"status\": \"FAIL\"}",
+        "PROBE_END {\"status\": \"FAIL\", \"elapsed_s\": 11.811}"
+      ],
+      "conclusion": "BLOCKED — ModuleNotFoundError(\"No module named 'isaacsim.sensors'\")"
+    },
+    {
+      "test_name": "newton_warp",
+      "description": "Newton physics + NewtonWarpRendererCfg (Warp ray tracer, no RTX)",
+      "status": "PASS",
+      "command": "timeout --kill-after=15 300 /home/student4/IsaacLab/env_isaaclab/bin/python /home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py --case newton_warp --out-dir /home/student4/results/m3_13_vla_closed_loop/vision",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 8.888,
+      "log": "/home/student4/results/m3_13_vla_closed_loop/vision/logs/newton_warp.log",
+      "error": null,
+      "pixel_stats": {
+        "shape": [
+          224,
+          224,
+          3
+        ],
+        "dtype": "uint8",
+        "mean": 155.860856,
+        "std": 53.46103,
+        "min": 52,
+        "max": 238,
+        "unique_colors": 6,
+        "colors_gt_0_5pct": 6,
+        "dominant_color_fraction": 0.567921,
+        "nonblack_fraction": 1.0,
+        "channel_mean": [
+          157.8915,
+          148.2635,
+          161.4276
+        ],
+        "channel_std": [
+          55.305,
+          50.7178,
+          53.3898
+        ],
+        "center_mean": 125.5034,
+        "center_std": 57.5086,
+        "border_mean": 188.3563,
+        "sha256": "f7422e4efa7a6e1afc230c5839584eb474ade031837d1b46c953e2ce18cba013",
+        "png": {
+          "ok": true,
+          "path": "/home/student4/results/m3_13_vla_closed_loop/vision/newton_warp.png",
+          "bytes": 1662,
+          "writer": "PIL"
+        },
+        "frame": 0
+      },
+      "frames": [
+        {
+          "frame": 0,
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "mean": 155.860856,
+          "std": 53.46103,
+          "min": 52,
+          "max": 238,
+          "unique_colors": 6,
+          "colors_gt_0_5pct": 6,
+          "dominant_color_fraction": 0.567921,
+          "nonblack_fraction": 1.0,
+          "center_mean": 125.5034,
+          "center_std": 57.5086,
+          "border_mean": 188.3563,
+          "sha256": "f7422e4efa7a6e1afc230c5839584eb474ade031837d1b46c953e2ce18cba013",
+          "delta_mean_vs_prev": null,
+          "changed_pixel_fraction_vs_prev": null,
+          "png": {
+            "ok": true,
+            "path": "/home/student4/results/m3_13_vla_closed_loop/vision/newton_warp.png",
+            "bytes": 1662,
+            "writer": "PIL"
+          }
+        },
+        {
+          "frame": 1,
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "mean": 154.155765,
+          "std": 53.538057,
+          "min": 52,
+          "max": 238,
+          "unique_colors": 6,
+          "colors_gt_0_5pct": 6,
+          "dominant_color_fraction": 0.564672,
+          "nonblack_fraction": 1.0,
+          "center_mean": 124.6402,
+          "center_std": 58.7223,
+          "border_mean": 187.75,
+          "sha256": "a1e919f92a2be587080182c43b9134b4e6ce56aeadf56a367db59159881ceb1f",
+          "delta_mean_vs_prev": null,
+          "changed_pixel_fraction_vs_prev": null,
+          "png": {
+            "ok": true,
+            "path": "/home/student4/results/m3_13_vla_closed_loop/vision/newton_warp_f1.png",
+            "bytes": 1690,
+            "writer": "PIL"
+          }
+        },
+        {
+          "frame": 2,
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "mean": 152.366689,
+          "std": 53.505952,
+          "min": 52,
+          "max": 238,
+          "unique_colors": 6,
+          "colors_gt_0_5pct": 6,
+          "dominant_color_fraction": 0.56244,
+          "nonblack_fraction": 1.0,
+          "center_mean": 123.7481,
+          "center_std": 59.8376,
+          "border_mean": 187.2014,
+          "sha256": "3ddb54694482de39948b2729c6104fa3fff8c488e431d9c555f6e457bf7a62f8",
+          "delta_mean_vs_prev": null,
+          "changed_pixel_fraction_vs_prev": null,
+          "png": {
+            "ok": true,
+            "path": "/home/student4/results/m3_13_vla_closed_loop/vision/newton_warp_f2.png",
+            "bytes": 1697,
+            "writer": "PIL"
+          }
+        }
+      ],
+      "png": "/home/student4/results/m3_13_vla_closed_loop/vision/newton_warp.png",
+      "image_structure": {
+        "shape": [
+          224,
+          224,
+          3
+        ],
+        "regions": [
+          {
+            "color": [
+              142,
+              142,
+              144
+            ],
+            "pixels": 28496,
+            "fraction": 0.567921,
+            "bbox_xyxy": [
+              0,
+              38,
+              224,
+              224
+            ]
+          },
+          {
+            "color": [
+              238,
+              238,
+              238
+            ],
+            "pixels": 9953,
+            "fraction": 0.198362,
+            "bbox_xyxy": [
+              0,
+              0,
+              224,
+              51
+            ]
+          },
+          {
+            "color": [
+              208,
+              67,
+              58
+            ],
+            "pixels": 4407,
+            "fraction": 0.087831,
+            "bbox_xyxy": [
+              65,
+              80,
+              160,
+              146
+            ]
+          },
+          {
+            "color": [
+              52,
+              104,
+              210
+            ],
+            "pixels": 4177,
+            "fraction": 0.083247,
+            "bbox_xyxy": [
+              80,
+              146,
+              166,
+              224
+            ]
+          },
+          {
+            "color": [
+              55,
+              109,
+              220
+            ],
+            "pixels": 1906,
+            "fraction": 0.037986,
+            "bbox_xyxy": [
+              80,
+              128,
+              165,
+              172
+            ]
+          },
+          {
+            "color": [
+              217,
+              70,
+              61
+            ],
+            "pixels": 1237,
+            "fraction": 0.024653,
+            "bbox_xyxy": [
+              67,
+              70,
+              160,
+              96
+            ]
+          }
+        ]
+      },
+      "key_log_lines": [
+        "PROBE_BEGIN {\"case\": \"newton_warp\", \"pid\": 3346724, \"time\": 1796608257.0342498, \"env\": {\"OMNI_KIT_ACCEPT_EULA\": \"YES\", \"CUDA_DEVICE_ORDER\": \"PCI_BUS_ID\", \"PYTHONUNBUFFERED\": \"1\"}, \"case_cfg\": {\"kind\": \"newton_camera\", \"camera_cfg\": \"camera\", \"renderer\": \"newton\", \"width\": 224, \"height\": 224, \"update_period\": 0.0, \"data_types\": [\"rgb\"], \"frames\": 3, \"description\": \"Newton physics + NewtonWarpRendererCfg (Warp ray tracer, no RTX)\", \"name\": \"newton_warp\"}}",
+        "[INFO]: Created new renderer for simulation: NewtonWarpRenderer",
+        "[INFO]: Using renderer: NewtonWarpRenderer",
+        "PROBE_RESET {\"ok\": true, \"renderer\": \"NewtonWarpRendererCfg\"}",
+        "PROBE_END {\"status\": \"PASS\", \"elapsed_s\": 8.582}"
+      ],
+      "conclusion": "PASS — produced a non-trivial RGB frame; see pixel stats and color-region boxes."
+    },
+    {
+      "test_name": "newton_warp_64",
+      "description": "NewtonWarpRendererCfg 64x64 rgb (smallest alternate path)",
+      "status": "PASS",
+      "command": "timeout --kill-after=15 300 /home/student4/IsaacLab/env_isaaclab/bin/python /home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py --case newton_warp_64 --out-dir /home/student4/results/m3_13_vla_closed_loop/vision",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 4.231,
+      "log": "/home/student4/results/m3_13_vla_closed_loop/vision/logs/newton_warp_64.log",
+      "error": null,
+      "pixel_stats": {
+        "shape": [
+          64,
+          64,
+          3
+        ],
+        "dtype": "uint8",
+        "mean": 155.827799,
+        "std": 53.504726,
+        "min": 52,
+        "max": 238,
+        "unique_colors": 6,
+        "colors_gt_0_5pct": 6,
+        "dominant_color_fraction": 0.567139,
+        "nonblack_fraction": 1.0,
+        "channel_mean": [
+          157.8899,
+          148.1992,
+          161.3943
+        ],
+        "channel_std": [
+          55.348,
+          50.748,
+          53.4422
+        ],
+        "center_mean": 125.4551,
+        "center_std": 57.5913,
+        "border_mean": 188.3555,
+        "sha256": "3fdd29250e60fbc724ff6d59f2dd32520df5bb5de073960fde7b13eef507a808",
+        "png": {
+          "ok": true,
+          "path": "/home/student4/results/m3_13_vla_closed_loop/vision/newton_warp_64.png",
+          "bytes": 517,
+          "writer": "PIL"
+        },
+        "frame": 0
+      },
+      "frames": [
+        {
+          "frame": 0,
+          "shape": [
+            64,
+            64,
+            3
+          ],
+          "dtype": "uint8",
+          "mean": 155.827799,
+          "std": 53.504726,
+          "min": 52,
+          "max": 238,
+          "unique_colors": 6,
+          "colors_gt_0_5pct": 6,
+          "dominant_color_fraction": 0.567139,
+          "nonblack_fraction": 1.0,
+          "center_mean": 125.4551,
+          "center_std": 57.5913,
+          "border_mean": 188.3555,
+          "sha256": "3fdd29250e60fbc724ff6d59f2dd32520df5bb5de073960fde7b13eef507a808",
+          "delta_mean_vs_prev": null,
+          "changed_pixel_fraction_vs_prev": null,
+          "png": {
+            "ok": true,
+            "path": "/home/student4/results/m3_13_vla_closed_loop/vision/newton_warp_64.png",
+            "bytes": 517,
+            "writer": "PIL"
+          }
+        }
+      ],
+      "png": "/home/student4/results/m3_13_vla_closed_loop/vision/newton_warp_64.png",
+      "image_structure": {
+        "shape": [
+          64,
+          64,
+          3
+        ],
+        "regions": [
+          {
+            "color": [
+              142,
+              142,
+              144
+            ],
+            "pixels": 2323,
+            "fraction": 0.567139,
+            "bbox_xyxy": [
+              0,
+              11,
+              64,
+              64
+            ]
+          },
+          {
+            "color": [
+              238,
+              238,
+              238
+            ],
+            "pixels": 812,
+            "fraction": 0.198242,
+            "bbox_xyxy": [
+              0,
+              0,
+              64,
+              15
+            ]
+          },
+          {
+            "color": [
+              208,
+              67,
+              58
+            ],
+            "pixels": 360,
+            "fraction": 0.087891,
+            "bbox_xyxy": [
+              19,
+              23,
+              46,
+              42
+            ]
+          },
+          {
+            "color": [
+              52,
+              104,
+              210
+            ],
+            "pixels": 342,
+            "fraction": 0.083496,
+            "bbox_xyxy": [
+              23,
+              42,
+              47,
+              64
+            ]
+          },
+          {
+            "color": [
+              55,
+              109,
+              220
+            ],
+            "pixels": 156,
+            "fraction": 0.038086,
+            "bbox_xyxy": [
+              23,
+              37,
+              47,
+              49
+            ]
+          },
+          {
+            "color": [
+              217,
+              70,
+              61
+            ],
+            "pixels": 103,
+            "fraction": 0.025146,
+            "bbox_xyxy": [
+              20,
+              20,
+              45,
+              27
+            ]
+          }
+        ]
+      },
+      "key_log_lines": [
+        "PROBE_BEGIN {\"case\": \"newton_warp_64\", \"pid\": 3356478, \"time\": 1796609331.4012992, \"env\": {\"OMNI_KIT_ACCEPT_EULA\": \"YES\", \"CUDA_DEVICE_ORDER\": \"PCI_BUS_ID\", \"PYTHONUNBUFFERED\": \"1\"}, \"case_cfg\": {\"kind\": \"newton_camera\", \"camera_cfg\": \"camera\", \"renderer\": \"newton\", \"width\": 64, \"height\": 64, \"update_period\": 0.0, \"data_types\": [\"rgb\"], \"frames\": 1, \"description\": \"NewtonWarpRendererCfg 64x64 rgb (smallest alternate path)\", \"name\": \"newton_warp_64\", \"enable_cameras\": false}}",
+        "[INFO]: Created new renderer for simulation: NewtonWarpRenderer",
+        "[INFO]: Using renderer: NewtonWarpRenderer",
+        "PROBE_RESET {\"ok\": true, \"renderer\": \"NewtonWarpRendererCfg\"}",
+        "PROBE_END {\"status\": \"PASS\", \"elapsed_s\": 3.937}"
+      ],
+      "conclusion": "PASS — produced a non-trivial RGB frame; see pixel stats and color-region boxes."
+    },
+    {
+      "test_name": "newton_warp_nortx",
+      "description": "NewtonWarpRendererCfg with AppLauncher enable_cameras=False (no RTX camera/viewport stack)",
+      "status": "PASS",
+      "command": "timeout --kill-after=15 300 /home/student4/IsaacLab/env_isaaclab/bin/python /home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py --case newton_warp_nortx --out-dir /home/student4/results/m3_13_vla_closed_loop/vision",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 39.185,
+      "log": "/home/student4/results/m3_13_vla_closed_loop/vision/logs/newton_warp_nortx.log",
+      "error": null,
+      "pixel_stats": {
+        "shape": [
+          224,
+          224,
+          3
+        ],
+        "dtype": "uint8",
+        "mean": 155.860856,
+        "std": 53.46103,
+        "min": 52,
+        "max": 238,
+        "unique_colors": 6,
+        "colors_gt_0_5pct": 6,
+        "dominant_color_fraction": 0.567921,
+        "nonblack_fraction": 1.0,
+        "channel_mean": [
+          157.8915,
+          148.2635,
+          161.4276
+        ],
+        "channel_std": [
+          55.305,
+          50.7178,
+          53.3898
+        ],
+        "center_mean": 125.5034,
+        "center_std": 57.5086,
+        "border_mean": 188.3563,
+        "sha256": "f7422e4efa7a6e1afc230c5839584eb474ade031837d1b46c953e2ce18cba013",
+        "png": {
+          "ok": true,
+          "path": "/home/student4/results/m3_13_vla_closed_loop/vision/newton_warp_nortx.png",
+          "bytes": 1662,
+          "writer": "PIL"
+        },
+        "frame": 0
+      },
+      "frames": [
+        {
+          "frame": 0,
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "mean": 155.860856,
+          "std": 53.46103,
+          "min": 52,
+          "max": 238,
+          "unique_colors": 6,
+          "colors_gt_0_5pct": 6,
+          "dominant_color_fraction": 0.567921,
+          "nonblack_fraction": 1.0,
+          "center_mean": 125.5034,
+          "center_std": 57.5086,
+          "border_mean": 188.3563,
+          "sha256": "f7422e4efa7a6e1afc230c5839584eb474ade031837d1b46c953e2ce18cba013",
+          "delta_mean_vs_prev": null,
+          "changed_pixel_fraction_vs_prev": null,
+          "png": {
+            "ok": true,
+            "path": "/home/student4/results/m3_13_vla_closed_loop/vision/newton_warp_nortx.png",
+            "bytes": 1662,
+            "writer": "PIL"
+          }
+        },
+        {
+          "frame": 1,
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "mean": 154.155765,
+          "std": 53.538057,
+          "min": 52,
+          "max": 238,
+          "unique_colors": 6,
+          "colors_gt_0_5pct": 6,
+          "dominant_color_fraction": 0.564672,
+          "nonblack_fraction": 1.0,
+          "center_mean": 124.6402,
+          "center_std": 58.7223,
+          "border_mean": 187.75,
+          "sha256": "a1e919f92a2be587080182c43b9134b4e6ce56aeadf56a367db59159881ceb1f",
+          "delta_mean_vs_prev": 2.891595,
+          "changed_pixel_fraction_vs_prev": 0.042012,
+          "png": {
+            "ok": true,
+            "path": "/home/student4/results/m3_13_vla_closed_loop/vision/newton_warp_nortx_f1.png",
+            "bytes": 1690,
+            "writer": "PIL"
+          }
+        },
+        {
+          "frame": 2,
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "mean": 152.366689,
+          "std": 53.505952,
+          "min": 52,
+          "max": 238,
+          "unique_colors": 6,
+          "colors_gt_0_5pct": 6,
+          "dominant_color_fraction": 0.56244,
+          "nonblack_fraction": 1.0,
+          "center_mean": 123.7481,
+          "center_std": 59.8376,
+          "border_mean": 187.2014,
+          "sha256": "3ddb54694482de39948b2729c6104fa3fff8c488e431d9c555f6e457bf7a62f8",
+          "delta_mean_vs_prev": 3.032419,
+          "changed_pixel_fraction_vs_prev": 0.044444,
+          "png": {
+            "ok": true,
+            "path": "/home/student4/results/m3_13_vla_closed_loop/vision/newton_warp_nortx_f2.png",
+            "bytes": 1697,
+            "writer": "PIL"
+          }
+        }
+      ],
+      "png": "/home/student4/results/m3_13_vla_closed_loop/vision/newton_warp_nortx.png",
+      "image_structure": {
+        "shape": [
+          224,
+          224,
+          3
+        ],
+        "regions": [
+          {
+            "color": [
+              142,
+              142,
+              144
+            ],
+            "pixels": 28496,
+            "fraction": 0.567921,
+            "bbox_xyxy": [
+              0,
+              38,
+              224,
+              224
+            ]
+          },
+          {
+            "color": [
+              238,
+              238,
+              238
+            ],
+            "pixels": 9953,
+            "fraction": 0.198362,
+            "bbox_xyxy": [
+              0,
+              0,
+              224,
+              51
+            ]
+          },
+          {
+            "color": [
+              208,
+              67,
+              58
+            ],
+            "pixels": 4407,
+            "fraction": 0.087831,
+            "bbox_xyxy": [
+              65,
+              80,
+              160,
+              146
+            ]
+          },
+          {
+            "color": [
+              52,
+              104,
+              210
+            ],
+            "pixels": 4177,
+            "fraction": 0.083247,
+            "bbox_xyxy": [
+              80,
+              146,
+              166,
+              224
+            ]
+          },
+          {
+            "color": [
+              55,
+              109,
+              220
+            ],
+            "pixels": 1906,
+            "fraction": 0.037986,
+            "bbox_xyxy": [
+              80,
+              128,
+              165,
+              172
+            ]
+          },
+          {
+            "color": [
+              217,
+              70,
+              61
+            ],
+            "pixels": 1237,
+            "fraction": 0.024653,
+            "bbox_xyxy": [
+              67,
+              70,
+              160,
+              96
+            ]
+          }
+        ]
+      },
+      "key_log_lines": [
+        "PROBE_BEGIN {\"case\": \"newton_warp_nortx\", \"pid\": 3349396, \"time\": 1796608683.565214, \"env\": {\"OMNI_KIT_ACCEPT_EULA\": \"YES\", \"CUDA_DEVICE_ORDER\": \"PCI_BUS_ID\", \"PYTHONUNBUFFERED\": \"1\"}, \"case_cfg\": {\"kind\": \"newton_camera\", \"camera_cfg\": \"camera\", \"renderer\": \"newton\", \"width\": 224, \"height\": 224, \"update_period\": 0.0, \"data_types\": [\"rgb\"], \"frames\": 3, \"enable_cameras\": false, \"description\": \"NewtonWarpRendererCfg with AppLauncher enable_cameras=False (no RTX camera/viewport stack)\", \"name\": \"newton_warp_nortx\"}}",
+        "[INFO]: Created new renderer for simulation: NewtonWarpRenderer",
+        "[INFO]: Using renderer: NewtonWarpRenderer",
+        "PROBE_RESET {\"ok\": true, \"renderer\": \"NewtonWarpRendererCfg\"}",
+        "PROBE_END {\"status\": \"PASS\", \"elapsed_s\": 38.774}"
+      ],
+      "conclusion": "PASS — produced a non-trivial RGB frame; see pixel stats and color-region boxes."
+    },
+    {
+      "test_name": "rtx_camera_64_fast",
+      "description": "CameraCfg 64x64, update_period=1/120 s, rgb only",
+      "status": "FAIL",
+      "command": "timeout --kill-after=15 300 /home/student4/IsaacLab/env_isaaclab/bin/python /home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py --case rtx_camera_64_fast --out-dir /home/student4/results/m3_13_vla_closed_loop/vision",
+      "exit_code": 124,
+      "timed_out": true,
+      "duration_s": 300.264,
+      "log": "/home/student4/results/m3_13_vla_closed_loop/vision/logs/rtx_camera_64_fast.log",
+      "error": "timeout 300 s (GNU timeout rc=124)",
+      "pixel_stats": null,
+      "frames": [],
+      "png": null,
+      "image_structure": null,
+      "key_log_lines": [
+        "PROBE_LAUNCHER {\"extra\": {\"headless\": true, \"enable_cameras\": true}, \"env\": {}}"
+      ],
+      "conclusion": "FAIL — process exceeded the 300 s wall clock (AppLauncher never returned)."
+    },
+    {
+      "test_name": "rtx_camera_baseline",
+      "description": "CameraCfg (new API), default RTX renderer, rgb only, 224x224",
+      "status": "FAIL",
+      "command": "timeout --kill-after=15 300 /home/student4/IsaacLab/env_isaaclab/bin/python /home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py --case rtx_camera_baseline --out-dir /home/student4/results/m3_13_vla_closed_loop/vision",
+      "exit_code": 1,
+      "timed_out": false,
+      "duration_s": 7.582,
+      "log": "/home/student4/results/m3_13_vla_closed_loop/vision/logs/rtx_camera_baseline.log",
+      "error": "AcceleratorError(\"CUDA error: an illegal memory access was encountered\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\n\")",
+      "pixel_stats": null,
+      "frames": [],
+      "png": null,
+      "image_structure": null,
+      "key_log_lines": [
+        "PROBE_LAUNCHER {\"extra\": {\"headless\": true, \"enable_cameras\": true}, \"env\": {}}",
+        "2026-12-07T01:51:43Z [412ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T01:51:43Z [414ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T01:51:43Z [415ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "| Driver Version: 0.00          | Graphics API: Vulkan",
+        "2026-12-07T01:51:44Z [1,042ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "- Your GPUs do not support RayTracing: DXR or Vulkan ray_tracing, or hardware is excluded due to performance.",
+        "- The driver cannot enumerate any GPU: driver, display, TCC mode or a docker issue. For Vulkan, test it with Vulkaninfo tool from Vulkan SDK, instead of nvidia-smi.",
+        "2026-12-07T01:51:44Z [1,067ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T01:51:44Z [1,069ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T01:51:44Z [1,070ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T01:51:45Z [1,654ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "2026-12-07T01:51:45Z [1,654ms] [Error] [omni.gpu_foundation_factory.plugin] Failed to create any GPU devices, including an attempt with compatibility mode.",
+        "2026-12-07T01:51:45Z [1,962ms] [Error] [omni.kit.renderer.plugin] GPU Foundation is not initialized!",
+        "[INFO]: Using renderer: IsaacRtxRenderer",
+        "PROBE_RESET {\"ok\": true, \"renderer\": \"IsaacRtxRendererCfg\"}",
+        "PROBE_ERROR {\"error\": \"AcceleratorError(\\\"CUDA error: an illegal memory access was encountered\\\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\\\n\\\")\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 319, in run_isaaclab_camera\\n    a = read_camera(cam)\\n        ^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 244, in read_camera\\n    return as_rgb_array(out[\\\"rgb\\\"])\\n           ^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 94, in as_rgb_array\\n    value = value.cpu()\\n            ^^^^^^^^^^^\\ntorch.AcceleratorError: CUDA error: an illegal memory access was encountered\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\n\\n\"}",
+        "PROBE_RESULT {\"case\": \"rtx_camera_baseline\", \"kind\": \"isaaclab_camera\", \"frames\": [], \"ok\": false, \"error\": \"AcceleratorError(\\\"CUDA error: an illegal memory access was encountered\\\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\\\n\\\")\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 319, in run_isaaclab_camera\\n    a = read_camera(cam)\\n        ^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 244, in read_camera\\n    return as_rgb_array(out[\\\"rgb\\\"])\\n           ^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 94, in as_rgb_array\\n    value = value.cpu()\\n            ^^^^^^^^^^^\\ntorch.AcceleratorError: CUDA error: an illegal memory access was encountered\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\n\\n\", \"elapsed_s\": 7.201, \"pixel_stats\": null, \"all_frames_content_ok\": false, \"status\": \"FAIL\"}",
+        "PROBE_END {\"status\": \"FAIL\", \"elapsed_s\": 7.201}"
+      ],
+      "conclusion": "FAIL — RTX never created a usable render device; reading cam.data.output['rgb'] surfaced the sticky cudaErrorIllegalAddress."
+    },
+    {
+      "test_name": "rtx_cuda_visible_0",
+      "description": "Restrict process to GPU0 via CUDA_VISIBLE_DEVICES=0",
+      "status": "FAIL",
+      "command": "timeout --kill-after=15 300 /home/student4/IsaacLab/env_isaaclab/bin/python /home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py --case rtx_cuda_visible_0 --out-dir /home/student4/results/m3_13_vla_closed_loop/vision",
+      "exit_code": 1,
+      "timed_out": false,
+      "duration_s": 5.433,
+      "log": "/home/student4/results/m3_13_vla_closed_loop/vision/logs/rtx_cuda_visible_0.log",
+      "error": "ValueError('Invalid object in Py_Graph in getWrappedGraphFromNode')",
+      "pixel_stats": null,
+      "frames": [],
+      "png": null,
+      "image_structure": null,
+      "key_log_lines": [
+        "PROBE_LAUNCHER {\"extra\": {\"headless\": true, \"enable_cameras\": false}, \"env\": {\"CUDA_VISIBLE_DEVICES\": \"0\"}}",
+        "2026-12-07T02:02:17Z [1,375ms] [Warning] [omni.rtx] CUDA_VISIBLE_DEVICES environment variable is set.",
+        "2026-12-07T02:02:17Z [1,375ms] [Warning] [omni.rtx] Note CUDA device enumeration and Omniverse device enumeration are different.",
+        "2026-12-07T02:02:17Z [1,375ms] [Warning] [omni.rtx] Setting CUDA_VISIBLE_DEVICES can lead to undesired behavior or crashes.",
+        "2026-12-07T02:02:18Z [1,396ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:02:18Z [1,399ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:02:18Z [1,401ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "| Driver Version: 0.00          | Graphics API: Vulkan",
+        "2026-12-07T02:02:18Z [2,362ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "- Your GPUs do not support RayTracing: DXR or Vulkan ray_tracing, or hardware is excluded due to performance.",
+        "- The driver cannot enumerate any GPU: driver, display, TCC mode or a docker issue. For Vulkan, test it with Vulkaninfo tool from Vulkan SDK, instead of nvidia-smi.",
+        "2026-12-07T02:02:19Z [2,393ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:02:19Z [2,396ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:02:19Z [2,399ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:02:19Z [3,290ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "2026-12-07T02:02:19Z [3,291ms] [Error] [omni.gpu_foundation_factory.plugin] Failed to create any GPU devices, including an attempt with compatibility mode.",
+        "2026-12-07T02:02:20Z [3,392ms] [Error] [omni.kit.renderer.plugin] GPU Foundation is not initialized!",
+        "[INFO]: Using renderer: IsaacRtxRenderer",
+        "PROBE_ERROR {\"error\": \"ValueError('Invalid object in Py_Graph in getWrappedGraphFromNode')\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 303, in run_isaaclab_camera\\n    sim.reset()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py\\\", line 698, in reset\\n    self.physics_manager.reset(soft)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/physics/physx_manager.py\\\", line 487, in reset\\n    cls.raise_callback_exception_if_any()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/physics/physx_manager.py\\\", line 640, in raise_callback_exception_if_any\\n    raise exc\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/physics/physics_manager.py\\\", line 553, in safe_callback_invoke\\n    fn(*args)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/sensor_base.py\\\", line 305, in _invoke\\n    getattr(obj_ref, callback_name)(event)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/sensor_base.py\\\", line 344, in _initialize_callback\\n    self._initialize_impl()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/camera/camera.py\\\", line 574, in _initialize_impl\\n    self._render_data = self._renderer.create_render_data(render_spec)\\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/renderers/isaac_rtx_renderer.py\\\", line 423, in create_render_data\\n    annotator.attach([rp.path])\\n  File \\\"/home/student4/IsaacLab/env_isaaclab/lib/python3.12/site-packages/isaacsim/extscache/omni.replicator.core-1.13.25+110.1.1.lx64.r.cp312/omni/replicator/core/scripts/annotators.py\\",
+        "PROBE_RESULT {\"case\": \"rtx_cuda_visible_0\", \"kind\": \"isaaclab_camera\", \"frames\": [], \"ok\": false, \"error\": \"ValueError('Invalid object in Py_Graph in getWrappedGraphFromNode')\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 303, in run_isaaclab_camera\\n    sim.reset()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py\\\", line 698, in reset\\n    self.physics_manager.reset(soft)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/physics/physx_manager.py\\\", line 487, in reset\\n    cls.raise_callback_exception_if_any()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/physics/physx_manager.py\\\", line 640, in raise_callback_exception_if_any\\n    raise exc\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/physics/physics_manager.py\\\", line 553, in safe_callback_invoke\\n    fn(*args)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/sensor_base.py\\\", line 305, in _invoke\\n    getattr(obj_ref, callback_name)(event)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/sensor_base.py\\\", line 344, in _initialize_callback\\n    self._initialize_impl()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/camera/camera.py\\\", line 574, in _initialize_impl\\n    self._render_data = self._renderer.create_render_data(render_spec)\\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/renderers/isaac_rtx_renderer.py\\\", line 423, in create_render_data\\n    annotator.attach([rp.path])\\n  File \\\"/home/student4/IsaacLab/env_isaaclab/lib/python3.12/site-packages/isaacsim/extscache/omni.rep",
+        "PROBE_END {\"status\": \"FAIL\", \"elapsed_s\": 5.123}"
+      ],
+      "conclusion": "FAIL — ValueError('Invalid object in Py_Graph in getWrappedGraphFromNode')"
+    },
+    {
+      "test_name": "rtx_direct_replicator",
+      "description": "Bypass IsaacLab Camera: raw omni.replicator render product + rgb annotator",
+      "status": "FAIL",
+      "command": "timeout --kill-after=15 300 /home/student4/IsaacLab/env_isaaclab/bin/python /home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py --case rtx_direct_replicator --out-dir /home/student4/results/m3_13_vla_closed_loop/vision",
+      "exit_code": 1,
+      "timed_out": false,
+      "duration_s": 5.537,
+      "log": "/home/student4/results/m3_13_vla_closed_loop/vision/logs/rtx_direct_replicator.log",
+      "error": "ValueError('Invalid object in Py_Graph in getWrappedGraphFromNode')",
+      "pixel_stats": null,
+      "frames": [],
+      "png": null,
+      "image_structure": null,
+      "key_log_lines": [
+        "PROBE_LAUNCHER {\"extra\": {\"headless\": true, \"enable_cameras\": false}, \"env\": {}}",
+        "2026-12-07T02:05:40Z [540ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:05:40Z [543ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:05:40Z [544ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "| Driver Version: 0.00          | Graphics API: Vulkan",
+        "2026-12-07T02:05:41Z [1,510ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "- Your GPUs do not support RayTracing: DXR or Vulkan ray_tracing, or hardware is excluded due to performance.",
+        "- The driver cannot enumerate any GPU: driver, display, TCC mode or a docker issue. For Vulkan, test it with Vulkaninfo tool from Vulkan SDK, instead of nvidia-smi.",
+        "2026-12-07T02:05:41Z [1,537ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:05:41Z [1,540ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:05:41Z [1,543ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:05:42Z [2,407ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "2026-12-07T02:05:42Z [2,407ms] [Error] [omni.gpu_foundation_factory.plugin] Failed to create any GPU devices, including an attempt with compatibility mode.",
+        "2026-12-07T02:05:42Z [2,510ms] [Error] [omni.kit.renderer.plugin] GPU Foundation is not initialized!",
+        "PROBE_ERROR {\"error\": \"ValueError('Invalid object in Py_Graph in getWrappedGraphFromNode')\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 389, in run_replicator\\n    rgb.attach([rp])\\n  File \\\"/home/student4/IsaacLab/env_isaaclab/lib/python3.12/site-packages/isaacsim/extscache/omni.replicator.core-1.13.25+110.1.1.lx64.r.cp312/omni/replicator/core/scripts/annotators.py\\\", line 1121, in attach\\n    activated_result = sdg_iface.activate_node_template(\\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/IsaacLab/env_isaaclab/lib/python3.12/site-packages/isaacsim/extscache/omni.syntheticdata-0.6.15+6312fa25.lx64.r.cp312/omni/syntheticdata/scripts/SyntheticData.py\\\", line 1621, in activate_node_template\\n    self._activate_node_rec(template_name, render_product_path_index, render_product_paths, render_var_activations)\\n  File \\\"/home/student4/IsaacLab/env_isaaclab/lib/python3.12/site-packages/isaacsim/extscache/omni.syntheticdata-0.6.15+6312fa25.lx64.r.cp312/omni/syntheticdata/scripts/SyntheticData.py\\\", line 1386, in _activate_node_rec\\n    self._graphNodes[nodePath] = nodeGraph.get_wrapped_graph().create_node(nodePath, nodeType, primExistWorkaround)\\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nValueError: Invalid object in Py_Graph in getWrappedGraphFromNode\\n\"}",
+        "PROBE_RESULT {\"case\": \"rtx_direct_replicator\", \"kind\": \"replicator\", \"frames\": [], \"ok\": false, \"error\": \"ValueError('Invalid object in Py_Graph in getWrappedGraphFromNode')\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 389, in run_replicator\\n    rgb.attach([rp])\\n  File \\\"/home/student4/IsaacLab/env_isaaclab/lib/python3.12/site-packages/isaacsim/extscache/omni.replicator.core-1.13.25+110.1.1.lx64.r.cp312/omni/replicator/core/scripts/annotators.py\\\", line 1121, in attach\\n    activated_result = sdg_iface.activate_node_template(\\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/IsaacLab/env_isaaclab/lib/python3.12/site-packages/isaacsim/extscache/omni.syntheticdata-0.6.15+6312fa25.lx64.r.cp312/omni/syntheticdata/scripts/SyntheticData.py\\\", line 1621, in activate_node_template\\n    self._activate_node_rec(template_name, render_product_path_index, render_product_paths, render_var_activations)\\n  File \\\"/home/student4/IsaacLab/env_isaaclab/lib/python3.12/site-packages/isaacsim/extscache/omni.syntheticdata-0.6.15+6312fa25.lx64.r.cp312/omni/syntheticdata/scripts/SyntheticData.py\\\", line 1386, in _activate_node_rec\\n    self._graphNodes[nodePath] = nodeGraph.get_wrapped_graph().create_node(nodePath, nodeType, primExistWorkaround)\\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nValueError: Invalid object in Py_Graph in getWrappedGraphFromNode\\n\", \"elapsed_s\": 5.191, \"pixel_stats\": null, \"all_frames_content_ok\": false, \"status\": \"FAIL\"}",
+        "PROBE_END {\"status\": \"FAIL\", \"elapsed_s\": 5.191}"
+      ],
+      "conclusion": "FAIL — ValueError('Invalid object in Py_Graph in getWrappedGraphFromNode')"
+    },
+    {
+      "test_name": "rtx_enabled_false",
+      "description": "RTX disabled control: does CameraCfg still require RTX?",
+      "status": "FAIL",
+      "command": "timeout --kill-after=15 300 /home/student4/IsaacLab/env_isaaclab/bin/python /home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py --case rtx_enabled_false --out-dir /home/student4/results/m3_13_vla_closed_loop/vision",
+      "exit_code": -11,
+      "timed_out": false,
+      "duration_s": 3.576,
+      "log": "/home/student4/results/m3_13_vla_closed_loop/vision/logs/rtx_enabled_false.log",
+      "error": "process exit code -11 without a PROBE_RESULT (native crash or forced kill)",
+      "pixel_stats": null,
+      "frames": [],
+      "png": null,
+      "image_structure": null,
+      "key_log_lines": [
+        "PROBE_LAUNCHER {\"extra\": {\"headless\": true, \"enable_cameras\": false, \"/rtx/enabled\": false}, \"env\": {}}",
+        "2026-12-07T02:02:13Z [128ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]   'PythonTracebackStatus' = ''py-spy' successfully wrote info to '/home/student4/IsaacLab/env_isaaclab/lib/python3.12/site-packages/isaacsim/kit/data/Kit/IsaacLab/3.0/4b55bef3-34ba-4cab-36feb8ba-5971df8c.py.txt''",
+        "2026-12-07T02:02:13Z [158ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]   'graphicsApi' = 'vulkan'",
+        "2026-12-07T02:02:14Z [1,665ms] [Fatal] [carb.crashreporter-breakpad.plugin] [crash] Crash detected in pid 3352453 thread 3352507",
+        "2026-12-07T02:02:14Z [1,674ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  PythonTracebackStatus = ''py-spy' successfully wrote info to '/home/student4/IsaacLab/env_isaaclab/lib/python3.12/site-packages/isaacsim/kit/data/Kit/IsaacLab/3.0/4b55bef3-34ba-4cab-36feb8ba-5971df8c.py.txt''",
+        "2026-12-07T02:02:14Z [1,702ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  graphicsApi = 'vulkan'",
+        "2026-12-07T02:02:14Z [1,711ms] [Fatal] [carb.crashreporter-breakpad.plugin] [crash] Thread 3352507 backtrace follows:",
+        "2026-12-07T02:02:14Z [1,757ms] [Fatal] [carb.crashreporter-breakpad.plugin] 000: libc.so.6!__sigaction+0x50 (libc_sigaction.c:?)",
+        "2026-12-07T02:02:14Z [1,791ms] [Fatal] [carb.crashreporter-breakpad.plugin] 001: libc.so.6!getenv+0xad (./stdlib/getenv.c:84)",
+        "2026-12-07T02:02:14Z [1,794ms] [Fatal] [carb.crashreporter-breakpad.plugin] 002: libX11.so.6!XOpenDisplay+0x45 ***",
+        "2026-12-07T02:02:14Z [1,798ms] [Fatal] [carb.crashreporter-breakpad.plugin] 003: libomni.platforminfo.plugin.so!std::mersenne_twister_engine<unsigned long, 64ul, 312ul, 156ul, 31ul, 13043109905998158313ul, 29ul, 6148914691236517205ul, 17ul, 8202884508482404352ul, 37ul, 18444473444759240704ul, 43ul, 6364136223846793005ul>::operator()()+0x237e ***",
+        "2026-12-07T02:02:14Z [1,801ms] [Fatal] [carb.crashreporter-breakpad.plugin] 004: libomni.platforminfo.plugin.so!std::mersenne_twister_engine<unsigned long, 64ul, 312ul, 156ul, 31ul, 13043109905998158313ul, 29ul, 6148914691236517205ul, 17ul, 8202884508482404352ul, 37ul, 18444473444759240704ul, 43ul, 6364136223846793005ul>::operator()()+0x2a89 ***",
+        "2026-12-07T02:02:14Z [1,805ms] [Fatal] [carb.crashreporter-breakpad.plugin] 005: libomni.platforminfo.plugin.so!std::mersenne_twister_engine<unsigned long, 64ul, 312ul, 156ul, 31ul, 13043109905998158313ul, 29ul, 6148914691236517205ul, 17ul, 8202884508482404352ul, 37ul, 18444473444759240704ul, 43ul, 6364136223846793005ul>::operator()()+0x3386 ***",
+        "2026-12-07T02:02:14Z [1,807ms] [Fatal] [carb.crashreporter-breakpad.plugin] 006: libomni.platforminfo.plugin.so!std::mersenne_twister_engine<unsigned long, 64ul, 312ul, 156ul, 31ul, 13043109905998158313ul, 29ul, 6148914691236517205ul, 17ul, 8202884508482404352ul, 37ul, 18444473444759240704ul, 43ul, 6364136223846793005ul>::operator()()+0x36c5 ***",
+        "2026-12-07T02:02:15Z [1,810ms] [Fatal] [carb.crashreporter-breakpad.plugin] 007: libomni.platforminfo.plugin.so!std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::operator[](std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&)+0x46ad ***",
+        "2026-12-07T02:02:15Z [1,812ms] [Fatal] [carb.crashreporter-breakpad.plugin] 008: libcarb.so!omniCoreStart+0x526e1 ***",
+        "2026-12-07T02:02:15Z [1,814ms] [Fatal] [carb.crashreporter-breakpad.plugin] 009: libcarb.so!omniCoreStart+0x5a95a ***",
+        "2026-12-07T02:02:15Z [1,817ms] [Fatal] [carb.crashreporter-breakpad.plugin] 010: libomni.kit.telemetry.plugin.so!std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_assertion()+0x45a5 ***",
+        "2026-12-07T02:02:15Z [1,819ms] [Fatal] [carb.crashreporter-breakpad.plugin] 011: libomni.kit.telemetry.plugin.so!std::bad_optional_access::~bad_optional_access()+0x1573 ***",
+        "2026-12-07T02:02:15Z [1,822ms] [Fatal] [carb.crashreporter-breakpad.plugin] 012: libcarb.tasking.plugin.so!std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long)+0x6ed7 ***",
+        "2026-12-07T02:02:15Z [1,824ms] [Fatal] [carb.crashreporter-breakpad.plugin] 013: libcarb.tasking.plugin.so!void std::vector<int, std::allocator<int> >::_M_realloc_insert<int const&>(__gnu_cxx::__normal_iterator<int*, std::vector<int, std::allocator<int> > >, int const&)+0x1072c ***",
+        "2026-12-07T02:02:15Z [1,826ms] [Fatal] [carb.crashreporter-breakpad.plugin] 014: libcarb.tasking.plugin.so!void std::vector<int, std::allocator<int> >::_M_realloc_insert<int const&>(__gnu_cxx::__normal_iterator<int*, std::vector<int, std::allocator<int> > >, int const&)+0x1074f ***",
+        "2026-12-07T02:02:15Z [1,829ms] [Fatal] [carb.crashreporter-breakpad.plugin] 015: libcarb.tasking.plugin.so!make_fcontext+0x39 ***",
+        "2026-12-07T02:02:15Z [1,830ms] [Fatal] [carb.crashreporter-breakpad.plugin] [crash] NOTE: *** indicates a low-confidence frame, such as when symbols cannot be found"
+      ],
+      "conclusion": "FAIL — native SIGSEGV before any PROBE_RESULT; see XOpenDisplay/[Fatal] lines."
+    },
+    {
+      "test_name": "rtx_noshadow",
+      "description": "RTX with shadows/reflections disabled and driver gate off",
+      "status": "FAIL",
+      "command": "timeout --kill-after=15 300 /home/student4/IsaacLab/env_isaaclab/bin/python /home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py --case rtx_noshadow --out-dir /home/student4/results/m3_13_vla_closed_loop/vision",
+      "exit_code": 1,
+      "timed_out": false,
+      "duration_s": 5.679,
+      "log": "/home/student4/results/m3_13_vla_closed_loop/vision/logs/rtx_noshadow.log",
+      "error": "ValueError('Invalid object in Py_Graph in getWrappedGraphFromNode')",
+      "pixel_stats": null,
+      "frames": [],
+      "png": null,
+      "image_structure": null,
+      "key_log_lines": [
+        "PROBE_LAUNCHER {\"extra\": {\"headless\": true, \"enable_cameras\": false, \"/rtx/shadows/enabled\": false, \"/rtx/reflections/enabled\": false, \"/rtx/verifyDriverVersion/enabled\": false}, \"env\": {}}",
+        "2026-12-07T02:02:08Z [1,464ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:02:08Z [1,466ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:02:08Z [1,468ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "| Driver Version: 0.00          | Graphics API: Vulkan",
+        "2026-12-07T02:02:09Z [2,436ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "- Your GPUs do not support RayTracing: DXR or Vulkan ray_tracing, or hardware is excluded due to performance.",
+        "- The driver cannot enumerate any GPU: driver, display, TCC mode or a docker issue. For Vulkan, test it with Vulkaninfo tool from Vulkan SDK, instead of nvidia-smi.",
+        "2026-12-07T02:02:09Z [2,466ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:02:09Z [2,469ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:02:09Z [2,471ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:02:10Z [3,362ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "2026-12-07T02:02:10Z [3,363ms] [Error] [omni.gpu_foundation_factory.plugin] Failed to create any GPU devices, including an attempt with compatibility mode.",
+        "2026-12-07T02:02:10Z [3,465ms] [Error] [omni.kit.renderer.plugin] GPU Foundation is not initialized!",
+        "[INFO]: Using renderer: IsaacRtxRenderer",
+        "PROBE_ERROR {\"error\": \"ValueError('Invalid object in Py_Graph in getWrappedGraphFromNode')\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 303, in run_isaaclab_camera\\n    sim.reset()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py\\\", line 698, in reset\\n    self.physics_manager.reset(soft)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/physics/physx_manager.py\\\", line 487, in reset\\n    cls.raise_callback_exception_if_any()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/physics/physx_manager.py\\\", line 640, in raise_callback_exception_if_any\\n    raise exc\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/physics/physics_manager.py\\\", line 553, in safe_callback_invoke\\n    fn(*args)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/sensor_base.py\\\", line 305, in _invoke\\n    getattr(obj_ref, callback_name)(event)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/sensor_base.py\\\", line 344, in _initialize_callback\\n    self._initialize_impl()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/camera/camera.py\\\", line 574, in _initialize_impl\\n    self._render_data = self._renderer.create_render_data(render_spec)\\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/renderers/isaac_rtx_renderer.py\\\", line 423, in create_render_data\\n    annotator.attach([rp.path])\\n  File \\\"/home/student4/IsaacLab/env_isaaclab/lib/python3.12/site-packages/isaacsim/extscache/omni.replicator.core-1.13.25+110.1.1.lx64.r.cp312/omni/replicator/core/scripts/annotators.py\\",
+        "PROBE_RESULT {\"case\": \"rtx_noshadow\", \"kind\": \"isaaclab_camera\", \"frames\": [], \"ok\": false, \"error\": \"ValueError('Invalid object in Py_Graph in getWrappedGraphFromNode')\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 303, in run_isaaclab_camera\\n    sim.reset()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py\\\", line 698, in reset\\n    self.physics_manager.reset(soft)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/physics/physx_manager.py\\\", line 487, in reset\\n    cls.raise_callback_exception_if_any()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/physics/physx_manager.py\\\", line 640, in raise_callback_exception_if_any\\n    raise exc\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/physics/physics_manager.py\\\", line 553, in safe_callback_invoke\\n    fn(*args)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/sensor_base.py\\\", line 305, in _invoke\\n    getattr(obj_ref, callback_name)(event)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/sensor_base.py\\\", line 344, in _initialize_callback\\n    self._initialize_impl()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/camera/camera.py\\\", line 574, in _initialize_impl\\n    self._render_data = self._renderer.create_render_data(render_spec)\\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/renderers/isaac_rtx_renderer.py\\\", line 423, in create_render_data\\n    annotator.attach([rp.path])\\n  File \\\"/home/student4/IsaacLab/env_isaaclab/lib/python3.12/site-packages/isaacsim/extscache/omni.replicato",
+        "PROBE_END {\"status\": \"FAIL\", \"elapsed_s\": 5.339}"
+      ],
+      "conclusion": "FAIL — ValueError('Invalid object in Py_Graph in getWrappedGraphFromNode')"
+    },
+    {
+      "test_name": "rtx_path",
+      "description": "RTX PathTracing mode (explicit)",
+      "status": "FAIL",
+      "command": "timeout --kill-after=15 300 /home/student4/IsaacLab/env_isaaclab/bin/python /home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py --case rtx_path --out-dir /home/student4/results/m3_13_vla_closed_loop/vision",
+      "exit_code": 1,
+      "timed_out": false,
+      "duration_s": 7.692,
+      "log": "/home/student4/results/m3_13_vla_closed_loop/vision/logs/rtx_path.log",
+      "error": "AcceleratorError(\"CUDA error: an illegal memory access was encountered\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\n\")",
+      "pixel_stats": null,
+      "frames": [],
+      "png": null,
+      "image_structure": null,
+      "key_log_lines": [
+        "PROBE_LAUNCHER {\"extra\": {\"headless\": true, \"enable_cameras\": true, \"/rtx/rendermode\": \"PathTracing\"}, \"env\": {}}",
+        "2026-12-07T02:11:23Z [417ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:11:23Z [419ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:11:23Z [420ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "| Driver Version: 0.00          | Graphics API: Vulkan",
+        "2026-12-07T02:11:23Z [1,070ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "- Your GPUs do not support RayTracing: DXR or Vulkan ray_tracing, or hardware is excluded due to performance.",
+        "- The driver cannot enumerate any GPU: driver, display, TCC mode or a docker issue. For Vulkan, test it with Vulkaninfo tool from Vulkan SDK, instead of nvidia-smi.",
+        "2026-12-07T02:11:23Z [1,096ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:11:23Z [1,098ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:11:23Z [1,099ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:11:24Z [1,686ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "2026-12-07T02:11:24Z [1,686ms] [Error] [omni.gpu_foundation_factory.plugin] Failed to create any GPU devices, including an attempt with compatibility mode.",
+        "2026-12-07T02:11:24Z [1,997ms] [Error] [omni.kit.renderer.plugin] GPU Foundation is not initialized!",
+        "[INFO]: Using renderer: IsaacRtxRenderer",
+        "PROBE_RESET {\"ok\": true, \"renderer\": \"IsaacRtxRendererCfg\"}",
+        "PROBE_ERROR {\"error\": \"AcceleratorError(\\\"CUDA error: an illegal memory access was encountered\\\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\\\n\\\")\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 335, in run_isaaclab_camera\\n    a = read_camera(cam)\\n        ^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 260, in read_camera\\n    return as_rgb_array(out[\\\"rgb\\\"])\\n           ^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 94, in as_rgb_array\\n    value = value.cpu()\\n            ^^^^^^^^^^^\\ntorch.AcceleratorError: CUDA error: an illegal memory access was encountered\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\n\\n\"}",
+        "PROBE_RESULT {\"case\": \"rtx_path\", \"kind\": \"isaaclab_camera\", \"frames\": [], \"ok\": false, \"error\": \"AcceleratorError(\\\"CUDA error: an illegal memory access was encountered\\\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\\\n\\\")\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 335, in run_isaaclab_camera\\n    a = read_camera(cam)\\n        ^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 260, in read_camera\\n    return as_rgb_array(out[\\\"rgb\\\"])\\n           ^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 94, in as_rgb_array\\n    value = value.cpu()\\n            ^^^^^^^^^^^\\ntorch.AcceleratorError: CUDA error: an illegal memory access was encountered\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\n\\n\", \"elapsed_s\": 7.349, \"pixel_stats\": null, \"all_frames_content_ok\": false, \"status\": \"FAIL\"}",
+        "PROBE_END {\"status\": \"FAIL\", \"elapsed_s\": 7.349}"
+      ],
+      "conclusion": "FAIL — RTX never created a usable render device; reading cam.data.output['rgb'] surfaced the sticky cudaErrorIllegalAddress."
+    },
+    {
+      "test_name": "rtx_rtl",
+      "description": "RTX RayTracedLighting mode (explicit)",
+      "status": "FAIL",
+      "command": "timeout --kill-after=15 300 /home/student4/IsaacLab/env_isaaclab/bin/python /home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py --case rtx_rtl --out-dir /home/student4/results/m3_13_vla_closed_loop/vision",
+      "exit_code": 1,
+      "timed_out": false,
+      "duration_s": 5.783,
+      "log": "/home/student4/results/m3_13_vla_closed_loop/vision/logs/rtx_rtl.log",
+      "error": "ValueError('Invalid object in Py_Graph in getWrappedGraphFromNode')",
+      "pixel_stats": null,
+      "frames": [],
+      "png": null,
+      "image_structure": null,
+      "key_log_lines": [
+        "PROBE_LAUNCHER {\"extra\": {\"headless\": true, \"enable_cameras\": false, \"/rtx/rendermode\": \"RayTracedLighting\", \"/rtx/directLighting/sampledLighting/enabled\": false}, \"env\": {}}",
+        "2026-12-07T01:59:04Z [1,442ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T01:59:04Z [1,445ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T01:59:04Z [1,447ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "| Driver Version: 0.00          | Graphics API: Vulkan",
+        "2026-12-07T01:59:05Z [2,400ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "- Your GPUs do not support RayTracing: DXR or Vulkan ray_tracing, or hardware is excluded due to performance.",
+        "- The driver cannot enumerate any GPU: driver, display, TCC mode or a docker issue. For Vulkan, test it with Vulkaninfo tool from Vulkan SDK, instead of nvidia-smi.",
+        "2026-12-07T01:59:05Z [2,429ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T01:59:05Z [2,432ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T01:59:05Z [2,434ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T01:59:06Z [3,315ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "2026-12-07T01:59:06Z [3,316ms] [Error] [omni.gpu_foundation_factory.plugin] Failed to create any GPU devices, including an attempt with compatibility mode.",
+        "2026-12-07T01:59:06Z [3,417ms] [Error] [omni.kit.renderer.plugin] GPU Foundation is not initialized!",
+        "[INFO]: Using renderer: IsaacRtxRenderer",
+        "PROBE_ERROR {\"error\": \"ValueError('Invalid object in Py_Graph in getWrappedGraphFromNode')\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 303, in run_isaaclab_camera\\n    sim.reset()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py\\\", line 698, in reset\\n    self.physics_manager.reset(soft)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/physics/physx_manager.py\\\", line 487, in reset\\n    cls.raise_callback_exception_if_any()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/physics/physx_manager.py\\\", line 640, in raise_callback_exception_if_any\\n    raise exc\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/physics/physics_manager.py\\\", line 553, in safe_callback_invoke\\n    fn(*args)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/sensor_base.py\\\", line 305, in _invoke\\n    getattr(obj_ref, callback_name)(event)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/sensor_base.py\\\", line 344, in _initialize_callback\\n    self._initialize_impl()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/camera/camera.py\\\", line 574, in _initialize_impl\\n    self._render_data = self._renderer.create_render_data(render_spec)\\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/renderers/isaac_rtx_renderer.py\\\", line 423, in create_render_data\\n    annotator.attach([rp.path])\\n  File \\\"/home/student4/IsaacLab/env_isaaclab/lib/python3.12/site-packages/isaacsim/extscache/omni.replicator.core-1.13.25+110.1.1.lx64.r.cp312/omni/replicator/core/scripts/annotators.py\\",
+        "PROBE_RESULT {\"case\": \"rtx_rtl\", \"kind\": \"isaaclab_camera\", \"frames\": [], \"ok\": false, \"error\": \"ValueError('Invalid object in Py_Graph in getWrappedGraphFromNode')\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 303, in run_isaaclab_camera\\n    sim.reset()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py\\\", line 698, in reset\\n    self.physics_manager.reset(soft)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/physics/physx_manager.py\\\", line 487, in reset\\n    cls.raise_callback_exception_if_any()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/physics/physx_manager.py\\\", line 640, in raise_callback_exception_if_any\\n    raise exc\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/physics/physics_manager.py\\\", line 553, in safe_callback_invoke\\n    fn(*args)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/sensor_base.py\\\", line 305, in _invoke\\n    getattr(obj_ref, callback_name)(event)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/sensor_base.py\\\", line 344, in _initialize_callback\\n    self._initialize_impl()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/camera/camera.py\\\", line 574, in _initialize_impl\\n    self._render_data = self._renderer.create_render_data(render_spec)\\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/renderers/isaac_rtx_renderer.py\\\", line 423, in create_render_data\\n    annotator.attach([rp.path])\\n  File \\\"/home/student4/IsaacLab/env_isaaclab/lib/python3.12/site-packages/isaacsim/extscache/omni.replicator.cor",
+        "PROBE_END {\"status\": \"FAIL\", \"elapsed_s\": 5.402}"
+      ],
+      "conclusion": "FAIL — ValueError('Invalid object in Py_Graph in getWrappedGraphFromNode')"
+    },
+    {
+      "test_name": "rtx_software_gl",
+      "description": "Try OpenGL/llvmpipe backend by disabling app Vulkan",
+      "status": "FAIL",
+      "command": "timeout --kill-after=15 300 /home/student4/IsaacLab/env_isaaclab/bin/python /home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py --case rtx_software_gl --out-dir /home/student4/results/m3_13_vla_closed_loop/vision",
+      "exit_code": 1,
+      "timed_out": false,
+      "duration_s": 7.68,
+      "log": "/home/student4/results/m3_13_vla_closed_loop/vision/logs/rtx_software_gl.log",
+      "error": "AcceleratorError(\"CUDA error: an illegal memory access was encountered\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\n\")",
+      "pixel_stats": null,
+      "frames": [],
+      "png": null,
+      "image_structure": null,
+      "key_log_lines": [
+        "PROBE_BEGIN {\"case\": \"rtx_software_gl\", \"pid\": 3351030, \"time\": 1796608818.618556, \"env\": {\"OMNI_KIT_ACCEPT_EULA\": \"YES\", \"CUDA_DEVICE_ORDER\": \"PCI_BUS_ID\", \"PYTHONUNBUFFERED\": \"1\", \"LIBGL_ALWAYS_SOFTWARE\": \"1\", \"LP_NUM_THREADS\": \"4\", \"GALLIUM_DRIVER\": \"llvmpipe\", \"__GLX_VENDOR_LIBRARY_NAME\": \"mesa\"}, \"case_cfg\": {\"kind\": \"isaaclab_camera\", \"camera_cfg\": \"camera\", \"renderer\": \"rtx\", \"width\": 224, \"height\": 224, \"update_period\": 0.0, \"data_types\": [\"rgb\"], \"frames\": 1, \"env\": {\"LIBGL_ALWAYS_SOFTWARE\": \"1\", \"LP_NUM_THREADS\": \"4\", \"GALLIUM_DRIVER\": \"llvmpipe\", \"__GLX_VENDOR_LIBRARY_NAME\": \"mesa\"}, \"settings\": {\"/app/vulkan\": false, \"/rtx/verifyDriverVersion/enabled\": false}, \"description\": \"Try OpenGL/llvmpipe backend by disabling app Vulkan\", \"name\": \"rtx_software_gl\"}}",
+        "PROBE_LAUNCHER {\"extra\": {\"headless\": true, \"enable_cameras\": true, \"/app/vulkan\": false, \"/rtx/verifyDriverVersion/enabled\": false}, \"env\": {\"LIBGL_ALWAYS_SOFTWARE\": \"1\", \"LP_NUM_THREADS\": \"4\", \"GALLIUM_DRIVER\": \"llvmpipe\", \"__GLX_VENDOR_LIBRARY_NAME\": \"mesa\"}}",
+        "2026-12-07T02:00:20Z [429ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:00:20Z [431ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:00:20Z [432ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "| Driver Version: 0.00          | Graphics API: Vulkan",
+        "2026-12-07T02:00:20Z [1,083ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "- Your GPUs do not support RayTracing: DXR or Vulkan ray_tracing, or hardware is excluded due to performance.",
+        "- The driver cannot enumerate any GPU: driver, display, TCC mode or a docker issue. For Vulkan, test it with Vulkaninfo tool from Vulkan SDK, instead of nvidia-smi.",
+        "2026-12-07T02:00:20Z [1,106ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:00:20Z [1,108ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:00:20Z [1,109ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:00:21Z [1,684ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "2026-12-07T02:00:21Z [1,685ms] [Error] [omni.gpu_foundation_factory.plugin] Failed to create any GPU devices, including an attempt with compatibility mode.",
+        "2026-12-07T02:00:21Z [1,994ms] [Error] [omni.kit.renderer.plugin] GPU Foundation is not initialized!",
+        "[INFO]: Using renderer: IsaacRtxRenderer",
+        "PROBE_RESET {\"ok\": true, \"renderer\": \"IsaacRtxRendererCfg\"}",
+        "PROBE_ERROR {\"error\": \"AcceleratorError(\\\"CUDA error: an illegal memory access was encountered\\\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\\\n\\\")\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 319, in run_isaaclab_camera\\n    a = read_camera(cam)\\n        ^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 244, in read_camera\\n    return as_rgb_array(out[\\\"rgb\\\"])\\n           ^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 94, in as_rgb_array\\n    value = value.cpu()\\n            ^^^^^^^^^^^\\ntorch.AcceleratorError: CUDA error: an illegal memory access was encountered\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\n\\n\"}",
+        "PROBE_RESULT {\"case\": \"rtx_software_gl\", \"kind\": \"isaaclab_camera\", \"frames\": [], \"ok\": false, \"error\": \"AcceleratorError(\\\"CUDA error: an illegal memory access was encountered\\\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\\\n\\\")\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 319, in run_isaaclab_camera\\n    a = read_camera(cam)\\n        ^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 244, in read_camera\\n    return as_rgb_array(out[\\\"rgb\\\"])\\n           ^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 94, in as_rgb_array\\n    value = value.cpu()\\n            ^^^^^^^^^^^\\ntorch.AcceleratorError: CUDA error: an illegal memory access was encountered\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\n\\n\", \"elapsed_s\": 7.312, \"pixel_stats\": null, \"all_frames_content_ok\": false, \"status\": \"FAIL\"}",
+        "PROBE_END {\"status\": \"FAIL\", \"elapsed_s\": 7.312}"
+      ],
+      "conclusion": "FAIL — RTX never created a usable render device; reading cam.data.output['rgb'] surfaced the sticky cudaErrorIllegalAddress."
+    },
+    {
+      "test_name": "rtx_software_vulkan",
+      "description": "Force Mesa lavapipe (software Vulkan) + llvmpipe; expected unsupported",
+      "status": "FAIL",
+      "command": "timeout --kill-after=15 300 /home/student4/IsaacLab/env_isaaclab/bin/python /home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py --case rtx_software_vulkan --out-dir /home/student4/results/m3_13_vla_closed_loop/vision",
+      "exit_code": 1,
+      "timed_out": false,
+      "duration_s": 6.736,
+      "log": "/home/student4/results/m3_13_vla_closed_loop/vision/logs/rtx_software_vulkan.log",
+      "error": "AcceleratorError(\"CUDA error: an illegal memory access was encountered\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\n\")",
+      "pixel_stats": null,
+      "frames": [],
+      "png": null,
+      "image_structure": null,
+      "key_log_lines": [
+        "PROBE_BEGIN {\"case\": \"rtx_software_vulkan\", \"pid\": 3350540, \"time\": 1796608778.8888533, \"env\": {\"OMNI_KIT_ACCEPT_EULA\": \"YES\", \"CUDA_DEVICE_ORDER\": \"PCI_BUS_ID\", \"PYTHONUNBUFFERED\": \"1\", \"VK_ICD_FILENAMES\": \"/usr/share/vulkan/icd.d/lvp_icd.x86_64.json\", \"VK_LOADER_DEBUG\": \"error,warn\", \"LIBGL_ALWAYS_SOFTWARE\": \"1\", \"LP_NUM_THREADS\": \"4\", \"GALLIUM_DRIVER\": \"llvmpipe\"}, \"case_cfg\": {\"kind\": \"isaaclab_camera\", \"camera_cfg\": \"camera\", \"renderer\": \"rtx\", \"width\": 224, \"height\": 224, \"update_period\": 0.0, \"data_types\": [\"rgb\"], \"frames\": 1, \"env\": {\"VK_ICD_FILENAMES\": \"/usr/share/vulkan/icd.d/lvp_icd.x86_64.json\", \"VK_LOADER_DEBUG\": \"error,warn\", \"LIBGL_ALWAYS_SOFTWARE\": \"1\", \"LP_NUM_THREADS\": \"4\", \"GALLIUM_DRIVER\": \"llvmpipe\"}, \"settings\": {\"/rtx/verifyDriverVersion/enabled\": false}, \"description\": \"Force Mesa lavapipe (software Vulkan) + llvmpipe; expected unsupported\", \"name\": \"rtx_software_vulkan\"}}",
+        "PROBE_LAUNCHER {\"extra\": {\"headless\": true, \"enable_cameras\": true, \"/rtx/verifyDriverVersion/enabled\": false}, \"env\": {\"VK_ICD_FILENAMES\": \"/usr/share/vulkan/icd.d/lvp_icd.x86_64.json\", \"VK_LOADER_DEBUG\": \"error,warn\", \"LIBGL_ALWAYS_SOFTWARE\": \"1\", \"LP_NUM_THREADS\": \"4\", \"GALLIUM_DRIVER\": \"llvmpipe\"}}",
+        "2026-12-07T01:59:40Z [432ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T01:59:40Z [434ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T01:59:40Z [435ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "[Vulkan Loader] WARNING | LAYER: env var 'VK_INSTANCE_LAYERS' defined and adding layers \"\"",
+        "| Driver Version: 0.00          | Graphics API: Vulkan",
+        "2026-12-07T01:59:40Z [447ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "- Your GPUs do not support RayTracing: DXR or Vulkan ray_tracing, or hardware is excluded due to performance.",
+        "- The driver cannot enumerate any GPU: driver, display, TCC mode or a docker issue. For Vulkan, test it with Vulkaninfo tool from Vulkan SDK, instead of nvidia-smi.",
+        "2026-12-07T01:59:40Z [470ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T01:59:40Z [473ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T01:59:40Z [474ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T01:59:40Z [494ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "2026-12-07T01:59:40Z [495ms] [Error] [omni.gpu_foundation_factory.plugin] Failed to create any GPU devices, including an attempt with compatibility mode.",
+        "2026-12-07T01:59:40Z [827ms] [Error] [omni.kit.renderer.plugin] GPU Foundation is not initialized!",
+        "[INFO]: Using renderer: IsaacRtxRenderer",
+        "PROBE_RESET {\"ok\": true, \"renderer\": \"IsaacRtxRendererCfg\"}",
+        "PROBE_ERROR {\"error\": \"AcceleratorError(\\\"CUDA error: an illegal memory access was encountered\\\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\\\n\\\")\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 319, in run_isaaclab_camera\\n    a = read_camera(cam)\\n        ^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 244, in read_camera\\n    return as_rgb_array(out[\\\"rgb\\\"])\\n           ^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 94, in as_rgb_array\\n    value = value.cpu()\\n            ^^^^^^^^^^^\\ntorch.AcceleratorError: CUDA error: an illegal memory access was encountered\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\n\\n\"}",
+        "PROBE_RESULT {\"case\": \"rtx_software_vulkan\", \"kind\": \"isaaclab_camera\", \"frames\": [], \"ok\": false, \"error\": \"AcceleratorError(\\\"CUDA error: an illegal memory access was encountered\\\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\\\n\\\")\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 319, in run_isaaclab_camera\\n    a = read_camera(cam)\\n        ^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 244, in read_camera\\n    return as_rgb_array(out[\\\"rgb\\\"])\\n           ^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 94, in as_rgb_array\\n    value = value.cpu()\\n            ^^^^^^^^^^^\\ntorch.AcceleratorError: CUDA error: an illegal memory access was encountered\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\n\\n\", \"elapsed_s\": 6.34, \"pixel_stats\": null, \"all_frames_content_ok\": false, \"status\": \"FAIL\"}",
+        "PROBE_END {\"status\": \"FAIL\", \"elapsed_s\": 6.34}"
+      ],
+      "conclusion": "FAIL — RTX never created a usable render device; reading cam.data.output['rgb'] surfaced the sticky cudaErrorIllegalAddress."
+    },
+    {
+      "test_name": "rtx_tiled_camera",
+      "description": "TiledCameraCfg (deprecated wrapper), default RTX renderer, rgb only",
+      "status": "FAIL",
+      "command": "timeout --kill-after=15 300 /home/student4/IsaacLab/env_isaaclab/bin/python /home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py --case rtx_tiled_camera --out-dir /home/student4/results/m3_13_vla_closed_loop/vision",
+      "exit_code": 1,
+      "timed_out": false,
+      "duration_s": 7.486,
+      "log": "/home/student4/results/m3_13_vla_closed_loop/vision/logs/rtx_tiled_camera.log",
+      "error": "AcceleratorError(\"CUDA error: an illegal memory access was encountered\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\n\")",
+      "pixel_stats": null,
+      "frames": [],
+      "png": null,
+      "image_structure": null,
+      "key_log_lines": [
+        "PROBE_LAUNCHER {\"extra\": {\"headless\": true, \"enable_cameras\": true}, \"env\": {}}",
+        "2026-12-07T01:51:51Z [407ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T01:51:51Z [409ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T01:51:51Z [410ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "| Driver Version: 0.00          | Graphics API: Vulkan",
+        "2026-12-07T01:51:51Z [1,036ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "- Your GPUs do not support RayTracing: DXR or Vulkan ray_tracing, or hardware is excluded due to performance.",
+        "- The driver cannot enumerate any GPU: driver, display, TCC mode or a docker issue. For Vulkan, test it with Vulkaninfo tool from Vulkan SDK, instead of nvidia-smi.",
+        "2026-12-07T01:51:51Z [1,060ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T01:51:51Z [1,062ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T01:51:51Z [1,063ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T01:51:52Z [1,639ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "2026-12-07T01:51:52Z [1,639ms] [Error] [omni.gpu_foundation_factory.plugin] Failed to create any GPU devices, including an attempt with compatibility mode.",
+        "2026-12-07T01:51:52Z [1,944ms] [Error] [omni.kit.renderer.plugin] GPU Foundation is not initialized!",
+        "[INFO]: Using renderer: IsaacRtxRenderer",
+        "PROBE_RESET {\"ok\": true, \"renderer\": \"IsaacRtxRendererCfg\"}",
+        "PROBE_ERROR {\"error\": \"AcceleratorError(\\\"CUDA error: an illegal memory access was encountered\\\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\\\n\\\")\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 319, in run_isaaclab_camera\\n    a = read_camera(cam)\\n        ^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 244, in read_camera\\n    return as_rgb_array(out[\\\"rgb\\\"])\\n           ^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 94, in as_rgb_array\\n    value = value.cpu()\\n            ^^^^^^^^^^^\\ntorch.AcceleratorError: CUDA error: an illegal memory access was encountered\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\n\\n\"}",
+        "PROBE_RESULT {\"case\": \"rtx_tiled_camera\", \"kind\": \"isaaclab_camera\", \"frames\": [], \"ok\": false, \"error\": \"AcceleratorError(\\\"CUDA error: an illegal memory access was encountered\\\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\\\n\\\")\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 319, in run_isaaclab_camera\\n    a = read_camera(cam)\\n        ^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 244, in read_camera\\n    return as_rgb_array(out[\\\"rgb\\\"])\\n           ^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 94, in as_rgb_array\\n    value = value.cpu()\\n            ^^^^^^^^^^^\\ntorch.AcceleratorError: CUDA error: an illegal memory access was encountered\\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\n\\n\", \"elapsed_s\": 7.128, \"pixel_stats\": null, \"all_frames_content_ok\": false, \"status\": \"FAIL\"}",
+        "PROBE_END {\"status\": \"FAIL\", \"elapsed_s\": 7.128}"
+      ],
+      "conclusion": "FAIL — RTX never created a usable render device; reading cam.data.output['rgb'] surfaced the sticky cudaErrorIllegalAddress."
+    },
+    {
+      "test_name": "rtx_verifydrv_off",
+      "description": "Disable Kit driver-version gate and multi-GPU renderer",
+      "status": "FAIL",
+      "command": "timeout --kill-after=15 300 /home/student4/IsaacLab/env_isaaclab/bin/python /home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py --case rtx_verifydrv_off --out-dir /home/student4/results/m3_13_vla_closed_loop/vision",
+      "exit_code": 1,
+      "timed_out": false,
+      "duration_s": 5.787,
+      "log": "/home/student4/results/m3_13_vla_closed_loop/vision/logs/rtx_verifydrv_off.log",
+      "error": "ValueError('Invalid object in Py_Graph in getWrappedGraphFromNode')",
+      "pixel_stats": null,
+      "frames": [],
+      "png": null,
+      "image_structure": null,
+      "key_log_lines": [
+        "PROBE_LAUNCHER {\"extra\": {\"headless\": true, \"enable_cameras\": false, \"/rtx/verifyDriverVersion/enabled\": false, \"/renderer/multiGpu/autoEnable\": false, \"/renderer/multiGpu/enabled\": false}, \"env\": {}}",
+        "2026-12-07T02:02:03Z [1,447ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:02:03Z [1,450ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:02:03Z [1,452ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "| Driver Version: 0.00          | Graphics API: Vulkan",
+        "2026-12-07T02:02:04Z [2,437ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "- Your GPUs do not support RayTracing: DXR or Vulkan ray_tracing, or hardware is excluded due to performance.",
+        "- The driver cannot enumerate any GPU: driver, display, TCC mode or a docker issue. For Vulkan, test it with Vulkaninfo tool from Vulkan SDK, instead of nvidia-smi.",
+        "2026-12-07T02:02:04Z [2,467ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:02:04Z [2,470ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:02:04Z [2,473ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:02:05Z [3,370ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "2026-12-07T02:02:05Z [3,371ms] [Error] [omni.gpu_foundation_factory.plugin] Failed to create any GPU devices, including an attempt with compatibility mode.",
+        "2026-12-07T02:02:05Z [3,474ms] [Error] [omni.kit.renderer.plugin] GPU Foundation is not initialized!",
+        "[INFO]: Using renderer: IsaacRtxRenderer",
+        "PROBE_ERROR {\"error\": \"ValueError('Invalid object in Py_Graph in getWrappedGraphFromNode')\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 303, in run_isaaclab_camera\\n    sim.reset()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py\\\", line 698, in reset\\n    self.physics_manager.reset(soft)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/physics/physx_manager.py\\\", line 487, in reset\\n    cls.raise_callback_exception_if_any()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/physics/physx_manager.py\\\", line 640, in raise_callback_exception_if_any\\n    raise exc\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/physics/physics_manager.py\\\", line 553, in safe_callback_invoke\\n    fn(*args)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/sensor_base.py\\\", line 305, in _invoke\\n    getattr(obj_ref, callback_name)(event)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/sensor_base.py\\\", line 344, in _initialize_callback\\n    self._initialize_impl()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/camera/camera.py\\\", line 574, in _initialize_impl\\n    self._render_data = self._renderer.create_render_data(render_spec)\\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/renderers/isaac_rtx_renderer.py\\\", line 423, in create_render_data\\n    annotator.attach([rp.path])\\n  File \\\"/home/student4/IsaacLab/env_isaaclab/lib/python3.12/site-packages/isaacsim/extscache/omni.replicator.core-1.13.25+110.1.1.lx64.r.cp312/omni/replicator/core/scripts/annotators.py\\",
+        "PROBE_RESULT {\"case\": \"rtx_verifydrv_off\", \"kind\": \"isaaclab_camera\", \"frames\": [], \"ok\": false, \"error\": \"ValueError('Invalid object in Py_Graph in getWrappedGraphFromNode')\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 303, in run_isaaclab_camera\\n    sim.reset()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py\\\", line 698, in reset\\n    self.physics_manager.reset(soft)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/physics/physx_manager.py\\\", line 487, in reset\\n    cls.raise_callback_exception_if_any()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/physics/physx_manager.py\\\", line 640, in raise_callback_exception_if_any\\n    raise exc\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/physics/physics_manager.py\\\", line 553, in safe_callback_invoke\\n    fn(*args)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/sensor_base.py\\\", line 305, in _invoke\\n    getattr(obj_ref, callback_name)(event)\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/sensor_base.py\\\", line 344, in _initialize_callback\\n    self._initialize_impl()\\n  File \\\"/home/student4/IsaacLab/source/isaaclab/isaaclab/sensors/camera/camera.py\\\", line 574, in _initialize_impl\\n    self._render_data = self._renderer.create_render_data(render_spec)\\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/student4/IsaacLab/source/isaaclab_physx/isaaclab_physx/renderers/isaac_rtx_renderer.py\\\", line 423, in create_render_data\\n    annotator.attach([rp.path])\\n  File \\\"/home/student4/IsaacLab/env_isaaclab/lib/python3.12/site-packages/isaacsim/extscache/omni.repl",
+        "PROBE_END {\"status\": \"FAIL\", \"elapsed_s\": 5.411}"
+      ],
+      "conclusion": "FAIL — ValueError('Invalid object in Py_Graph in getWrappedGraphFromNode')"
+    },
+    {
+      "test_name": "viewport_capture",
+      "description": "Headless active viewport capture via omni.kit.viewport.utility",
+      "status": "BLOCKED",
+      "command": "timeout --kill-after=15 300 /home/student4/IsaacLab/env_isaaclab/bin/python /home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py --case viewport_capture --out-dir /home/student4/results/m3_13_vla_closed_loop/vision",
+      "exit_code": 1,
+      "timed_out": false,
+      "duration_s": 5.585,
+      "log": "/home/student4/results/m3_13_vla_closed_loop/vision/logs/viewport_capture.log",
+      "error": "RuntimeError('BLOCKED: get_active_viewport() is None in headless mode; no viewport render product exists')",
+      "pixel_stats": null,
+      "frames": [],
+      "png": null,
+      "image_structure": null,
+      "key_log_lines": [
+        "PROBE_LAUNCHER {\"extra\": {\"headless\": true, \"enable_cameras\": false}, \"env\": {}}",
+        "2026-12-07T02:05:34Z [528ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:05:34Z [531ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:05:34Z [533ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "| Driver Version: 0.00          | Graphics API: Vulkan",
+        "2026-12-07T02:05:35Z [1,480ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "- Your GPUs do not support RayTracing: DXR or Vulkan ray_tracing, or hardware is excluded due to performance.",
+        "- The driver cannot enumerate any GPU: driver, display, TCC mode or a docker issue. For Vulkan, test it with Vulkaninfo tool from Vulkan SDK, instead of nvidia-smi.",
+        "2026-12-07T02:05:35Z [1,507ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:05:35Z [1,510ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:05:35Z [1,512ms] [Error] [omni.rtx] Could not initialize NVML: return code 18 (NVML_ERROR_LIB_RM_VERSION_MISMATCH: RM detects a driver/library version mismatch.)",
+        "2026-12-07T02:05:36Z [2,381ms] [Error] [omni.rtx] No device could be created. Some known system issues:",
+        "2026-12-07T02:05:36Z [2,382ms] [Error] [omni.gpu_foundation_factory.plugin] Failed to create any GPU devices, including an attempt with compatibility mode.",
+        "2026-12-07T02:05:36Z [2,485ms] [Error] [omni.kit.renderer.plugin] GPU Foundation is not initialized!",
+        "PROBE_ERROR {\"error\": \"RuntimeError('BLOCKED: get_active_viewport() is None in headless mode; no viewport render product exists')\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 511, in run_viewport\\n    raise RuntimeError(\\\"BLOCKED: get_active_viewport() is None in headless mode; no viewport render product exists\\\")\\nRuntimeError: BLOCKED: get_active_viewport() is None in headless mode; no viewport render product exists\\n\"}",
+        "PROBE_RESULT {\"case\": \"viewport_capture\", \"kind\": \"viewport\", \"frames\": [], \"ok\": false, \"error\": \"RuntimeError('BLOCKED: get_active_viewport() is None in headless mode; no viewport render product exists')\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py\\\", line 511, in run_viewport\\n    raise RuntimeError(\\\"BLOCKED: get_active_viewport() is None in headless mode; no viewport render product exists\\\")\\nRuntimeError: BLOCKED: get_active_viewport() is None in headless mode; no viewport render product exists\\n\", \"elapsed_s\": 5.16, \"pixel_stats\": null, \"all_frames_content_ok\": false, \"status\": \"BLOCKED\"}",
+        "PROBE_END {\"status\": \"BLOCKED\", \"elapsed_s\": 5.16}"
+      ],
+      "conclusion": "BLOCKED — RuntimeError('BLOCKED: get_active_viewport() is None in headless mode; no viewport render product exists')"
+    }
+  ]
+}

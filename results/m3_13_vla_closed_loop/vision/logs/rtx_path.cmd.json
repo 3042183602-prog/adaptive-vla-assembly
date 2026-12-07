@@ -1,0 +1,24 @@
+{
+  "name": "rtx_path",
+  "index": 1,
+  "description": "RTX PathTracing mode (explicit)",
+  "command": [
+    "timeout",
+    "--kill-after=15",
+    "300",
+    "/home/student4/IsaacLab/env_isaaclab/bin/python",
+    "/home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py",
+    "--case",
+    "rtx_path",
+    "--out-dir",
+    "/home/student4/results/m3_13_vla_closed_loop/vision"
+  ],
+  "command_shell": "timeout --kill-after=15 300 /home/student4/IsaacLab/env_isaaclab/bin/python /home/student4/experiments/pi05_belief_adapt/m3_13/vision/vision_probe.py --case rtx_path --out-dir /home/student4/results/m3_13_vla_closed_loop/vision",
+  "env_overrides": {},
+  "settings": {
+    "/rtx/rendermode": "PathTracing"
+  },
+  "force_no_cameras": false,
+  "log": "/home/student4/results/m3_13_vla_closed_loop/vision/logs/rtx_path.log",
+  "started_at": "2026-12-07T02:11:21Z"
+}
