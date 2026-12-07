@@ -1,0 +1,169 @@
+{
+ "audit": "M4.0-R",
+ "generated_utc": "2026-12-07T09:12:00Z",
+ "host": "m361-lab",
+ "isaac_python": "/home/student4/IsaacLab/env_isaaclab/bin/python",
+ "repo_branch": "m4-sim-regression-audit",
+ "base_commit": "024f9fe",
+ "protected_objects_unchanged": [
+  "A1 checkpoint",
+  "pi0.5 server/player/decoder",
+  "Factory reward",
+  "Factory success criterion",
+  "physics parameters",
+  "peg/hole geometry",
+  "action scale"
+ ],
+ "runs": [
+  {
+   "id": "A_hist_3",
+   "script": "/home/student4/m3_1_eval.py",
+   "asset": "original factory hole",
+   "policy": "frozen PPO Factory.pth",
+   "seeds": "none (historical script)",
+   "episodes": 3,
+   "status": "PASS",
+   "result": "3/3",
+   "start": "2026-12-07T16:35:41+08:00",
+   "end": "2026-12-07T16:37:00+08:00"
+  },
+  {
+   "id": "A_hist_10",
+   "script": "/home/student4/m3_1_eval.py",
+   "asset": "original factory hole",
+   "policy": "frozen PPO Factory.pth",
+   "seeds": "none (historical script)",
+   "episodes": 10,
+   "status": "PASS",
+   "result": "10/10",
+   "start": "2026-12-07T16:37:00+08:00",
+   "end": "2026-12-07T16:42:30+08:00"
+  },
+  {
+   "id": "A_instr_original",
+   "script": "experiments/M4_0_R/03_historical_reproduction/repro_ppo_steps.py",
+   "asset": "original factory hole",
+   "policy": "frozen PPO Factory.pth",
+   "seeds": [
+    20270601
+   ],
+   "episodes": 1,
+   "status": "PASS",
+   "result": "1/1; max depth 24.9189 mm",
+   "start": "2026-12-07T16:43:00+08:00",
+   "end": "2026-12-07T16:44:00+08:00"
+  },
+  {
+   "id": "A_instr_L700",
+   "script": "experiments/M4_0_R/03_historical_reproduction/repro_ppo_steps.py",
+   "asset": "L700_S0",
+   "policy": "frozen PPO Factory.pth",
+   "seeds": [
+    20270601,
+    20270602,
+    20270603
+   ],
+   "episodes": 3,
+   "status": "PASS (executed)",
+   "result": "0/3; max depth 0.033-0.463 mm",
+   "start": "2026-12-07T16:44:00+08:00",
+   "end": "2026-12-07T16:46:00+08:00"
+  },
+  {
+   "id": "B_diag_original",
+   "script": "experiments/M4_0_R/06_contact_force_diagnosis/diagnostic_insert.py",
+   "asset": "original factory hole",
+   "policy": "Oracle diagnostic Cartesian controller (NOT pi0.5, NOT PPO)",
+   "seeds": [
+    20270601,
+    20270602,
+    20270603
+   ],
+   "episodes": 3,
+   "status": "PASS",
+   "result": "3/3; max depth 24.36-24.52 mm",
+   "start": "2026-12-07T17:02:00+08:00",
+   "end": "2026-12-07T17:04:00+08:00"
+  },
+  {
+   "id": "B_diag_L700",
+   "script": "experiments/M4_0_R/06_contact_force_diagnosis/diagnostic_insert.py",
+   "asset": "L700_S0",
+   "policy": "Oracle diagnostic Cartesian controller",
+   "seeds": [
+    20270601
+   ],
+   "episodes": 1,
+   "status": "FAIL (executed)",
+   "result": "0/1; hard stop 0.485 mm at lateral 0.018 mm",
+   "start": "2026-12-07T16:58:00+08:00",
+   "end": "2026-12-07T16:59:00+08:00"
+  },
+  {
+   "id": "C_pi05_original",
+   "script": "experiments/M4_0/01_action_bridge/run_closed_loop.py --native",
+   "asset": "original factory hole",
+   "policy": "pi0.5 A1 step 750 + ActionBridge",
+   "seeds": [
+    20270601,
+    20270602,
+    20270603
+   ],
+   "episodes": 3,
+   "status": "FAIL (executed)",
+   "result": "0/3",
+   "start": "2026-12-07T16:57:00+08:00",
+   "end": "2026-12-07T16:59:30+08:00"
+  },
+  {
+   "id": "D_pi05_stage0",
+   "script": "experiments/M4_0/01_action_bridge/run_closed_loop.py",
+   "asset": "Stage0 18 envs",
+   "policy": "pi0.5 A1 step 750 + ActionBridge",
+   "seeds": "20270601+100000*env_idx+ep",
+   "episodes": 28,
+   "status": "FAIL (existing data, verified)",
+   "result": "0/28",
+   "source": "results/M4_0/trackA/a3_baseline/"
+  },
+  {
+   "id": "G4_kinematics",
+   "script": "experiments/M4_0_R/04_kinematic_reachability/probe_kinematics.py",
+   "asset": "original factory hole",
+   "episodes": 1,
+   "status": "PASS",
+   "result": "J rank 6, cond 9.777, min joint margin 0.844 rad; get_jacobians BLOCKED"
+  },
+  {
+   "id": "G5_geometry",
+   "script": "experiments/pi05_belief_adapt/m3_13/geometry/audit_geometry.py",
+   "asset": "37 assets",
+   "episodes": 0,
+   "status": "PASS",
+   "result": "37 assets / 30 Stage0 measured from authored collision mesh"
+  },
+  {
+   "id": "G7_force",
+   "script": "experiments/M4_0_R/06_contact_force_diagnosis/extract_force_root_cause.py",
+   "asset": "L020_S2",
+   "episodes": 1,
+   "status": "PASS (root cause) / BLOCKED (contact primitive)",
+   "result": "109.7867 N off-bore contact; 993.6 mm demanded vs 17.36 mm actual"
+  },
+  {
+   "id": "G8_action_chain",
+   "script": "experiments/M4_0_R/07_action_chain_audit/action_chain_audit.py",
+   "asset": "A3 28 episodes",
+   "episodes": 28,
+   "status": "PASS (execution) / FAIL (tracking)",
+   "result": "4144 transitions; e_x clipped 26.25 mm; env clip 1635"
+  }
+ ],
+ "manifest_hashes": {
+  "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+  "a1_tree_sha256": "19edef338593a101935ee17a887b38d0aadce7a06b9599c445825a1a3763d82e",
+  "original_hole_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+  "original_peg_sha256": "b5040c8c639f3dc0731adfb6022c0d63383b7550354e413dc24e7417b600869d",
+  "l700_s0_sha256": "910da3416cf755b336bd8be978f253b53b5f65fd709fe1cd4adee98ab078850c"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "audit": "M4.0-R G1 historical artifact manifest",
+ "generated_utc": "2026-12-07T09:00:00Z",
+ "status": "PASS",
+ "repo": {
+  "path": "/srv/drone/Desktop/零次方/adaptive_vla_assembly",
+  "branch": "m4-sim-regression-audit",
+  "head_at_audit_start": "2deda09ef424d734bf369b73106869759612e064",
+  "base_commit": "024f9fe",
+  "note": "The historical eval ran 2026-11-28, before the first repo commit (abc0deff, 2026-11-29 11:52). The eval script lives outside git, so no contemporaneous git commit exists. This is recorded as evidence gap, not filled with a later commit."
+ },
+ "historical_run": {
+  "kind": "frozen rl_games PPO Factory PegInsert evaluation, original factory USD assets",
+  "checkpoint": "/home/student4/IsaacLab/logs/rl_games/Factory/2026-11-27_19-38-27/nn/Factory.pth",
+  "checkpoint_bytes": 212885999,
+  "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+  "checkpoint_mtime": "2026-11-28T05:25:00+08:00",
+  "run_json": "/home/student4/IsaacLab/logs/rl_games/Factory/2026-11-27_19-38-27/run.json",
+  "run_json_task": "IsaacContrib-Factory-PegInsert-Direct",
+  "eval_script": "/home/student4/m3_1_eval.py",
+  "eval_script_sha256": "8b1b183a34e02bf9e2e86985d7c2dace74d128ba16306e7659c65b78e09adc0d",
+  "ppo_cfg": "/home/student4/IsaacLab/source/isaaclab_tasks/isaaclab_tasks/contrib/factory/agents/rl_games_ppo_cfg.yaml",
+  "ppo_cfg_sha256": "0894322167dbfe3b5cdd799b21de188aad1e06a5349c0005dfffeb6a0c727498",
+  "episode_logs": [
+   {"path": "/home/student4/m3_1_eval2.log", "sha256": "ab6f966cc5559649063c30b432dcf68a0bcfe012d3f16d46514568986aa3625d", "bytes": 20542, "mtime": "2026-11-28T16:57:04+08:00"},
+   {"path": "/home/student4/eps.txt", "sha256": "81f1785ccc44688080776a2738de1e6c0e8ae8aee79a1713dc7bb811a69e4a3b", "bytes": 2705, "mtime": "2026-11-28T16:57:11+08:00"},
+   {"path": "/home/student4/m3_1_eval/evaluation_20.json", "sha256": "d04675201682863f731033cb8ac3a61b901cc8d22b6fe3f56d6f9498156acf5c", "bytes": 3482, "mtime": "2026-11-28T16:57:03+08:00"}
+  ],
+  "requested_episodes": [
+   {"episode_id": 1, "reward_sum": 389.9599, "steps": 149, "success": true},
+   {"episode_id": 2, "reward_sum": 377.3955, "steps": 149, "success": true},
+   {"episode_id": 3, "reward_sum": 393.9707, "steps": 149, "success": true}
+  ],
+  "full_20_episode_result": {"episodes": 20, "successes": 19, "success_rate": 0.95, "mean_reward": 368.587, "mean_steps": 149.0},
+  "episode_seed": "NOT EXPLICIT: m3_1_eval.py uses parse_env_cfg without cfg.seed; the historical run did not set a reproducible seed. Exact per-episode replay is therefore not promised; same-config distribution replay is.",
+  "assets": {
+   "hole": {"path": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd", "sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28", "bytes": 7508864},
+   "peg": {"path": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_peg_8mm.usd", "sha256": "b5040c8c639f3dc0731adfb6022c0d63383b7550354e413dc24e7417b600869d"}
+  },
+  "env_source": {
+   "factory_env_py_sha256": "481ec94629adb95afc7db541f306a5f805960ca623412ef150571eccd42f9c77",
+   "factory_tasks_cfg_py_sha256": "21e0627436194c3680ebde22a7cd1a2f216822d2a1b424f3318cc2ae633b4fb4"
+  }
+ },
+ "current_m4": {
+  "a1_checkpoint": "/home/student4/experiments/pi05_belief_adapt/checkpoints/pi05_belief_zerith/lora_a1_best",
+  "a1_restored_step": 750,
+  "a1_tree_sha256": "19edef338593a101935ee17a887b38d0aadce7a06b9599c445825a1a3763d82e",
+  "a1_norm_stats": "/home/student4/experiments/pi05_zerith_workspace/assets/pi05_belief_zerith/zerith_m3_11_0/norm_stats.json",
+  "pi05_entry": "experiments/pi05_belief_adapt/m3_13/pi05/pi05_server.py + run_closed_loop.py",
+  "factory_env": "IsaacContrib-Factory-PegInsert-Direct",
+  "stage0_registry": "/home/student4/results/stage0/registry/environments.json",
+  "a3_result": "results/M4_0/trackA/a3_baseline/aggregate_a3.json",
+  "a3_episodes": 28,
+  "a3_success": 0,
+  "a3_peak_force_n": 109.7867
+ },
+ "evidence_gaps": [
+  "No git commit exists for the 2026-11-28 eval; repo first commit is 2026-11-29.",
+  "No explicit seed in the historical eval; the 389.96/377.40/393.97 numbers are episode IDs 1/2/3 of one 20-episode run, not a seed-controlled replay.",
+  "Only aggregate/per-episode reward logs remain for that run; no per-step trajectory or raw wrench was recorded."
+ ]
+}

@@ -1,0 +1,84 @@
+{
+  "ckpt": "/home/student4/IsaacLab/logs/rl_games/Factory/2026-11-27_19-38-27/nn/Factory.pth",
+  "loaded": true,
+  "task": "IsaacContrib-Factory-PegInsert-Direct",
+  "probe": {
+    "shape": [
+      6
+    ],
+    "a0": [
+      -1.0,
+      0.30112266540527344,
+      -1.0,
+      0.4967758357524872,
+      0.33367136120796204,
+      -1.0
+    ]
+  },
+  "episodes": [
+    {
+      "episode": 0,
+      "steps": 149,
+      "reward": 390.928939,
+      "success_any_step": true,
+      "success_final_step": true,
+      "done": true,
+      "last_info": {
+        "logs_rew_kp_baseline": 0.1666664332151413,
+        "logs_rew_kp_coarse": 0.24994663894176483,
+        "logs_rew_kp_fine": 0.49914756417274475,
+        "logs_rew_action_penalty_ee": 1.6685374975204468,
+        "logs_rew_action_grad_penalty": 0.004877990577369928,
+        "logs_rew_curr_engaged": 1.0,
+        "logs_rew_curr_success": 1.0,
+        "success_times": 21.0
+      }
+    },
+    {
+      "episode": 1,
+      "steps": 149,
+      "reward": 381.135674,
+      "success_any_step": true,
+      "success_final_step": true,
+      "done": true,
+      "last_info": {
+        "logs_rew_kp_baseline": 0.16666501760482788,
+        "logs_rew_kp_coarse": 0.24963058531284332,
+        "logs_rew_kp_fine": 0.49414119124412537,
+        "logs_rew_action_penalty_ee": 1.8657962083816528,
+        "logs_rew_action_grad_penalty": 0.010093878954648972,
+        "logs_rew_curr_engaged": 1.0,
+        "logs_rew_curr_success": 1.0,
+        "success_times": 25.0
+      }
+    },
+    {
+      "episode": 2,
+      "steps": 149,
+      "reward": 374.165932,
+      "success_any_step": true,
+      "success_final_step": true,
+      "done": true,
+      "last_info": {
+        "logs_rew_kp_baseline": 0.1666654795408249,
+        "logs_rew_kp_coarse": 0.24973025918006897,
+        "logs_rew_kp_fine": 0.49571147561073303,
+        "logs_rew_action_penalty_ee": 1.8577868938446045,
+        "logs_rew_action_grad_penalty": 0.0031287341844290495,
+        "logs_rew_curr_engaged": 1.0,
+        "logs_rew_curr_success": 1.0,
+        "success_times": 28.0
+      }
+    }
+  ],
+  "success_definition": {
+    "any_step": "any environment step with logs_rew_curr_success > 0",
+    "final_step": "logs_rew_curr_success > 0 on the last step before done/timeout",
+    "caution": "official Metrics/success_rate is logged at episode reset; both values are reported"
+  },
+  "episodes_evaluated": 3,
+  "success_rate_any_step": 1.0,
+  "success_rate_final_step": 1.0,
+  "mean_reward": 382.076848,
+  "mean_steps": 149.0
+}

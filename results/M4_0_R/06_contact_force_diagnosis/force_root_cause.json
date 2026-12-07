@@ -1,0 +1,146 @@
+{
+ "source_episode": "/srv/drone/Desktop/\u96f6\u6b21\u65b9/adaptive_vla_assembly/results/M4_0/trackA/a3_baseline/L020_S2/a3_L020_S2_ep001.json",
+ "episode_summary": {
+  "environment_id": "L020_S2",
+  "episode_id": 1,
+  "seed": 20270602,
+  "steps_executed": 149,
+  "max_steps": 149,
+  "success": false,
+  "ever_in_contact": true,
+  "n_contact_steps": 32,
+  "max_contact_force_n": 109.7867,
+  "depth_mm_first": -54.1541,
+  "depth_mm_last": -56.5819,
+  "depth_mm_max": 51.0041,
+  "downstroke_mm": -2.4277999999999977,
+  "n_steps_depth_gt_25mm": 77,
+  "lateral_mm_first": 13.9979,
+  "lateral_mm_last": 22.0028,
+  "lateral_mm_min": 13.9979,
+  "tilt_deg_last": 0.0117,
+  "auto_reset_steps": 1,
+  "ema_contract_pairs": 147,
+  "ema_contract_pairs_exact": 147,
+  "ema_contract_max_abs": 0.0,
+  "clamp_hits_total": 0,
+  "warmup_seconds": 0.132,
+  "wall_seconds": 148.02
+ },
+ "first_contact": {
+  "k": 10,
+  "depth_mm": -32.6437,
+  "lateral_mm": 18.1517,
+  "tilt_deg": 0.0742,
+  "contact_force_n": 22.6729,
+  "contact_force": [
+   4.716028349088797e-12,
+   -1.8109201638250028e-11,
+   22.67294692993164
+  ],
+  "contact_force_axial_n": 22.6729,
+  "contact_force_radial_n": 0.0,
+  "reward": 0.3597649037837982
+ },
+ "peak": {
+  "k": 59,
+  "depth_mm": -15.28,
+  "lateral_mm": 45.2644,
+  "tilt_deg": 0.2567,
+  "contact_force_n": 109.7867,
+  "contact_force": [
+   -14.904790878295898,
+   104.44916534423828,
+   30.353694915771484
+  ],
+  "contact_force_axial_n": 30.3537,
+  "contact_force_radial_n": 105.5073,
+  "reward": 0.2869887351989746,
+  "raw_action": [
+   0.024185681715607643,
+   -0.9093081951141357,
+   -0.9948881268501282,
+   0.35062992572784424,
+   0.40415167808532715,
+   1.1616580486297607
+  ],
+  "ema_action": [
+   0.0055463542230427265,
+   -0.9652648568153381,
+   -0.9981945753097534,
+   -0.06034594029188156,
+   0.49605974555015564,
+   1.0220112800598145
+  ],
+  "final_action": [
+   0.024185681715607643,
+   -0.9093081951141357,
+   -0.9948881268501282,
+   0.35062992572784424,
+   0.40415167808532715,
+   1.1616580486297607
+  ],
+  "tip_pos": [
+   0.6522316932678223,
+   -0.012789176777005196,
+   0.11174862086772919
+  ],
+  "fixed_pos": [
+   0.6472696661949158,
+   0.03220245987176895,
+   0.07146863639354706
+  ],
+  "hole_axis": [
+   -8.609840451178962e-14,
+   6.191655619501098e-14,
+   0.9999999999989999
+  ],
+  "tip_axis": [
+   0.0037512262365893903,
+   0.0024511501872745913,
+   -0.9999899600308402
+  ]
+ },
+ "n_contact_steps": 32,
+ "post_contact_motion": {
+  "commanded_axial_mm": -993.562,
+  "actual_fingertip_axial_mm": -17.364,
+  "blocked_or_unrealised_request_mm": -976.198
+ },
+ "peak_step_motion": {
+  "fingertip_delta_mm": [
+   1.643836498260498,
+   -1.924305222928524,
+   -1.6812458634376526
+  ],
+  "joint_delta_rad": [
+   0.0027277767658233643,
+   0.004403412342071533,
+   -0.007530659437179565,
+   0.0031828880310058594,
+   0.001951366662979126,
+   0.002645254135131836,
+   -0.022949576377868652
+  ],
+  "joint_delta_norm_rad": 0.025122911282962828,
+  "joint_vel_rad_s": [
+   0.03984487056732178,
+   0.07138850539922714,
+   -0.1167469322681427,
+   0.035474956035614014,
+   0.025366568937897682,
+   0.05877456068992615,
+   -0.34226366877555847
+  ]
+ },
+ "diagnosis": {
+  "initial_penetration": "NO: first step force 0, peg starts ~44 mm above the mouth (fingertip frame), lateral ~14 mm",
+  "gravity_or_grasp_settling": "NOT the cause: held asset disable_gravity=True and force is 0 until step 10",
+  "geometry": "first contact at k=10 is a +z normal force 22.67 N with the fingertip 18.15 mm off-axis; the bore radius is 4.5 mm, so this is the top face, not the bore. At k=59 lateral is 45.26 mm, far outside the 4.5 mm bore and even outside the 20/28.3 mm block half-width, and the wrench is 105.51 N radial. The exact contact body is BLOCKED because A3 did not record contact points; what is certain is that this is an off-bore collision, not a bore-wall insertion force. The A3 asset is L020_S2: 24 um collision clearance, no 1 mm chamfer, while the visual mesh still shows 507 um.",
+  "control": "z action stays about -1 (20 mm/step target). From first contact to peak the controller requested 993.6 mm of axial motion; the fingertip actually moved 17.36 mm. The force is the Cartesian impedance pressing a rigid peg into the fixed asset/table while the target keeps demanding motion, not a unit/scale bug.",
+  "force_sensor": "force_matrix_w is a world-frame N wrench filtered to the hole prim; it is not double-counted and does not include gravity. The vector rotates from +z at first contact to mostly +y at peak, consistent with top-face then edge contact.",
+  "max_penetration": "BLOCKED for exact material penetration: A3 rows do not record held_pos or contact points. The measurable bound is 17.36 mm of actual fingertip axial travel after first contact, all at 18-45 mm lateral offset; it is NOT bore penetration.",
+  "not_deleted": true
+ },
+ "minimal_reproduction": "run run_closed_loop.py --env-ids L020_S2 --episodes 2 --seed 20270601 with held_pos and contact_pos_w logged; the 109.79 N episode is episode 1 (seed 20270602)."
+}

@@ -1,0 +1,673 @@
+{
+ "audit": "M4.0-R Simulation Regression Audit",
+ "generated_utc": "2026-12-07T09:10:00Z",
+ "branch": "m4-sim-regression-audit",
+ "base_commit": "024f9fe",
+ "head_at_start": "2deda09",
+ "gates": {
+  "G1": "PASS",
+  "G2": "PASS",
+  "G3": "PASS",
+  "G4": "PASS (reachability) / FAIL (roll-pitch authority)",
+  "G5": "FAIL",
+  "G6": "PASS (original) / FAIL (Stage0)",
+  "G7": "PASS (root cause) / BLOCKED (exact contact primitive)",
+  "G8": "PASS (execution) / FAIL (tracking+authority)",
+  "G9": "PASS (descriptive)",
+  "G10": "FAIL / BLOCKED"
+ },
+ "historical": {
+  "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+  "checkpoint_bytes": 212885999,
+  "original_20ep": {
+   "episodes": 20,
+   "successes": 19,
+   "success_rate": 0.95,
+   "mean_reward": 368.587,
+   "mean_steps": 149.0
+  },
+  "requested_episodes": {
+   "1": 389.9599,
+   "2": 377.3955,
+   "3": 393.9707,
+   "source": "/home/student4/eps.txt"
+  },
+  "repro_3ep": {
+   "success": "3/3",
+   "mean_reward": 382.076848
+  },
+  "repro_10ep": {
+   "success": "10/10",
+   "mean_reward": 383.093859
+  },
+  "seed": "historical script has no cfg.seed; exact per-episode replay not claimed"
+ },
+ "A_ppo_original": {
+  "success": "10/10",
+  "mean_reward": 383.093859,
+  "instrumented_1ep": {
+   "asset": "FACTORY_NATIVE",
+   "usd": "/tmp/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/IsaacLab/Factory/factory_hole_8mm.usd",
+   "clearance_um": 507.0,
+   "episode": 0,
+   "seed": 20270601,
+   "steps": 149,
+   "reward_sum": 386.492005,
+   "success_any_info": true,
+   "success_any_env": true,
+   "success_first_k": 22,
+   "max_depth_mm": 24.9189,
+   "lateral_at_max_depth_mm": 0.2472,
+   "min_lateral_mm": 0.2472,
+   "final_depth_mm": -19.7755,
+   "final_lateral_mm": 16.045,
+   "tilt_deg_last": 0.0584,
+   "max_force_n": 21.3932,
+   "max_force_axial_n": 21.3859,
+   "max_force_radial_n": 4.7642,
+   "n_contact_steps": 134,
+   "n_steps_depth_gt_25mm": 0,
+   "n_steps_lateral_lt_2_5mm": 141,
+   "max_blind_floor_penetration_mm": 0.0,
+   "wall_seconds": 34.87
+  }
+ },
+ "A_ppo_L700": {
+  "success": "0/3",
+  "episodes": [
+   {
+    "asset": "L700_S0",
+    "usd": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L700_S0.usd",
+    "clearance_um": 700.0,
+    "episode": 0,
+    "seed": 20270601,
+    "steps": 149,
+    "reward_sum": 61.782033,
+    "success_any_info": false,
+    "success_any_env": false,
+    "success_first_k": null,
+    "max_depth_mm": 0.4633,
+    "lateral_at_max_depth_mm": 0.3639,
+    "min_lateral_mm": 0.0508,
+    "final_depth_mm": -19.7751,
+    "final_lateral_mm": 16.047,
+    "tilt_deg_last": 0.0156,
+    "max_force_n": 20.0421,
+    "max_force_axial_n": 19.8513,
+    "max_force_radial_n": 2.7589,
+    "n_contact_steps": 129,
+    "n_steps_depth_gt_25mm": 0,
+    "n_steps_lateral_lt_2_5mm": 106,
+    "max_blind_floor_penetration_mm": 0.0,
+    "wall_seconds": 34.0
+   },
+   {
+    "asset": "L700_S0",
+    "usd": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L700_S0.usd",
+    "clearance_um": 700.0,
+    "episode": 1,
+    "seed": 20270602,
+    "steps": 149,
+    "reward_sum": 61.333876,
+    "success_any_info": false,
+    "success_any_env": false,
+    "success_first_k": null,
+    "max_depth_mm": 0.0328,
+    "lateral_at_max_depth_mm": 5.8604,
+    "min_lateral_mm": 1.4277,
+    "final_depth_mm": -7.17,
+    "final_lateral_mm": 13.2008,
+    "tilt_deg_last": 0.0077,
+    "max_force_n": 7.084,
+    "max_force_axial_n": 7.084,
+    "max_force_radial_n": 2.9785,
+    "n_contact_steps": 125,
+    "n_steps_depth_gt_25mm": 0,
+    "n_steps_lateral_lt_2_5mm": 30,
+    "max_blind_floor_penetration_mm": 0.0,
+    "wall_seconds": 62.55
+   },
+   {
+    "asset": "L700_S0",
+    "usd": "/home/student4/experiments/pi05_belief_adapt/stage0/assets/hole_env_L700_S0.usd",
+    "clearance_um": 700.0,
+    "episode": 2,
+    "seed": 20270603,
+    "steps": 149,
+    "reward_sum": 60.241477,
+    "success_any_info": false,
+    "success_any_env": false,
+    "success_first_k": null,
+    "max_depth_mm": 0.1256,
+    "lateral_at_max_depth_mm": 1.4528,
+    "min_lateral_mm": 1.4528,
+    "final_depth_mm": -19.3787,
+    "final_lateral_mm": 19.0685,
+    "tilt_deg_last": 0.0782,
+    "max_force_n": 6.8704,
+    "max_force_axial_n": 6.8653,
+    "max_force_radial_n": 2.4848,
+    "n_contact_steps": 128,
+    "n_steps_depth_gt_25mm": 0,
+    "n_steps_lateral_lt_2_5mm": 35,
+    "max_blind_floor_penetration_mm": 0.0,
+    "wall_seconds": 91.06
+   }
+  ]
+ },
+ "B_diagnostic_original": {
+  "success": "3/3",
+  "episodes": [
+   {
+    "asset": "FACTORY_NATIVE",
+    "episode": 0,
+    "seed": 20270601,
+    "steps": 104,
+    "success_any": true,
+    "success_first_k": 103,
+    "max_depth_mm": 24.524,
+    "final_depth_mm": 24.524,
+    "min_lateral_mm": 0.02,
+    "final_lateral_mm": 0.1342,
+    "max_force_n": 3.9475,
+    "tilt_deg_last": 0.1205,
+    "wall_seconds": 20.11
+   },
+   {
+    "asset": "FACTORY_NATIVE",
+    "episode": 1,
+    "seed": 20270602,
+    "steps": 96,
+    "success_any": true,
+    "success_first_k": 95,
+    "max_depth_mm": 24.4198,
+    "final_depth_mm": 24.4198,
+    "min_lateral_mm": 0.0325,
+    "final_lateral_mm": 0.0325,
+    "max_force_n": 14.1364,
+    "tilt_deg_last": 0.0869,
+    "wall_seconds": 38.18
+   },
+   {
+    "asset": "FACTORY_NATIVE",
+    "episode": 2,
+    "seed": 20270603,
+    "steps": 81,
+    "success_any": true,
+    "success_first_k": 80,
+    "max_depth_mm": 24.3553,
+    "final_depth_mm": 24.3553,
+    "min_lateral_mm": 0.207,
+    "final_lateral_mm": 0.3502,
+    "max_force_n": 1.3714,
+    "tilt_deg_last": 0.0744,
+    "wall_seconds": 53.45
+   }
+  ]
+ },
+ "B_diagnostic_L700": {
+  "success": "0/1",
+  "max_depth_mm": 0.4852,
+  "min_lateral_mm": 0.0182,
+  "tilt_deg": 0.131,
+  "note": "hard stop at the mouth despite perfect lateral alignment"
+ },
+ "C_pi05_original": {
+  "success": "0/3",
+  "episodes": [
+   {
+    "environment_id": "FACTORY_NATIVE",
+    "episode_id": 0,
+    "seed": 20270601,
+    "steps_executed": 149,
+    "max_steps": 149,
+    "success": false,
+    "ever_in_contact": true,
+    "n_contact_steps": 136,
+    "max_contact_force_n": 9.3272,
+    "depth_mm_first": -44.4459,
+    "depth_mm_last": -37.8435,
+    "depth_mm_max": -31.0164,
+    "downstroke_mm": 6.602400000000003,
+    "n_steps_depth_gt_25mm": 0,
+    "lateral_mm_first": 14.6948,
+    "lateral_mm_last": 8.6632,
+    "lateral_mm_min": 0.4866,
+    "tilt_deg_last": 0.0047,
+    "auto_reset_steps": 1,
+    "ema_contract_pairs": 147,
+    "ema_contract_pairs_exact": 147,
+    "ema_contract_max_abs": 0.0,
+    "clamp_hits_total": 0,
+    "warmup_seconds": 1.761,
+    "wall_seconds": 50.78
+   },
+   {
+    "environment_id": "FACTORY_NATIVE",
+    "episode_id": 1,
+    "seed": 20270602,
+    "steps_executed": 149,
+    "max_steps": 149,
+    "success": false,
+    "ever_in_contact": true,
+    "n_contact_steps": 17,
+    "max_contact_force_n": 22.2271,
+    "depth_mm_first": -54.1541,
+    "depth_mm_last": -56.5819,
+    "depth_mm_max": 59.4359,
+    "downstroke_mm": -2.4277999999999977,
+    "n_steps_depth_gt_25mm": 101,
+    "lateral_mm_first": 13.9979,
+    "lateral_mm_last": 22.0028,
+    "lateral_mm_min": 11.2344,
+    "tilt_deg_last": 0.0117,
+    "auto_reset_steps": 1,
+    "ema_contract_pairs": 147,
+    "ema_contract_pairs_exact": 147,
+    "ema_contract_max_abs": 0.0,
+    "clamp_hits_total": 0,
+    "warmup_seconds": 0.085,
+    "wall_seconds": 91.19
+   },
+   {
+    "environment_id": "FACTORY_NATIVE",
+    "episode_id": 2,
+    "seed": 20270603,
+    "steps_executed": 149,
+    "max_steps": 149,
+    "success": false,
+    "ever_in_contact": false,
+    "n_contact_steps": 0,
+    "max_contact_force_n": 0.0,
+    "depth_mm_first": -50.9735,
+    "depth_mm_last": -51.7498,
+    "depth_mm_max": 46.33,
+    "downstroke_mm": -0.7762999999999991,
+    "n_steps_depth_gt_25mm": 126,
+    "lateral_mm_first": 17.8681,
+    "lateral_mm_last": 18.1927,
+    "lateral_mm_min": 17.4123,
+    "tilt_deg_last": 0.0211,
+    "auto_reset_steps": 1,
+    "ema_contract_pairs": 147,
+    "ema_contract_pairs_exact": 147,
+    "ema_contract_max_abs": 0.0,
+    "clamp_hits_total": 0,
+    "warmup_seconds": 0.086,
+    "wall_seconds": 131.86
+   }
+  ]
+ },
+ "D_pi05_stage0": {
+  "success": "0/28",
+  "n_episodes": 28,
+  "n_steps": 4172,
+  "peak_force_n": 109.7867,
+  "n_steps_depth_gt_25mm": 163,
+  "min_lateral_at_depth_gt_25mm": 49.2971,
+  "D10_subset": {
+   "episodes": 10,
+   "success": "0/10",
+   "selection": "existing A3 episodes sorted by (environment_id, episode_id), first 10; not cherry-picked"
+  }
+ },
+ "kinematics": {
+  "rank": 6,
+  "condition_number": 9.777255593721797,
+  "singular_values": [
+   1.9810443712675418,
+   1.8847682489102764,
+   0.8201448135065855,
+   0.365367467844986,
+   0.26950882382509195,
+   0.20261763153042828
+  ],
+  "get_jacobians": {
+   "error": "RuntimeError('Invalid indexing in slice: 1')"
+  },
+  "finite_difference_relative_frobenius": 0.2119261249894116,
+  "effective_rotational_authority": "yaw only; env forces roll=pi, pitch=0",
+  "tcp_body_index": 12,
+  "tcp_jacobian_index_used_by_env": 11,
+  "min_arm_joint_limit_margin_rad": 0.8436000347137451,
+  "finger_joint_margin_rad": 0.004030337557196617
+ },
+ "geometry": {
+  "theta_deg": 2.026,
+  "rows": [
+   {
+    "asset": "ORIGINAL_FACTORY",
+    "clearance_um": 507.0,
+    "chamfer_um": 1000.0,
+    "topology": "blind",
+    "source": "M3.13 geometry audit",
+    "constant_tilt_contact_depth_mm": 14.332,
+    "max_tilt_for_25mm_deg": 1.1618,
+    "max_tilt_for_10mm_deg": 2.9024,
+    "max_tilt_for_1mm_deg": 26.885,
+    "required_mouth_radial_um_for_25mm": 884.4,
+    "with_1mm_chamfer_contact_depth_mm": 15.332
+   },
+   {
+    "asset": "L020_S0",
+    "clearance_um": 20.0,
+    "chamfer_um": 0.0,
+    "topology": "through",
+    "source": "registry",
+    "constant_tilt_contact_depth_mm": 0.565,
+    "max_tilt_for_25mm_deg": 0.0458,
+    "max_tilt_for_10mm_deg": 0.1146,
+    "max_tilt_for_1mm_deg": 1.1458,
+    "required_mouth_radial_um_for_25mm": 884.4,
+    "with_1mm_chamfer_contact_depth_mm": 1.565
+   },
+   {
+    "asset": "L040_S0",
+    "clearance_um": 44.0,
+    "chamfer_um": 13.2,
+    "topology": "through",
+    "source": "registry",
+    "constant_tilt_contact_depth_mm": 1.244,
+    "max_tilt_for_25mm_deg": 0.1008,
+    "max_tilt_for_10mm_deg": 0.2521,
+    "max_tilt_for_1mm_deg": 2.5194,
+    "required_mouth_radial_um_for_25mm": 884.4,
+    "with_1mm_chamfer_contact_depth_mm": 2.244
+   },
+   {
+    "asset": "L070_S0",
+    "clearance_um": 78.0,
+    "chamfer_um": 20.0,
+    "topology": "through",
+    "source": "registry",
+    "constant_tilt_contact_depth_mm": 2.205,
+    "max_tilt_for_25mm_deg": 0.1788,
+    "max_tilt_for_10mm_deg": 0.4469,
+    "max_tilt_for_1mm_deg": 4.46,
+    "required_mouth_radial_um_for_25mm": 884.4,
+    "with_1mm_chamfer_contact_depth_mm": 3.205
+   },
+   {
+    "asset": "L130_S0",
+    "clearance_um": 132.0,
+    "chamfer_um": 0.0,
+    "topology": "through",
+    "source": "registry",
+    "constant_tilt_contact_depth_mm": 3.731,
+    "max_tilt_for_25mm_deg": 0.3025,
+    "max_tilt_for_10mm_deg": 0.7563,
+    "max_tilt_for_1mm_deg": 7.5196,
+    "required_mouth_radial_um_for_25mm": 884.4,
+    "with_1mm_chamfer_contact_depth_mm": 4.731
+   },
+   {
+    "asset": "L260_S0",
+    "clearance_um": 266.0,
+    "chamfer_um": 20.0,
+    "topology": "through",
+    "source": "registry",
+    "constant_tilt_contact_depth_mm": 7.519,
+    "max_tilt_for_25mm_deg": 0.6096,
+    "max_tilt_for_10mm_deg": 1.5237,
+    "max_tilt_for_1mm_deg": 14.8957,
+    "required_mouth_radial_um_for_25mm": 884.4,
+    "with_1mm_chamfer_contact_depth_mm": 8.519
+   },
+   {
+    "asset": "L700_S0",
+    "clearance_um": 700.0,
+    "chamfer_um": 0.0,
+    "topology": "through",
+    "source": "registry",
+    "constant_tilt_contact_depth_mm": 19.788,
+    "max_tilt_for_25mm_deg": 1.6039,
+    "max_tilt_for_10mm_deg": 4.0042,
+    "max_tilt_for_1mm_deg": 34.992,
+    "required_mouth_radial_um_for_25mm": 884.4,
+    "with_1mm_chamfer_contact_depth_mm": 20.788
+   },
+   {
+    "asset": "FROZEN_NOMINAL",
+    "clearance_um": 57.0,
+    "chamfer_um": 0.0,
+    "topology": "through",
+    "source": "M3.13 geometry audit (8.1 mm cfg)",
+    "constant_tilt_contact_depth_mm": 1.611,
+    "max_tilt_for_25mm_deg": 0.1306,
+    "max_tilt_for_10mm_deg": 0.3266,
+    "max_tilt_for_1mm_deg": 3.2623,
+    "required_mouth_radial_um_for_25mm": 884.4,
+    "with_1mm_chamfer_contact_depth_mm": 2.611
+   }
+  ],
+  "note": "constant-tilt rigid-cylinder bound. It is NOT a hard success criterion: the historical PPO reaches 24.9 mm with 1.6-2.1 deg measured peg tilt because the 1 mm chamfer, contact compliance and the blind bottom let it wedge/straighten. The bound only shows why a 2 deg residual tilt cannot be a free insertion."
+ },
+ "force_109_79": {
+  "source_episode": "/srv/drone/Desktop/\u96f6\u6b21\u65b9/adaptive_vla_assembly/results/M4_0/trackA/a3_baseline/L020_S2/a3_L020_S2_ep001.json",
+  "episode_summary": {
+   "environment_id": "L020_S2",
+   "episode_id": 1,
+   "seed": 20270602,
+   "steps_executed": 149,
+   "max_steps": 149,
+   "success": false,
+   "ever_in_contact": true,
+   "n_contact_steps": 32,
+   "max_contact_force_n": 109.7867,
+   "depth_mm_first": -54.1541,
+   "depth_mm_last": -56.5819,
+   "depth_mm_max": 51.0041,
+   "downstroke_mm": -2.4277999999999977,
+   "n_steps_depth_gt_25mm": 77,
+   "lateral_mm_first": 13.9979,
+   "lateral_mm_last": 22.0028,
+   "lateral_mm_min": 13.9979,
+   "tilt_deg_last": 0.0117,
+   "auto_reset_steps": 1,
+   "ema_contract_pairs": 147,
+   "ema_contract_pairs_exact": 147,
+   "ema_contract_max_abs": 0.0,
+   "clamp_hits_total": 0,
+   "warmup_seconds": 0.132,
+   "wall_seconds": 148.02
+  },
+  "first_contact": {
+   "k": 10,
+   "depth_mm": -32.6437,
+   "lateral_mm": 18.1517,
+   "tilt_deg": 0.0742,
+   "contact_force_n": 22.6729,
+   "contact_force": [
+    4.716028349088797e-12,
+    -1.8109201638250028e-11,
+    22.67294692993164
+   ],
+   "contact_force_axial_n": 22.6729,
+   "contact_force_radial_n": 0.0,
+   "reward": 0.3597649037837982
+  },
+  "peak": {
+   "k": 59,
+   "depth_mm": -15.28,
+   "lateral_mm": 45.2644,
+   "tilt_deg": 0.2567,
+   "contact_force_n": 109.7867,
+   "contact_force": [
+    -14.904790878295898,
+    104.44916534423828,
+    30.353694915771484
+   ],
+   "contact_force_axial_n": 30.3537,
+   "contact_force_radial_n": 105.5073,
+   "reward": 0.2869887351989746,
+   "raw_action": [
+    0.024185681715607643,
+    -0.9093081951141357,
+    -0.9948881268501282,
+    0.35062992572784424,
+    0.40415167808532715,
+    1.1616580486297607
+   ],
+   "ema_action": [
+    0.0055463542230427265,
+    -0.9652648568153381,
+    -0.9981945753097534,
+    -0.06034594029188156,
+    0.49605974555015564,
+    1.0220112800598145
+   ],
+   "final_action": [
+    0.024185681715607643,
+    -0.9093081951141357,
+    -0.9948881268501282,
+    0.35062992572784424,
+    0.40415167808532715,
+    1.1616580486297607
+   ],
+   "tip_pos": [
+    0.6522316932678223,
+    -0.012789176777005196,
+    0.11174862086772919
+   ],
+   "fixed_pos": [
+    0.6472696661949158,
+    0.03220245987176895,
+    0.07146863639354706
+   ],
+   "hole_axis": [
+    -8.609840451178962e-14,
+    6.191655619501098e-14,
+    0.9999999999989999
+   ],
+   "tip_axis": [
+    0.0037512262365893903,
+    0.0024511501872745913,
+    -0.9999899600308402
+   ]
+  },
+  "n_contact_steps": 32,
+  "post_contact_motion": {
+   "commanded_axial_mm": -993.562,
+   "actual_fingertip_axial_mm": -17.364,
+   "blocked_or_unrealised_request_mm": -976.198
+  },
+  "peak_step_motion": {
+   "fingertip_delta_mm": [
+    1.643836498260498,
+    -1.924305222928524,
+    -1.6812458634376526
+   ],
+   "joint_delta_rad": [
+    0.0027277767658233643,
+    0.004403412342071533,
+    -0.007530659437179565,
+    0.0031828880310058594,
+    0.001951366662979126,
+    0.002645254135131836,
+    -0.022949576377868652
+   ],
+   "joint_delta_norm_rad": 0.025122911282962828,
+   "joint_vel_rad_s": [
+    0.03984487056732178,
+    0.07138850539922714,
+    -0.1167469322681427,
+    0.035474956035614014,
+    0.025366568937897682,
+    0.05877456068992615,
+    -0.34226366877555847
+   ]
+  },
+  "diagnosis": {
+   "initial_penetration": "NO: first step force 0, peg starts ~44 mm above the mouth (fingertip frame), lateral ~14 mm",
+   "gravity_or_grasp_settling": "NOT the cause: held asset disable_gravity=True and force is 0 until step 10",
+   "geometry": "first contact at k=10 is a +z normal force 22.67 N with the fingertip 18.15 mm off-axis; the bore radius is 4.5 mm, so this is the top face, not the bore. At k=59 lateral is 45.26 mm, far outside the 4.5 mm bore and even outside the 20/28.3 mm block half-width, and the wrench is 105.51 N radial. The exact contact body is BLOCKED because A3 did not record contact points; what is certain is that this is an off-bore collision, not a bore-wall insertion force. The A3 asset is L020_S2: 24 um collision clearance, no 1 mm chamfer, while the visual mesh still shows 507 um.",
+   "control": "z action stays about -1 (20 mm/step target). From first contact to peak the controller requested 993.6 mm of axial motion; the fingertip actually moved 17.36 mm. The force is the Cartesian impedance pressing a rigid peg into the fixed asset/table while the target keeps demanding motion, not a unit/scale bug.",
+   "force_sensor": "force_matrix_w is a world-frame N wrench filtered to the hole prim; it is not double-counted and does not include gravity. The vector rotates from +z at first contact to mostly +y at peak, consistent with top-face then edge contact.",
+   "max_penetration": "BLOCKED for exact material penetration: A3 rows do not record held_pos or contact points. The measurable bound is 17.36 mm of actual fingertip axial travel after first contact, all at 18-45 mm lateral offset; it is NOT bore penetration.",
+   "not_deleted": true
+  },
+  "minimal_reproduction": "run run_closed_loop.py --env-ids L020_S2 --episodes 2 --seed 20270601 with held_pos and contact_pos_w logged; the 109.79 N episode is episode 1 (seed 20270602)."
+ },
+ "action_chain": {
+  "n_steps": 4144,
+  "n_episodes": 28,
+  "direction_cosine": {
+   "mean": 0.4618342689664694,
+   "median": 0.6658762498998699,
+   "p05": -0.501972323970859,
+   "p95": 0.9489740275296328
+  },
+  "e_x_m": {
+   "mean": 0.02673905409577567,
+   "median": 0.02789329979185494,
+   "p95": 0.029618055719548952
+  },
+  "e_x_clipped_m": {
+   "mean": 0.025179453202085134,
+   "median": 0.026247623290156112,
+   "p95": 0.029430940089288836
+  },
+  "e_R_deg": {
+   "mean": 3.038197471036414,
+   "median": 2.8938152254735723,
+   "p95": 4.857568295272256
+  },
+  "actual_tip_motion_m_per_step": {
+   "mean": 0.0013049570126951677,
+   "median": 0.0004015768278899974,
+   "max": 0.1821271584075867
+  },
+  "commanded_motion_m_per_step": {
+   "mean": 0.026776174065501555,
+   "median": 0.028172131075502135,
+   "max": 0.03153300527994775
+  },
+  "joint_delta_norm_rad": {
+   "mean": 0.015209809113276636,
+   "median": 0.013415457456912484
+  },
+  "joint_limit_margin_min_rad": {
+   "min": 0.7780990550994873,
+   "median": 0.8857464855194093
+  },
+  "raw_vs_ema": {
+   "max_abs_median": 0.2160360850393772,
+   "max_abs_p95": 0.8179877251386641,
+   "norm_mean": 0.39836631136822953
+  },
+  "env_pos_clip_steps": 1635,
+  "bridge_clamp_steps": 0,
+  "moved_steps_gt_1um": 4106,
+  "answers": {
+   "action_reached_controller": "PASS: env.step received the 6-D action and EMA was applied",
+   "controller_executed": "PASS: joint_pos changes and TCP moves every step",
+   "arm_moved": "PASS",
+   "direction_correct": "PASS",
+   "orientation_correct": "roll/pitch have NO authority (env forces pi/0); only yaw is free",
+   "ema_effect": "raw-vs-applied difference is material but contract exact",
+   "joint_limit_clipped": "NO (minimum margin reported above)",
+   "e_q": "NOT DEFINED for arm: Factory uses torque control via Cartesian impedance, not joint targets"
+  }
+ },
+ "answers": {
+  "Q1_historical_reproduced": "YES: 19/20 original log; 3/3 and 10/10 in this audit",
+  "Q2_diff_table": "21 items; H1 true; two independent causes (asset + pi0.5 precision)",
+  "Q3_current_reachable": "original YES (diagnostic 24.52 mm, PPO 24.92 mm); Stage0 L700 NO (0.485 mm hard stop)",
+  "Q4_force": "off-bore contact + 993.6 mm position demand; 109.79 N real; exact penetration BLOCKED",
+  "Q5_pi05_failure": "0/3 even on original (best 0.4866 mm lateral); no tilt authority; Stage0 mouth blocks even perfect lateral",
+  "Q6_oracle": "lateral-only residual cannot fix sharp mouth or tilt authority",
+  "Q7_restart": "NO under original success criterion; needs asset mouth fix + success/depth runner fix + tilt/contact authority"
+ },
+ "artifacts": {
+  "report": "docs/M4.0_R_Simulation_Regression_Report.md",
+  "diff": "experiments/M4_0_R/02_environment_diff/HISTORICAL_VS_CURRENT_ENV_DIFF.md",
+  "historical_manifest": "experiments/M4_0_R/manifests/historical_evidence.json"
+ },
+ "force_integrals_Ns": {
+  "original_ep0": 26.87568,
+  "L700_ep0": 21.88098,
+  "L700_ep1": 20.25019,
+  "L700_ep2": 21.40959,
+  "A3_109_episode": 60.80856
+ }
+}
