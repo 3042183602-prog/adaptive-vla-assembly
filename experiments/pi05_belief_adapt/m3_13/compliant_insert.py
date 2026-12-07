@@ -84,6 +84,11 @@ ap.add_argument("--v-axial-mm-s", type=float, default=0.0)
 ap.add_argument("--v-lateral-mm-s", type=float, default=0.0)
 ap.add_argument("--settle-steps", type=int, default=45)
 ap.add_argument("--spiral-r-max-mm", type=float, default=0.0)
+ap.add_argument("--start-gap-mm", type=float, default=0.0,
+                help="if >0, place the HOLE so its mouth sits this far below the peg tip before "
+                     "the episode starts.  This only shortens the closed-loop-free air travel; the "
+                     "peg is never teleported, no collision is disabled and the success criterion "
+                     "is untouched.  The hole pose is an initial condition, exactly as in Stage 0.")
 args, _ = ap.parse_known_args()
 if args.v_axial_mm_s > 0:
     P["v_axial_m_s"] = args.v_axial_mm_s * 1e-3
@@ -237,13 +242,55 @@ def set_hole(r, offset_um, tilt_deg, azimuth):
     return r.raw._get_observations()
 
 
+def place_hole_below_peg(r, offset_um, tilt_deg, azimuth, gap_mm):
+    """Put the bore mouth (25 mm above the hole root) gap_mm below the peg tip, laterally offset."""
+    st = r.state()
+    fq_old = st["fq"]
+    a_h = quat_rot(fq_old, [0.0, 0.0, 1.0])
+    a_h /= np.linalg.norm(a_h)
+    e1 = np.array([1.0, 0.0, 0.0]) - a_h[0] * a_h
+    e1 /= np.linalg.norm(e1)
+    e2 = np.cross(a_h, e1)
+    lat = (offset_um * 1e-6) * (math.cos(azimuth) * e1 + math.sin(azimuth) * e2)
+    peg_tip = r.raw.held_pos[0].detach().cpu().numpy().astype(float)
+    fp_new = peg_tip + lat - (H_HOLE + gap_mm * 1e-3) * a_h
+    axis = np.cross(a_h, lat) if np.linalg.norm(np.cross(a_h, lat)) > 1e-12 else e1
+    q_tilt = axis_angle(axis, math.radians(tilt_deg))
+    q_new = quat_mul(q_tilt, fq_old)
+    q_new /= np.linalg.norm(q_new)
+    fixed = r.hole
+    pb = fixed.data.root_pos_w[0].detach().clone()
+    dev, dtp = pb.device, pb.dtype
+    with torch.no_grad():
+        fixed.write_root_pose_to_sim_index(
+            root_pose=torch.tensor([*fp_new, *q_new], dtype=torch.float32,
+                                   device=dev).unsqueeze(0),
+            env_ids=torch.tensor([0], device=dev))
+        fixed.write_root_velocity_to_sim_index(
+            root_velocity=torch.zeros((1, 6), device=dev), env_ids=torch.tensor([0], device=dev))
+    r.raw.step_sim_no_action()
+    tl = torch.zeros((1, 3), device=r.raw.device)
+    tl[:, 2] = H_HOLE
+    iq = torch.tensor([QUAT_IDENTITY], device=r.raw.device, dtype=r.raw.fixed_pos.dtype)
+    tip, _ = math_utils.combine_frame_transforms(r.raw.fixed_pos, r.raw.fixed_quat, tl, iq)
+    r.raw.fixed_pos_obs_frame[:] = tip
+    return r.raw._get_observations()
+
+
 def run_episode(r, ep, offset_um, tilt_deg, azimuth):
     r.env.reset()
-    set_hole(r, offset_um, tilt_deg, azimuth)
+    if args.start_gap_mm > 0.0:
+        set_hole(r, 0.0, 0.0, 0.0)          # keep the reset pose as the tilt reference
+        for _ in range(max(0, args.settle_steps)):
+            r.act(np.zeros(3))
+        place_hole_below_peg(r, offset_um, tilt_deg, azimuth, args.start_gap_mm)
+    else:
+        set_hole(r, offset_um, tilt_deg, azimuth)
     # the reset leaves a large transient (measured: 7.12 mm lateral, needs 34-48 control steps),
     # so hold still before closing the loop
-    for _ in range(max(0, args.settle_steps)):
-        r.act(np.zeros(3))
+    if args.start_gap_mm <= 0.0:
+        for _ in range(max(0, args.settle_steps)):
+            r.act(np.zeros(3))
     st = r.state()
     # ---- go to the hover point above the bore mouth
     phase = "APPROACH"
