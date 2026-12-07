@@ -3,6 +3,7 @@
   "sources": [
     "results/M4_1/a1_baseline/analysis.json",
     "results/M4_1/factory_variants/g12_physical_offline.json",
+    "results/M4_1/factory_variants/g12_identifiability.json",
     "results/M4_1/factory_variants/friction_verification/FR*.json"
   ],
   "headline": {
@@ -31,9 +32,18 @@
       "1.25": 19.2041
     },
     "friction_spearman_depth": -1.0,
-    "g12_physical_status": "FAIL",
-    "g12_belief_status": "NOT RUN (cannot be computed offline)",
-    "g12_readout_mae_prespecified": 0.5178,
+    "g12_offline_strict_note": "the next two keys are the OFFLINE recomputation under the stricter superseded criterion (window 11..30, MAE<=0.2); see g12_authoritative for the current verdict",
+    "g12_offline_strict_physical_status": "FAIL",
+    "g12_offline_strict_readout_mae": 0.5178,
+    "g12_authoritative": {
+      "physical_PASS": true,
+      "physical_readout_mae_mu": 0.0982,
+      "belief_PASS": false,
+      "belief_readout_mae_mu": 0.3129,
+      "belief_contact_level_std_max": 0.0,
+      "c_group": "BLOCKED",
+      "overall_status": "C_BLOCKED"
+    },
     "three_channel": {
       "visual_px_for_57um": 0.059,
       "tilt_need_um": 884.38,
@@ -46,6 +56,7 @@
     "/srv/drone/Desktop/零次方/adaptive_vla_assembly/results/M4_1/figures/fig1_friction_sweep.png",
     "/srv/drone/Desktop/零次方/adaptive_vla_assembly/results/M4_1/figures/fig2_g12_window_sensitivity.png",
     "/srv/drone/Desktop/零次方/adaptive_vla_assembly/results/M4_1/figures/fig3_a1_baseline_failure.png",
-    "/srv/drone/Desktop/零次方/adaptive_vla_assembly/results/M4_1/figures/fig4_three_channel_upper_bound.png"
+    "/srv/drone/Desktop/零次方/adaptive_vla_assembly/results/M4_1/figures/fig4_three_channel_upper_bound.png",
+    "/srv/drone/Desktop/零次方/adaptive_vla_assembly/results/M4_1/figures/fig5_g12_verdict_belief_degenerate.png"
   ]
 }

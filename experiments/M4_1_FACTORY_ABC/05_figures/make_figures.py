@@ -37,12 +37,14 @@ def load(repo):
     a1 = json.load(open(os.path.join(repo, "results/M4_1/a1_baseline/analysis.json"), encoding="utf-8"))
     g12 = json.load(open(os.path.join(repo, "results/M4_1/factory_variants/g12_physical_offline.json"),
                          encoding="utf-8"))
+    g12id = json.load(open(os.path.join(repo, "results/M4_1/factory_variants/g12_identifiability.json"),
+                           encoding="utf-8"))
     fric = {}
     for f in sorted(glob.glob(os.path.join(
             repo, "results/M4_1/factory_variants/friction_verification/FR*.json"))):
         d = json.load(open(f, encoding="utf-8"))
         fric[d["env_id"]] = d
-    return a1, g12, fric
+    return a1, g12, g12id, fric
 
 
 def ep_series(fric, env_id):
@@ -266,6 +268,87 @@ def fig_three_channel(out):
     return pth, need, have, px
 
 
+# ---------------------------------------------------------------------------- figure 5
+def fig_g12_verdict(g12id, out):
+    """The decisive pair: friction IS readable from the physics, but the belief is degenerate."""
+    ls = g12id["tables"]["level_scalars"]
+    levels = sorted(float(k) for k in g12id["envs"].keys())
+    rate = ls["values"]["physical"]["insertion_rate_fc_to_fc6_mm_per_step"]
+    read = ls["readout_1d"]["physical"]["insertion_rate_fc_to_fc6_mm_per_step"]
+    bmu = ls["values"]["belief"]["belief_mu_um_mean_slide"]
+    pl = {float(r["friction"]): r for r in g12id["tables"]["per_level"]}
+
+    fig, axes = plt.subplots(1, 3, figsize=(15.2, 4.5))
+
+    # (a) physical half: insertion rate reads out friction
+    ax = axes[0]
+    ax.plot(levels, rate, "o-", color="#1f4e79", lw=2, ms=8, zorder=3, label="measured insertion rate")
+    train = set(read["train_levels"])
+    for mu, r_ in zip(levels, rate):
+        if mu in train:
+            ax.plot([mu], [r_], "o", ms=13, mfc="none", mec="#2f6f9f", mew=2, zorder=4)
+    # read-out prediction line
+    f = read["fit"]
+    if f and f["slope"]:
+        # read-out mu-hat per level, plotted on the same x axis (true mu) so held-out
+        # points sit next to the value they are trying to predict
+        pred_mu = f["intercept"] + f["slope"] * np.asarray(rate, float)
+        ax2 = ax.twinx()
+        ax2.plot(levels, pred_mu, "s--", color="#c0392b", lw=1.3, ms=6, zorder=2,
+                 label="read-out μ̂")
+        ax2.plot(levels, levels, ":", color="0.55", lw=1.0)
+        ax2.set_ylabel("read-out μ̂ (fit on train levels only)", color="#c0392b", fontsize=9)
+        ax2.tick_params(axis="y", labelcolor="#c0392b", labelsize=8)
+        ax2.set_ylim(min(levels) - 0.35, max(levels) + 0.35)
+        ax2.legend(fontsize=7.5, loc="upper right")
+    ax.set_xlabel("true friction μ"); ax.set_ylabel("insertion rate fc→fc+6 (mm/step)")
+    ax.set_title("PHYSICAL: friction is readable\nheld-out MAE = %.4f μ, |ρ| = %.3f"
+                 % (read["mae"], abs(read["spearman_mu_vs_value"])), fontsize=10,
+                 color="#1f4e79")
+    ax.grid(alpha=0.25)
+    ax.text(0.03, 0.06, "circled = train levels\n(LINE fit on train, tested on 0.15/1.00/1.25)",
+            transform=ax.transAxes, fontsize=7.5, color="0.35")
+
+    # (b) belief clearance vs the true bore
+    ax = axes[1]
+    mu_means = [pl[m]["belief_mu_um"]["mean"] for m in levels]
+    mu_stds = [pl[m]["belief_mu_um"]["std"] for m in levels]
+    ax.errorbar(levels, mu_means, yerr=mu_stds, fmt="o-", color="#8b1a1a", lw=2, ms=8,
+                capsize=4, zorder=3, label="belief clearance μ̂")
+    ax.axhspan(CLEAR_RADIAL_UM[0], CLEAR_RADIAL_UM[1], color="#2f6f9f", zorder=2)
+    ax.text(0.15, CLEAR_RADIAL_MID_UM * 2.2, "true bore clearance 506 µm",
+            fontsize=8, color="#1f4e79")
+    ax.set_yscale("log"); ax.set_xlabel("true friction μ")
+    ax.set_ylabel("belief clearance estimate (µm, log)")
+    ax.set_title("BELIEF: off by 10⁴–10⁵×\n7.6 mm … 111 mm for a 506 µm bore", fontsize=10,
+                 color="#8b1a1a")
+    ax.grid(alpha=0.25, which="both")
+    ax.legend(fontsize=8, loc="center right")
+
+    # (c) contact_level is constant -> no discriminating power
+    ax = axes[2]
+    cl_means = [pl[m]["belief_contact_level"]["mean"] for m in levels]
+    cl_stds = [pl[m]["belief_contact_level"]["std"] for m in levels]
+    ax.plot(levels, cl_means, "o-", color="#c46a1f", lw=2.5, ms=9, zorder=3)
+    ax.axhline(2.0, color="0.7", ls=":", lw=1)
+    ax.annotate("std = 0 at every step\nof every level (fully saturated)",
+                xy=(levels[2], 2.0), xytext=(levels[1], 1.35), fontsize=8.5, color="#c46a1f",
+                arrowprops=dict(arrowstyle="->", lw=0.9, color="#c46a1f"))
+    ax.set_ylim(0.6, 2.4); ax.set_xlabel("true friction μ")
+    ax.set_ylabel("belief contact_level")
+    ax.set_title("BELIEF: contact_level ≡ 2.0\n0 discriminating power (std %s)"
+                 % ("/".join("%.1f" % s for s in cl_stds)), fontsize=10, color="#c46a1f")
+    ax.grid(alpha=0.25)
+
+    fig.suptitle("G12: the friction signal exists in the physics and is readable — "
+                 "but the frozen belief cannot see it  ⇒  C group BLOCKED",
+                 fontsize=11.5, y=1.03)
+    fig.tight_layout()
+    pth = os.path.join(out, "fig5_g12_verdict_belief_degenerate.png")
+    fig.savefig(pth, dpi=160, bbox_inches="tight"); plt.close(fig)
+    return pth, read["mae"], mu_means, cl_stds
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=".")
@@ -275,16 +358,18 @@ def main():
     out = os.path.abspath(args.out or os.path.join(repo, "results/M4_1/figures"))
     os.makedirs(out, exist_ok=True)
 
-    a1, g12, fric = load(repo)
+    a1, g12, g12id, fric = load(repo)
     p1, levels, means, gap = fig_friction_sweep(fric, out)
     p2 = fig_g12_gate(g12, out)
     p3, lat = fig_a1(a1, out)
     p4, need, have, px = fig_three_channel(out)
+    p5, read_mae, belief_mu, cl_std = fig_g12_verdict(g12id, out)
 
     table = {
         "schema": "m4_1.figures.numbers.v1",
         "sources": ["results/M4_1/a1_baseline/analysis.json",
                     "results/M4_1/factory_variants/g12_physical_offline.json",
+                    "results/M4_1/factory_variants/g12_identifiability.json",
                     "results/M4_1/factory_variants/friction_verification/FR*.json"],
         "headline": {
             "a1_success": "0/20", "a1_ci95": [0.0, 0.16843347098308536],
@@ -296,15 +381,26 @@ def main():
             "friction_mean_depth_by_level": dict(zip([str(x) for x in levels],
                                                      [round(m, 4) for m in means])),
             "friction_spearman_depth": g12["tables"]["physical_separability"]["monotonic_trend"]["spearman_mu_vs_mean_depth"],
-            "g12_physical_status": g12["physical_half_status"],
-            "g12_belief_status": g12["belief_identifiable"]["status"],
-            "g12_readout_mae_prespecified": g12["gates"]["physical_response_distinguishable"]["linear_readout_mae_mu"],
+            "g12_offline_strict_note": ("the next two keys are the OFFLINE recomputation under the stricter "
+                                        "superseded criterion (window 11..30, MAE<=0.2); see g12_authoritative "
+                                        "for the current verdict"),
+            "g12_offline_strict_physical_status": g12["physical_half_status"],
+            "g12_offline_strict_readout_mae": g12["gates"]["physical_response_distinguishable"]["linear_readout_mae_mu"],
+            "g12_authoritative": {
+                "physical_PASS": g12id["gates"]["physical_response_distinguishable"]["PASS"],
+                "physical_readout_mae_mu": g12id["gates"]["physical_response_distinguishable"]["best_held_out_readout_mae_mu"],
+                "belief_PASS": g12id["gates"]["belief_identifiable"]["PASS"],
+                "belief_readout_mae_mu": g12id["gates"]["belief_identifiable"]["best_held_out_readout_mae_mu"],
+                "belief_contact_level_std_max": g12id["gates"]["belief_identifiable"]["contact_level_std_max"],
+                "c_group": g12id["c_group_decision"]["status"],
+                "overall_status": g12id["overall_status"],
+            },
             "three_channel": {"visual_px_for_57um": round(px, 4),
                               "tilt_need_um": round(need, 2), "clearance_mid_um": have,
                               "tilt_over_clearance": round(need / have, 3),
                               "tilt_over_57um_gap": round(need / NOMINAL_GAP_UM, 2)},
         },
-        "figures": [p1, p2, p3, p4],
+        "figures": [p1, p2, p3, p4, p5],
     }
     with open(os.path.join(out, "numbers.json"), "w", encoding="utf-8") as f:
         json.dump(table, f, indent=2, ensure_ascii=False)
