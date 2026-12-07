@@ -1,0 +1,283 @@
+{
+ "stage": "M3.14-R2",
+ "gate": "action sensitivity to belief mu",
+ "status": "PASS",
+ "state": {
+  "F_norm": 0.0,
+  "x_abs_um": 0.0,
+  "contact": false,
+  "initial_radial_offset_um": 0.0,
+  "budget_um": 250.0
+ },
+ "policy": {
+  "x_pred_um": "clip(mu_um, 0, 250)",
+  "precontact": "remaining > 8: step = clip(8 + 0.06*remaining, 8, 18)",
+  "zone": "remaining <= 8: step = clip(1 + 0.6*max(remaining,0), 0.5, 6)",
+  "contact": "step = clip(TARGET/k_servo, 0.5, 8) with k_servo=0.08 N/um; a purely multiplicative (T-F)/T shrink has a sub-target fixed point",
+  "stop_rules": "F>=0.50 N; F>4.00 N; cmd>=250 um"
+ },
+ "percentiles": {
+  "5": 21.99999913573265,
+  "25": 70.00000029802322,
+  "50": 133.99999737739563,
+  "75": 267.99999475479126,
+  "95": 703.9999723434448
+ },
+ "rows": [
+  {
+   "percentile": 5,
+   "mu_um": 21.99999913573265,
+   "predicted_contact_position_um": 21.99999913573265,
+   "remaining_at_start_um": 21.99999913573265,
+   "first_step_um": 9.32,
+   "approach_steps_um": [
+    9.32,
+    8.7608,
+    3.3515,
+    1.3406
+   ],
+   "approach_cmd_total_um": 22.7729,
+   "approach_end_x_um": 22.7729,
+   "max_step_um": 9.32,
+   "all_steps_within_budget": true,
+   "all_steps_safe": true,
+   "theoretical_max_force_at_max_step_n": 1.44
+  },
+  {
+   "percentile": 25,
+   "mu_um": 70.00000029802322,
+   "predicted_contact_position_um": 70.00000029802322,
+   "remaining_at_start_um": 70.00000029802322,
+   "first_step_um": 12.2,
+   "approach_steps_um": [
+    12.2,
+    11.468,
+    10.7799,
+    10.1331,
+    9.5251,
+    8.9536,
+    5.1641,
+    2.0656
+   ],
+   "approach_cmd_total_um": 70.2896,
+   "approach_end_x_um": 70.2896,
+   "max_step_um": 12.2,
+   "all_steps_within_budget": true,
+   "all_steps_safe": true,
+   "theoretical_max_force_at_max_step_n": 1.44
+  },
+  {
+   "percentile": 50,
+   "mu_um": 133.99999737739563,
+   "predicted_contact_position_um": 133.99999737739563,
+   "remaining_at_start_um": 133.99999737739563,
+   "first_step_um": 16.04,
+   "approach_steps_um": [
+    16.04,
+    15.0776,
+    14.1729,
+    13.3226,
+    12.5232,
+    11.7718,
+    11.0655,
+    10.4016,
+    9.7775,
+    9.1908,
+    8.6394,
+    2.2102
+   ],
+   "approach_cmd_total_um": 134.1932,
+   "approach_end_x_um": 134.1932,
+   "max_step_um": 16.04,
+   "all_steps_within_budget": true,
+   "all_steps_safe": true,
+   "theoretical_max_force_at_max_step_n": 1.44
+  },
+  {
+   "percentile": 75,
+   "mu_um": 267.99999475479126,
+   "predicted_contact_position_um": 267.99999475479126,
+   "remaining_at_start_um": 267.99999475479126,
+   "first_step_um": 18.0,
+   "approach_steps_um": [
+    18.0,
+    18.0,
+    18.0,
+    18.0,
+    18.0,
+    18.0,
+    17.6,
+    16.544,
+    15.5514,
+    14.6183,
+    13.7412,
+    12.9167,
+    12.1417,
+    11.4132,
+    10.7284,
+    10.0847,
+    6.6604
+   ],
+   "approach_cmd_total_um": 250.0,
+   "approach_end_x_um": 250.0,
+   "max_step_um": 18.0,
+   "all_steps_within_budget": true,
+   "all_steps_safe": true,
+   "theoretical_max_force_at_max_step_n": 1.44
+  },
+  {
+   "percentile": 95,
+   "mu_um": 703.9999723434448,
+   "predicted_contact_position_um": 703.9999723434448,
+   "remaining_at_start_um": 703.9999723434448,
+   "first_step_um": 18.0,
+   "approach_steps_um": [
+    18.0,
+    18.0,
+    18.0,
+    18.0,
+    18.0,
+    18.0,
+    18.0,
+    18.0,
+    18.0,
+    18.0,
+    18.0,
+    18.0,
+    18.0,
+    16.0
+   ],
+   "approach_cmd_total_um": 250.0,
+   "approach_end_x_um": 250.0,
+   "max_step_um": 18.0,
+   "all_steps_within_budget": true,
+   "all_steps_safe": true,
+   "theoretical_max_force_at_max_step_n": 1.44
+  }
+ ],
+ "n_unique_action_sequences": 5,
+ "n_unique_step_sequences": 5,
+ "n_unique_x_pred": 5,
+ "all_actions_differ": true,
+ "partial_sensitivity_note": "x_pred is unique at all five percentiles; the raw step sequence saturates at the 18 um pre-contact cap for the largest mu values, which is exactly why x_pred is part of the action tuple",
+ "pairs": [
+  {
+   "mu_a": 21.99999913573265,
+   "mu_b": 70.00000029802322,
+   "x_pred_a": 21.99999913573265,
+   "x_pred_b": 70.00000029802322,
+   "first_step_a": 9.32,
+   "first_step_b": 12.2,
+   "actions_differ": true,
+   "monotone_x_pred": true,
+   "monotone_first_step": true
+  },
+  {
+   "mu_a": 21.99999913573265,
+   "mu_b": 133.99999737739563,
+   "x_pred_a": 21.99999913573265,
+   "x_pred_b": 133.99999737739563,
+   "first_step_a": 9.32,
+   "first_step_b": 16.04,
+   "actions_differ": true,
+   "monotone_x_pred": true,
+   "monotone_first_step": true
+  },
+  {
+   "mu_a": 21.99999913573265,
+   "mu_b": 267.99999475479126,
+   "x_pred_a": 21.99999913573265,
+   "x_pred_b": 267.99999475479126,
+   "first_step_a": 9.32,
+   "first_step_b": 18.0,
+   "actions_differ": true,
+   "monotone_x_pred": true,
+   "monotone_first_step": true
+  },
+  {
+   "mu_a": 21.99999913573265,
+   "mu_b": 703.9999723434448,
+   "x_pred_a": 21.99999913573265,
+   "x_pred_b": 703.9999723434448,
+   "first_step_a": 9.32,
+   "first_step_b": 18.0,
+   "actions_differ": true,
+   "monotone_x_pred": true,
+   "monotone_first_step": true
+  },
+  {
+   "mu_a": 70.00000029802322,
+   "mu_b": 133.99999737739563,
+   "x_pred_a": 70.00000029802322,
+   "x_pred_b": 133.99999737739563,
+   "first_step_a": 12.2,
+   "first_step_b": 16.04,
+   "actions_differ": true,
+   "monotone_x_pred": true,
+   "monotone_first_step": true
+  },
+  {
+   "mu_a": 70.00000029802322,
+   "mu_b": 267.99999475479126,
+   "x_pred_a": 70.00000029802322,
+   "x_pred_b": 267.99999475479126,
+   "first_step_a": 12.2,
+   "first_step_b": 18.0,
+   "actions_differ": true,
+   "monotone_x_pred": true,
+   "monotone_first_step": true
+  },
+  {
+   "mu_a": 70.00000029802322,
+   "mu_b": 703.9999723434448,
+   "x_pred_a": 70.00000029802322,
+   "x_pred_b": 703.9999723434448,
+   "first_step_a": 12.2,
+   "first_step_b": 18.0,
+   "actions_differ": true,
+   "monotone_x_pred": true,
+   "monotone_first_step": true
+  },
+  {
+   "mu_a": 133.99999737739563,
+   "mu_b": 267.99999475479126,
+   "x_pred_a": 133.99999737739563,
+   "x_pred_b": 267.99999475479126,
+   "first_step_a": 16.04,
+   "first_step_b": 18.0,
+   "actions_differ": true,
+   "monotone_x_pred": true,
+   "monotone_first_step": true
+  },
+  {
+   "mu_a": 133.99999737739563,
+   "mu_b": 703.9999723434448,
+   "x_pred_a": 133.99999737739563,
+   "x_pred_b": 703.9999723434448,
+   "first_step_a": 16.04,
+   "first_step_b": 18.0,
+   "actions_differ": true,
+   "monotone_x_pred": true,
+   "monotone_first_step": true
+  },
+  {
+   "mu_a": 267.99999475479126,
+   "mu_b": 703.9999723434448,
+   "x_pred_a": 267.99999475479126,
+   "x_pred_b": 703.9999723434448,
+   "first_step_a": 18.0,
+   "first_step_b": 18.0,
+   "actions_differ": true,
+   "monotone_x_pred": true,
+   "monotone_first_step": true
+  }
+ ],
+ "safety_check": {
+  "max_step_um": 18.0,
+  "max_step_le_18": true,
+  "all_cmd_le_250": true,
+  "theoretical_force_at_max_step_n": 1.44,
+  "safety_n": 4.0
+ },
+ "generated_unix": 1796622304.099685
+}

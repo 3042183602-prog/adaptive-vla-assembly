@@ -1,0 +1,148 @@
+{
+ "stage": "M3.14-R2",
+ "gate": "online feature distribution vs Stage 0 training",
+ "status": "PASS",
+ "n_online_rows": 113,
+ "dim": 77,
+ "source": "/home/student4/results/m3_14_microstage/active_probing/online_features.npz",
+ "meta": {
+  "source": "C group actual closed-loop decisions",
+  "n_rows": 113,
+  "envs": [
+   "L020_S1",
+   "L070_S1"
+  ],
+  "note": "one row per executed C step (the belief used at the next decision)"
+ },
+ "training_scaler_source": "ensemble member 0 (mu/sd fitted on Stage 0 train split)",
+ "zscore": {
+  "max_abs_z": 5.0289607399785075,
+  "max_abs_z_dim_index": 28,
+  "max_abs_z_dim_name": "dact",
+  "fraction_dims_with_absz_gt3": 0.025974025974025976,
+  "fraction_dims_with_absz_gt5": 0.012987012987012988,
+  "fraction_dims_with_absz_gt10": 0.0,
+  "top10_dims": [
+   {
+    "index": 28,
+    "name": "dact",
+    "max_abs_z": 5.0289607399785075,
+    "online_mean": 0.13706206486960132,
+    "online_min": -0.0006089976523071527,
+    "online_max": 0.35999998450279236,
+    "train_mu": 0.06440606713294983,
+    "train_sd": 0.05877833068370819
+   },
+   {
+    "index": 27,
+    "name": "dF",
+    "max_abs_z": 3.2594698620157643,
+    "online_mean": 0.006179553510176133,
+    "online_min": 0.0,
+    "online_max": 0.06326569616794586,
+    "train_mu": 0.006694674491882324,
+    "train_sd": 0.017355896532535553
+   },
+   {
+    "index": 0,
+    "name": "tgt",
+    "max_abs_z": 1.8595315664736485,
+    "online_mean": 0.20541988389228627,
+    "online_min": -0.0995175912976265,
+    "online_max": 0.4393109083175659,
+    "train_mu": 0.5598888397216797,
+    "train_sd": 0.3546088933944702
+   },
+   {
+    "index": 71,
+    "name": "tgt_t7",
+    "max_abs_z": 1.8527913027326153,
+    "online_mean": 0.1996633590804825,
+    "online_min": -0.0995175912976265,
+    "online_max": 0.4393109083175659,
+    "train_mu": 0.5574467778205872,
+    "train_sd": 0.3545808792114258
+   },
+   {
+    "index": 65,
+    "name": "tgt_t6",
+    "max_abs_z": 1.8458721888198055,
+    "online_mean": 0.19544464412590373,
+    "online_min": -0.0995175912976265,
+    "online_max": 0.4393109083175659,
+    "train_mu": 0.555061936378479,
+    "train_sd": 0.35461801290512085
+   },
+   {
+    "index": 59,
+    "name": "tgt_t5",
+    "max_abs_z": 1.8387830368078522,
+    "online_mean": 0.19262627545389785,
+    "online_min": -0.0995175912976265,
+    "online_max": 0.4393109083175659,
+    "train_mu": 0.5527343153953552,
+    "train_sd": 0.354719340801239
+   },
+   {
+    "index": 53,
+    "name": "tgt_t4",
+    "max_abs_z": 1.831592104666455,
+    "online_mean": 0.1892730625350424,
+    "online_min": -0.0995175912976265,
+    "online_max": 0.4393109083175659,
+    "train_mu": 0.5504637956619263,
+    "train_sd": 0.35487234592437744
+   },
+   {
+    "index": 47,
+    "name": "tgt_t3",
+    "max_abs_z": 1.8242684397350921,
+    "online_mean": 0.1874806484046796,
+    "online_min": -0.0995175912976265,
+    "online_max": 0.4393109083175659,
+    "train_mu": 0.548250675201416,
+    "train_sd": 0.3550838530063629
+   },
+   {
+    "index": 41,
+    "name": "tgt_t2",
+    "max_abs_z": 1.8168722287509758,
+    "online_mean": 0.1858454647234979,
+    "online_min": -0.0995175912976265,
+    "online_max": 0.4393109083175659,
+    "train_mu": 0.5460947751998901,
+    "train_sd": 0.3553427457809448
+   },
+   {
+    "index": 35,
+    "name": "tgt_t1",
+    "max_abs_z": 1.809363390989038,
+    "online_mean": 0.18133861880617597,
+    "online_min": -0.0995175912976265,
+    "online_max": 0.4393109083175659,
+    "train_mu": 0.5439961552619934,
+    "train_sd": 0.35565754771232605
+   }
+  ]
+ },
+ "range_check": {
+  "n_feature_values_below_train_min": 95,
+  "n_feature_values_above_train_max": 49,
+  "fraction_rows_all_in_train_range": 0.4424778761061947
+ },
+ "inference": {
+  "n_calls": 113,
+  "latency_ms_mean": 0.23452324619665083,
+  "latency_ms_max": 6.412120070308447,
+  "nan_count": 0,
+  "nonfinite_count": 0,
+  "out_of_train_range_count": 63,
+  "mu_um_mean": 147.40422772095266,
+  "mu_um_min": 28.347536087036133,
+  "mu_um_max": 323.3540344238281,
+  "sigma_um_mean": 38.19327914820308,
+  "sigma_um_max": 88.57109832763672
+ },
+ "caveat": "Online probing uses adaptive command steps and nonzero per-episode radial offsets, while Stage 0 used a 5 um uniform sweep from zero. The sequence and history blocks are therefore distribution-shifted; C's result must be read with this caveat even when the feature arithmetic is exact.",
+ "generated_unix": 1796622504.261488
+}
