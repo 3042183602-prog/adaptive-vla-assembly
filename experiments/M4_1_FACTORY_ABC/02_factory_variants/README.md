@@ -28,7 +28,10 @@ asset edit. Nothing is written back to the USD.
 | `aggregate_verification.py` | T2: merges the probe records into `friction_verification.json` with the pre-declared gates |
 | `aggregate_smoke.py` | T4: merges the smoke runs into `smoke_ppo.json` |
 | `finalize_manifest.py` | SHA256 list of every artifact + code-file hashes (`SHA256SUMS`, `final_manifest.json`) |
-| `run_all.sh` / `run_probes.sh` | serial drivers (one Isaac process at a time; the GPU is shared) |
+| `g12_probe.py` | **G12**: one process per friction level — material + USD combine mode, raw wrench, sliding displacement, the 77-D Stage-0 online features, and the frozen Stage-0 ensemble belief outputs, all along the same replayed action sequence |
+| `g12_aggregate.py` | **G12**: two SEPARATE verdicts (physical response distinguishable vs belief identifiable), the held-out friction read-out feasibility estimate, and the C-group decision |
+| `g13_audit.py` | **G13**: identity uniqueness, train/val/test friction-set isolation, episode-vs-environment accounting, and BOTH episode-level and environment-level statistics with CIs and the matched-seed paired analysis |
+| `run_all.sh` / `run_probes.sh` / `run_g12_g13.sh` / `run_g12_only.sh` / `run_g12_fixup.sh` | serial drivers (one Isaac process at a time; the GPU is shared) |
 | `calibrate_actions.py`, `calibrate_noise.py` | one-off calibration that established the Factory OSC response characteristics (kept for traceability of the probe design; not part of the result) |
 
 ## Why the probe replays the frozen PPO
@@ -48,6 +51,21 @@ At friction 0.75 the replay must reproduce the closed-loop episode (gate A3); at
 levels any divergence is caused by friction alone. The probe seed is deliberately the reference
 seed, not the registry seed: the registry seed identifies the environment, the probe seed makes the
 physical comparison matched.
+
+## G12 / G13
+
+- `g12_probe.py` feeds the same 149-step replay into the frozen Stage-0 77-D online feature
+  constructor (`pi05_belief_adapt/m3_14/online_belief_features.py`) and the 5-member ensemble in
+  `results/stage0/belief/`; the per-step records land in `results/.../g12/FR*.npz`.
+- `g12_aggregate.py` reports physical separability and belief identifiability as two independent
+  verdicts. Belief identifiability is expected to fail (no friction output channel + the Factory
+  insertion protocol is out of the Stage-0 radial-probing distribution), and it is measured, not
+  assumed. The only decoder used is a 1-D least-squares read-out fitted on the training friction
+  levels and evaluated on the never-seen val/test levels; nothing is trained or deployed.
+- `g13_audit.py` proves that an environment is `(asset SHA, friction, instance index)`, that the
+  train/val/test friction sets are disjoint, and that repeated episodes of one environment are
+  never counted as extra environments. The frozen-PPO smoke is run with a matched seed
+  (`smoke_ppo.py --seed`) so the paired analysis is valid.
 
 ## Reproduce (remote `m361-lab`)
 

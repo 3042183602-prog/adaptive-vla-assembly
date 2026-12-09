@@ -1,0 +1,381 @@
+{
+ "schema": "m4_1.g13.independence.v1",
+ "generated_unix": 1796644157.8702633,
+ "gates": {
+  "G13_1_identity_unique": {
+   "PASS": true,
+   "n_environments": 30,
+   "n_unique_asset_friction_index": 30,
+   "n_unique_env_ids": 30,
+   "duplicate_identities": 0,
+   "collisions": {},
+   "identity_rule": "(original asset SHA256, friction, instance index); physical_id = sha256('<asset_sha>|<friction:.6f>|<idx>')[:16]",
+   "episodes_are_not_environments": true
+  },
+  "G13_2_split_isolation": {
+   "PASS": true,
+   "friction_sets": {
+    "test": [
+     0.15,
+     1.25
+    ],
+    "train": [
+     0.3,
+     0.5,
+     0.75
+    ],
+    "val": [
+     1.0
+    ]
+   },
+   "pairwise_intersections": {
+    "test&train": [],
+    "test&val": [],
+    "train&val": []
+   },
+   "environment_counts": {
+    "test": 6,
+    "train": 18,
+    "val": 6
+   },
+   "instances_per_level": {
+    "0.15": 3,
+    "0.3": 6,
+    "0.5": 6,
+    "0.75": 6,
+    "1.0": 6,
+    "1.25": 3
+   },
+   "note": "splits are assigned per friction LEVEL; the two extreme levels (0.15, 1.25) are test-only, so no test physical parameter appears in train or val"
+  },
+  "G13_3_episode_vs_environment": {
+   "n_episodes": 18,
+   "n_distinct_environments_with_episodes": 6,
+   "episodes_per_environment": {
+    "FR0150_E00": 3,
+    "FR0300_E00": 3,
+    "FR0500_E00": 3,
+    "FR0750_E00": 3,
+    "FR1000_E00": 3,
+    "FR1250_E00": 3
+   },
+   "matched_seed": true,
+   "seeds_used": [
+    20273601
+   ],
+   "PASS": true,
+   "note": "an environment is the unit (asset SHA, friction, index); the episodes of one environment are repeated measurements, never counted as extra environments"
+  }
+ },
+ "statistics": {
+  "episode_level": [
+   {
+    "friction": 0.15,
+    "episodes": 3,
+    "successes": 3,
+    "success_rate": 1.0,
+    "wilson95": [
+     0.4385,
+     1.0
+    ],
+    "n_environments": 1,
+    "first_success_k": [
+     18,
+     23,
+     21
+    ],
+    "mean_first_success_k": 20.667,
+    "max_force_n": [
+     5.484,
+     3.95,
+     21.136
+    ]
+   },
+   {
+    "friction": 0.3,
+    "episodes": 3,
+    "successes": 3,
+    "success_rate": 1.0,
+    "wilson95": [
+     0.4385,
+     1.0
+    ],
+    "n_environments": 1,
+    "first_success_k": [
+     18,
+     23,
+     21
+    ],
+    "mean_first_success_k": 20.667,
+    "max_force_n": [
+     4.805,
+     8.937,
+     16.978
+    ]
+   },
+   {
+    "friction": 0.5,
+    "episodes": 3,
+    "successes": 3,
+    "success_rate": 1.0,
+    "wilson95": [
+     0.4385,
+     1.0
+    ],
+    "n_environments": 1,
+    "first_success_k": [
+     18,
+     23,
+     22
+    ],
+    "mean_first_success_k": 21.0,
+    "max_force_n": [
+     22.261,
+     22.756,
+     16.971
+    ]
+   },
+   {
+    "friction": 0.75,
+    "episodes": 3,
+    "successes": 3,
+    "success_rate": 1.0,
+    "wilson95": [
+     0.4385,
+     1.0
+    ],
+    "n_environments": 1,
+    "first_success_k": [
+     18,
+     23,
+     22
+    ],
+    "mean_first_success_k": 21.0,
+    "max_force_n": [
+     17.546,
+     18.083,
+     17.074
+    ]
+   },
+   {
+    "friction": 1.0,
+    "episodes": 3,
+    "successes": 3,
+    "success_rate": 1.0,
+    "wilson95": [
+     0.4385,
+     1.0
+    ],
+    "n_environments": 1,
+    "first_success_k": [
+     18,
+     23,
+     28
+    ],
+    "mean_first_success_k": 23.0,
+    "max_force_n": [
+     4.87,
+     5.07,
+     17.29
+    ]
+   },
+   {
+    "friction": 1.25,
+    "episodes": 3,
+    "successes": 3,
+    "success_rate": 1.0,
+    "wilson95": [
+     0.4385,
+     1.0
+    ],
+    "n_environments": 1,
+    "first_success_k": [
+     19,
+     23,
+     68
+    ],
+    "mean_first_success_k": 36.667,
+    "max_force_n": [
+     13.75,
+     4.493,
+     17.496
+    ]
+   }
+  ],
+  "environment_level": {
+   "units": [
+    {
+     "env_id": "FR0150_E00",
+     "friction": 0.15,
+     "episodes": 3,
+     "successes": 3,
+     "success_rate": 1.0
+    },
+    {
+     "env_id": "FR0300_E00",
+     "friction": 0.3,
+     "episodes": 3,
+     "successes": 3,
+     "success_rate": 1.0
+    },
+    {
+     "env_id": "FR0500_E00",
+     "friction": 0.5,
+     "episodes": 3,
+     "successes": 3,
+     "success_rate": 1.0
+    },
+    {
+     "env_id": "FR0750_E00",
+     "friction": 0.75,
+     "episodes": 3,
+     "successes": 3,
+     "success_rate": 1.0
+    },
+    {
+     "env_id": "FR1000_E00",
+     "friction": 1.0,
+     "episodes": 3,
+     "successes": 3,
+     "success_rate": 1.0
+    },
+    {
+     "env_id": "FR1250_E00",
+     "friction": 1.25,
+     "episodes": 3,
+     "successes": 3,
+     "success_rate": 1.0
+    }
+   ],
+   "per_level": [
+    {
+     "friction": 0.15,
+     "n_environments": 1,
+     "mean_env_success_rate": 1.0,
+     "all_success_environments": 1,
+     "wilson95_on_env_success": [
+      0.2065,
+      1.0
+     ]
+    },
+    {
+     "friction": 0.3,
+     "n_environments": 1,
+     "mean_env_success_rate": 1.0,
+     "all_success_environments": 1,
+     "wilson95_on_env_success": [
+      0.2065,
+      1.0
+     ]
+    },
+    {
+     "friction": 0.5,
+     "n_environments": 1,
+     "mean_env_success_rate": 1.0,
+     "all_success_environments": 1,
+     "wilson95_on_env_success": [
+      0.2065,
+      1.0
+     ]
+    },
+    {
+     "friction": 0.75,
+     "n_environments": 1,
+     "mean_env_success_rate": 1.0,
+     "all_success_environments": 1,
+     "wilson95_on_env_success": [
+      0.2065,
+      1.0
+     ]
+    },
+    {
+     "friction": 1.0,
+     "n_environments": 1,
+     "mean_env_success_rate": 1.0,
+     "all_success_environments": 1,
+     "wilson95_on_env_success": [
+      0.2065,
+      1.0
+     ]
+    },
+    {
+     "friction": 1.25,
+     "n_environments": 1,
+     "mean_env_success_rate": 1.0,
+     "all_success_environments": 1,
+     "wilson95_on_env_success": [
+      0.2065,
+      1.0
+     ]
+    }
+   ]
+  },
+  "paired_within_matched_seed": {
+   "available": true,
+   "pairs": [
+    {
+     "level": 0.15,
+     "vs": 0.75,
+     "n_pairs": 3,
+     "both_success": 3,
+     "both_fail": 0,
+     "discordant_base_only": 0,
+     "discordant_level_only": 0,
+     "mcnemar_exact_p": 1.0,
+     "first_success_k_mean_diff": -0.333,
+     "first_success_k_signflip_p": 1.0
+    },
+    {
+     "level": 0.3,
+     "vs": 0.75,
+     "n_pairs": 3,
+     "both_success": 3,
+     "both_fail": 0,
+     "discordant_base_only": 0,
+     "discordant_level_only": 0,
+     "mcnemar_exact_p": 1.0,
+     "first_success_k_mean_diff": -0.333,
+     "first_success_k_signflip_p": 1.0
+    },
+    {
+     "level": 0.5,
+     "vs": 0.75,
+     "n_pairs": 3,
+     "both_success": 3,
+     "both_fail": 0,
+     "discordant_base_only": 0,
+     "discordant_level_only": 0,
+     "mcnemar_exact_p": 1.0,
+     "first_success_k_mean_diff": 0.0,
+     "first_success_k_signflip_p": 1.0
+    },
+    {
+     "level": 1.0,
+     "vs": 0.75,
+     "n_pairs": 3,
+     "both_success": 3,
+     "both_fail": 0,
+     "discordant_base_only": 0,
+     "discordant_level_only": 0,
+     "mcnemar_exact_p": 1.0,
+     "first_success_k_mean_diff": 2.0,
+     "first_success_k_signflip_p": 1.0
+    },
+    {
+     "level": 1.25,
+     "vs": 0.75,
+     "n_pairs": 3,
+     "both_success": 3,
+     "both_fail": 0,
+     "discordant_base_only": 0,
+     "discordant_level_only": 0,
+     "mcnemar_exact_p": 1.0,
+     "first_success_k_mean_diff": 15.667,
+     "first_success_k_signflip_p": 0.5044
+    }
+   ],
+   "note": "pairs are matched by (friction, seed, episode index); the same seed reproduces the same reset stream, so paired differences are attributable to friction"
+  }
+ },
+ "overall_status": "PASS"
+}

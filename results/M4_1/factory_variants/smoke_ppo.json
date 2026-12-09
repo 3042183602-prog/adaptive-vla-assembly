@@ -1,6 +1,6 @@
 {
  "schema": "m4_1.factory_variants.smoke_ppo.v1",
- "generated_unix": 1796640861.4405217,
+ "generated_unix": 1796644158.0261855,
  "protocol": "frozen Factory.pth (not pi0.5), rl_games player, num_envs=1, max 149 steps, official success = env._get_curr_successes(success_threshold) with check_rot=False, episodes are not filtered and no seed is selected after the fact",
  "reference": {
   "m4_0_r_original_hole": "10/10 success, max depth 24.92 mm",
@@ -12,29 +12,34 @@
    "friction": 0.15,
    "split": "test",
    "seed": 20270601,
-   "episodes": 2,
-   "successes_official": 2,
+   "episodes": 3,
+   "successes_official": 3,
    "success_rate": 1.0,
    "max_depth_mm": [
-    24.8953,
-    25.0089
+    24.9978,
+    24.9217,
+    24.9713
    ],
    "min_lateral_mm": [
-    0.3686,
-    0.0764
+    0.4138,
+    0.2036,
+    0.1443
    ],
    "max_force_n": [
-    13.6641,
-    21.6619
+    5.4844,
+    3.9498,
+    21.1358
    ],
    "first_success_k": [
-    21,
-    19
+    18,
+    23,
+    21
    ],
-   "mean_first_success_k": 20.0,
+   "mean_first_success_k": 20.666666666666668,
    "reward_sum": [
-    388.975198,
-    393.947078
+    395.677833,
+    383.443082,
+    388.402022
    ],
    "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
    "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28"
@@ -44,29 +49,71 @@
    "friction": 0.3,
    "split": "train",
    "seed": 20271601,
-   "episodes": 2,
-   "successes_official": 2,
+   "episodes": 3,
+   "successes_official": 3,
    "success_rate": 1.0,
    "max_depth_mm": [
-    24.9129,
-    24.9737
+    24.9962,
+    24.9233,
+    24.9572
    ],
    "min_lateral_mm": [
-    0.4123,
-    0.1056
+    0.3971,
+    0.1484,
+    0.1113
    ],
    "max_force_n": [
-    21.0489,
-    19.4533
+    4.8053,
+    8.9372,
+    16.9782
    ],
    "first_success_k": [
+    18,
     23,
-    20
+    21
    ],
-   "mean_first_success_k": 21.5,
+   "mean_first_success_k": 20.666666666666668,
    "reward_sum": [
-    383.647179,
-    392.215182
+    395.641298,
+    383.546627,
+    388.161507
+   ],
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28"
+  },
+  {
+   "env_id": "FR0500_E00",
+   "friction": 0.5,
+   "split": "train",
+   "seed": 20272601,
+   "episodes": 3,
+   "successes_official": 3,
+   "success_rate": 1.0,
+   "max_depth_mm": [
+    25.0549,
+    24.9298,
+    24.9116
+   ],
+   "min_lateral_mm": [
+    0.384,
+    0.1941,
+    0.1468
+   ],
+   "max_force_n": [
+    22.2607,
+    22.7555,
+    16.9705
+   ],
+   "first_success_k": [
+    18,
+    23,
+    22
+   ],
+   "mean_first_success_k": 21.0,
+   "reward_sum": [
+    395.570854,
+    383.443644,
+    385.252407
    ],
    "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
    "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28"
@@ -76,29 +123,71 @@
    "friction": 0.75,
    "split": "train",
    "seed": 20273601,
-   "episodes": 2,
-   "successes_official": 2,
+   "episodes": 3,
+   "successes_official": 3,
    "success_rate": 1.0,
    "max_depth_mm": [
     25.0385,
-    24.9621
+    24.9621,
+    24.9301
    ],
    "min_lateral_mm": [
     0.3674,
-    0.0569
+    0.0569,
+    0.126
    ],
    "max_force_n": [
     17.5462,
-    18.083
+    18.083,
+    17.0743
    ],
    "first_success_k": [
     18,
-    23
+    23,
+    22
    ],
-   "mean_first_success_k": 20.5,
+   "mean_first_success_k": 21.0,
    "reward_sum": [
     395.514651,
-    384.022432
+    384.022432,
+    385.494912
+   ],
+   "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
+   "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28"
+  },
+  {
+   "env_id": "FR1000_E00",
+   "friction": 1.0,
+   "split": "val",
+   "seed": 20274601,
+   "episodes": 3,
+   "successes_official": 3,
+   "success_rate": 1.0,
+   "max_depth_mm": [
+    24.9959,
+    24.9083,
+    24.9354
+   ],
+   "min_lateral_mm": [
+    0.3492,
+    0.3917,
+    0.2157
+   ],
+   "max_force_n": [
+    4.8703,
+    5.0696,
+    17.2897
+   ],
+   "first_success_k": [
+    18,
+    23,
+    28
+   ],
+   "mean_first_success_k": 23.0,
+   "reward_sum": [
+    395.411552,
+    383.279047,
+    371.915821
    ],
    "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
    "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28"
@@ -108,29 +197,34 @@
    "friction": 1.25,
    "split": "test",
    "seed": 20275601,
-   "episodes": 2,
-   "successes_official": 2,
+   "episodes": 3,
+   "successes_official": 3,
    "success_rate": 1.0,
    "max_depth_mm": [
-    24.9255,
-    24.9542
+    24.9872,
+    24.9019,
+    24.8057
    ],
    "min_lateral_mm": [
-    0.312,
-    0.1495
+    0.1097,
+    0.386,
+    0.3534
    ],
    "max_force_n": [
-    6.0176,
-    17.8655
+    13.7499,
+    4.4926,
+    17.4961
    ],
    "first_success_k": [
-    26,
-    37
+    19,
+    23,
+    68
    ],
-   "mean_first_success_k": 31.5,
+   "mean_first_success_k": 36.666666666666664,
    "reward_sum": [
-    377.455167,
-    349.919803
+    394.10903,
+    383.192655,
+    324.69801
    ],
    "checkpoint_sha256": "6c0a36020f2fd553cc709a1ab69312f786e0d377c34b13e9d3e6038add61b124",
    "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28"
@@ -142,8 +236,8 @@
    "detail": [
     {
      "env_id": "FR0750_E00",
-     "successes": 2,
-     "episodes": 2
+     "successes": 3,
+     "episodes": 3
     }
    ]
   },
@@ -155,30 +249,50 @@
      "friction": 0.15,
      "success_rate": 1.0,
      "success_rate_delta_vs_075": 0.0,
-     "mean_first_success_k": 20.0,
-     "first_success_k_delta_vs_075": -0.5,
-     "max_depth_delta_mm_vs_075": -0.0296,
-     "max_force_delta_n_vs_075": 3.5789
+     "mean_first_success_k": 20.666666666666668,
+     "first_success_k_delta_vs_075": -0.333,
+     "max_depth_delta_mm_vs_075": -0.0407,
+     "max_force_delta_n_vs_075": 3.0528
     },
     {
      "env_id": "FR0300_E00",
      "friction": 0.3,
      "success_rate": 1.0,
      "success_rate_delta_vs_075": 0.0,
-     "mean_first_success_k": 21.5,
-     "first_success_k_delta_vs_075": 1.0,
-     "max_depth_delta_mm_vs_075": -0.0648,
-     "max_force_delta_n_vs_075": 2.9659
+     "mean_first_success_k": 20.666666666666668,
+     "first_success_k_delta_vs_075": -0.333,
+     "max_depth_delta_mm_vs_075": -0.0423,
+     "max_force_delta_n_vs_075": -1.1048
+    },
+    {
+     "env_id": "FR0500_E00",
+     "friction": 0.5,
+     "success_rate": 1.0,
+     "success_rate_delta_vs_075": 0.0,
+     "mean_first_success_k": 21.0,
+     "first_success_k_delta_vs_075": 0.0,
+     "max_depth_delta_mm_vs_075": 0.0164,
+     "max_force_delta_n_vs_075": 4.6725
+    },
+    {
+     "env_id": "FR1000_E00",
+     "friction": 1.0,
+     "success_rate": 1.0,
+     "success_rate_delta_vs_075": 0.0,
+     "mean_first_success_k": 23.0,
+     "first_success_k_delta_vs_075": 2.0,
+     "max_depth_delta_mm_vs_075": -0.0426,
+     "max_force_delta_n_vs_075": -0.7933
     },
     {
      "env_id": "FR1250_E00",
      "friction": 1.25,
      "success_rate": 1.0,
      "success_rate_delta_vs_075": 0.0,
-     "mean_first_success_k": 31.5,
-     "first_success_k_delta_vs_075": 11.0,
-     "max_depth_delta_mm_vs_075": -0.0843,
-     "max_force_delta_n_vs_075": -0.2175
+     "mean_first_success_k": 36.666666666666664,
+     "first_success_k_delta_vs_075": 15.667,
+     "max_depth_delta_mm_vs_075": -0.0513,
+     "max_force_delta_n_vs_075": -0.5869
     }
    ]
   }

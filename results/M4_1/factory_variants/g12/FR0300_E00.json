@@ -1,0 +1,166 @@
+{
+ "schema": "m4_1.g12.identifiability_probe.v1",
+ "env_id": "FR0300_E00",
+ "friction": 0.3,
+ "split": "train",
+ "probe_seed": 20273601,
+ "n_steps": 149,
+ "asset_usd": "/home/student4/results/M4_1/factory_variants/assets/factory_hole_8mm_ORIGINAL.usd",
+ "asset_sha256": "4bad48cde5a2e523454f9ed584023fae53d619a5ffb3d6ab08f29a6240014c28",
+ "material": {
+  "runtime_before": {
+   "n_shape_entries": 1,
+   "unique": [
+    {
+     "static_friction": 0.300000012,
+     "dynamic_friction": 0.300000012,
+     "restitution": 0.0,
+     "count": 1
+    }
+   ]
+  },
+  "runtime_after": {
+   "n_shape_entries": 1,
+   "unique": [
+    {
+     "static_friction": 0.300000012,
+     "dynamic_friction": 0.300000012,
+     "restitution": 0.0,
+     "count": 1
+    }
+   ]
+  },
+  "static_friction": 0.300000012,
+  "dynamic_friction": 0.300000012,
+  "held_asset": {
+   "n_shape_entries": 1,
+   "unique": [
+    {
+     "static_friction": 0.75,
+     "dynamic_friction": 0.75,
+     "restitution": 0.0,
+     "count": 1
+    }
+   ]
+  },
+  "combine_mode": {
+   "authored": false,
+   "value": "unauthored -> PhysX SDK default (eFrictionCombineMode eAVERAGE)",
+   "raw": {}
+  },
+  "usd_bindings": [],
+  "n_usd_materials": 33
+ },
+ "contact": {
+  "n_contact_steps": 135,
+  "first_contact_k": 11,
+  "f_norm_n": {
+   "mean": 2.581596987438284,
+   "std": 1.0965357375886864,
+   "min": 0.0,
+   "max": 6.713359232435448
+  },
+  "f_axial_n": {
+   "mean": 1.7583085906040268,
+   "std": 0.9592886003253249,
+   "min": 0.0,
+   "max": 6.1121
+  },
+  "f_radial_n": {
+   "mean": 1.7792684563758392,
+   "std": 0.8302724877042217,
+   "min": 0.0,
+   "max": 3.69795
+  },
+  "n_contact_rows": {
+   "mean": 0.9060402684563759,
+   "std": 0.291772686164888,
+   "min": 0.0,
+   "max": 1.0
+  }
+ },
+ "sliding": {
+  "depth_mm": {
+   "mean": 20.972224697986576,
+   "std": 11.87830961821292,
+   "min": -24.50778,
+   "max": 24.99746
+  },
+  "lateral_mm": {
+   "mean": 1.1235818791946308,
+   "std": 3.010307678523522,
+   "min": 0.3827,
+   "max": 18.71518
+  },
+  "d_depth_mm": {
+   "mean": 0.015225906040268437,
+   "std": 4.007767410658406,
+   "min": -47.233329999999995,
+   "max": 4.3647300000000016
+  },
+  "d_lat_mm": {
+   "mean": 0.2653449282017587,
+   "std": 1.4413302305744031,
+   "min": 0.0,
+   "max": 16.53746162159705
+  },
+  "contact_slide_total_mm": 23.367918980521434,
+  "contact_slide_per_contact_step_mm": 0.17309569615201062,
+  "axial_slide_in_contact_mm": 20.240360000000013,
+  "lateral_slip_in_contact_mm": 3.127558980521418,
+  "max_depth_mm": 24.99746,
+  "insertion_rate_mm_per_step": 3.890496
+ },
+ "belief": {
+  "mu_um": {
+   "mean": 44609876.59731544,
+   "std": 16854143.083289117,
+   "min": 1974393.5,
+   "max": 71618392.0
+  },
+  "sigma_um": {
+   "mean": 16465589.976090604,
+   "std": 6221811.872551405,
+   "min": 748383.8125,
+   "max": 26437192.0
+  },
+  "contact_level": {
+   "mean": 2.0,
+   "std": 0.0,
+   "min": 2.0,
+   "max": 2.0
+  },
+  "within_train_range_fraction": 0.0,
+  "n_out_of_range_dims": {
+   "mean": 21.241610738255034,
+   "std": 4.731234222831722,
+   "min": 2.0,
+   "max": 25.0
+  },
+  "max_abs_z": {
+   "mean": 986244.7311503775,
+   "std": 372664.08072134835,
+   "min": 43598.85546875,
+   "max": 1582825.0
+  },
+  "contact_phase_mu_um": {
+   "mean": 48205298.46666667,
+   "std": 13153977.695018377,
+   "min": 9604195.0,
+   "max": 71618392.0
+  },
+  "contact_phase_sigma_um": {
+   "mean": 17792623.24259259,
+   "std": 4856616.649995866,
+   "min": 3552024.25,
+   "max": 26437192.0
+  },
+  "contact_phase_contact_level": {
+   "mean": 2.0,
+   "std": 0.0,
+   "min": 2.0,
+   "max": 2.0
+  }
+ },
+ "wall_seconds": 35.54
+}

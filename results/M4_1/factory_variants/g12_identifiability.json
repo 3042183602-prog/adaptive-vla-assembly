@@ -1,0 +1,907 @@
+{
+ "schema": "m4_1.g12.identifiability.v1",
+ "generated_unix": 1796644151.2333412,
+ "levels": [
+  0.15,
+  0.3,
+  0.5,
+  0.75,
+  1.0,
+  1.25
+ ],
+ "slide_window_k": [
+  11,
+  17
+ ],
+ "envs": {
+  "0.15": "FR0150_E00",
+  "0.3": "FR0300_E00",
+  "0.5": "FR0500_E00",
+  "0.75": "FR0750_E00",
+  "1.0": "FR1000_E00",
+  "1.25": "FR1250_E00"
+ },
+ "gates": {
+  "physical_response_distinguishable": {
+   "PASS": true,
+   "best_held_out_readout_mae_mu": 0.0982,
+   "mae_threshold": 0.25,
+   "best_abs_spearman_mu_vs_scalar": 1.0,
+   "carried_by": [
+    "insertion_rate_fc_to_fc6_mm_per_step",
+    "depth_at_fc_plus_3_mm"
+   ],
+   "max_abs_cohen_d_step_level": 1.0378,
+   "min_perm_p_step_level": 0.3709072731817046,
+   "step_level_note": "the 7-step slide window is averaged over a large depth range, so the 6-group permutation test is underpowered there; the level-level scalars (insertion rate, depth at a fixed control step) carry the separation",
+   "criterion": "a monotone friction relation over all six levels (|Spearman| >= 0.9) AND a 1-D friction read-out fitted on the training levels reaches held-out MAE <= 0.25 mu"
+  },
+  "belief_identifiable": {
+   "PASS": false,
+   "best_held_out_readout_mae_mu": 0.3129,
+   "mae_threshold": 0.25,
+   "best_abs_spearman_mu_vs_output": 0.8286,
+   "output_in_physical_range_fraction_min": 0.0,
+   "contact_level_std_max": 0.0,
+   "criterion": "a 1-D friction read-out from the belief outputs fitted on train levels must reach held-out MAE <= 0.25 mu, the belief mu must stay in a physically meaningful clearance range (0..1000 um) for >= 50% of steps, contact_level must not be constant, and the output must be monotone in friction (|Spearman| >= 0.9)",
+   "contact_level_used_as_friction": false,
+   "note": "contact_level is a contact STATE output and is never interpreted as a friction estimate."
+  }
+ },
+ "tables": {
+  "per_level": [
+   {
+    "friction": 0.15,
+    "env_id": "FR0150_E00",
+    "n_contact_steps": 134,
+    "first_contact_k": 11,
+    "f_norm": {
+     "mean": 1.2154,
+     "std": 1.3406
+    },
+    "f_axial": {
+     "mean": 0.131,
+     "std": 0.3208
+    },
+    "f_radial": {
+     "mean": 1.1612,
+     "std": 1.3439
+    },
+    "depth_mm": {
+     "mean": 11.6795,
+     "std": 7.6113
+    },
+    "lateral_mm": {
+     "mean": 0.5112,
+     "std": 0.0869
+    },
+    "d_depth_mm": {
+     "mean": 3.7919,
+     "std": 0.5913
+    },
+    "d_lat_mm": {
+     "mean": 0.3111,
+     "std": 0.3765
+    },
+    "contact_slide_total_mm": 22.0821,
+    "peak_force_n": 5.5101,
+    "max_depth_mm": 25.0013,
+    "min_lateral_mm": 0.3944,
+    "belief_mu_um": {
+     "mean": 7637864.29,
+     "std": 8099057.52
+    },
+    "belief_sigma_um": {
+     "mean": 2819958.79,
+     "std": 2991333.05
+    },
+    "belief_contact_level": {
+     "mean": 2.0,
+     "std": 0.0
+    },
+    "belief_within_train_range_fraction": 0.0,
+    "belief_mu_in_physical_range_fraction": 0.0,
+    "belief_max_abs_z_max": 1166976.38
+   },
+   {
+    "friction": 0.3,
+    "env_id": "FR0300_E00",
+    "n_contact_steps": 135,
+    "first_contact_k": 11,
+    "f_norm": {
+     "mean": 0.9387,
+     "std": 1.2545
+    },
+    "f_axial": {
+     "mean": 0.1549,
+     "std": 0.3795
+    },
+    "f_radial": {
+     "mean": 0.8745,
+     "std": 1.2337
+    },
+    "depth_mm": {
+     "mean": 11.4416,
+     "std": 7.4568
+    },
+    "lateral_mm": {
+     "mean": 0.5133,
+     "std": 0.084
+    },
+    "d_depth_mm": {
+     "mean": 3.724,
+     "std": 0.5962
+    },
+    "d_lat_mm": {
+     "mean": 0.3086,
+     "std": 0.3846
+    },
+    "contact_slide_total_mm": 23.3679,
+    "peak_force_n": 6.7134,
+    "max_depth_mm": 24.9975,
+    "min_lateral_mm": 0.3827,
+    "belief_mu_um": {
+     "mean": 14942018.57,
+     "std": 5433819.41
+    },
+    "belief_sigma_um": {
+     "mean": 5516867.39,
+     "std": 2005707.63
+    },
+    "belief_contact_level": {
+     "mean": 2.0,
+     "std": 0.0
+    },
+    "belief_within_train_range_fraction": 0.0,
+    "belief_mu_in_physical_range_fraction": 0.0,
+    "belief_max_abs_z_max": 1582825.0
+   },
+   {
+    "friction": 0.5,
+    "env_id": "FR0500_E00",
+    "n_contact_steps": 134,
+    "first_contact_k": 11,
+    "f_norm": {
+     "mean": 0.9937,
+     "std": 1.1617
+    },
+    "f_axial": {
+     "mean": 0.2014,
+     "std": 0.4932
+    },
+    "f_radial": {
+     "mean": 0.9103,
+     "std": 1.1066
+    },
+    "depth_mm": {
+     "mean": 10.942,
+     "std": 7.1268
+    },
+    "lateral_mm": {
+     "mean": 0.5291,
+     "std": 0.0791
+    },
+    "d_depth_mm": {
+     "mean": 3.5839,
+     "std": 0.6106
+    },
+    "d_lat_mm": {
+     "mean": 0.2951,
+     "std": 0.3903
+    },
+    "contact_slide_total_mm": 20.6481,
+    "peak_force_n": 21.5759,
+    "max_depth_mm": 25.0489,
+    "min_lateral_mm": 0.4098,
+    "belief_mu_um": {
+     "mean": 6660821.32,
+     "std": 5975827.04
+    },
+    "belief_sigma_um": {
+     "mean": 2458828.57,
+     "std": 2205861.73
+    },
+    "belief_contact_level": {
+     "mean": 2.0,
+     "std": 0.0
+    },
+    "belief_within_train_range_fraction": 0.0,
+    "belief_mu_in_physical_range_fraction": 0.0,
+    "belief_max_abs_z_max": 1372436.0
+   },
+   {
+    "friction": 0.75,
+    "env_id": "FR0750_E00",
+    "n_contact_steps": 135,
+    "first_contact_k": 11,
+    "f_norm": {
+     "mean": 0.8215,
+     "std": 1.0246
+    },
+    "f_axial": {
+     "mean": 0.3006,
+     "std": 0.7364
+    },
+    "f_radial": {
+     "mean": 0.6971,
+     "std": 0.7785
+    },
+    "depth_mm": {
+     "mean": 10.6514,
+     "std": 6.9406
+    },
+    "lateral_mm": {
+     "mean": 0.5205,
+     "std": 0.096
+    },
+    "d_depth_mm": {
+     "mean": 3.4974,
+     "std": 0.6107
+    },
+    "d_lat_mm": {
+     "mean": 0.2846,
+     "std": 0.3848
+    },
+    "contact_slide_total_mm": 24.4968,
+    "peak_force_n": 17.5462,
+    "max_depth_mm": 25.0385,
+    "min_lateral_mm": 0.3674,
+    "belief_mu_um": {
+     "mean": 21405084.0,
+     "std": 6238390.24
+    },
+    "belief_sigma_um": {
+     "mean": 7902488.39,
+     "std": 2302283.3
+    },
+    "belief_contact_level": {
+     "mean": 2.0,
+     "std": 0.0
+    },
+    "belief_within_train_range_fraction": 0.0,
+    "belief_mu_in_physical_range_fraction": 0.0,
+    "belief_max_abs_z_max": 1764275.38
+   },
+   {
+    "friction": 1.0,
+    "env_id": "FR1000_E00",
+    "n_contact_steps": 134,
+    "first_contact_k": 11,
+    "f_norm": {
+     "mean": 0.8014,
+     "std": 1.6659
+    },
+    "f_axial": {
+     "mean": 0.4917,
+     "std": 1.2045
+    },
+    "f_radial": {
+     "mean": 0.5979,
+     "std": 1.1694
+    },
+    "depth_mm": {
+     "mean": 10.0847,
+     "std": 6.6184
+    },
+    "lateral_mm": {
+     "mean": 0.5116,
+     "std": 0.1362
+    },
+    "d_depth_mm": {
+     "mean": 3.3456,
+     "std": 0.6417
+    },
+    "d_lat_mm": {
+     "mean": 0.2765,
+     "std": 0.3873
+    },
+    "contact_slide_total_mm": 21.9654,
+    "peak_force_n": 4.8703,
+    "max_depth_mm": 24.9966,
+    "min_lateral_mm": 0.2796,
+    "belief_mu_um": {
+     "mean": 44435292.29,
+     "std": 8473415.78
+    },
+    "belief_sigma_um": {
+     "mean": 16405344.57,
+     "std": 3129830.74
+    },
+    "belief_contact_level": {
+     "mean": 2.0,
+     "std": 0.0
+    },
+    "belief_within_train_range_fraction": 0.0,
+    "belief_mu_in_physical_range_fraction": 0.0,
+    "belief_max_abs_z_max": 2183778.5
+   },
+   {
+    "friction": 1.25,
+    "env_id": "FR1250_E00",
+    "n_contact_steps": 134,
+    "first_contact_k": 11,
+    "f_norm": {
+     "mean": 1.3171,
+     "std": 2.2701
+    },
+    "f_axial": {
+     "mean": 0.6837,
+     "std": 1.6748
+    },
+    "f_radial": {
+     "mean": 1.034,
+     "std": 1.5957
+    },
+    "depth_mm": {
+     "mean": 8.9635,
+     "std": 5.9395
+    },
+    "lateral_mm": {
+     "mean": 0.4587,
+     "std": 0.1707
+    },
+    "d_depth_mm": {
+     "mean": 3.0442,
+     "std": 0.7349
+    },
+    "d_lat_mm": {
+     "mean": 0.2655,
+     "std": 0.357
+    },
+    "contact_slide_total_mm": 23.0708,
+    "peak_force_n": 6.7722,
+    "max_depth_mm": 24.978,
+    "min_lateral_mm": 0.108,
+    "belief_mu_um": {
+     "mean": 111401933.71,
+     "std": 29873558.82
+    },
+    "belief_sigma_um": {
+     "mean": 41131973.57,
+     "std": 11028030.88
+    },
+    "belief_contact_level": {
+     "mean": 2.0,
+     "std": 0.0
+    },
+    "belief_within_train_range_fraction": 0.0,
+    "belief_mu_in_physical_range_fraction": 0.0,
+    "belief_max_abs_z_max": 4571445.0
+   }
+  ],
+  "step_level": {
+   "physical": {
+    "f_norm": {
+     "cohen_d_lo_vs_hi": 0.0505,
+     "mean_lo": 1.21544,
+     "mean_hi": 1.31706,
+     "sd_lo": 1.3406,
+     "sd_hi": 2.27014,
+     "eta_squared": 0.01586,
+     "perm_p": 0.9925018745313672
+    },
+    "f_axial": {
+     "cohen_d_lo_vs_hi": 0.4244,
+     "mean_lo": 0.13099,
+     "mean_hi": 0.68374,
+     "sd_lo": 0.32085,
+     "sd_hi": 1.67482,
+     "eta_squared": 0.04322,
+     "perm_p": 0.9822544363909023
+    },
+    "f_radial": {
+     "cohen_d_lo_vs_hi": -0.0798,
+     "mean_lo": 1.16122,
+     "mean_hi": 1.03404,
+     "sd_lo": 1.34386,
+     "sd_hi": 1.59575,
+     "eta_squared": 0.02334,
+     "perm_p": 0.9750062484378905
+    },
+    "depth_mm": {
+     "cohen_d_lo_vs_hi": -0.3683,
+     "mean_lo": 11.67954,
+     "mean_hi": 8.96345,
+     "sd_lo": 7.61134,
+     "sd_hi": 5.93953,
+     "eta_squared": 0.01664,
+     "perm_p": 0.9850037490627344
+    },
+    "lateral_mm": {
+     "cohen_d_lo_vs_hi": -0.3588,
+     "mean_lo": 0.51119,
+     "mean_hi": 0.45871,
+     "sd_lo": 0.08691,
+     "sd_hi": 0.17066,
+     "eta_squared": 0.03811,
+     "perm_p": 0.9337665583604099
+    },
+    "d_depth_mm": {
+     "cohen_d_lo_vs_hi": -1.0378,
+     "mean_lo": 3.7919,
+     "mean_hi": 3.04421,
+     "sd_lo": 0.5913,
+     "sd_hi": 0.73492,
+     "eta_squared": 0.13469,
+     "perm_p": 0.3709072731817046
+    },
+    "d_lat_mm": {
+     "cohen_d_lo_vs_hi": -0.115,
+     "mean_lo": 0.3111,
+     "mean_hi": 0.26555,
+     "sd_lo": 0.37651,
+     "sd_hi": 0.35699,
+     "eta_squared": 0.00187,
+     "perm_p": 0.9970007498125468
+    }
+   },
+   "belief": {
+    "belief_mu_um": {
+     "cohen_d_lo_vs_hi": 4.3894,
+     "mean_lo": 7637864.28571,
+     "mean_hi": 111401933.71429,
+     "sd_lo": 8099057.51801,
+     "sd_hi": 29873558.81704,
+     "eta_squared": 0.8767,
+     "perm_p": 0.00024993751562109475
+    },
+    "belief_sigma_um": {
+     "cohen_d_lo_vs_hi": 4.39,
+     "mean_lo": 2819958.78571,
+     "mean_hi": 41131973.57143,
+     "sd_lo": 2991333.04561,
+     "sd_hi": 11028030.87752,
+     "eta_squared": 0.87673,
+     "perm_p": 0.00024993751562109475
+    },
+    "belief_contact_level": {
+     "cohen_d_lo_vs_hi": null,
+     "mean_lo": 2.0,
+     "mean_hi": 2.0,
+     "sd_lo": 0.0,
+     "sd_hi": 0.0,
+     "eta_squared": 0.0,
+     "perm_p": 1.0
+    }
+   },
+   "n_samples_per_level": 7,
+   "note": "consecutive control steps are autocorrelated; the permutation p is a within-trajectory diagnostic"
+  },
+  "level_scalars": {
+   "values": {
+    "physical": {
+     "insertion_rate_fc_to_fc6_mm_per_step": [
+      3.970074,
+      3.890496,
+      3.72318,
+      3.626512,
+      3.467916,
+      3.138418
+     ],
+     "depth_at_fc_plus_3_mm": [
+      10.9454,
+      10.6942,
+      10.16929,
+      9.88618,
+      9.30467,
+      8.13366
+     ],
+     "mouth_contact_force_n": [
+      4.148539,
+      3.69795,
+      3.320757,
+      2.977673,
+      4.870256,
+      6.772159
+     ],
+     "mean_force_slide_n": [
+      1.21544,
+      0.93867,
+      0.993661,
+      0.821507,
+      0.801433,
+      1.317055
+     ],
+     "contact_slide_total_mm": [
+      22.082092,
+      23.367919,
+      20.648143,
+      24.496815,
+      21.965395,
+      23.070841
+     ],
+     "peak_force_n": [
+      5.510064,
+      6.713359,
+      21.575869,
+      17.546182,
+      4.870256,
+      6.772159
+     ]
+    },
+    "belief": {
+     "belief_mu_um_mean_slide": [
+      7637864.286,
+      14942018.571,
+      6660821.321,
+      21405084.0,
+      44435292.286,
+      111401933.714
+     ],
+     "belief_sigma_um_mean_slide": [
+      2819958.786,
+      5516867.393,
+      2458828.567,
+      7902488.393,
+      16405344.571,
+      41131973.571
+     ],
+     "belief_mu_um_at_fc_plus_3": [
+      3653480.0,
+      11299256.0,
+      855161.5,
+      22149728.0,
+      46825368.0,
+      123502360.0
+     ]
+    }
+   },
+   "readout_1d": {
+    "physical": {
+     "insertion_rate_fc_to_fc6_mm_per_step": {
+      "mae": 0.0982,
+      "held_out": {
+       "0.15": {
+        "true_mu": 0.15,
+        "pred_mu": 0.1485,
+        "abs_error": 0.0015
+       },
+       "1.0": {
+        "true_mu": 1.0,
+        "pred_mu": 0.9763,
+        "abs_error": 0.0237
+       },
+       "1.25": {
+        "true_mu": 1.25,
+        "pred_mu": 1.5194,
+        "abs_error": 0.2694
+       }
+      },
+      "fit": {
+       "intercept": 6.69277,
+       "slope": -1.648399
+      },
+      "train_levels": [
+       0.3,
+       0.5,
+       0.75
+      ],
+      "spearman_mu_vs_value": -1.0
+     },
+     "depth_at_fc_plus_3_mm": {
+      "mae": 0.142,
+      "held_out": {
+       "0.15": {
+        "true_mu": 0.15,
+        "pred_mu": 0.1447,
+        "abs_error": 0.0053
+       },
+       "1.0": {
+        "true_mu": 1.0,
+        "pred_mu": 1.0222,
+        "abs_error": 0.0222
+       },
+       "1.25": {
+        "true_mu": 1.25,
+        "pred_mu": 1.6484,
+        "abs_error": 0.3984
+       }
+      },
+      "fit": {
+       "intercept": 5.998114,
+       "slope": -0.534781
+      },
+      "train_levels": [
+       0.3,
+       0.5,
+       0.75
+      ],
+      "spearman_mu_vs_value": -1.0
+     },
+     "mouth_contact_force_n": {
+      "mae": 1.4871,
+      "held_out": {
+       "0.15": {
+        "true_mu": 0.15,
+        "pred_mu": 0.0079,
+        "abs_error": 0.1421
+       },
+       "1.0": {
+        "true_mu": 1.0,
+        "pred_mu": -0.4419,
+        "abs_error": 1.4419
+       },
+       "1.25": {
+        "true_mu": 1.25,
+        "pred_mu": -1.6272,
+        "abs_error": 2.8772
+       }
+      },
+      "fit": {
+       "intercept": 2.593242,
+       "slope": -0.623198
+      },
+      "train_levels": [
+       0.3,
+       0.5,
+       0.75
+      ],
+      "spearman_mu_vs_value": 0.4286
+     },
+     "mean_force_slide_n": {
+      "mae": 0.6366,
+      "held_out": {
+       "0.15": {
+        "true_mu": 0.15,
+        "pred_mu": -0.0269,
+        "abs_error": 0.1769
+       },
+       "1.0": {
+        "true_mu": 1.0,
+        "pred_mu": 0.7296,
+        "abs_error": 0.2704
+       },
+       "1.25": {
+        "true_mu": 1.25,
+        "pred_mu": -0.2126,
+        "abs_error": 1.4626
+       }
+      },
+      "fit": {
+       "intercept": 2.193992,
+       "slope": -1.82726
+      },
+      "train_levels": [
+       0.3,
+       0.5,
+       0.75
+      ],
+      "spearman_mu_vs_value": -0.0857
+     },
+     "contact_slide_total_mm": {
+      "mae": 0.5262,
+      "held_out": {
+       "0.15": {
+        "true_mu": 0.15,
+        "pred_mu": 0.4869,
+        "abs_error": 0.3369
+       },
+       "1.0": {
+        "true_mu": 1.0,
+        "pred_mu": 0.4823,
+        "abs_error": 0.5177
+       },
+       "1.25": {
+        "true_mu": 1.25,
+        "pred_mu": 0.5259,
+        "abs_error": 0.7241
+       }
+      },
+      "fit": {
+       "intercept": -0.384061,
+       "slope": 0.039441
+      },
+      "train_levels": [
+       0.3,
+       0.5,
+       0.75
+      ],
+      "spearman_mu_vs_value": 0.0286
+     },
+     "peak_force_n": {
+      "mae": 0.5866,
+      "held_out": {
+       "0.15": {
+        "true_mu": 0.15,
+        "pred_mu": 0.3282,
+        "abs_error": 0.1782
+       },
+       "1.0": {
+        "true_mu": 1.0,
+        "pred_mu": 0.3158,
+        "abs_error": 0.6842
+       },
+       "1.25": {
+        "true_mu": 1.25,
+        "pred_mu": 0.3525,
+        "abs_error": 0.8975
+       }
+      },
+      "fit": {
+       "intercept": 0.221864,
+       "slope": 0.019295
+      },
+      "train_levels": [
+       0.3,
+       0.5,
+       0.75
+      ],
+      "spearman_mu_vs_value": 0.0857
+     }
+    },
+    "belief": {
+     "belief_mu_um_mean_slide": {
+      "mae": 0.3416,
+      "held_out": {
+       "0.15": {
+        "true_mu": 0.15,
+        "pred_mu": 0.4157,
+        "abs_error": 0.2657
+       },
+       "1.0": {
+        "true_mu": 1.0,
+        "pred_mu": 0.9702,
+        "abs_error": 0.0298
+       },
+       "1.25": {
+        "true_mu": 1.25,
+        "pred_mu": 1.9792,
+        "abs_error": 0.7292
+       }
+      },
+      "fit": {
+       "intercept": 0.300662,
+       "slope": 0.0
+      },
+      "train_levels": [
+       0.3,
+       0.5,
+       0.75
+      ],
+      "spearman_mu_vs_value": 0.8286
+     },
+     "belief_sigma_um_mean_slide": {
+      "mae": 0.3415,
+      "held_out": {
+       "0.15": {
+        "true_mu": 0.15,
+        "pred_mu": 0.4158,
+        "abs_error": 0.2658
+       },
+       "1.0": {
+        "true_mu": 1.0,
+        "pred_mu": 0.9701,
+        "abs_error": 0.0299
+       },
+       "1.25": {
+        "true_mu": 1.25,
+        "pred_mu": 1.9789,
+        "abs_error": 0.7289
+       }
+      },
+      "fit": {
+       "intercept": 0.300718,
+       "slope": 0.0
+      },
+      "train_levels": [
+       0.3,
+       0.5,
+       0.75
+      ],
+      "spearman_mu_vs_value": 0.8286
+     },
+     "belief_mu_um_at_fc_plus_3": {
+      "mae": 0.3129,
+      "held_out": {
+       "0.15": {
+        "true_mu": 0.15,
+        "pred_mu": 0.4238,
+        "abs_error": 0.2738
+       },
+       "1.0": {
+        "true_mu": 1.0,
+        "pred_mu": 0.939,
+        "abs_error": 0.061
+       },
+       "1.25": {
+        "true_mu": 1.25,
+        "pred_mu": 1.8539,
+        "abs_error": 0.6039
+       }
+      },
+      "fit": {
+       "intercept": 0.380218,
+       "slope": 0.0
+      },
+      "train_levels": [
+       0.3,
+       0.5,
+       0.75
+      ],
+      "spearman_mu_vs_value": 0.8286
+     }
+    }
+   }
+  },
+  "friction_head_feasibility": {
+   "protocol": "1-D least-squares friction read-out fitted on the training levels (0.30/0.50/0.75) and evaluated on the never-seen levels (0.15/1.00/1.25). Feasibility judgement only: no head is trained, nothing is deployed, and the real adaptation needs the main controller's approval.",
+   "physical_best": {
+    "scalar": "insertion_rate_fc_to_fc6_mm_per_step",
+    "readout": {
+     "mae": 0.0982,
+     "held_out": {
+      "0.15": {
+       "true_mu": 0.15,
+       "pred_mu": 0.1485,
+       "abs_error": 0.0015
+      },
+      "1.0": {
+       "true_mu": 1.0,
+       "pred_mu": 0.9763,
+       "abs_error": 0.0237
+      },
+      "1.25": {
+       "true_mu": 1.25,
+       "pred_mu": 1.5194,
+       "abs_error": 0.2694
+      }
+     },
+     "fit": {
+      "intercept": 6.69277,
+      "slope": -1.648399
+     },
+     "train_levels": [
+      0.3,
+      0.5,
+      0.75
+     ],
+     "spearman_mu_vs_value": -1.0
+    }
+   },
+   "belief_best": {
+    "scalar": "belief_mu_um_at_fc_plus_3",
+    "readout": {
+     "mae": 0.3129,
+     "held_out": {
+      "0.15": {
+       "true_mu": 0.15,
+       "pred_mu": 0.4238,
+       "abs_error": 0.2738
+      },
+      "1.0": {
+       "true_mu": 1.0,
+       "pred_mu": 0.939,
+       "abs_error": 0.061
+      },
+      "1.25": {
+       "true_mu": 1.25,
+       "pred_mu": 1.8539,
+       "abs_error": 0.6039
+      }
+     },
+     "fit": {
+      "intercept": 0.380218,
+      "slope": 0.0
+     },
+     "train_levels": [
+      0.3,
+      0.5,
+      0.75
+     ],
+     "spearman_mu_vs_value": 0.8286
+    }
+   },
+   "conclusion": "physical wrench/slide features carry decodable friction information on unseen levels; the frozen belief outputs do not (and are out of their physical range), so a friction head would have to be added, not read out"
+  }
+ },
+ "c_group_decision": {
+  "status": "BLOCKED",
+  "reason": "physical response is separable but the frozen belief cannot identify friction",
+  "minimum_missing_capabilities": [
+   "a friction output channel in the physical belief (current outputs: clearance_um, tilt_deg, contact_level - none is a friction coefficient)",
+   "friction supervision labels from our friction-known Factory variants (the 30 environments of this registry provide them)",
+   "one limited adaptation pass on the training-split friction levels (0.30/0.50/0.75) with evaluation on the disjoint val (1.00) and test (0.15/1.25) levels (the only adaptation path allowed by the inventory; NOT performed here)"
+  ]
+ },
+ "overall_status": "C_BLOCKED"
+}
